@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import {
-  type UseEvmTradeParams,
   tradeValidator02,
+  type UseEvmTradeParams,
 } from 'src/lib/hooks/react-query'
 import { API_BASE_URL } from 'src/lib/swap/api-base-url'
 import { publicClientConfig } from 'src/lib/wagmi/config/viem'

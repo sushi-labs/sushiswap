@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
   Explainer,
+  FormattedNumber,
   IconButton,
   LinkExternal,
   Separator,
@@ -24,7 +25,6 @@ import {
   TabsTrigger,
   WidgetAction,
 } from '@sushiswap/ui'
-import { FormattedNumber } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { formatPercent, formatUSD } from 'sushi'
 import { APRHoverCard } from '~evm/[chainId]/_ui/apr-hover-card'

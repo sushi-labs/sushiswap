@@ -1,8 +1,8 @@
 'use client'
 import { useParams } from 'next/navigation'
 import {
-  type FC,
   createContext,
+  type FC,
   useCallback,
   useContext,
   useMemo,
@@ -148,4 +148,4 @@ const useVaultTables = () => {
   return context
 }
 
-export { VaultTablesProvider, useVaultTables }
+export { useVaultTables, VaultTablesProvider }

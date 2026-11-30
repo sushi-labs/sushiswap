@@ -1,10 +1,10 @@
 import type {
-  CurrencyMetadata,
   AddressFor as _AddressFor,
   CurrencyFor as _CurrencyFor,
   NativeFor as _NativeFor,
   TokenFor as _TokenFor,
   TxHashFor as _TxHashFor,
+  CurrencyMetadata,
 } from 'sushi'
 import type { EvmChainId, EvmCurrency, EvmToken } from 'sushi/evm'
 import type {

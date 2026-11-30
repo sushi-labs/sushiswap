@@ -51,10 +51,10 @@ export function useLifiPerpsDepositRoutes({
 export function useLifiPerpsDepositStep({
   step,
   enabled = true,
-}: { step?: LifiPerpsStep; enabled?: boolean }): UseQueryResult<
-  LifiPerpsPreparedStep,
-  Error
-> {
+}: {
+  step?: LifiPerpsStep
+  enabled?: boolean
+}): UseQueryResult<LifiPerpsPreparedStep, Error> {
   return useQuery({
     queryKey: ['perps/deposit/step', step],
     queryKeyHashFn: stringify,

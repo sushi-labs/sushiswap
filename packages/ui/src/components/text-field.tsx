@@ -1,7 +1,6 @@
-import { type VariantProps, cva } from 'class-variance-authority'
-import * as React from 'react'
-
+import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
+import * as React from 'react'
 import type { IconComponent } from '../types'
 import { buttonIconVariants } from './button'
 

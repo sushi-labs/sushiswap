@@ -1,5 +1,5 @@
 import { type EvmChainId, EvmNative, EvmToken, isEvmChainId } from 'sushi/evm'
-import { type SvmChainId, SvmNative, SvmToken, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId, SvmNative, SvmToken } from 'sushi/svm'
 
 export function nativeFromChainId<TChainId extends EvmChainId | SvmChainId>(
   chainId: TChainId,

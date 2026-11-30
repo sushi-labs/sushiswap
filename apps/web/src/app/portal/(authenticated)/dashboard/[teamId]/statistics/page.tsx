@@ -8,7 +8,9 @@ import { UsagePerOriginTable } from './_common/ui/usage-per-origin-table'
 
 export default async function Page({
   params,
-}: { params: Promise<{ teamId: string }> }) {
+}: {
+  params: Promise<{ teamId: string }>
+}) {
   const teamId = (await params).teamId
 
   return (

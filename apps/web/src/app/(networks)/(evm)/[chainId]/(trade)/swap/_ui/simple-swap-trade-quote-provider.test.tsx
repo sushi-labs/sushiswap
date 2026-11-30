@@ -58,7 +58,9 @@ function SvmQuoteConsumer() {
 
 describe('simple swap trade quote context', () => {
   afterEach(() => {
-    queryClients.splice(0).forEach((client) => client.clear())
+    queryClients.splice(0).forEach((client) => {
+      client.clear()
+    })
   })
 
   it('shares the selected runtime quote with every generic consumer', () => {

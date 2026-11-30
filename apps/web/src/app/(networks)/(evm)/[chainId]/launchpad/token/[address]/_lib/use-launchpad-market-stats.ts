@@ -10,9 +10,9 @@ import {
   normalizeEvmAddress,
 } from 'sushi/evm'
 import {
-  type LaunchpadMarketStatsTradeEvent,
   appendLaunchpadMarketStatsTradeEvent,
   foldLaunchpadMarketStats,
+  type LaunchpadMarketStatsTradeEvent,
 } from './launchpad-market-stats'
 import { subscribeToLaunchpadTradeStream } from './launchpad-stream'
 

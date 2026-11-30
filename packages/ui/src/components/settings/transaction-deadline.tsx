@@ -1,7 +1,7 @@
 import { InformationCircleIcon } from '@heroicons/react/20/solid'
 import { type TTLStorageKey, useTTL } from '@sushiswap/hooks'
 import classNames from 'classnames'
-import React, { type FC, useCallback } from 'react'
+import { type FC, useCallback } from 'react'
 
 import { CardDescription, CardHeader, CardTitle } from '../card'
 import {

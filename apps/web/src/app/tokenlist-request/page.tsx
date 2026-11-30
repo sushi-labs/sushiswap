@@ -12,6 +12,7 @@ import {
   Button,
   Card,
   Container,
+  classNames,
   Form,
   FormControl,
   FormField,
@@ -24,7 +25,6 @@ import {
   SelectIcon,
   Separator,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { useMutation } from '@tanstack/react-query'

@@ -1,8 +1,7 @@
 'use client'
 
-import { type ReactNode, useEffect } from 'react'
-
 import { watchAccount } from '@wagmi/core'
+import { type ReactNode, useEffect } from 'react'
 import { useConfig } from 'wagmi'
 import { useApprovedActions } from './provider'
 

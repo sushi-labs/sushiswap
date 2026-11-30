@@ -1,7 +1,6 @@
 /** @vitest-environment jsdom */
 
-import { createElement } from 'react'
-import { act } from 'react'
+import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { EvmChainId } from 'sushi/evm'
 import { type SvmAddress, SvmChainId } from 'sushi/svm'

@@ -12,8 +12,8 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  TextField,
   formClassnames,
+  TextField,
   useForm,
 } from '@sushiswap/ui'
 import { useCallback, useEffect } from 'react'

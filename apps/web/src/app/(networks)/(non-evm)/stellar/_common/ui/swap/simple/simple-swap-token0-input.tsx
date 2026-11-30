@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { CurrencyInput } from 'src/lib/wagmi/components/web3-input/currency'
 import {
   useSimpleSwapActions,

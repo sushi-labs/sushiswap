@@ -38,10 +38,10 @@ import type { Wallet } from 'src/lib/wallet/types'
 import { PrivyRuntimeGate } from 'src/providers/privy-runtime-gate'
 import { EvmChainId, isEvmChainId } from 'sushi/evm'
 import {
-  WagmiContext,
-  WagmiProvider,
   useConnection,
   useDisconnect,
+  WagmiContext,
+  WagmiProvider,
 } from 'wagmi'
 import type { WalletNamespaceContext } from '../../types'
 import { EVM_WALLETS, EvmAdapterConfig, EvmAdapterId } from '../config'
@@ -71,7 +71,9 @@ export function useEvmWalletContext() {
 
 export default function EvmWalletProvider({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   const inEvmContext = useInEvmContext()
 
   if (inEvmContext) {

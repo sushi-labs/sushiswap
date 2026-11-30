@@ -2,10 +2,10 @@ import { Chip, classNames } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import {
-  type TwapHistoryItemType,
   getTextColorClass,
   getTextColorClassForHover,
   perpsNumberFormatter,
+  type TwapHistoryItemType,
 } from 'src/lib/perps'
 import { useAssetState } from '../../../trade-widget'
 import { columnBodyMeta } from '../../_common/column-meta'

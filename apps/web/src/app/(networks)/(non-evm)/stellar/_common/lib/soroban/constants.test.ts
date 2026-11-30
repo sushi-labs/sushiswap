@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
-  MIN_SQRT_RATIO,
   getSqrtPriceLimitForSwap,
   isAddressLower,
+  MIN_SQRT_RATIO,
 } from './constants'
 
 const USDC = 'CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75'

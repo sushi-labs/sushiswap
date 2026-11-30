@@ -24,7 +24,7 @@ const rawInformationSchema = googleSchema
           givenName: string
           name: string
         }
-      | undefined = undefined
+      | undefined
 
     // Google
     if ('User' in rawInfo) {

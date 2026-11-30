@@ -3,7 +3,7 @@ import { Card, Container } from '@sushiswap/ui'
 import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
 import { TableFiltersNetwork } from 'src/app/(networks)/_ui/table-filters-network'
-import { SushiSwapV3ChainIds, isSushiSwapV3ChainId } from 'sushi/evm'
+import { isSushiSwapV3ChainId, SushiSwapV3ChainIds } from 'sushi/evm'
 import { V3FeesTable } from './_ui/v3-fees-table'
 
 export default async function Page(props: {

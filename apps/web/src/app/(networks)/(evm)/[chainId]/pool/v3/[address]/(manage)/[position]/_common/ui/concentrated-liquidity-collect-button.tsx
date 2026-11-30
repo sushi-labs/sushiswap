@@ -11,14 +11,14 @@ import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import type { ConcentratedLiquidityPosition } from 'src/lib/wagmi/hooks/positions/types'
 import { Amount, Fraction } from 'sushi'
+import type { EvmChainId } from 'sushi/evm'
 import {
   type EvmCurrency,
+  isSushiSwapV3ChainId,
   NonfungiblePositionManager,
   type Position,
   SUSHISWAP_V3_POSITION_MANAGER,
-  isSushiSwapV3ChainId,
 } from 'sushi/evm'
-import type { EvmChainId } from 'sushi/evm'
 import type { Hex, SendTransactionReturnType } from 'viem'
 import {
   type UseCallParameters,

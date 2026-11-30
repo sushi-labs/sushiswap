@@ -1,11 +1,13 @@
-import { TeamBalanceChangesCard } from './_common/ui/team-balance-changes/team-balance-changes-card'
 import { TeamBalanceCard } from './_common/ui/team-balance/team-balance-card'
+import { TeamBalanceChangesCard } from './_common/ui/team-balance-changes/team-balance-changes-card'
 import { TeamBillingCard } from './_common/ui/team-billing/team-billing-card'
 import { TeamPlanCard } from './_common/ui/team-plan/team-plan-card'
 
 export default async function Page({
   params,
-}: { params: Promise<{ teamId: string }> }) {
+}: {
+  params: Promise<{ teamId: string }>
+}) {
   const teamId = (await params).teamId
 
   return (

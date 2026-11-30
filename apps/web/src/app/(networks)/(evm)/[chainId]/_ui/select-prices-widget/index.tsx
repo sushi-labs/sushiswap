@@ -1,5 +1,11 @@
 'use client'
 
+import { Radio, RadioGroup } from '@headlessui/react'
+import {
+  ExclamationTriangleIcon,
+  LockClosedIcon,
+  LockOpenIcon,
+} from '@heroicons/react/24/solid'
 import { SwitchHorizontalIcon } from '@heroicons/react-v1/solid'
 import { useIsMounted } from '@sushiswap/hooks'
 import {
@@ -8,48 +14,38 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
+  classNames,
   Explainer,
   FormSection,
   Label,
   LinkExternal,
   Message,
+  SkeletonText,
   TextField,
   TextFieldDescription,
+  Toggle,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
-import { SkeletonText } from '@sushiswap/ui'
-import { Toggle } from '@sushiswap/ui'
-import React, {
-  type FC,
-  type ReactNode,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react'
+import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
 import { PriceBlock } from 'src/lib/components/price-block'
 import { Bound, Field } from 'src/lib/constants'
+import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
 import { useTokenAmountDollarValues } from 'src/lib/hooks/use-token-amount-dollar-values'
+import { useConcentratedLiquidityPositionsFromTokenId } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-positions-from-token-id'
+import { Amount, Fraction, formatPercent } from 'sushi'
 import {
   type EvmAddress,
   type EvmCurrency,
+  getCapitalEfficiency,
+  getTokenRatio,
   type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
   TICK_SPACINGS,
-  getCapitalEfficiency,
-  getTokenRatio,
   tickToPrice,
 } from 'sushi/evm'
-
-import { Radio, RadioGroup } from '@headlessui/react'
-import { LockClosedIcon, LockOpenIcon } from '@heroicons/react/24/solid'
-import { ExclamationTriangleIcon } from '@heroicons/react/24/solid'
-import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
-import { useConcentratedLiquidityPositionsFromTokenId } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-positions-from-token-id'
-import { Amount, Fraction, formatPercent } from 'sushi'
 import { useConnection } from 'wagmi'
 import {
   useConcentratedDerivedMintInfo,

@@ -1,5 +1,4 @@
 import ArrowsUpDownIcon from '@heroicons/react/24/solid/ArrowsUpDownIcon'
-import React from 'react'
 import { useSimpleSwapActions } from '~stellar/_common/ui/swap/simple/simple-swap-provider/simple-swap-provider'
 
 export const SimpleSwapSwitchTokensButton = () => {

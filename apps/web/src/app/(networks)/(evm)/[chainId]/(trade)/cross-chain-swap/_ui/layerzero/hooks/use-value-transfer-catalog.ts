@@ -9,15 +9,15 @@ import {
   valueTransferTokensResponseSchema,
 } from 'src/lib/swap/value-transfer/schemas'
 import {
-  type ValueTransferCurrencyEntry,
   getValueTransferChainId,
   getValueTransferCurrencyKey,
   getValueTransferCurrencyParam,
   mapValueTransferToken,
+  type ValueTransferCurrencyEntry,
 } from 'src/lib/swap/value-transfer/tokens'
 import {
-  type ValueTransferChainId,
   isValueTransferChainId,
+  type ValueTransferChainId,
 } from 'src/lib/swap/value-transfer/types'
 
 interface CatalogResponse {

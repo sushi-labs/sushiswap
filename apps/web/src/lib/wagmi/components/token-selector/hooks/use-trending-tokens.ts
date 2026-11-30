@@ -1,6 +1,6 @@
 import {
-  type TrendingTokensChainId,
   getTrendingTokens,
+  type TrendingTokensChainId,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'

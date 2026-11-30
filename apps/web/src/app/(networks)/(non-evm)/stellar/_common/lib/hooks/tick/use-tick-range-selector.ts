@@ -10,14 +10,14 @@ import {
 } from 'react'
 import { TickMath } from 'sushi/evm'
 import {
+  alignTick,
   DEFAULT_FEE_TIER,
   DEFAULT_TICK_RANGE,
-  MAX_TICK_RANGE,
-  TICK_SPACINGS,
-  alignTick,
   getTickAtSqrtRatio,
   isFeeTier,
   isTickAligned,
+  MAX_TICK_RANGE,
+  TICK_SPACINGS,
 } from '~stellar/_common/lib/utils/ticks'
 
 export type TickRangeSelectorState = {

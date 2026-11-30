@@ -7,10 +7,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { ShuffleIcon } from '@sushiswap/ui/icons/shuffle-icon'
 import Link from 'next/link'
@@ -111,7 +111,10 @@ function isSwapModeChainId(chainId: number): chainId is ChainId {
 export const SwapModeButtons = ({
   chainId: chainIdProp,
   activePathname,
-}: { chainId?: number; activePathname?: string }) => {
+}: {
+  chainId?: number
+  activePathname?: string
+}) => {
   const { chainId: paramsChainId } = useParams<{ chainId?: string }>()
   const chainId = chainIdProp ?? Number(paramsChainId)
   const detectedPathname = usePathname()

@@ -1,5 +1,4 @@
-import { Button } from '@sushiswap/ui'
-import { Container } from '@sushiswap/ui'
+import { Button, Container } from '@sushiswap/ui'
 import { motion } from 'framer-motion'
 import type { FC } from 'react'
 

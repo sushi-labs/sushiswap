@@ -1,2 +1,2 @@
-export * from './leaderboard-user.js'
 export * from './leaderboard.js'
+export * from './leaderboard-user.js'

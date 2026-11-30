@@ -2,7 +2,7 @@
 
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import type { LaunchpadTokenEdge } from '@sushiswap/graph-client/data-api'
-import { Currency, LinkInternal, SkeletonBox, classNames } from '@sushiswap/ui'
+import { Currency, classNames, LinkInternal, SkeletonBox } from '@sushiswap/ui'
 import { type ComponentProps, type ReactElement, useMemo } from 'react'
 import { EvmToken, getEvmChainById } from 'sushi/evm'
 import { formatPercent, formatUsd } from '../../_lib/format'

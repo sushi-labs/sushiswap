@@ -1,12 +1,12 @@
 import { ChevronDownIcon } from '@heroicons/react-v1/solid'
 import {
   Button,
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
   LinkInternal,
-  classNames,
 } from '@sushiswap/ui'
 import { type MouseEvent, useCallback, useState } from 'react'
 import { useVaultDetails, useVaultModify } from 'src/lib/perps'
@@ -18,7 +18,9 @@ import { DistributeVaultDialog } from './distribute-vault-dialog'
 
 export const LeaderActions = ({
   vaultAddress,
-}: { vaultAddress: EvmAddress }) => {
+}: {
+  vaultAddress: EvmAddress
+}) => {
   const { data, refetch } = useVaultDetails({ vaultAddress })
   const [isOpen, setIsOpen] = useState(false)
   const { modifyVaultAsync, isPending } = useVaultModify()

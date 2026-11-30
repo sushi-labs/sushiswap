@@ -62,7 +62,10 @@ export const NAME_COLUMN: ColumnDef<BladePoolAsset, unknown> = {
 function PriceCell({
   row,
   chainId,
-}: { row: BladePoolAsset; chainId: BladeChainId }) {
+}: {
+  row: BladePoolAsset
+  chainId: BladeChainId
+}) {
   const { data: prices, isLoading: isPricesLoading } = usePrices({
     chainId,
     enabled: !('stablecoin' in row),

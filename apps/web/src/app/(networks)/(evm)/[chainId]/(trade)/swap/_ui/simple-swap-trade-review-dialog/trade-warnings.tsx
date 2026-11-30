@@ -1,6 +1,6 @@
 'use client'
 
-import React, { type FC } from 'react'
+import type { FC } from 'react'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
 

@@ -17,10 +17,6 @@ import {
 } from 'react'
 import { getConnectorConfig } from 'src/app/(networks)/(non-evm)/solana/_common/config/connector'
 import { usePrivyEmbeddedWallet } from 'src/lib/wallet/hooks/use-privy-embedded'
-import {
-  setPrivySvmReconnect,
-  shouldReconnectPrivySvm,
-} from 'src/lib/wallet/privy-storage'
 import { hasPrivyWalletConnectionOutside } from 'src/lib/wallet/privy/privy-session'
 import {
   connectPrivySvmWallet,
@@ -28,6 +24,10 @@ import {
   usePrivyRuntime,
 } from 'src/lib/wallet/privy/use-privy-runtime'
 import { waitForValue } from 'src/lib/wallet/privy/wait-for-value'
+import {
+  setPrivySvmReconnect,
+  shouldReconnectPrivySvm,
+} from 'src/lib/wallet/privy-storage'
 import { getWalletRestorationState } from 'src/lib/wallet/provider/get-wallet-restoration-state'
 import {
   clearWalletConnections,
@@ -65,7 +65,9 @@ export function useSvmWalletContext() {
 
 export default function SvmWalletProvider({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   const inSvmContext = useInSvmContext()
 
   if (inSvmContext) {

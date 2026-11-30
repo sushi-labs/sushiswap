@@ -1,13 +1,13 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { isPrivyTestRuntimeEnabled } from '../lib/wallet/privy/privy-e2e-mode'
+import { privyRuntimeStore } from '../lib/wallet/privy/privy-runtime-store'
 import {
   hasStoredPrivySession,
   isPrivyOAuthCallback,
   isPrivySessionStorageKey,
 } from '../lib/wallet/privy-storage'
-import { isPrivyTestRuntimeEnabled } from '../lib/wallet/privy/privy-e2e-mode'
-import { privyRuntimeStore } from '../lib/wallet/privy/privy-runtime-store'
 
 type PrivyRuntimeComponent = React.ComponentType
 

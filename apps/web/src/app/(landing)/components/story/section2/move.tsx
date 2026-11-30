@@ -1,6 +1,4 @@
-import { LinkInternal } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { Container } from '@sushiswap/ui'
+import { Button, Container, LinkInternal } from '@sushiswap/ui'
 import type { FC } from 'react'
 
 import { MoveImage } from './move-image'

@@ -10,15 +10,15 @@ import {
 import {
   Button,
   Collapsible,
+  classNames,
   Explainer,
   IconButton,
   SkeletonCircle,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { GasIcon } from '@sushiswap/ui/icons/gas-icon'
 import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
-import { Price, formatUSD, getChainById, shortenAddress } from 'sushi'
+import { formatUSD, getChainById, Price, shortenAddress } from 'sushi'
 import { useDetailsInteractionTracker } from '../../../_ui/details-interaction-tracker-provider'
 import { getLayerZeroTradeAmounts } from './get-trade-amounts'
 import { SourceNetworkFee } from './source-network-fee'
@@ -212,7 +212,10 @@ export function LayerZeroTradeStats(): ReactNode {
 function Stat({
   title,
   children,
-}: { title: ReactNode; children: ReactNode }): ReactNode {
+}: {
+  title: ReactNode
+  children: ReactNode
+}): ReactNode {
   return (
     <div className="flex justify-between items-center gap-2">
       <span className="text-sm text-gray-700 dark:text-slate-400 inline-flex items-center gap-1">

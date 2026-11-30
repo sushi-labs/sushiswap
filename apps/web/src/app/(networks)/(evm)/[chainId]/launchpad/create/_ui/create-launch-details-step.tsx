@@ -1,5 +1,6 @@
 import { InformationCircleIcon } from '@heroicons/react/24/outline'
 import {
+  classNames,
   FormControl,
   FormField,
   FormItem,
@@ -14,7 +15,6 @@ import {
   SelectValue,
   Switch,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
 import { Rocket } from 'lucide-react'
 import type { UseFormReturn } from 'react-hook-form'

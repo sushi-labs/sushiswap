@@ -1,15 +1,15 @@
 import {
-  type SendTransactionParameters,
   createConfig,
   getBalance,
   getTransactionCount,
   type prepareTransactionRequest,
+  type SendTransactionParameters,
   sendTransaction,
 } from '@wagmi/core'
 import { type NextRequest, NextResponse } from 'next/server'
 import { publicWagmiConfig } from 'src/lib/wagmi/config/public'
 import { EvmChainId } from 'sushi/evm'
-import { type Hex, getAddress } from 'viem'
+import { getAddress, type Hex } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
 import * as z from 'zod'
 

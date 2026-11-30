@@ -1,8 +1,8 @@
 'use client'
 
 import {
-  type SmartPoolChainId,
   isSmartPoolChainId,
+  type SmartPoolChainId,
 } from '@sushiswap/graph-client/data-api'
 import { useRouter } from 'next/navigation'
 import { type FC, use, useEffect, useMemo, useState } from 'react'
@@ -12,13 +12,13 @@ import { SmartPoolLiquidityWidget } from 'src/lib/steer/components/smart-pool-li
 import { useVaults } from 'src/lib/steer/hooks'
 import { useConcentratedPositionInfo } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-position-info'
 import {
+  computeSushiSwapV3PoolAddress,
   type EvmAddress,
+  getEvmChainById,
+  isEvmWNativeSupported,
   SUSHISWAP_V3_FACTORY_ADDRESS,
   SUSHISWAP_V3_SUPPORTED_CHAIN_IDS,
   type SushiSwapV3ChainId,
-  computeSushiSwapV3PoolAddress,
-  getEvmChainById,
-  isEvmWNativeSupported,
 } from 'sushi/evm'
 import { useConnection } from 'wagmi'
 import { ConcentratedLiquidityProvider } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'

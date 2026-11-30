@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Currency } from '@sushiswap/ui'
 import type { CSSProperties } from 'react'
+
 const meta = {
   title: 'Primitives/Currency.List',
   component: Currency.List,

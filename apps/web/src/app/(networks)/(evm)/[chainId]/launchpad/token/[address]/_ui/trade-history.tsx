@@ -2,7 +2,7 @@
 
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid'
 import { SignalIcon } from '@heroicons/react/24/outline'
-import { Button, Dots, SkeletonBox, Switch, classNames } from '@sushiswap/ui'
+import { Button, classNames, Dots, SkeletonBox, Switch } from '@sushiswap/ui'
 import { differenceInMinutes, differenceInSeconds, format } from 'date-fns'
 import ms from 'ms'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -153,11 +153,7 @@ function TradeRow({
   )
 }
 
-export function TradeHistory({
-  token,
-}: {
-  token: TradeHistoryToken
-}) {
+export function TradeHistory({ token }: { token: TradeHistoryToken }) {
   const [includeSmallTrades, setIncludeSmallTrades] = useState(false)
   const [isTableScrolled, setIsTableScrolled] = useState(false)
   const [now, setNow] = useState(0)

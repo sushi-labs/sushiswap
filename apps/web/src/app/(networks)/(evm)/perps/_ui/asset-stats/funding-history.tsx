@@ -1,5 +1,6 @@
 import {
   Button,
+  classNames,
   PerpsDialog,
   PerpsDialogContent,
   PerpsDialogDescription,
@@ -8,14 +9,13 @@ import {
   PerpsDialogTitle,
   PerpsDialogTrigger,
   SkeletonBox,
-  classNames,
 } from '@sushiswap/ui'
 import { format } from 'date-fns'
 import { useMemo, useState } from 'react'
 import {
+  getTextColorClass,
   type MarketFundingHistoryItem,
   type MarketFundingHistoryStartTime,
-  getTextColorClass,
   perpsNumberFormatter,
   useMarketFundingHistory,
 } from 'src/lib/perps'

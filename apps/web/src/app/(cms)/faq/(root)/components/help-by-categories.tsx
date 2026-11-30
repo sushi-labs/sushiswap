@@ -1,10 +1,9 @@
-import { classNames } from '@sushiswap/ui'
-import Link from 'next/link'
-
 import {
   type FaqCategories,
   getFaqCategories,
 } from '@sushiswap/graph-client/strapi'
+import { classNames } from '@sushiswap/ui'
+import Link from 'next/link'
 
 function Block({ name, url }: FaqCategories[number]) {
   return (

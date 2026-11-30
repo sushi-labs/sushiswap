@@ -7,7 +7,9 @@ import { Header } from './header'
 
 export default function LandingLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <WalletProvider>
       <PriceProvider>

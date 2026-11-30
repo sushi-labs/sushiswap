@@ -2,9 +2,9 @@
 
 import type { BladePool } from '@sushiswap/graph-client/data-api'
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useContext,
   useMemo,
 } from 'react'

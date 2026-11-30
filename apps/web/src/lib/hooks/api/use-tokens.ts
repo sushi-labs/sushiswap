@@ -1,7 +1,7 @@
 import {
   type GetTokens,
-  type TokensResponse,
   getTokens,
+  type TokensResponse,
 } from '@sushiswap/graph-client/data-api/queries'
 import { useQuery } from '@tanstack/react-query'
 

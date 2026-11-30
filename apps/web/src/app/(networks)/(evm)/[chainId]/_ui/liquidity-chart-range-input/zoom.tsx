@@ -5,13 +5,13 @@ import {
 import { Button } from '@sushiswap/ui'
 import {
   type ScaleLinear,
+  select,
   type ZoomBehavior,
   type ZoomTransform,
-  select,
   zoom,
   zoomIdentity,
 } from 'd3'
-import React, { type FC, useEffect, useMemo, useRef } from 'react'
+import { type FC, useEffect, useMemo, useRef } from 'react'
 
 import type { ZoomLevels } from './types'
 
@@ -72,7 +72,7 @@ export const Zoom: FC<ZoomProps> = ({
     [svg],
   )
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Rebind the D3 zoom behavior when the chart geometry or scale changes.
   useEffect(() => {
     if (!svg) return
 
@@ -99,7 +99,7 @@ export const Zoom: FC<ZoomProps> = ({
     zoomLevels.min,
   ])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Reset the zoom when the available zoom levels change.
   useEffect(() => {
     // reset zoom to initial on zoomLevel change
     zoomInitial()

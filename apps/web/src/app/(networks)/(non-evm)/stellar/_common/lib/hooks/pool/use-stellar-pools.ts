@@ -1,6 +1,6 @@
 import {
-  type StellarPools,
   getStellarPools,
+  type StellarPools,
 } from '@sushiswap/graph-client/data-api'
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { StellarChainId, StellarToken } from 'sushi/stellar'
@@ -27,7 +27,9 @@ export type StellarPool = ReturnType<typeof useStellarPools>['data'][number]
 
 export function useStellarPools({
   isLegacy = false,
-}: { isLegacy?: boolean } = {}) {
+}: {
+  isLegacy?: boolean
+} = {}) {
   const {
     data: topPools = [],
     isLoading: topPoolsLoading,

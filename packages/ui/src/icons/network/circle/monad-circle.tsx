@@ -1,7 +1,4 @@
-import * as React from 'react'
-
-import { MonadNaked } from '../naked/monad-naked'
-
 import type { IconComponent } from '../../../types'
+import { MonadNaked } from '../naked/monad-naked'
 
 export const MonadCircle: IconComponent = (props) => <MonadNaked {...props} />

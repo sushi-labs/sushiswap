@@ -1,5 +1,5 @@
 import { sz } from 'sushi'
-import { type MerklChainId, isMerklChainId } from 'sushi/evm'
+import { isMerklChainId, type MerklChainId } from 'sushi/evm'
 import * as z from 'zod'
 
 const merklRewardsTokenValidator = z.object({

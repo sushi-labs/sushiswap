@@ -1,6 +1,7 @@
 'use client'
 import type { PortfolioResponse } from '@nktkas/hyperliquid'
 import {
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -9,7 +10,6 @@ import {
   HoverCardContent,
   HoverCardTrigger,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { DownTriangleIcon } from '@sushiswap/ui/icons/down-triangle-icon'
 import { useMemo, useState } from 'react'

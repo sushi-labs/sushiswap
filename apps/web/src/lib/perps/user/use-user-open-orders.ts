@@ -9,7 +9,10 @@ import { hlHttpTransport } from '../transports'
 export const useUserOpenOrders = ({
   coin,
   isViewAll = false,
-}: { coin?: string; isViewAll?: boolean }) => {
+}: {
+  coin?: string
+  isViewAll?: boolean
+}) => {
   const {
     state: { activeAddress },
   } = useActiveAccountState()

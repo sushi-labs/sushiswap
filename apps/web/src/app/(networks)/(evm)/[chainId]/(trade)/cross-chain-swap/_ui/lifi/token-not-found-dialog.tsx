@@ -7,22 +7,22 @@ import {
 import { useCustomTokens } from '@sushiswap/hooks'
 import {
   Badge,
+  Button,
+  classNames,
   Dialog,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   LinkExternal,
+  List,
   Loader,
   Message,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { List } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { UnknownTokenIcon } from '@sushiswap/ui/icons/unknown-token-icon'
-import React, { useCallback, useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import type { LifiXSwapSupportedChainId } from 'src/config'
 import { useTokenSecurity } from 'src/lib/hooks/react-query/tokens/use-token-security'
 import { TokenSecurityImportActions } from 'src/lib/wagmi/components/token-security-import-actions'

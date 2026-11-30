@@ -3,13 +3,6 @@
 import {
   type ColumnDef,
   type ColumnFiltersState,
-  type OnChangeFn,
-  type PaginationState,
-  type Row,
-  type SortingState,
-  type TableMeta,
-  type TableState,
-  type VisibilityState,
   flexRender,
   getCoreRowModel,
   getFacetedRowModel,
@@ -17,7 +10,14 @@ import {
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
+  type OnChangeFn,
+  type PaginationState,
+  type Row,
+  type SortingState,
+  type TableMeta,
+  type TableState,
   useReactTable,
+  type VisibilityState,
 } from '@tanstack/react-table'
 import classNames from 'classnames'
 import Link from 'next/link'

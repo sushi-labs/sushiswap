@@ -1,18 +1,18 @@
 import ExternalLinkIcon from '@heroicons/react-v1/outline/ExternalLinkIcon'
 import {
   Chip,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import {
-  type TwapFillHistoryItemType,
   getTextColorClass,
   getTextColorClassForHover,
   perpsNumberFormatter,
+  type TwapFillHistoryItemType,
 } from 'src/lib/perps'
 import { useUserSettingsState } from '~evm/perps/_ui/account-management'
 import { useAssetState } from '../../../trade-widget'

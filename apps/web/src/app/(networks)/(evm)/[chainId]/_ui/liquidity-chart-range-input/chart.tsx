@@ -1,5 +1,5 @@
-import { type ZoomTransform, max, scaleLinear } from 'd3'
-import React, { type FC, useEffect, useMemo, useRef, useState } from 'react'
+import { max, scaleLinear, type ZoomTransform } from 'd3'
+import { type FC, useEffect, useMemo, useRef, useState } from 'react'
 
 import { Area } from './area'
 import { AxisBottom } from './axis-bottom'
@@ -71,7 +71,7 @@ export const Chart: FC<LiquidityChartRangeInputProps> = ({
     zoom,
   ])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Reset the zoom when the available zoom levels change.
   useEffect(() => {
     // reset zoom as necessary
     setZoom(null)

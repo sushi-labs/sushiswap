@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from '@heroicons/react-v1/solid'
-import { IconButton, classNames } from '@sushiswap/ui'
-import { type Header, type Row, flexRender } from '@tanstack/react-table'
+import { classNames, IconButton } from '@sushiswap/ui'
+import { flexRender, type Header, type Row } from '@tanstack/react-table'
 import { useEffect, useMemo, useState } from 'react'
 
 type MobileCardProps<T> = {

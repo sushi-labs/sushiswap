@@ -1,8 +1,6 @@
-import { FormattedNumber } from '@sushiswap/ui'
-import { SkeletonText } from '@sushiswap/ui'
+import { FormattedNumber, SkeletonText } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import formatDistance from 'date-fns/formatDistance'
-import React from 'react'
 import { formatUSD, shortenAddress } from 'sushi'
 
 import {

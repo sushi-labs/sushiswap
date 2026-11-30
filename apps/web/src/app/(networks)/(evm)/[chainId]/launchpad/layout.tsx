@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { AutoDarkMode } from 'src/lib/perps/auto-dark-mode'
 import {
-  LAUNCHPAD_V2_SUPPORTED_CHAIN_IDS,
   getEvmChainById,
   isLaunchpadV2ChainId,
+  LAUNCHPAD_V2_SUPPORTED_CHAIN_IDS,
 } from 'sushi/evm'
 import { getStaticChainParams } from '~evm/[chainId]/get-static-chain-params'
 import { LaunchpadHeader } from './_ui/header/launchpad-header'

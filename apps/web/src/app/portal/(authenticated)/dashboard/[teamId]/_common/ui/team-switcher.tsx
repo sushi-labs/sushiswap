@@ -1,10 +1,10 @@
 'use client'
 
-import { CheckIcon } from '@heroicons/react-v1/solid'
 import { ChevronDownIcon, PlusIcon } from '@heroicons/react/24/solid'
+import { CheckIcon } from '@heroicons/react-v1/solid'
 import { useOnClickOutside } from '@sushiswap/hooks'
 import type { StyroResults } from '@sushiswap/styro-client'
-import { Separator, SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, Separator, SkeletonText } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import { usePathname } from 'next/navigation'
 import { useRouter } from 'nextjs-toploader/app'

@@ -4,11 +4,11 @@ import type {
 } from '@sushiswap/graph-client/data-api'
 import { describe, expect, it } from 'vitest'
 import {
-  type LaunchpadMarketStatsTradeEvent,
   appendLaunchpadMarketStatsTradeEvent,
   foldLaunchpadMarketStats,
   getLaunchpadMarketActivity,
   isLiveLaunchpadMarketStatsWindow,
+  type LaunchpadMarketStatsTradeEvent,
 } from './launchpad-market-stats'
 import type { LaunchpadTradeStreamEvent } from './launchpad-stream'
 

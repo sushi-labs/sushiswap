@@ -10,17 +10,17 @@ import type {
 import {
   Button,
   Collapsible,
+  classNames,
   FormControl,
   FormField,
   FormItem,
   FormLabel,
+  formClassnames,
   Switch,
   Tabs,
   TabsList,
   TabsTrigger,
   TextField,
-  classNames,
-  formClassnames,
   useForm,
 } from '@sushiswap/ui'
 import { useMutation } from '@tanstack/react-query'

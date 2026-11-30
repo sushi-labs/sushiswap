@@ -16,7 +16,9 @@ import { AcceptInviteButton } from './_common/ui/accept-invite-button'
 
 export default async function Page({
   params,
-}: { params: Promise<{ inviteId: string }> }) {
+}: {
+  params: Promise<{ inviteId: string }>
+}) {
   const inviteId = (await params).inviteId
 
   const session = await getSessionData()

@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 import type { SupportedChainId } from 'src/config'
 import { EvmNative, isEvmChainId } from 'sushi/evm'
-import { SvmNative, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, SvmNative } from 'sushi/svm'
 
 export function isWrapTrade<TCurrency extends CurrencyFor<SupportedChainId>>(
   token0: TCurrency | undefined,

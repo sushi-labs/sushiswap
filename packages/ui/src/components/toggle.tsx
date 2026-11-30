@@ -1,10 +1,9 @@
 'use client'
 
 import * as TogglePrimitive from '@radix-ui/react-toggle'
-import { type VariantProps, cva } from 'class-variance-authority'
-import * as React from 'react'
-
+import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
+import * as React from 'react'
 
 const toggleVariants = cva(
   'inline-flex gap-2 items-center justify-center text-sm font-medium transition-colors data-[state=on]:bg-accent data-[state=on]:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 hover:bg-muted hover:text-muted-foreground  ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-blue',

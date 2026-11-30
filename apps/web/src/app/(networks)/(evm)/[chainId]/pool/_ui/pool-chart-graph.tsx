@@ -12,13 +12,12 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   SkeletonBox,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import format from 'date-fns/format'
 import type { EChartOption } from 'echarts'
-import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { BarChart, LineChart } from 'echarts/charts'
 import {
   GridComponent,
@@ -27,13 +26,14 @@ import {
 } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { type FC, useCallback, useMemo } from 'react'
 import { usePoolGraphData } from 'src/lib/hooks/api/use-pool-graph-data'
 import { formatUSD } from 'sushi'
 import type { PoolBase, PoolId, SushiSwapProtocol } from 'sushi/evm'
 import tailwindConfig from 'tailwind.config.js'
 import resolveConfig from 'tailwindcss/resolveConfig'
-import { PoolChartPeriod, chartPeriods } from './pool-chart-periods'
+import { chartPeriods, PoolChartPeriod } from './pool-chart-periods'
 import { PoolChartType } from './pool-chart-types'
 
 interface PoolChartProps {
@@ -137,7 +137,6 @@ export const PoolChartGraph: FC<PoolChartProps> = ({
         extraCssText:
           'z-index: 1000; padding: 0 !important; box-shadow: none !important',
         responsive: true,
-        // @ts-ignore
         backgroundColor: 'transparent',
         textStyle: {
           fontSize: 12,
@@ -175,7 +174,7 @@ export const PoolChartGraph: FC<PoolChartProps> = ({
       toolbox: {
         show: false,
       },
-      color: [(tailwind.theme?.colors?.blue as Record<string, string>)['500']],
+      color: [tailwind.theme.colors.blue['500']],
       grid: {
         top: 0,
         left: 0,
@@ -222,7 +221,6 @@ export const PoolChartGraph: FC<PoolChartProps> = ({
             },
           },
           areaStyle: {
-            // @ts-ignore
             color: tailwind.theme.colors.blue['500'],
           },
           animationEasing: 'elasticOut',

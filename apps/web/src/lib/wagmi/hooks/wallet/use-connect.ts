@@ -2,8 +2,8 @@
 
 import {
   InterfaceEventName,
-  WalletConnectionResult,
   sendAnalyticsEvent,
+  WalletConnectionResult,
 } from '@sushiswap/telemetry'
 import { useState } from 'react'
 import { useConnection, useConnect as useWagmiConnect } from 'wagmi'

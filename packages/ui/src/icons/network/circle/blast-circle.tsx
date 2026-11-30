@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { BlastNaked } from '../naked/blast-naked'
-
 import type { IconComponent } from '../../../types'
+import { BlastNaked } from '../naked/blast-naked'
 
 export const BlastCircle: IconComponent = (props) => (
   <BlastNaked

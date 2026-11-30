@@ -3,8 +3,8 @@ import type { L2BookParameters } from '@nktkas/hyperliquid'
 import { useLocalStorage } from '@sushiswap/hooks'
 import { createInfoToast } from '@sushiswap/notifications'
 import {
-  type FC,
   createContext,
+  type FC,
   useCallback,
   useContext,
   useEffect,
@@ -24,6 +24,7 @@ import {
   type AnyTradeType,
   ShareClosedPnlDialog,
 } from '../trade-tables/_common/share-closed-pnl-dialog'
+
 interface State {
   state: {
     quickCloseReversePositionEnabled: boolean

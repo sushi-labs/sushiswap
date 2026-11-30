@@ -12,6 +12,7 @@ import {
   Badge,
   Button,
   Currency,
+  classNames,
   Dialog,
   DialogContent,
   DialogFooter,
@@ -23,7 +24,6 @@ import {
   Loader,
   Message,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { UnknownTokenIcon } from '@sushiswap/ui/icons/unknown-token-icon'

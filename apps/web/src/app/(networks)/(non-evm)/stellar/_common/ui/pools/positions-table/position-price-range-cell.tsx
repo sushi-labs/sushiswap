@@ -1,12 +1,14 @@
 import { ArrowSmLeftIcon, ArrowSmRightIcon } from '@heroicons/react-v1/solid'
-import { FormattedNumber, SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, FormattedNumber, SkeletonText } from '@sushiswap/ui'
 import { usePoolInfo } from '~stellar/_common/lib/hooks'
 import { calculatePriceFromTick } from '~stellar/_common/lib/soroban'
 import type { IPositionRowData } from './positions-table'
 
 export const PositionPriceRangeCell = ({
   data,
-}: { data: IPositionRowData }) => {
+}: {
+  data: IPositionRowData
+}) => {
   const { tickLower, tickUpper, token0, token1, pool, liquidity } = data
   const { data: poolInfo, isPending: isPendingPoolInfo } = usePoolInfo(pool)
 

@@ -4,10 +4,10 @@ import { useMemo } from 'react'
 import { calculatePriceFromTick } from '../../soroban/pool-helpers'
 import type { PoolInfo } from '../../types/pool.type'
 import {
-  type FeeTier,
-  TICK_SPACINGS,
   alignTick,
+  type FeeTier,
   isFeeTier,
+  TICK_SPACINGS,
 } from '../../utils/ticks'
 import { type PopulatedTick, useTicks } from './use-ticks'
 

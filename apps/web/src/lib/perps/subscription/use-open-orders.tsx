@@ -18,7 +18,7 @@ export const useOpenOrders = ({ address }: { address?: EvmAddress }) => {
 
   useEffect(() => {
     if (!address) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await openOrders(
         { transport: hlWebSocketTransport },

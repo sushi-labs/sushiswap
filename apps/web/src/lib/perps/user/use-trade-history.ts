@@ -5,7 +5,7 @@ import { useAssetListState } from '~evm/perps/_ui/asset-selector'
 import { useActiveAccountState } from '~evm/perps/active-account-provider'
 import { useUserState } from '~evm/perps/user-provider'
 import { hlHttpTransport } from '../transports'
-import { SPOT_ASSETS_TO_REWRITE, getPerpsDexAndCoin } from '../utils'
+import { getPerpsDexAndCoin, SPOT_ASSETS_TO_REWRITE } from '../utils'
 
 export const formatTradeHistoryItem = (
   fill: UserFillsResponse[number],

@@ -2,8 +2,13 @@
 
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import { createErrorToast } from '@sushiswap/notifications'
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@sushiswap/ui'
-import { Button, type ButtonProps } from '@sushiswap/ui'
+import {
+  Button,
+  type ButtonProps,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from '@sushiswap/ui'
 import type { ReactNode } from 'react'
 import { useSwitchChain } from 'src/lib/wallet/namespaces/evm/hooks/use-switch-chain'
 import { type EvmChainId, getEvmChainById, isEvmChainId } from 'sushi/evm'

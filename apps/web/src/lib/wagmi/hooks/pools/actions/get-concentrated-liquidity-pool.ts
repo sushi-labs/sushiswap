@@ -1,12 +1,12 @@
 import { MulticallReturnType, readContracts } from '@wagmi/core/actions'
 import {
+  computeSushiSwapV3PoolAddress,
   type EvmCurrency,
   EvmToken,
   SUSHISWAP_V3_FACTORY_ADDRESS,
   type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
   SushiSwapV3Pool,
-  computeSushiSwapV3PoolAddress,
   slot0Abi_slot0,
   sushiSwapV3PoolAbi_liquidity,
 } from 'sushi/evm'

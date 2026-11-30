@@ -1,5 +1,4 @@
 import type { SendTransactionModalUIOptions } from '@privy-io/react-auth'
-import { getTransferSolInstruction } from '@solana-program/system'
 import { useKitTransactionSigner } from '@solana/connector'
 import {
   appendTransactionMessageInstructions,
@@ -11,11 +10,12 @@ import {
   setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash,
 } from '@solana/kit'
+import { getTransferSolInstruction } from '@solana-program/system'
 import {
-  type NotificationVariant,
   createFailedToast,
   createInfoToast,
   createSuccessToast,
+  type NotificationVariant,
 } from '@sushiswap/notifications'
 import { useMutation } from '@tanstack/react-query'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'

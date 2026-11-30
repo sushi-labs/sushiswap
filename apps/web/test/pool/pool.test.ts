@@ -1,9 +1,9 @@
 import {
   EvmNative,
   Fee,
-  SushiSwapV3FeeAmount,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
+  SushiSwapV3FeeAmount,
 } from 'sushi/evm'
 import { chainId } from '../constants'
 import { expect, test } from '../fixtures'

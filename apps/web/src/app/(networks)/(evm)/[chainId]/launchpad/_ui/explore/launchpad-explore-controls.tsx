@@ -5,7 +5,7 @@ import {
   ChevronRightIcon,
   MagnifyingGlassIcon,
 } from '@heroicons/react/24/outline'
-import { TextField, classNames } from '@sushiswap/ui'
+import { classNames, TextField } from '@sushiswap/ui'
 import {
   type ReactElement,
   useCallback,

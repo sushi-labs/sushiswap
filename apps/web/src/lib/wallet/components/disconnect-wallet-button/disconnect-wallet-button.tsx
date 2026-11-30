@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { lazy, Suspense } from 'react'
 import type { DisconnectWalletButtonProps } from './types'
 
 const DisconnectEvmButton = lazy(() => import('./disconnect-evm-wallet-button'))

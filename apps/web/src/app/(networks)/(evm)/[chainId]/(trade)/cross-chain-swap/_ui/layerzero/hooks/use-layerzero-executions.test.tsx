@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { makeExecutionTrade } from 'src/lib/swap/value-transfer/execution-test-fixtures'
 import type { ValueTransferTrade } from 'src/lib/swap/value-transfer/trade'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

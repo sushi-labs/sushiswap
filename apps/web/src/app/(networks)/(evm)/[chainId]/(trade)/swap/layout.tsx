@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SUPPORTED_CHAIN_IDS, isSupportedChainId } from 'src/config'
+import { isSupportedChainId, SUPPORTED_CHAIN_IDS } from 'src/config'
 import { isEvmChainId } from 'sushi/evm'
 import { getStaticChainParams } from '~evm/[chainId]/get-static-chain-params'
 import { Header } from '../header'

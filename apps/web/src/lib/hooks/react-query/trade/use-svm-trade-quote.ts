@@ -11,21 +11,21 @@ import {
 import { unwrapSol, wrapSol } from 'src/lib/svm/wrap-unwrap'
 import { Amount, Percent, Price, ZERO } from 'sushi'
 import {
+  isSvmChainId,
   SvmChainId,
   SvmNative,
   WSOL,
   WSOL_ADDRESS,
-  isSvmChainId,
 } from 'sushi/svm'
 import { stringify } from 'viem'
-import {
-  isWrapTrade,
-  useWrapUnwrapTrade,
-} from '~evm/[chainId]/(trade)/swap/_ui/common'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
 import { useAmountBalances } from '~evm/_common/ui/balance-provider/use-balances'
 import { usePrice } from '~evm/_common/ui/price-provider/price-provider/use-price'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
+import {
+  isWrapTrade,
+  useWrapUnwrapTrade,
+} from '~evm/[chainId]/(trade)/swap/_ui/common'
 import { svmOrderValidator } from './svm-ultra-validator'
 import type {
   UseSvmTradeParams,

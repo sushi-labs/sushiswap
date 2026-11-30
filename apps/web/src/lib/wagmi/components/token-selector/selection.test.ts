@@ -1,6 +1,6 @@
 import { EvmChainId, EvmToken } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
-import { type TokenSelectorSelection, isTokenSelectorPair } from './selection'
+import { isTokenSelectorPair, type TokenSelectorSelection } from './selection'
 
 type EthereumSelection = TokenSelectorSelection<
   typeof EvmChainId.ETHEREUM,

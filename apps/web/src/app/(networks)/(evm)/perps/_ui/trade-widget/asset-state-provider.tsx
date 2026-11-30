@@ -2,8 +2,8 @@
 import { useLocalStorage } from '@sushiswap/hooks'
 import { usePathname, useRouter } from 'next/navigation'
 import {
-  type FC,
   createContext,
+  type FC,
   useCallback,
   useContext,
   useEffect,
@@ -189,29 +189,14 @@ const AssetStateProvider: FC<AssetStateProviderProps> = ({ children }) => {
   const isTradePage = pathname === '/perps'
   const { push } = useRouter()
 
-  const setActiveAsset = useCallback(
-    (asset: string) => {
-      _setActiveAsset(asset)
-      setBasisTradeAssetKeys(undefined)
-      if (tradeType === 'basis trade') {
-        _setTradeType('market')
-      }
-      reset()
-      if (!isTradePage) {
-        push('/perps')
-      }
-    },
-    [_setActiveAsset, push, isTradePage, tradeType],
-  )
-
   const reset = useCallback(() => {
     setTpPrice('')
     setSlPrice('')
     setPercentage(0)
     setLimitPrice('')
     setTriggerPrice('')
-    setHasTpSl(false)
-    setReduceOnly(false)
+    _setHasTpSl(false)
+    _setReduceOnly(false)
     setTimeInForce('Gtc')
     setSize({ base: '', quote: '' })
     setBasisTradeSizeState({
@@ -228,6 +213,21 @@ const AssetStateProvider: FC<AssetStateProviderProps> = ({ children }) => {
     setTwapRunningTime({ hours: '', minutes: '' })
     setTwapRandomize(false)
   }, [])
+
+  const setActiveAsset = useCallback(
+    (asset: string) => {
+      _setActiveAsset(asset)
+      setBasisTradeAssetKeys(undefined)
+      if (tradeType === 'basis trade') {
+        _setTradeType('market')
+      }
+      reset()
+      if (!isTradePage) {
+        push('/perps')
+      }
+    },
+    [_setActiveAsset, push, isTradePage, tradeType, reset],
+  )
 
   const activeAsset = useMemo(() => {
     //validates active asset from local storage against asset list, default to BTC if not valid
@@ -466,7 +466,7 @@ const AssetStateProvider: FC<AssetStateProviderProps> = ({ children }) => {
     (_reduceOnly: boolean) => {
       _setReduceOnly(_reduceOnly)
       if (_reduceOnly && hasTpSl) {
-        setHasTpSl(false)
+        _setHasTpSl(false)
         setTpPrice('')
         setSlPrice('')
         setPercentage(0)
@@ -480,14 +480,14 @@ const AssetStateProvider: FC<AssetStateProviderProps> = ({ children }) => {
     (_hasTpSl: boolean) => {
       _setHasTpSl(_hasTpSl)
       if (_hasTpSl && reduceOnly) {
-        setReduceOnly(false)
+        _setReduceOnly(false)
         setTpPrice('')
         setSlPrice('')
         setPercentage(0)
         setSize({ base: '', quote: '' })
       }
     },
-    [setReduceOnly, reduceOnly],
+    [reduceOnly],
   )
 
   return (

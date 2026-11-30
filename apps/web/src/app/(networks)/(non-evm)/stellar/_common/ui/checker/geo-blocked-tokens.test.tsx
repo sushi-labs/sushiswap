@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
-import { type ButtonHTMLAttributes, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ButtonHTMLAttributes } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { EvmChainId, EvmNative, EvmToken } from 'sushi/evm'
 import {
   STELLAR_USDC,

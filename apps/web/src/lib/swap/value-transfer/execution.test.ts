@@ -1,7 +1,7 @@
 import {
   Account,
-  SorobanDataBuilder,
   type rpc,
+  SorobanDataBuilder,
   xdr,
 } from '@stellar/stellar-sdk'
 import { isStellarAccountAddress } from 'sushi/stellar'

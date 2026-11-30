@@ -1,8 +1,8 @@
 'use client'
 
 import {
-  type VaultV1,
   isSmartPoolChainId,
+  type VaultV1,
 } from '@sushiswap/graph-client/data-api'
 import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
 import { createErrorToast, createToast } from '@sushiswap/notifications'
@@ -17,7 +17,7 @@ import {
   Dots,
   List,
 } from '@sushiswap/ui'
-import React, { type FC, type ReactNode, useCallback, useMemo } from 'react'
+import { type FC, type ReactNode, useCallback, useMemo } from 'react'
 import { APPROVE_TAG_ADD_STEER } from 'src/lib/constants'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { steerPeripheryAbi } from 'src/lib/steer/abi/steer-periphery'
@@ -40,10 +40,10 @@ import {
   type UseSimulateContractParameters,
   useConnection,
   usePublicClient,
+  useSimulateContract,
+  useWaitForTransactionReceipt,
+  useWriteContract,
 } from 'wagmi'
-import { useSimulateContract } from 'wagmi'
-import { useWaitForTransactionReceipt } from 'wagmi'
-import { useWriteContract } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { useTokenAmountDollarValues } from '../../../../../lib/hooks'
 import { useSteerPositionAddDerivedInfo } from './steer-position-add-provider'

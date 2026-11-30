@@ -22,10 +22,10 @@ import { useXSwapRoutingLock } from '../xswap-routing-context'
 import {
   ConfirmationDialogContent,
   Divider,
-  GetStateComponent,
-  StepState,
   failedState,
   finishedState,
+  GetStateComponent,
+  StepState,
 } from './confirmation-dialog'
 import { ConfirmSwapButton } from './trade-review-dialog/confirm-swap-button'
 import { DialogBody } from './trade-review-dialog/dialog-body'
@@ -57,11 +57,7 @@ export function CrossChainSwapTradeReviewDialog<
 function CrossChainSwapTradeReviewDialogContent<
   TChainId0 extends LifiXSwapSupportedChainId,
   TChainId1 extends LifiXSwapSupportedChainId,
->({
-  children,
-}: {
-  children: ReactNode
-}) {
+>({ children }: { children: ReactNode }) {
   const {
     step,
     stepStates,

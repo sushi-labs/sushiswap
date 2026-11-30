@@ -1,7 +1,7 @@
 'use client'
 
-import { List, SkeletonBox, SkeletonText, classNames } from '@sushiswap/ui'
-import React, { useMemo } from 'react'
+import { classNames, List, SkeletonBox, SkeletonText } from '@sushiswap/ui'
+import { useMemo } from 'react'
 import type { SupportedChainId } from 'src/config'
 import type {
   UseEvmTradeReturn,
@@ -11,9 +11,9 @@ import {
   type warningSeverity,
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
-import { ChainId, type Percent, ZERO, getChainById } from 'sushi'
+import { ChainId, getChainById, type Percent, ZERO } from 'sushi'
 import { EvmNative } from 'sushi/evm'
-import { SvmNative, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, SvmNative } from 'sushi/svm'
 import type { SimpleSwapTradeReviewDialogVariant } from '../simple-swap-trade-review-dialog'
 
 export function TradeDetails<TChainId extends SupportedChainId>({

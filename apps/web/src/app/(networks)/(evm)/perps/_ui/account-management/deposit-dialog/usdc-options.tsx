@@ -4,10 +4,9 @@ import { useCallback, useMemo, useState } from 'react'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import { useAccount } from 'src/lib/wallet'
 import { Amount } from 'sushi'
-import { EvmChainId, USDC, erc20Abi_transfer } from 'sushi/evm'
+import { EvmChainId, erc20Abi_transfer, USDC } from 'sushi/evm'
 import { parseAbi } from 'viem'
-import { usePublicClient, useWriteContract } from 'wagmi'
-import { useSimulateContract } from 'wagmi'
+import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import { useBalance } from '~evm/_common/ui/balance-provider/use-balance'
 import { InputWithKeyboard } from '../../_common'
 import { PerpsChecker } from '../../perps-checker'
@@ -35,7 +34,10 @@ export const getMinDepositAmount = (chainId: EvmChainId) => {
 export const getUSDCArgs = ({
   chainId,
   amount,
-}: { chainId: EvmChainId; amount: bigint }) => {
+}: {
+  chainId: EvmChainId
+  amount: bigint
+}) => {
   switch (chainId) {
     case EvmChainId.HYPEREVM:
       return {

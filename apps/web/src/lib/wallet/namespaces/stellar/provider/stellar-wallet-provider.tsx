@@ -17,17 +17,17 @@ import {
 } from 'src/lib/wallet/provider/store'
 import type { Wallet } from 'src/lib/wallet/types'
 import {
+  isStellarAccountAddress,
   type StellarAddress,
   StellarChainId,
-  isStellarAccountAddress,
 } from 'sushi/stellar'
 import type { WalletNamespaceContext } from '../../types'
 import {
+  getStellarModuleId,
+  getStellarWalletId,
   STELLAR_ACTIVE_ADDRESS_STORAGE_KEY,
   STELLAR_SELECTED_MODULE_STORAGE_KEY,
   StellarAdapterId,
-  getStellarModuleId,
-  getStellarWalletId,
 } from '../adapter'
 import type { StellarWalletConnection } from '../runtime'
 
@@ -53,7 +53,9 @@ export function useStellarWalletContext() {
 
 export default function StellarWalletProvider({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return <_StellarWalletProvider>{children}</_StellarWalletProvider>
 }
 

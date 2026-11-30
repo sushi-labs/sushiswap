@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { ScrollNaked } from '../naked/scroll-naked'
-
 import type { IconComponent } from '../../../types'
+import { ScrollNaked } from '../naked/scroll-naked'
 
 export const ScrollCircle: IconComponent = (props) => (
   <ScrollNaked

@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
-import { Amount, type IDFor, LowercaseMap, getNativeAddress } from 'sushi'
+import { Amount, getNativeAddress, type IDFor, LowercaseMap } from 'sushi'
 import { type EvmChainId, isEvmChainId } from 'sushi/evm'
 import {
+  isStellarChainId,
   type StellarChainId,
   type StellarContractAddress,
-  isStellarChainId,
 } from 'sushi/stellar'
-import { type SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId } from 'sushi/svm'
 import type { BalanceChainId, UseBalancesReturn } from './types'
 import { useEvmBalances } from './use-evm-balances'
 import { useStellarBalances } from './use-stellar-balances'

@@ -2,13 +2,13 @@
 
 import {
   type ConnectorClient,
-  type WalletConnectorId,
   createConnectorId,
+  type WalletConnectorId,
 } from '@solana/connector'
 import { useEffect } from 'react'
 import { getConnectorConfig } from 'src/app/(networks)/(non-evm)/solana/_common/config/connector'
-import { shouldReconnectPrivySvm } from 'src/lib/wallet/privy-storage'
 import { waitForValue } from 'src/lib/wallet/privy/wait-for-value'
+import { shouldReconnectPrivySvm } from 'src/lib/wallet/privy-storage'
 import { PRIVY_SVM_CONNECTOR_ID } from '../config'
 
 const attemptedClients = new WeakSet<ConnectorClient>()

@@ -3,7 +3,9 @@ import { getSessionData } from '../_common/lib/client-config'
 
 export default async function Layout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   const authSession = await getSessionData()
 
   if (!authSession.isLoggedIn) {

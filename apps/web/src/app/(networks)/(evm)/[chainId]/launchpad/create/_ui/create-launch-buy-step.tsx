@@ -2,6 +2,7 @@ import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import {
   Button,
   Currency,
+  classNames,
   Dots,
   FormControl,
   FormField,
@@ -10,7 +11,6 @@ import {
   Message,
   SelectIcon,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
 import type { UseFormReturn } from 'react-hook-form'
 import { TokenSelector } from 'src/lib/wagmi/components/token-selector/token-selector'

@@ -2,8 +2,8 @@ import { DataTableVirtual, Slot } from '@sushiswap/ui'
 import type { Row, SortingState, TableState } from '@tanstack/react-table'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import {
-  type PerpOrSpotAsset,
   isStrictSpotAsset,
+  type PerpOrSpotAsset,
   useFavoriteAssets,
 } from 'src/lib/perps'
 import { useAssetState } from '../trade-widget'

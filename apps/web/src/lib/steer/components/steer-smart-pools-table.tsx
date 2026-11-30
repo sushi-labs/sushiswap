@@ -13,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
   Currency,
+  classNames,
   DataTable,
   LinkExternal,
   SkeletonCircle,
@@ -21,7 +22,6 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type {
@@ -31,13 +31,13 @@ import type {
   TableState,
 } from '@tanstack/react-table'
 import Link from 'next/link'
-import React, { type FC, useMemo, useState } from 'react'
+import { type FC, useMemo, useState } from 'react'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { formatPercent, formatUSD } from 'sushi'
 import {
   EvmToken,
-  SushiSwapProtocol,
   getEvmChainById,
+  SushiSwapProtocol,
   unwrapEvmToken,
 } from 'sushi/evm'
 import { APRHoverCard } from '~evm/[chainId]/_ui/apr-hover-card'

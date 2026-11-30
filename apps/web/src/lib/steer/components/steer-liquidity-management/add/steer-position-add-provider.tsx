@@ -2,9 +2,9 @@
 
 import type { VaultV1 } from '@sushiswap/graph-client/data-api'
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useContext,
   useMemo,
   useReducer,

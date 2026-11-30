@@ -1,9 +1,9 @@
 'use client'
 
 import {
-  type LaunchpadUserHoldingsType,
   getLaunchpadUserHoldings,
   getLaunchpadUserStats,
+  type LaunchpadUserHoldingsType,
 } from '@sushiswap/graph-client/data-api'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import ms from 'ms'

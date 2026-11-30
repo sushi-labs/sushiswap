@@ -1,15 +1,15 @@
 import { ChartBarIcon, InboxIcon, StopIcon } from '@heroicons/react-v1/solid'
 import { SkeletonBox } from '@sushiswap/ui'
 import { format } from 'd3'
-import React, { type FC, type ReactNode, useCallback, useMemo } from 'react'
+import { type FC, type ReactNode, useCallback, useMemo } from 'react'
 import { Bound } from 'src/lib/constants'
 import type { Price } from 'sushi'
 import {
   type EvmCurrency,
   type EvmToken,
+  getPriceRangeWithTokenRatio,
   type SushiSwapV3ChainId,
   SushiSwapV3FeeAmount,
-  getPriceRangeWithTokenRatio,
 } from 'sushi/evm'
 import colors from 'tailwindcss/colors'
 

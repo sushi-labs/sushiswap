@@ -1,7 +1,7 @@
 import type { SendTransactionModalUIOptions } from '@privy-io/react-auth'
 import type { Amount } from 'sushi'
 import type { EvmAddress, EvmChainId, EvmCurrency } from 'sushi/evm'
-import { type Hex, encodeFunctionData, erc20Abi } from 'viem'
+import { encodeFunctionData, erc20Abi, type Hex } from 'viem'
 
 export type EvmTokenTransferRequest = {
   chainId: EvmChainId

@@ -40,7 +40,9 @@ export function createSolanaRequestHandlers(deps: SolanaWorkerDeps) {
     if (missing.length === 0) return
 
     const pending = request.pending
-    missing.forEach((addr) => pending.add(addr))
+    missing.forEach((addr) => {
+      pending.add(addr)
+    })
 
     if (!request.processing) {
       void processPendingSolanaRequests(chainState)
@@ -68,7 +70,9 @@ export function createSolanaRequestHandlers(deps: SolanaWorkerDeps) {
         if (pending.size === 0) break
 
         const batch = Array.from(pending).slice(0, SOLANA_REQUEST_MAX_ADDRESSES)
-        batch.forEach((addr) => pending.delete(addr))
+        batch.forEach((addr) => {
+          pending.delete(addr)
+        })
 
         await respectSolanaRateLimit(chainState)
 

@@ -1,8 +1,8 @@
 'use client'
 
 import { Dialog, type DialogPrimitive } from '@sushiswap/ui'
-import type { FC, ReactNode } from 'react'
 import type * as React from 'react'
+import type { FC, ReactNode } from 'react'
 
 import { DialogType, useDialog } from './dialog-provider'
 

@@ -3,12 +3,12 @@ import type { RawV2Pool, RawV3Pool } from '@sushiswap/graph-client/data-api'
 import {
   Button,
   Currency,
+  classNames,
   LinkExternal,
   LinkInternal,
-  classNames,
   typographyVariants,
 } from '@sushiswap/ui'
-import React, { type FC } from 'react'
+import type { FC } from 'react'
 import { formatPercent, shortenAddress } from 'sushi'
 import {
   type EvmAddress,

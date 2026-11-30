@@ -2,14 +2,16 @@ import { Cog6ToothIcon, MinusCircleIcon } from '@heroicons/react/24/outline'
 import { PlusIcon } from '@heroicons/react/24/solid'
 import {
   Button,
+  classNames,
   IconButton,
+  Widget,
   WidgetAction,
   WidgetDescription,
   WidgetFooter,
+  WidgetHeader,
   WidgetTitle,
 } from '@sushiswap/ui'
-import { Widget, WidgetHeader, classNames } from '@sushiswap/ui'
-import React, { type FC, type ReactNode } from 'react'
+import type { FC, ReactNode } from 'react'
 import { Web3Input } from 'src/lib/wagmi/components/web3-input'
 import { type EvmChainId, type EvmCurrency, EvmNative } from 'sushi/evm'
 

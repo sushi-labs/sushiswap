@@ -10,7 +10,9 @@ import { hlWebSocketTransport } from '../transports'
 
 export const useUserTwapFillHistory = ({
   address,
-}: { address?: EvmAddress }) => {
+}: {
+  address?: EvmAddress
+}) => {
   const queryClient = useQueryClient()
   const query = useQuery<UserTwapSliceFillsEvent>({
     queryKey: ['useUserTwapFillHistory', address],
@@ -20,7 +22,7 @@ export const useUserTwapFillHistory = ({
 
   useEffect(() => {
     if (!address) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await userTwapSliceFills(
         { transport: hlWebSocketTransport },

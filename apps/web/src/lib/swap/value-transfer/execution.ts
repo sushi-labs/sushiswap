@@ -4,9 +4,9 @@ import {
 } from '@solana/kit'
 import {
   Operation,
+  rpc,
   type Transaction,
   TransactionBuilder,
-  rpc,
   xdr,
 } from '@stellar/stellar-sdk'
 import { NETWORK_PASSPHRASE } from 'src/app/(networks)/(non-evm)/stellar/_common/lib/constants'

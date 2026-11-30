@@ -14,12 +14,12 @@ import {
   FormField,
   FormItem,
   FormLabel,
+  formClassnames,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
   TextField,
-  formClassnames,
   useForm,
 } from '@sushiswap/ui'
 import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
@@ -147,7 +147,10 @@ function Voucher({ teamId }: { teamId: string }) {
 export function BalanceTopUpDialog({
   children,
   teamId,
-}: { children: React.ReactNode; teamId: string }) {
+}: {
+  children: React.ReactNode
+  teamId: string
+}) {
   const [tab, setTab] = useState<'crypto' | 'voucher'>('crypto')
 
   return (

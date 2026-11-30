@@ -2,8 +2,8 @@ import {
   Card,
   CardContent,
   Collapsible,
-  SkeletonBox,
   classNames,
+  SkeletonBox,
 } from '@sushiswap/ui'
 import { EnsoIcon } from '@sushiswap/ui/icons/enso-icon'
 import { type FC, memo, useMemo } from 'react'
@@ -14,7 +14,7 @@ import {
   warningSeverity,
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
-import { type Amount, Percent, ZERO, formatUSD } from 'sushi'
+import { type Amount, formatUSD, Percent, ZERO } from 'sushi'
 import {
   type EvmCurrency,
   EvmToken,

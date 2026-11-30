@@ -1,13 +1,13 @@
 /* @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
   useMutation,
 } from '@tanstack/react-query'
 import { act, useRef, useState } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import {
   DialogProvider,
   DialogType,

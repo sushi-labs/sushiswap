@@ -1,11 +1,11 @@
 import { classNames, useTableVirtualizer } from '@sushiswap/ui'
-import { useReactTable } from '@tanstack/react-table'
 import {
   type ColumnDef,
-  type Row,
+  getCoreRowModel,
   getSortedRowModel,
+  type Row,
+  useReactTable,
 } from '@tanstack/react-table'
-import { getCoreRowModel } from '@tanstack/react-table'
 import { Fragment, type ReactNode, useMemo, useRef } from 'react'
 import { MobileCard } from './mobile-card'
 import { MobileCardSkeleton } from './mobile-card-skeleton'

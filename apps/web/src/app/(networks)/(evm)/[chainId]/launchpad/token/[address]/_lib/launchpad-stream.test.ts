@@ -5,10 +5,10 @@ import type {
 import type { EvmTxHash } from 'sushi/evm'
 import { describe, expect, it, vi } from 'vitest'
 import {
-  type LaunchpadTradeMutation,
   applyLaunchpadCandleStreamMutations,
   applyLaunchpadTradeMutation,
   flattenLaunchpadTradePages,
+  type LaunchpadTradeMutation,
   launchpadEventsUrl,
   minimumLaunchpadStreamCursor,
   publishLaunchpadCandleRemove,

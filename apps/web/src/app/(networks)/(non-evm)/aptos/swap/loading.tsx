@@ -1,5 +1,4 @@
 import { Container, SkeletonBox } from '@sushiswap/ui'
-import React from 'react'
 
 export default function SimpleSwapLoading() {
   return (

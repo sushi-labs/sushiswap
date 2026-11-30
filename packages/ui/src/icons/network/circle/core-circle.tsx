@@ -1,8 +1,5 @@
-import React from 'react'
-
-import { CoreNaked } from '../naked/core-naked'
-
 import type { IconComponent } from '../../../types'
+import { CoreNaked } from '../naked/core-naked'
 
 export const CoreCircle: IconComponent = (props) => {
   return (

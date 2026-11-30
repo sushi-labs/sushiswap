@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Button, Collapsible } from '@sushiswap/ui'
 import { useState } from 'react'
+
 const meta = {
   title: 'Primitives/Collapsible',
   component: Collapsible,

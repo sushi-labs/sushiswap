@@ -3,9 +3,8 @@ import {
   SlippageToleranceStorageKey,
   useSlippageTolerance,
 } from '@sushiswap/hooks'
-import { Button } from '@sushiswap/ui'
-import { Dots } from '@sushiswap/ui'
-import React, { useMemo, useState } from 'react'
+import { Button, Dots } from '@sushiswap/ui'
+import { useMemo, useState } from 'react'
 import { DEFAULT_SLIPPAGE } from 'sushi/evm'
 import { networkNameToNetwork } from '~aptos/_common/config/chains'
 import { AptosSDK } from '~aptos/_common/lib/common/aptos-sdk'

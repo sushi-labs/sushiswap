@@ -6,11 +6,7 @@ import { HeaderNetworkSelector } from 'src/lib/wagmi/components/header-network-s
 import { ChainId } from 'sushi'
 import { UserPortfolio } from '../../_ui/user-portfolio'
 
-export function Header({
-  networks,
-}: {
-  networks?: readonly ChainId[]
-}) {
+export function Header({ networks }: { networks?: readonly ChainId[] }) {
   return (
     <HeaderShell
       chainId={ChainId.SOLANA}

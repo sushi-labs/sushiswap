@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import type { RouteAvailability } from 'src/lib/swap/cross-chain/route-availability'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useXSwapRouting, useXSwapRoutingLock } from './xswap-routing-context'
@@ -59,7 +59,10 @@ vi.mock('./near-intents/xswap-provider', () => ({
   NearIntentsXSwapProvider: ({
     children,
     enabled,
-  }: { children: ReactNode; enabled: boolean }) => {
+  }: {
+    children: ReactNode
+    enabled: boolean
+  }) => {
     fixture.nearEnabled = enabled
     return children
   },
@@ -69,7 +72,10 @@ vi.mock('./layerzero/xswap-provider', () => ({
   LayerZeroXSwapProvider: ({
     children,
     enabled,
-  }: { children: ReactNode; enabled: boolean }) => {
+  }: {
+    children: ReactNode
+    enabled: boolean
+  }) => {
     fixture.valueTransferEnabled = enabled
     return children
   },
@@ -101,7 +107,9 @@ const hypePairs = hypeDeployments.flatMap((source) =>
 
 function ProviderDialog({
   provider,
-}: { provider: ReturnType<typeof useXSwapRouting> }): ReactNode {
+}: {
+  provider: ReturnType<typeof useXSwapRouting>
+}): ReactNode {
   useXSwapRoutingLock(provider, fixture.reviewOpen || fixture.confirmOpen)
   return <span>{provider}</span>
 }

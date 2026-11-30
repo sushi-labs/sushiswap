@@ -1,10 +1,10 @@
 'use client'
 
 import {
-  QueryCache,
-  QueryClient,
   QueryClientProvider as _QueryClientProvider,
   isServer,
+  QueryCache,
+  QueryClient,
 } from '@tanstack/react-query'
 import type { FC, ReactNode } from 'react'
 
@@ -20,7 +20,7 @@ function makeQueryClient() {
   })
 }
 
-let clientQueryClientSingleton: QueryClient | undefined = undefined
+let clientQueryClientSingleton: QueryClient | undefined
 const getQueryClient = () => {
   if (isServer) {
     // Server: always make a new query client

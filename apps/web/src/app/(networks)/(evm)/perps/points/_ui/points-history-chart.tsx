@@ -3,7 +3,6 @@
 import type { PerpsPointsPoint } from '@sushiswap/graph-client/data-api'
 import { SkeletonBox, SkeletonChartLoadingStateMask } from '@sushiswap/ui'
 import type { EChartOption } from 'echarts'
-import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { LineChart } from 'echarts/charts'
 import {
   GridComponent,
@@ -12,6 +11,7 @@ import {
 } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { useMemo } from 'react'
 import { formatNumber } from 'sushi'
 
@@ -36,11 +36,7 @@ function getAxisValues(count: number, start?: Date, end?: Date): number[] {
   return values
 }
 
-export function PointsHistoryChart({
-  data,
-}: {
-  data: PerpsPointsPoint[]
-}) {
+export function PointsHistoryChart({ data }: { data: PerpsPointsPoint[] }) {
   const option = useMemo<EChartOption>(() => {
     const hasData = data.length > 0
     const points = data.map((point) => [point.date, point.points])

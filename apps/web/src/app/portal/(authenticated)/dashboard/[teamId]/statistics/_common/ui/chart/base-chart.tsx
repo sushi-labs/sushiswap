@@ -7,6 +7,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   Select,
   SelectContent,
   SelectItem,
@@ -15,14 +16,9 @@ import {
   SkeletonChartLoadingStateMask,
   SkeletonChartXAxe,
   SkeletonChartYAxe,
-  classNames,
 } from '@sushiswap/ui'
 import format from 'date-fns/format'
-import { useMemo } from 'react'
-import { formatNumber } from 'sushi'
-
 import type { EChartOption } from 'echarts'
-import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { BarChart, LineChart } from 'echarts/charts'
 import {
   GraphicComponent,
@@ -32,6 +28,9 @@ import {
 } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import ReactEchartsCore from 'echarts-for-react/lib/core'
+import { useMemo } from 'react'
+import { formatNumber } from 'sushi'
 import { type Timeframe, timeframeStrings } from '../constants'
 
 const getAxisValues = (count: number, start?: Date, end?: Date) => {

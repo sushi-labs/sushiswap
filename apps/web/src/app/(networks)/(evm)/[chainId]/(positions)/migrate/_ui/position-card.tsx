@@ -1,15 +1,16 @@
 import type { V2Position } from '@sushiswap/graph-client/data-api'
-import { LinkInternal } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
-import { SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import {
+  Button,
+  Currency,
+  LinkInternal,
+  SkeletonCircle,
+  SkeletonText,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '@sushiswap/ui'
-import React, { type FC } from 'react'
+import type { FC } from 'react'
 import { useTokensFromPool } from 'src/lib/hooks/use-tokens-from-pool'
 import { formatPercent, formatUSD } from 'sushi'
 import { getEvmChainById } from 'sushi/evm'

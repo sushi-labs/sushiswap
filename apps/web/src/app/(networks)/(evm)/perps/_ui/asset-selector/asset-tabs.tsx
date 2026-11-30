@@ -1,11 +1,11 @@
 import { useLocalStorage } from '@sushiswap/hooks'
 import {
   Chip,
+  classNames,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-  classNames,
 } from '@sushiswap/ui'
 // import { BitcoinIcon } from '@sushiswap/ui/icons/bitcoin-icon'
 import { BankIcon } from '@sushiswap/ui/icons/bank-icon'

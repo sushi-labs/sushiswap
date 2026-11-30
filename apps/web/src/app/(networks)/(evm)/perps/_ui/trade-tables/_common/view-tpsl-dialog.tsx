@@ -1,5 +1,6 @@
 import {
   Card,
+  classNames,
   PerpsDialog,
   PerpsDialogContent,
   PerpsDialogDescription,
@@ -8,13 +9,12 @@ import {
   PerpsDialogTitle,
   PerpsDialogTrigger,
 } from '@sushiswap/ui'
-import { classNames } from '@sushiswap/ui'
 import { useMemo } from 'react'
 import {
-  type OrderHistoryItemType,
-  type UserOpenOrdersItemType,
   getTextColorClass,
+  type OrderHistoryItemType,
   perpsNumberFormatter,
+  type UserOpenOrdersItemType,
 } from 'src/lib/perps'
 import { PerpsCard, TableButton } from '../../_common'
 

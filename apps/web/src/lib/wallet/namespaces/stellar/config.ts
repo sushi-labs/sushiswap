@@ -1,9 +1,9 @@
 export {
+  getStellarModuleId,
+  getStellarWalletId,
   STELLAR_ACTIVE_ADDRESS_STORAGE_KEY,
   STELLAR_SELECTED_MODULE_STORAGE_KEY,
   StellarAdapterId,
-  getStellarModuleId,
-  getStellarWalletId,
 } from './adapter'
 
 type StellarWalletKit =

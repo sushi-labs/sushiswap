@@ -1,5 +1,5 @@
 import type { PerpsPointsSeason } from '@sushiswap/graph-client/data-api'
-import { SkeletonBox, SkeletonCircle, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonBox, SkeletonCircle } from '@sushiswap/ui'
 import { motion } from 'framer-motion'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { usePointsData } from 'src/lib/perps'

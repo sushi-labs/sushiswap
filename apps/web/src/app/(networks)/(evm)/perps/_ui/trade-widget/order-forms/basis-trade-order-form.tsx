@@ -2,16 +2,16 @@
 import { InformationCircleIcon } from '@heroicons/react/24/outline'
 import {
   Chip,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import {
-  type PerpOrSpotAsset,
   getSizeAndPercentageFromInput,
   getSizeAndPercentageFromPercentageInput,
+  type PerpOrSpotAsset,
 } from 'src/lib/perps'
 import {
   AssetIcon,

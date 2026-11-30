@@ -1,8 +1,7 @@
 'use client'
 
 import { ArrowSmLeftIcon, ArrowSmRightIcon } from '@heroicons/react-v1/solid'
-import { classNames } from '@sushiswap/ui'
-import { FormattedNumber } from '@sushiswap/ui'
+import { classNames, FormattedNumber } from '@sushiswap/ui'
 import type { Row } from '@tanstack/react-table'
 import { type FC, useMemo, useState } from 'react'
 import { Bound } from 'src/lib/constants'

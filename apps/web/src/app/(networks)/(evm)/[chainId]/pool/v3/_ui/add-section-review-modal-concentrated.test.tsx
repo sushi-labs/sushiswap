@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import type { WalletNamespace } from 'src/lib/wallet/types'
 import { Percent } from 'sushi'
 import {
@@ -70,8 +70,9 @@ vi.mock('src/lib/transaction-dialog', () => ({
   DialogProvider: ({ children }: { children: ReactNode }) => children,
   DialogReview: ({
     children,
-  }: { children(props: { confirm(): void }): ReactNode }) =>
-    children({ confirm: vi.fn() }),
+  }: {
+    children(props: { confirm(): void }): ReactNode
+  }) => children({ confirm: vi.fn() }),
   DialogConfirm: () => null,
 }))
 vi.mock('@sushiswap/ui', async (importOriginal) => {

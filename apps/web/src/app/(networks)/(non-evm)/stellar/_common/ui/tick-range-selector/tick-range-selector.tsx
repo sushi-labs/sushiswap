@@ -11,11 +11,11 @@ import {
   poolPrice,
 } from '~stellar/_common/lib/utils/liquidity-amounts'
 import {
-  MAX_TICK_RANGE,
   alignTick,
   clampTickRange,
   getSqrtRatioAtTick,
   getTickAtSqrtRatio,
+  MAX_TICK_RANGE,
 } from '~stellar/_common/lib/utils/ticks'
 
 interface TickRangeSelectorProps {

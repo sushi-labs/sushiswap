@@ -1,4 +1,4 @@
-import { TextField, classNames } from '@sushiswap/ui'
+import { classNames, TextField } from '@sushiswap/ui'
 import type { PerpOrSpotAsset } from 'src/lib/perps'
 
 export const TpSlLimitInput = ({

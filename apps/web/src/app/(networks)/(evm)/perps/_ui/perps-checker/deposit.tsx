@@ -1,11 +1,11 @@
 import {
   Button,
   type ButtonProps,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
   LinkInternal,
-  classNames,
 } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import { getClearinghouseStateForDex, useSendableAssets } from 'src/lib/perps'

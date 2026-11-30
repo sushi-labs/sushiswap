@@ -2,24 +2,22 @@
 
 import { PlusCircleIcon } from '@heroicons/react/24/outline'
 import {
+  Button,
   Chip,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  classNames,
-} from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import {
   Command,
   CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
+  classNames,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
 } from '@sushiswap/ui'
 import { CheckIcon } from '@sushiswap/ui/icons/check-icon'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { usePathname, useRouter } from 'next/navigation'
-import React, { type FC, useCallback, useState } from 'react'
+import { type FC, useCallback, useState } from 'react'
 import { SUPPORTED_NETWORKS } from 'src/config'
 import { getNetworkName, replaceNetworkSlug } from 'src/lib/network'
 import { type ChainId, isChainId } from 'sushi'

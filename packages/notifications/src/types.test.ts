@@ -1,9 +1,9 @@
 import { ChainId } from 'sushi'
 import { describe, expect, it } from 'vitest'
 import {
+  isPromiseNotification,
   type PromiseNotification,
   type ResolvedNotification,
-  isPromiseNotification,
 } from './types'
 
 const base = {

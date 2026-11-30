@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { type SupportedNetwork, chains } from '~aptos/_common/config/chains'
+import { chains, type SupportedNetwork } from '~aptos/_common/config/chains'
 import { useNetwork } from '~aptos/_common/lib/common/use-network'
 import type { Token } from '~aptos/_common/lib/types/token'
 import { usePoolsReserves } from './use-pools-reserves'

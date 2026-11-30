@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 import type { IconComponent } from '../../../types'
 import { TaikoNaked } from '../naked/taiko-naked'
 

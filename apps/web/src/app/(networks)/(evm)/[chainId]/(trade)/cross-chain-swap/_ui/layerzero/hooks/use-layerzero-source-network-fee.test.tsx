@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import {
+  focusManager,
   QueryClient,
   QueryClientProvider,
-  focusManager,
 } from '@tanstack/react-query'
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type {
   ValueTransferEvmTransactionStep,
   ValueTransferUserStep,
@@ -17,12 +17,12 @@ import {
   valueTransferTestTrade,
 } from 'src/lib/swap/value-transfer/trade-test-fixtures'
 import { EvmChainId, EvmNative, USDC } from 'sushi/evm'
-import { http, createPublicClient, encodeFunctionData, erc20Abi } from 'viem'
+import { createPublicClient, encodeFunctionData, erc20Abi, http } from 'viem'
 import { mainnet } from 'viem/chains'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
-  type LayerZeroSourceNetworkFee,
   estimateValueTransferSourceNetworkFee,
+  type LayerZeroSourceNetworkFee,
   useLayerZeroSourceNetworkFee,
 } from './use-layerzero-source-network-fee'
 

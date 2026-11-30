@@ -1,13 +1,10 @@
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
-
-import { Chip } from '@sushiswap/ui'
+import { Chip, classNames } from '@sushiswap/ui'
 import { CircleIcon } from '@sushiswap/ui/icons/circle-icon'
-
-import { classNames } from '@sushiswap/ui'
 import { AcademyIcon } from '../../components/icons'
 import { DOCS_URL } from '../../constants'
 import { DIFFICULTY_ELEMENTS } from '../constants'
-import { type StyledDifficulty, getStyledDifficulties } from '../filter-options'
+import { getStyledDifficulties, type StyledDifficulty } from '../filter-options'
 
 function DifficultyCard({ difficulty }: { difficulty: StyledDifficulty }) {
   const { slug } = difficulty

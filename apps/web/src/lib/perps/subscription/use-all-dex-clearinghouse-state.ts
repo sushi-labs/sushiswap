@@ -10,7 +10,9 @@ import { hlWebSocketTransport } from '../transports'
 
 export const useAllDexClearinghouseState = ({
   address,
-}: { address?: EvmAddress }) => {
+}: {
+  address?: EvmAddress
+}) => {
   const queryClient = useQueryClient()
   const query = useQuery<AllDexsClearinghouseStateEvent>({
     queryKey: ['useAllDexClearinghouseState', address],
@@ -20,7 +22,7 @@ export const useAllDexClearinghouseState = ({
 
   useEffect(() => {
     if (!address) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await allDexsClearinghouseState(
         { transport: hlWebSocketTransport },

@@ -7,6 +7,7 @@ import {
 import { XMarkIcon } from '@heroicons/react/24/solid'
 import {
   ClipboardController,
+  classNames,
   DialogHeader,
   DialogPrimitive,
   DialogTitle,
@@ -18,13 +19,12 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { useCoinGeckoTokenInfo } from 'src/lib/hooks/react-query/tokens/use-coin-gecko-token-info'
 import { useTokenSecurity } from 'src/lib/hooks/react-query/tokens/use-token-security'
 import { formatNumber, formatUSD, getChainById, shortenAddress } from 'sushi'
 import type { EvmToken } from 'sushi/evm'
-import { type StellarToken, isStellarChainId } from 'sushi/stellar'
+import { isStellarChainId, type StellarToken } from 'sushi/stellar'
 import type { SvmToken } from 'sushi/svm'
 import { TokenSecurityView } from '../token-security-view'
 import type { TokenSelectorChainId } from './config'

@@ -1,9 +1,16 @@
 'use client'
 
-import { Card, Message, WidgetDescription, WidgetFooter } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { Widget, WidgetHeader, WidgetTitle } from '@sushiswap/ui'
-import React, { type FC, type ReactNode } from 'react'
+import {
+  Button,
+  Card,
+  Message,
+  Widget,
+  WidgetDescription,
+  WidgetFooter,
+  WidgetHeader,
+  WidgetTitle,
+} from '@sushiswap/ui'
+import type { FC, ReactNode } from 'react'
 import { formatUSD } from 'sushi'
 import type { BladeChainId } from 'sushi/evm'
 import { useBladePoolPosition } from '../blade-pool-position-provider'

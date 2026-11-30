@@ -1,5 +1,3 @@
-import React from 'react'
-
 import type { NakedNetworkIconComponent } from '../../../types'
 
 export const TaikoNaked: NakedNetworkIconComponent = ({ circle, ...props }) => {

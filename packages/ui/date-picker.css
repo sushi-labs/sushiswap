@@ -54,8 +54,9 @@ html[class="dark"] .react-datepicker {
   background-clip: padding-box;
   background-color: rgba(255, 255, 255, 0.2);
   -webkit-border-radius: 7px;
-  -webkit-box-shadow: inset -1px -1px 0px rgba(0, 0, 0, 0.05), inset 1px 1px 0px
-    rgba(0, 0, 0, 0.05);
+  -webkit-box-shadow:
+    inset -1px -1px 0px rgba(0, 0, 0, 0.05),
+    inset 1px 1px 0px rgba(0, 0, 0, 0.05);
 }
 
 .react-datepicker__time-list::-webkit-scrollbar-button {
@@ -128,5 +129,5 @@ html[class="dark"] .react-datepicker {
 
 .react-datepicker-popper[data-placement^="top"]
   .react-datepicker__triangle::after {
-  @apply border-t-gray-200  dark:!border-t-slate-900;
+  @apply border-t-gray-200 dark:!border-t-slate-900;
 }
