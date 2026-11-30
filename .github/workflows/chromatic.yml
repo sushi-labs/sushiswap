@@ -46,6 +46,17 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: apps/storybook
           buildScriptName: build
+          onlyChanged: true
+          # Track workspace source changes behind generated dist files.
+          externals: |
+            apps/storybook/public/**
+            apps/storybook/postcss.config.js
+            apps/storybook/tailwind.config.js
+            apps/storybook/tsconfig.json
+            config/tailwindcss/**
+            packages/hooks/**
+            packages/telemetry/**
+            packages/ui/**
           exitZeroOnChanges: true
           junitReport: chromatic-build-{buildNumber}.xml
       - name: Upload Chromatic test results
