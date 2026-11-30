@@ -5,17 +5,17 @@ import { useIsMounted } from '@sushiswap/hooks'
 import {
   Badge,
   Button,
+  Currency,
+  classNames,
   SelectIcon,
   SelectPrimitive,
+  SkeletonBox,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
-import { SkeletonBox } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { useCallback, useEffect, useMemo, useState, useTransition } from 'react'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
-import { Amount, type Percent, getChainById } from 'sushi'
+import { Amount, getChainById, type Percent } from 'sushi'
 import type { BalanceChainId } from '~evm/_common/ui/balance-provider/types'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
 import { useCurrencyPrice } from '~evm/_common/ui/price-provider/price-provider/use-currency-price'

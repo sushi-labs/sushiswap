@@ -14,9 +14,9 @@ import { assertEditableCowOrder } from './order'
 import {
   type CowOrder,
   type CowTrade,
-  type PreparedCowOrder,
   cowOrderSchema,
   cowTradeSchema,
+  type PreparedCowOrder,
 } from './schema'
 
 const apis = new Map<CowLimitChainId, OrderBookApi>()

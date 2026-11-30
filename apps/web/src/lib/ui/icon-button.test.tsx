@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type SVGProps, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type SVGProps } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { IconButton } from '../../../../../packages/ui/src/components/iconbutton'
 

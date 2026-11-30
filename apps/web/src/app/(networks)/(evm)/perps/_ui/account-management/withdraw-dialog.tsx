@@ -17,9 +17,9 @@ import {
 } from '@sushiswap/ui'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import {
-  TOAST_AUTOCLOSE_TIME,
   getClearinghouseStateForDex,
   hlHttpTransport,
+  TOAST_AUTOCLOSE_TIME,
   useSpotClearinghouseState,
 } from 'src/lib/perps'
 import { Checker } from 'src/lib/wagmi/systems/checker'

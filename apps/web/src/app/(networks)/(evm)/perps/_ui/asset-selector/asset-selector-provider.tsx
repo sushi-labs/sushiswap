@@ -1,6 +1,6 @@
 'use client'
 import { useLocalStorage } from '@sushiswap/hooks'
-import { type FC, createContext, useContext, useMemo, useState } from 'react'
+import { createContext, type FC, useContext, useMemo, useState } from 'react'
 
 export type AssetSelectorListMode = 'strict' | 'all'
 

@@ -31,9 +31,9 @@ import type {
 } from '~evm/api/cross-chain/near-intents/schemas'
 import { useRefetchBalances } from '../../../../../_common/ui/balance-provider/use-refetch-balances'
 import {
+  useXSwapForm,
   type XSwapFormMutators,
   type XSwapFormStateValues,
-  useXSwapForm,
 } from '../xswap-form-provider'
 import { useNearIntentsActiveExecution } from './hooks/use-near-intents-active-execution'
 import { useNearIntentsCurrencyCatalog } from './hooks/use-near-intents-currency-catalog'

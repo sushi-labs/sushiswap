@@ -8,9 +8,9 @@ import {
 import {
   Button,
   Currency,
+  classNames,
   SettingsModule,
   SettingsOverlay,
-  classNames,
 } from '@sushiswap/ui'
 import { useCallback, useMemo, useState } from 'react'
 import { TokenSelector } from 'src/lib/wagmi/components/token-selector/token-selector'
@@ -23,6 +23,8 @@ import {
   type LaunchpadV2ChainId,
 } from 'sushi/evm'
 import { formatUnits } from 'viem'
+import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
+import { useCurrencyPrice } from '~evm/_common/ui/price-provider/price-provider/use-currency-price'
 import { DetailsInteractionTrackerProvider } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
 import {
   DerivedstateSimpleSwapProvider,
@@ -33,8 +35,6 @@ import { EvmSimpleSwapTradeQuoteProvider } from '~evm/[chainId]/(trade)/swap/_ui
 import { SimpleSwapTradeButton } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-button'
 import { EvmSimpleSwapTradeReviewDialog } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-review-dialog/evm-simple-swap-trade-review-dialog'
 import { defaultSwapEdgeConfig } from '~evm/[chainId]/(trade)/swap/swap-edge-config'
-import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
-import { useCurrencyPrice } from '~evm/_common/ui/price-provider/price-provider/use-currency-price'
 import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { getLaunchpadSwapCurrency } from '../../../_lib/launchpad-swap'
 import type { LaunchpadTokenWithCurrencies } from '../../../_lib/use-launchpad-token'

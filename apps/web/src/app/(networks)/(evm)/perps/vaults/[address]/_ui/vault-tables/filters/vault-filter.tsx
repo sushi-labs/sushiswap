@@ -8,9 +8,9 @@ import {
 } from '@sushiswap/ui'
 import { SortIcon } from '@sushiswap/ui/icons/sort-icon'
 import {
+  useVaultTables,
   VAULT_FILTER_VALUES,
   type VaultFilterValueString,
-  useVaultTables,
 } from '../vault-tables-provider'
 
 export const VaultFilter = () => {

@@ -4,7 +4,9 @@ import { CookieDialog } from './cookie-dialog'
 
 export function CookieDialogContainer({
   children,
-}: { children: ReactElement }) {
+}: {
+  children: ReactElement
+}) {
   return (
     <Suspense>
       <_CookieDialogContainer>{children}</_CookieDialogContainer>
@@ -14,7 +16,9 @@ export function CookieDialogContainer({
 
 async function _CookieDialogContainer({
   children,
-}: { children: ReactElement }) {
+}: {
+  children: ReactElement
+}) {
   const cookiez = await cookies()
   const cookiesConfirmed = cookiez.has('accepted-cookies')
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { type ReactNode, createContext, useContext } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import type { TokenSelectorChainId } from './config'
 
 type AdditionalCurrency = CurrencyFor<TokenSelectorChainId>

@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 
 export default function SwapLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <>
       <main className="lg:p-4 mb-[86px] animate-slide">{children}</main>

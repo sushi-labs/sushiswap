@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
 import { act, createElement } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { type EvmAddress, EvmChainId } from 'sushi/evm'
 import {
   custom,
@@ -16,7 +16,7 @@ import {
   multicall3Abi,
 } from 'viem'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { WagmiContext, createConfig } from 'wagmi'
+import { createConfig, WagmiContext } from 'wagmi'
 import { readContractsQueryKey } from 'wagmi/query'
 import { useHolderRewards } from './use-holder-rewards'
 

@@ -4,17 +4,16 @@ import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import type { TTLStorageKey } from '@sushiswap/hooks'
 import {
+  Button,
+  type ButtonProps,
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
   LinkExternal,
-  classNames,
-} from '@sushiswap/ui'
-import { Button, type ButtonProps } from '@sushiswap/ui'
-import {
   Select,
   SelectContent,
   SelectItem,
@@ -23,7 +22,7 @@ import {
 import { useEffect, useState } from 'react'
 import type { Amount } from 'sushi'
 import { EvmChainId, type EvmCurrency } from 'sushi/evm'
-import { type SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId } from 'sushi/svm'
 import type { Address } from 'viem'
 import { useBytecode, useConnection } from 'wagmi'
 import { getTokenPermitId } from '../../hooks/approvals/hooks/token-permit-id'

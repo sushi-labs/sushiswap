@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { act, useEffect, useLayoutEffect } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { type CowLimitPrice, getOrderPrice } from 'src/lib/swap/cow/amounts'
 import { Amount } from 'sushi'
 import { type EvmCurrency, EvmNative, EvmToken, USDC, WETH9 } from 'sushi/evm'

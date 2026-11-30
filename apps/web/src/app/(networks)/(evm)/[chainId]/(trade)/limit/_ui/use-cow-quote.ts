@@ -1,8 +1,8 @@
 'use client'
 
 import {
-  type UseQueryResult,
   partialMatchKey,
+  type UseQueryResult,
   useQuery,
 } from '@tanstack/react-query'
 import type { CowLimitChainId } from 'src/lib/swap/cow/chains'

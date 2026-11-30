@@ -3,7 +3,7 @@
 import type { SmartPoolChainId } from '@sushiswap/graph-client/data-api'
 import { Card, CardHeader, CardTitle, DataTable } from '@sushiswap/ui'
 import type { ColumnDef, PaginationState } from '@tanstack/react-table'
-import React, { type FC, useMemo, useState } from 'react'
+import { type FC, useMemo, useState } from 'react'
 import { getEvmChainById } from 'sushi/evm'
 import { useConnection } from 'wagmi'
 import {

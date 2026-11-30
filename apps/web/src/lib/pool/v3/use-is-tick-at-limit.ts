@@ -2,10 +2,10 @@
 
 import { useMemo } from 'react'
 import {
+  nearestUsableTick,
   type SushiSwapV3FeeAmount,
   TICK_SPACINGS,
   TickMath,
-  nearestUsableTick,
 } from 'sushi/evm'
 import { Bound } from '../../constants'
 

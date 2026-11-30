@@ -2,10 +2,10 @@ import { classNames } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import {
-  type UserNonFundingLedgerUpdatesItemType,
   getSignForValue,
   getTextColorClass,
   perpsNumberFormatter,
+  type UserNonFundingLedgerUpdatesItemType,
 } from 'src/lib/perps'
 import { columnBodyMeta } from '../_common'
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { isSmartPoolChainId } from '@sushiswap/graph-client/data-api'
 import {
   Select,
   SelectContent,
@@ -12,21 +13,18 @@ import {
   TabsList,
   TabsTrigger,
 } from '@sushiswap/ui'
-import type React from 'react'
-import { type FC, useMemo, useState } from 'react'
-
-import { isSmartPoolChainId } from '@sushiswap/graph-client/data-api'
 import { BladeIcon } from '@sushiswap/ui/icons/blade-icon'
 import { useSearchParams } from 'next/navigation'
+import { type FC, useMemo, useState } from 'react'
 import { SteerSmartPositionsTable } from 'src/lib/steer/components/steer-smart-positions-table'
 import {
   type BladeChainId,
-  type SushiSwapChainId,
-  SushiSwapProtocol,
   getEvmChainById,
   isBladeChainId,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
+  type SushiSwapChainId,
+  SushiSwapProtocol,
 } from 'sushi/evm'
 import { BladeSunsetNotice } from '~evm/[chainId]/_ui/blade-sunset-notice'
 import { V2MigrationNotice } from '~evm/[chainId]/_ui/v2-migration-notice'

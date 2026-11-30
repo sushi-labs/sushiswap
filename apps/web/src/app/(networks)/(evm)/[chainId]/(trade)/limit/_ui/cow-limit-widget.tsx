@@ -29,7 +29,10 @@ export function CowLimitWidget(): React.JSX.Element {
 function CowLimitForm({
   chainId,
   owner,
-}: { chainId: CowLimitChainId; owner?: EvmAddress }): React.JSX.Element {
+}: {
+  chainId: CowLimitChainId
+  owner?: EvmAddress
+}): React.JSX.Element {
   const {
     state: { token0, swapAmountString },
   } = useDerivedStateSimpleSwap<CowLimitChainId>()

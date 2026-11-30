@@ -2,12 +2,12 @@ import { ChevronDownIcon } from '@heroicons/react-v1/solid'
 import type { L2BookParameters } from '@nktkas/hyperliquid'
 import { useBreakpoint } from '@sushiswap/hooks'
 import {
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
   SkeletonBox,
-  classNames,
 } from '@sushiswap/ui'
 import { useEffect, useMemo, useState } from 'react'
 import {

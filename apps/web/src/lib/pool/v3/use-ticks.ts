@@ -3,14 +3,14 @@
 import { useMemo } from 'react'
 import { useConcentratedLiquidityPool } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool'
 import {
+  computeSushiSwapV3PoolAddress,
   type EvmCurrency,
+  nearestUsableTick,
   SUSHISWAP_V3_FACTORY_ADDRESS,
   SUSHISWAP_V3_TICK_LENS,
   type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
   TICK_SPACINGS,
-  computeSushiSwapV3PoolAddress,
-  nearestUsableTick,
 } from 'sushi/evm'
 import type { Address } from 'viem'
 import { useReadContracts } from 'wagmi'

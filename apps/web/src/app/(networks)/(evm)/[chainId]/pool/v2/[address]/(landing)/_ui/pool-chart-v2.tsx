@@ -2,7 +2,7 @@
 
 import type { RawV2Pool } from '@sushiswap/graph-client/data-api'
 import { Card } from '@sushiswap/ui'
-import React, { type FC, useState } from 'react'
+import { type FC, useState } from 'react'
 import { SushiSwapProtocol } from 'sushi/evm'
 import { PoolChartGraph } from '~evm/[chainId]/pool/_ui/pool-chart-graph'
 import {

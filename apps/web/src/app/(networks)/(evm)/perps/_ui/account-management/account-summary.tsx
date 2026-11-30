@@ -1,10 +1,10 @@
 import {
   CardContent,
   CardGroup,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import {
   currencyFormatter,

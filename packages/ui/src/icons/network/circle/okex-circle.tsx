@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { OkexNaked } from '../naked/okex-naked'
-
 import type { IconComponent } from '../../../types'
+import { OkexNaked } from '../naked/okex-naked'
 
 export const OkexCircle: IconComponent = (props) => (
   <OkexNaked

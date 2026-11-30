@@ -1,9 +1,9 @@
 'use client'
 import type { SymbolConverter } from '@nktkas/hyperliquid/utils'
-import { type FC, createContext, useContext, useMemo } from 'react'
+import { createContext, type FC, useContext, useMemo } from 'react'
 import {
-  type PerpOrSpotAsset,
   isStrictSpotAsset,
+  type PerpOrSpotAsset,
   useAssetList,
   useSymbolConverter,
 } from 'src/lib/perps'

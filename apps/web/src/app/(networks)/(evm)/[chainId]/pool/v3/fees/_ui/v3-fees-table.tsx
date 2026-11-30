@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   Currency,
+  classNames,
   DataTable,
   SkeletonCircle,
   SkeletonText,
@@ -12,7 +13,6 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type { ColumnDef, SortingState, TableState } from '@tanstack/react-table'

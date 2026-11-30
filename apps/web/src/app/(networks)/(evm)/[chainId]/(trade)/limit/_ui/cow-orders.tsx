@@ -2,12 +2,12 @@
 
 import {
   Button,
+  classNames,
   List,
   Message,
   Tabs,
   TabsList,
   TabsTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import ms from 'ms'

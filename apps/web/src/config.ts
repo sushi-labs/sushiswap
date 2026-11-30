@@ -5,20 +5,20 @@ import {
   BLADE_SUPPORTED_CHAIN_IDS,
   type EvmChainId,
   type EvmTestnetChainId,
+  isEvmTestnetChainId,
   SUSHISWAP_SUPPORTED_CHAIN_IDS,
   SWAP_API_SUPPORTED_CHAIN_IDS,
-  isEvmTestnetChainId,
 } from 'sushi/evm'
 import { MvmChainId } from 'sushi/mvm'
 import { StellarChainId } from 'sushi/stellar'
 import {
+  isSvmChainId,
   SVM_USDC,
   SVM_USDT,
   SvmChainId,
   SvmToken,
-  WSOL,
-  isSvmChainId,
   svmAddress,
+  WSOL,
 } from 'sushi/svm'
 
 export const ULTRA_ADVANCED_FEE_RECEIVER =

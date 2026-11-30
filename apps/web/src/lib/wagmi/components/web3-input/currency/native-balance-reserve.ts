@@ -1,10 +1,10 @@
-import { EvmChainId, USDC, isEvmChainId } from 'sushi/evm'
+import { EvmChainId, isEvmChainId, USDC } from 'sushi/evm'
 import {
+  isStellarChainId,
   STELLAR_XLM,
   type StellarChainId,
-  isStellarChainId,
 } from 'sushi/stellar'
-import { SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, SvmChainId } from 'sushi/svm'
 import { parseUnits } from 'viem'
 
 const MAINNET_NATIVE_RESERVE = parseUnits('0.002', 18) // 0.002 native units

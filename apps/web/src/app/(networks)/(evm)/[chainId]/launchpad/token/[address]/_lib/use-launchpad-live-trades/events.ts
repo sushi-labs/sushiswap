@@ -2,8 +2,8 @@ import ms from 'ms'
 import {
   type EvmAddress,
   type EvmTxHash,
-  type LaunchpadV2ChainId,
   isLaunchpadV2ChainId,
+  type LaunchpadV2ChainId,
   szevm,
 } from 'sushi/evm'
 import { isAddressEqual, isHash } from 'viem'

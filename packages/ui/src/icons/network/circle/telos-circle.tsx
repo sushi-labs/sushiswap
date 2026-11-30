@@ -1,9 +1,6 @@
-import * as React from 'react'
-
-import { TelosNaked } from '../naked/telos-naked'
-
 import classNames from 'classnames'
 import type { IconComponent } from '../../../types'
+import { TelosNaked } from '../naked/telos-naked'
 
 export const TelosCircle: IconComponent = (props) => (
   <TelosNaked

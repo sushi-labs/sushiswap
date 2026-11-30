@@ -1,6 +1,6 @@
 import { getRpcHeaders, getRpcUrl } from 'src/lib/rpc'
 import { EvmChainId, evmChains } from 'sushi/evm'
-import { http, type Chain, type Transport } from 'viem'
+import { type Chain, http, type Transport } from 'viem'
 
 function drpc(network: string): ReturnType<typeof http> {
   return http(getRpcUrl(network), {

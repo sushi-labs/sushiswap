@@ -9,9 +9,9 @@ import {
 } from 'sushi/evm'
 import {
   type Address,
-  type Hex,
   decodeFunctionData,
   getAddress,
+  type Hex,
   parseAbi,
 } from 'viem'
 import { describe, expect, it } from 'vitest'

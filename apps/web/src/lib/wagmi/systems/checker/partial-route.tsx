@@ -90,4 +90,4 @@ function PartialRoute({
   )
 }
 
-export { type PartialRouteProps, PartialRoute }
+export { PartialRoute, type PartialRouteProps }

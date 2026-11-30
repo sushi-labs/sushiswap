@@ -5,11 +5,11 @@ import { useBreakpoint } from '@sushiswap/hooks'
 import { InterfaceEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
 import Link from 'next/link'
 import {
+  createContext,
   type Dispatch,
   type FC,
   type ReactNode,
   type SetStateAction,
-  createContext,
   useCallback,
   useContext,
   useEffect,
@@ -194,7 +194,10 @@ interface ProviderProps {
     | (({
         open,
         setOpen,
-      }: { open: boolean; setOpen(open: boolean): void }) => ReactNode)
+      }: {
+        open: boolean
+        setOpen(open: boolean): void
+      }) => ReactNode)
     | ReactNode
   defaultAsset?: string
 }

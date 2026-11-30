@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 import classNames from 'classnames'
 import type { IconComponent } from '../../../types'
 

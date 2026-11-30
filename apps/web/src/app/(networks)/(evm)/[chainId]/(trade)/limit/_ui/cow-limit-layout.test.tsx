@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import {
   COW_LIMIT_CHAIN_IDS,
   type CowLimitChainId,
 } from 'src/lib/swap/cow/chains'
-import { USDC, WNATIVE, defaultQuoteCurrency } from 'sushi/evm'
+import { defaultQuoteCurrency, USDC, WNATIVE } from 'sushi/evm'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   DerivedstateSimpleSwapProvider,
@@ -27,7 +27,10 @@ vi.mock('src/lib/wagmi/hooks/tokens/use-token-with-cache', () => ({
   useTokenWithCache: ({
     chainId,
     address,
-  }: { chainId: CowLimitChainId; address: AddressFor<CowLimitChainId> }) => ({
+  }: {
+    chainId: CowLimitChainId
+    address: AddressFor<CowLimitChainId>
+  }) => ({
     data: [USDC[1], defaultQuoteCurrency[chainId]].find(
       (token) => token.address === address,
     ),

@@ -5,7 +5,7 @@ import { type FC, useMemo } from 'react'
 import { useClaimableRewards } from 'src/lib/hooks/react-query/rewards/use-claimable-rewards'
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
 import { formatUSD } from 'sushi'
-import { SushiSwapV3ChainIds, isEvmTestnetChainId } from 'sushi/evm'
+import { isEvmTestnetChainId, SushiSwapV3ChainIds } from 'sushi/evm'
 import { useConnection } from 'wagmi'
 import { V2MigrationNotice } from '~evm/[chainId]/_ui/v2-migration-notice'
 

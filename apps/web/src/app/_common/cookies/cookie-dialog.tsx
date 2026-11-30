@@ -2,22 +2,22 @@
 
 import {
   Button,
+  classNames,
   Dialog,
   DialogTrigger,
   LinkExternal,
   Separator,
-  classNames,
 } from '@sushiswap/ui'
 import dynamic from 'next/dynamic'
 import { useSelectedLayoutSegments } from 'next/navigation'
 import { type ReactElement, useCallback, useEffect, useState } from 'react'
 import { announceCookieChange } from './announce-cookie-change'
 import {
+  alwaysEnabledCookieTypes,
   type CookieDialogVariant,
   type CookieType,
-  type ManageAction,
-  alwaysEnabledCookieTypes,
   cookieTypes,
+  type ManageAction,
 } from './cookie-types'
 
 const ManageCookieDialog = dynamic(() =>
@@ -115,7 +115,10 @@ export type { CookieType } from './cookie-types'
 export function CookieDialog({
   defaultOpen,
   children,
-}: { defaultOpen: boolean; children: ReactElement }) {
+}: {
+  defaultOpen: boolean
+  children: ReactElement
+}) {
   const segments = useSelectedLayoutSegments()
   const variant: CookieDialogVariant = segments.some(
     (segment) => segment === 'perps' || segment === 'launchpad',

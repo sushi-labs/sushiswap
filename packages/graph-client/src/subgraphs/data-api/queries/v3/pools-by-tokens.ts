@@ -4,8 +4,8 @@ import { type RequestOptions, request } from 'src/lib/request.js'
 import {
   type EvmID,
   EvmToken,
-  SushiSwapProtocol,
   isSushiSwapV3ChainId,
+  SushiSwapProtocol,
 } from 'sushi/evm'
 import type { Address } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'

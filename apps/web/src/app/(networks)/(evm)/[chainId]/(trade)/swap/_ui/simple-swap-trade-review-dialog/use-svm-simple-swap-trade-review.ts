@@ -15,14 +15,14 @@ import { DialogType, useDialog } from 'src/lib/transaction-dialog'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, Percent } from 'sushi'
 import {
+  isSvmChainId,
   type SvmAddress,
   type SvmChainId,
   type SvmCurrency,
-  isSvmChainId,
 } from 'sushi/svm'
-import { useDetailsInteractionTracker } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
+import { useDetailsInteractionTracker } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
 import { isUnwrapTrade, isWrapTrade } from '../common'
 import {
   useDerivedStateSimpleSwap,

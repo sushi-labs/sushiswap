@@ -8,7 +8,9 @@ import { hlHttpTransport } from '../transports'
 
 export function useUserAbstraction({
   address,
-}: { address?: EvmAddress }): UseQueryResult<UserAbstractionResponse, Error> {
+}: {
+  address?: EvmAddress
+}): UseQueryResult<UserAbstractionResponse, Error> {
   return useQuery({
     queryKey: ['useUserAbstraction', address],
     queryFn: ({ signal }) => {

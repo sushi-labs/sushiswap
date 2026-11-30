@@ -12,15 +12,15 @@ import {
   getFeeString,
   isAddressFeeWhitelisted,
 } from 'src/lib/swap/fee'
-import { Amount, Fraction, Percent, Price, ZERO, subtractSlippage } from 'sushi'
+import { Amount, Fraction, Percent, Price, subtractSlippage, ZERO } from 'sushi'
 import {
+  addGasMargin,
   type EvmCurrency,
   EvmNative,
-  UI_FEE_COLLECTOR_ADDRESS,
-  addGasMargin,
   isEvmWNativeSupported,
   isRedSnwapperChainId,
   isUIFeeCollectorChainId,
+  UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
 import { type Hex, stringify, zeroAddress } from 'viem'
 import { useConnection } from 'wagmi'

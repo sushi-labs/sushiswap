@@ -9,7 +9,9 @@ export const metadata: Metadata = {
 
 export default function SwapLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <Providers>
       <main className="lg:p-4 mt-16 mb-[86px]">{children}</main>

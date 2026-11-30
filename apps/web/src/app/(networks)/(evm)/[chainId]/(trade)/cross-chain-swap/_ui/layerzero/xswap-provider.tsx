@@ -2,8 +2,8 @@
 
 import type { UseQueryResult } from '@tanstack/react-query'
 import {
-  type ReactNode,
   createContext,
+  type ReactNode,
   useCallback,
   useContext,
   useMemo,
@@ -18,7 +18,7 @@ import { EvmChainId, isEvmChainId } from 'sushi/evm'
 import { usePublicClient } from 'wagmi'
 import { useLifiXSwap } from '../lifi/xswap-provider'
 import { useNearIntentsXSwap } from '../near-intents/xswap-provider'
-import { type XSwapFormMutators, useXSwapForm } from '../xswap-form-provider'
+import { useXSwapForm, type XSwapFormMutators } from '../xswap-form-provider'
 import {
   type LayerZeroExecutionState,
   useLayerZeroExecutions,
@@ -58,7 +58,10 @@ const LayerZeroXSwapContext = createContext<
 export function LayerZeroXSwapProvider({
   children,
   enabled = true,
-}: { children: ReactNode; enabled?: boolean }): ReactNode {
+}: {
+  children: ReactNode
+  enabled?: boolean
+}): ReactNode {
   const form = useXSwapForm<ValueTransferChainId, ValueTransferChainId>()
   const chainId0 = form.chainId0
   const chainId1 =

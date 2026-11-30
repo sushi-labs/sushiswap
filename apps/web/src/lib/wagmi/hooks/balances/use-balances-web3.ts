@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
+import { getBalance, readContracts } from '@wagmi/core'
 import { useEffect } from 'react'
+import { Amount } from 'sushi'
 import {
   type EvmChainId,
   type EvmCurrency,
@@ -7,9 +9,6 @@ import {
   type EvmToken,
 } from 'sushi/evm'
 import { type Address, erc20Abi, isAddress, zeroAddress } from 'viem'
-
-import { getBalance, readContracts } from '@wagmi/core'
-import { Amount } from 'sushi'
 import { type Config, serialize, useBalance, useConfig } from 'wagmi'
 import type { GetBalanceReturnType } from 'wagmi/actions'
 import { useWatchByInterval } from '../watch/use-watch-by-interval'

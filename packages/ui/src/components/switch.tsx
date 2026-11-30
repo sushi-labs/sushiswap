@@ -1,9 +1,8 @@
 'use client'
 
 import * as SwitchPrimitives from '@radix-ui/react-switch'
-import * as React from 'react'
-
 import classNames from 'classnames'
+import * as React from 'react'
 
 const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitives.Root>,

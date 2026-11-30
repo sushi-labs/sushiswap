@@ -1,19 +1,19 @@
 import { TokenResponse } from '@defuse-protocol/one-click-sdk-typescript'
 import {
-  SUPPORTED_NEAR_INTENTS_CHAIN_IDS,
   getNearIntentsChainId,
   isNearIntentsChainId,
+  SUPPORTED_NEAR_INTENTS_CHAIN_IDS,
 } from 'src/lib/swap/near-intents/chains'
 import {
+  buildNearIntentsAppFees,
   NEAR_INTENTS_UI_FEE_BIPS,
   NEAR_INTENTS_UI_FEE_DECIMAL,
   NEAR_INTENTS_UI_FEE_PERCENT,
-  buildNearIntentsAppFees,
 } from 'src/lib/swap/near-intents/fees'
 import {
-  NEAR_INTENTS_PREVIEW_STELLAR_ADDRESS_PLACEHOLDER,
   getNearIntentsFeeRecipient,
   getPreviewAddressPlaceholder,
+  NEAR_INTENTS_PREVIEW_STELLAR_ADDRESS_PLACEHOLDER,
 } from 'src/lib/swap/near-intents/placeholders'
 import {
   filterSupportedTokens,

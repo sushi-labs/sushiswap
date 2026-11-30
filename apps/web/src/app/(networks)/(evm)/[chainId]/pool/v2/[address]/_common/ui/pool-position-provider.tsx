@@ -1,17 +1,17 @@
 'use client'
 
 import {
+  hydrateV2Pool,
+  hydrateV3Pool,
   type RawV2Pool,
   type RawV3Pool,
   type V2Pool,
   type V3Pool,
-  hydrateV2Pool,
-  hydrateV3Pool,
 } from '@sushiswap/graph-client/data-api'
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useContext,
   useMemo,
 } from 'react'

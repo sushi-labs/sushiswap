@@ -15,8 +15,8 @@ import {
 import { SimpleSwapTradeReviewDialog } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-review-dialog'
 import { EvmSimpleSwapTradeReviewDialog } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-review-dialog/evm-simple-swap-trade-review-dialog'
 import { defaultSwapEdgeConfig } from '~evm/[chainId]/(trade)/swap/swap-edge-config'
-import { getLaunchpadSwapCurrency } from '../../_lib/launchpad-swap'
 import {
+  getLaunchpadSwapCurrency,
   LAUNCHPAD_SLIPPAGE_TOLERANCE_OPTIONS,
   LAUNCHPAD_SWAP_FEE,
 } from '../../_lib/launchpad-swap'

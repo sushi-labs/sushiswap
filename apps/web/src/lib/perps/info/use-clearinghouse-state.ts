@@ -9,10 +9,10 @@ import { hlHttpTransport } from '../transports'
 export function useClearinghouseState({
   address,
   dex = '',
-}: { address?: EvmAddress; dex?: string }): UseQueryResult<
-  ClearinghouseStateResponse,
-  Error
-> {
+}: {
+  address?: EvmAddress
+  dex?: string
+}): UseQueryResult<ClearinghouseStateResponse, Error> {
   return useQuery({
     queryKey: ['useClearinghouseState', address, dex],
     queryFn: ({ signal }) => {

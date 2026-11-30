@@ -1,6 +1,6 @@
 import {
-  type SushiSwapChainId,
   isSushiSwapChainId,
+  type SushiSwapChainId,
 } from '@sushiswap/graph-client/data-api'
 import {
   getTokenInfo,

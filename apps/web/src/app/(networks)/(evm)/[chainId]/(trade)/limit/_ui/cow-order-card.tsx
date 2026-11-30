@@ -5,12 +5,12 @@ import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import {
   Button,
   Currency,
+  classNames,
   LinkExternal,
   List,
   Progress,
   SkeletonCircle,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { useId, useState } from 'react'
 import { getOrderPrice, getRemainingSellAmount } from 'src/lib/swap/cow/amounts'

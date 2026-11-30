@@ -2,8 +2,8 @@
 
 import { createErrorToast } from '@sushiswap/notifications'
 import {
-  type ReactNode,
   createContext,
+  type ReactNode,
   useCallback,
   useContext,
   useMemo,

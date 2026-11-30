@@ -14,7 +14,10 @@ interface CategoryLayoutProps {
 function CategoryLayoutDesktop({
   children,
   sidebar,
-}: { children: React.ReactNode; sidebar: Sidebar }) {
+}: {
+  children: React.ReactNode
+  sidebar: Sidebar
+}) {
   return (
     <Container
       maxWidth="4xl"
@@ -32,7 +35,10 @@ function CategoryLayoutDesktop({
 function CategoryLayoutMobile({
   children,
   sidebar,
-}: { children: React.ReactNode; sidebar: Sidebar }) {
+}: {
+  children: React.ReactNode
+  sidebar: Sidebar
+}) {
   return (
     <div className="w-full flex flex-col items-center px-5 py-8 space-y-8">
       <div className="w-full">

@@ -1,11 +1,11 @@
-import { Chip, SkeletonText, classNames } from '@sushiswap/ui'
+import { Chip, classNames, SkeletonText } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import {
-  type PerpOrSpotAsset,
   currencyFormatter,
   formatPrice,
   getSignForValue,
   getTextColorClass,
+  type PerpOrSpotAsset,
   perpsNumberFormatter,
 } from 'src/lib/perps'
 import { formatPercent } from 'sushi'

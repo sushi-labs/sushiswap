@@ -9,7 +9,10 @@ import {
 
 export default function SwapError({
   reset,
-}: { error: Error & { digest?: string }; reset: () => void }) {
+}: {
+  error: Error & { digest?: string }
+  reset: () => void
+}) {
   return (
     <>
       <h1

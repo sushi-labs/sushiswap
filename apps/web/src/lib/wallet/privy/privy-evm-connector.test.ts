@@ -1,15 +1,15 @@
 import { mock } from '@wagmi/connectors'
 import {
-  http,
   type Config,
   type CreateConnectorFn,
   connect,
   createConfig,
   disconnect,
   getConnections,
+  http,
   hydrate,
   reconnect,
-  // biome-ignore lint/nursery/noRestrictedImports: verifies connector-level chain delegation
+  // biome-ignore lint/style/noRestrictedImports: verifies connector-level chain delegation
   switchChain,
 } from '@wagmi/core'
 import { createConnectorRestoringStorage } from 'src/lib/wagmi/config/persisted-connectors'
@@ -19,19 +19,19 @@ import type { EIP1193Provider } from 'viem'
 import { mainnet, sepolia } from 'viem/chains'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  getPrivyEvmConnector,
+  hasPrivyEvmReconnectIntent,
   PRIVY_EVM_CONNECTED_STORAGE_KEY,
   PRIVY_EVM_CONNECTOR_ID,
   PRIVY_EVM_DISCONNECTED_STORAGE_KEY,
   PrivyConnectorCancelledError,
   PrivyRuntimeHostUnavailableError,
-  getPrivyEvmConnector,
-  hasPrivyEvmReconnectIntent,
   preparePrivyEvmReconnect,
   privyEvmConnector,
 } from './privy-evm-connector'
 import {
-  type PrivyRuntimeStore,
   createPrivyRuntimeStore,
+  type PrivyRuntimeStore,
 } from './privy-runtime-store'
 import type { PrivyEvmWallet, PrivyRuntimeOperationHandlers } from './types'
 import { WaitForValueTimeoutError } from './wait-for-value'

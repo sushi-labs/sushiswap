@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect } from 'react'
-import { getPrivyLoginMethod } from 'src/lib/wallet/privy-storage'
 import { privyRuntimeStore } from 'src/lib/wallet/privy/privy-runtime-store'
 import {
   TEST_PRIVY_ADDRESS,
@@ -10,6 +9,7 @@ import {
   TEST_PRIVY_RUNTIME_DELAY_STORAGE_KEY,
 } from 'src/lib/wallet/privy/privy-test-constants'
 import type { PrivyRuntimeOperationHandlers } from 'src/lib/wallet/privy/types'
+import { getPrivyLoginMethod } from 'src/lib/wallet/privy-storage'
 import type { EvmAddress } from 'sushi/evm'
 import type { EIP1193Provider } from 'viem'
 

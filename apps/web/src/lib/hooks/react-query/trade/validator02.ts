@@ -1,5 +1,5 @@
 import { sz } from 'sushi'
-import { PoolType, isEvmAddress } from 'sushi/evm'
+import { isEvmAddress, PoolType } from 'sushi/evm'
 import type { Address } from 'viem'
 import * as z from 'zod'
 

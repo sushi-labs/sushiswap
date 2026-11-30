@@ -1,13 +1,10 @@
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
-
-import { Chip } from '@sushiswap/ui'
-import { CircleIcon } from '@sushiswap/ui/icons/circle-icon'
-
 import {
   type Difficulty,
   getDifficulties,
 } from '@sushiswap/graph-client/strapi'
-import { classNames } from '@sushiswap/ui'
+import { Chip, classNames } from '@sushiswap/ui'
+import { CircleIcon } from '@sushiswap/ui/icons/circle-icon'
 import { AcademyIcon } from '../../components/icons'
 import { DOCS_URL } from '../../constants'
 import { DIFFICULTY_ELEMENTS } from '../constants'

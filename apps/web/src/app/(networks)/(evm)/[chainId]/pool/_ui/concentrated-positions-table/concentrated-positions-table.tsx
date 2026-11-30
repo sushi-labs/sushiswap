@@ -9,16 +9,10 @@ import {
   DataTable,
   DialogTrigger,
   LinkInternal,
+  Slot,
 } from '@sushiswap/ui'
-import { Slot } from '@sushiswap/ui'
 import type { ColumnDef, PaginationState, Row } from '@tanstack/react-table'
-import React, {
-  type FC,
-  type ReactNode,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react'
+import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'

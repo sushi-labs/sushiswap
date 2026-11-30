@@ -14,10 +14,10 @@ import type { ReactNode } from 'react'
 import { DialogType, useDialog } from 'src/lib/transaction-dialog'
 import {
   Divider,
-  GetStateComponent,
-  type StepState,
   failedState,
   finishedState,
+  GetStateComponent,
+  type StepState,
 } from './lifi/confirmation-dialog'
 
 export function CrossChainSwapConfirmationDialog({

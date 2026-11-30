@@ -1,10 +1,10 @@
 import { Price } from 'sushi'
 import {
+  encodeSqrtRatioX96,
   FullMath,
+  maxLiquidityForAmounts,
   SqrtPriceMath,
   TickMath,
-  encodeSqrtRatioX96,
-  maxLiquidityForAmounts,
 } from 'sushi/evm'
 import type { StellarToken } from 'sushi/stellar'
 import { formatUnits, parseUnits } from 'viem'

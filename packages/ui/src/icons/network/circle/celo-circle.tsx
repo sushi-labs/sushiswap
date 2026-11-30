@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { CeloNaked } from '../naked/celo-naked'
-
 import type { IconComponent } from '../../../types'
+import { CeloNaked } from '../naked/celo-naked'
 
 export const CeloCircle: IconComponent = (props) => (
   <CeloNaked

@@ -1,6 +1,6 @@
 import { Transition } from '@headlessui/react'
 import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
-import { SkeletonBox, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonBox } from '@sushiswap/ui'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { parseSlippageTolerance } from '~stellar/_common/lib/utils/error-helpers'
 import {

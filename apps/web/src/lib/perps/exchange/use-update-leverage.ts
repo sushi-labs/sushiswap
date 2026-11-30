@@ -44,7 +44,11 @@ export const useUpdateLeverage = () => {
       assetString,
       isCross,
       newLeverage,
-    }: { assetString: string; isCross: boolean; newLeverage: number }) => {
+    }: {
+      assetString: string
+      isCross: boolean
+      newLeverage: number
+    }) => {
       if (!agentAccount) {
         return
       }

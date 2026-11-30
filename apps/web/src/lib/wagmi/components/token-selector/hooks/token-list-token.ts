@@ -2,10 +2,10 @@ import type { TokenListChainId } from '@sushiswap/graph-client/data-api'
 import { getNativeAddress, getNativeFor, getTokenFor } from 'sushi'
 import { isEvmChainId } from 'sushi/evm'
 import {
+  isStellarChainId,
   type StellarAccountAddress,
   type StellarContractAddress,
   StellarToken,
-  isStellarChainId,
 } from 'sushi/stellar'
 import { isSvmChainId } from 'sushi/svm'
 

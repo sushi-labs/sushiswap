@@ -1,10 +1,10 @@
 import { useLocalStorage } from '@sushiswap/hooks'
 import {
+  classNames,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { PerpsCard } from './_common/perps-card'
 import { OrderBook } from './order-book/order-book'

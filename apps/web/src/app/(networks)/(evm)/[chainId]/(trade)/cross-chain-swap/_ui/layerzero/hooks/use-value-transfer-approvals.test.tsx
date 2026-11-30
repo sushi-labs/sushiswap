@@ -1,8 +1,8 @@
 /** @vitest-environment jsdom */
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { type PropsWithChildren, act, useEffect } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type PropsWithChildren, useEffect } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import {
   delegate,
   makeExecutionTrade,
@@ -14,8 +14,8 @@ import {
   valueTransferQuoteSchema,
 } from 'src/lib/swap/value-transfer/schemas'
 import {
-  type ValueTransferTrade,
   normalizeValueTransferTrade,
+  type ValueTransferTrade,
 } from 'src/lib/swap/value-transfer/trade'
 import { EvmNative, EvmToken, USDC } from 'sushi/evm'
 import { encodeFunctionData, erc20Abi } from 'viem'

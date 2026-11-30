@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Button, SwappedButton, SwappedProvider } from '@sushiswap/ui'
 import { userEvent, within } from 'storybook/test'
+
 const meta = {
   title: 'Primitives/SwappedButton',
   component: SwappedButton,

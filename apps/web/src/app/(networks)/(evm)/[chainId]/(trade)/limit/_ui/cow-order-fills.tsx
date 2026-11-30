@@ -14,7 +14,10 @@ import { useCowTokens } from './use-cow-tokens'
 export function CowOrderFills({
   chainId,
   order,
-}: { chainId: CowLimitChainId; order: CowOrder }): React.JSX.Element {
+}: {
+  chainId: CowLimitChainId
+  order: CowOrder
+}): React.JSX.Element {
   const { sell, buy } = useCowTokens(chainId, order.sellToken, order.buyToken)
   const fills = useQuery({
     queryKey: getCowFillsQueryKey(chainId, order),

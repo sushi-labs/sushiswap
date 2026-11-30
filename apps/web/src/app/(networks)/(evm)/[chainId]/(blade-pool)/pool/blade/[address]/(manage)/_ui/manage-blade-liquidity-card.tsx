@@ -1,5 +1,6 @@
 'use client'
 
+import type { BladePool } from '@sushiswap/graph-client/data-api'
 import {
   Card,
   CardContent,
@@ -14,8 +15,6 @@ import {
 } from '@sushiswap/ui'
 import Link from 'next/link'
 import type { FC } from 'react'
-
-import type { BladePool } from '@sushiswap/graph-client/data-api'
 import { getEvmChainById } from 'sushi/evm'
 import { BladeAddSection } from './add-liquidity/blade-add-section'
 import { BladeRemoveSection } from './remove-liquidity/blade-remove-section'

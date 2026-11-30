@@ -3,17 +3,16 @@
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import {
+  Button,
+  type ButtonProps,
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
   LinkExternal,
-  classNames,
-} from '@sushiswap/ui'
-import { Button, type ButtonProps } from '@sushiswap/ui'
-import {
   Select,
   SelectContent,
   SelectItem,
@@ -22,7 +21,7 @@ import {
 import { useState } from 'react'
 import type { Amount } from 'sushi'
 import type { EvmChainId, EvmCurrency } from 'sushi/evm'
-import { type SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId } from 'sushi/svm'
 
 import {
   ApprovalState,

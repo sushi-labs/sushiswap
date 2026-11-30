@@ -21,8 +21,8 @@ import {
 import { useStellarWallet } from '~stellar/providers'
 import {
   APR_COLUMN,
-  COLLECTABLE_FEES_COLUMN,
   COLLECT_FEES_COLUMN,
+  COLLECTABLE_FEES_COLUMN,
   POSITION_NAME_COLUMN,
   PRICE_RANGE_COLUMN,
   SIZE_COLUMN,

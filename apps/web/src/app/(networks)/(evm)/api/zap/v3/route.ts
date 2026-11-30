@@ -1,8 +1,8 @@
 import type { NextRequest } from 'next/server'
 import {
   EVM_UI_FEE_BIPS,
-  type ZapSupportedChainId,
   isZapSupportedChainId,
+  type ZapSupportedChainId,
 } from 'src/config'
 import { sz } from 'sushi'
 import {

@@ -1,6 +1,6 @@
 import {
-  type ValueTransferTrade,
   getValueTransferNativeCurrency,
+  type ValueTransferTrade,
 } from 'src/lib/swap/value-transfer/trade'
 import type { ValueTransferChainId } from 'src/lib/swap/value-transfer/types'
 import { Amount } from 'sushi'

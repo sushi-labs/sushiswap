@@ -2,11 +2,11 @@ import type { AssembledTransaction } from '@stellar/stellar-sdk/contract'
 import { getTokenList } from '@sushiswap/graph-client/data-api'
 import { createTokenListToken } from 'src/lib/wagmi/components/token-selector/hooks/token-list-token'
 import {
+  normalizeStellarAddress,
   type StellarAddress,
   StellarChainId,
   type StellarContractAddress,
   StellarToken,
-  normalizeStellarAddress,
 } from 'sushi/stellar'
 import { formatAddress } from '../utils/format'
 import { getTokenContractClient } from './client'

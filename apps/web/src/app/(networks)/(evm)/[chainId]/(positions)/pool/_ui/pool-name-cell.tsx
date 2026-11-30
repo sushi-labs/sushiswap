@@ -1,9 +1,9 @@
 'use client'
 
-import { classNames } from '@sushiswap/ui'
-import { Badge } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
 import {
+  Badge,
+  Currency,
+  classNames,
   Tooltip,
   TooltipContent,
   TooltipProvider,

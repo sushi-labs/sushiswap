@@ -66,8 +66,8 @@ function concentratedLiquidityReducer(
 }
 
 export {
-  concentratedLiquidityReducer,
-  initialConcentratedLiquidityState,
   type ConcentratedLiquidityAction,
   type ConcentratedLiquidityState,
+  concentratedLiquidityReducer,
+  initialConcentratedLiquidityState,
 }

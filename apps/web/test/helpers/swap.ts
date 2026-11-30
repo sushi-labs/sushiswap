@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { NativeAddress } from 'src/lib/constants'
 import type { Amount } from 'sushi'
 import { type EvmChainId, type EvmCurrency, EvmNative } from 'sushi/evm'

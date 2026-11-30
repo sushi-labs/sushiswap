@@ -1,25 +1,26 @@
 {
   "$schema": "node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "ignore": [
-      "_cjs",
-      "_esm",
-      "_types",
-      ".turbo",
-      ".next",
-      ".storybook",
-      "storybook-static",
-      "node_modules",
-      "**/node_modules",
-      "CHANGELOG.md",
-      "dist",
-      "coverage",
-      "packages/graph-client/src/subgraphs/**/*.graphql",
-      "packages/stellar",
-      ".design-sync/overrides",
-      "apps/web/src/lib/wagmi/hooks/exploits/data/rp2-approvals.json",
-      "**/*-env.d.ts",
-      "**/*-cache.d.ts"
+    "includes": [
+      "**",
+      "!!**/_cjs",
+      "!!**/_esm",
+      "!!**/_types",
+      "!!**/.turbo",
+      "!!**/.next",
+      "!!**/.storybook",
+      "!!**/storybook-static",
+      "!!**/node_modules",
+      "!**/CHANGELOG.md",
+      "!!**/dist",
+      "!!**/coverage",
+      "!packages/graph-client/src/subgraphs/**/*.graphql",
+      "!!packages/stellar",
+      "!!.design-sync/overrides",
+      "!apps/web/src/lib/wagmi/hooks/exploits/data/rp2-approvals.json",
+      "!**/*-env.d.ts",
+      "!**/*-cache.d.ts",
+      "!**/*.svg"
     ]
   },
   "formatter": {
@@ -32,9 +33,12 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "a11y": {
+        "noAmbiguousAnchorText": "warn",
+        "noStaticElementInteractions": "warn",
         "noSvgWithoutTitle": "off",
+        "useAriaPropsSupportedByRole": "warn",
         "useHeadingContent": "off",
         "useSemanticElements": "off"
       },
@@ -42,7 +46,20 @@
         "noUnusedVariables": "error",
         "useExhaustiveDependencies": "error"
       },
-      "nursery": {
+      "performance": {
+        "noDelete": "off"
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "off",
+        "noUselessElse": "off",
+        "noUnusedTemplateLiteral": "off",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"]
+          }
+        },
         "noRestrictedImports": {
           "level": "error",
           "options": {
@@ -61,28 +78,20 @@
               }
             }
           }
-        }
-      },
-      "performance": {
-        "noDelete": "off"
-      },
-      "style": {
-        "noNonNullAssertion": "off",
-        "noParameterAssign": "off",
-        "noUselessElse": "off",
-        "noUnusedTemplateLiteral": "off",
-        "useFilenamingConvention": {
-          "level": "error",
-          "options": {
-            "filenameCases": ["kebab-case"]
-          }
         },
-        "useShorthandArrayType": "error"
+        "useConsistentArrayType": {
+          "level": "error",
+          "options": { "syntax": "shorthand" }
+        }
       },
       "suspicious": {
         "noArrayIndexKey": "off",
         "noExplicitAny": "off",
-        "noImplicitAnyLet": "off"
+        "noImplicitAnyLet": "off",
+        "noUnknownAtRules": {
+          "level": "error",
+          "options": { "ignore": ["tailwind"] }
+        }
       },
       "complexity": {
         "useLiteralKeys": "off",
@@ -103,16 +112,29 @@
       "semicolons": "asNeeded"
     }
   },
-  "organizeImports": {
-    "enabled": true
+  "css": {
+    "parser": { "tailwindDirectives": true }
   },
+  "markdown": {
+    "formatter": { "enabled": false }
+  },
+  "yaml": {
+    "formatter": { "enabled": false }
+  },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "overrides": [
     {
-      "include": [
+      "includes": ["**/package.json"],
+      "json": {
+        "formatter": { "expand": "auto" }
+      }
+    },
+    {
+      "includes": [
         "**/abi/**",
         "**/abis/**",
         "**/contract-bindings/**",
-        "packages/graph-client/src/subgraphs/*/types/**"
+        "packages/graph-client/src/subgraphs/**/*/types/**"
       ],
       "linter": {
         "rules": {

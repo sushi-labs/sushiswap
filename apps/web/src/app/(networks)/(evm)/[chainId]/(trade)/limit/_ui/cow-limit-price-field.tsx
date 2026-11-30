@@ -11,7 +11,9 @@ import type { CowLimitPricing } from './use-cow-limit-price'
 
 export function CowLimitPriceField({
   pricing,
-}: { pricing: CowLimitPricing }): React.JSX.Element {
+}: {
+  pricing: CowLimitPricing
+}): React.JSX.Element {
   const {
     state: { token0, token1 },
   } = useDerivedStateSimpleSwap<CowLimitChainId>()

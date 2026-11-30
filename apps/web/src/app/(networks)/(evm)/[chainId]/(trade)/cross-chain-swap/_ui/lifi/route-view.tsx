@@ -1,6 +1,6 @@
 import { classNames } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import type { LifiXSwapSupportedChainId } from 'src/config'
 import { nativeFromChainId, newToken } from 'src/lib/currency-from-chain-id'
 import type { UseCrossChainTradeStepReturn } from 'src/lib/hooks/react-query'
@@ -83,7 +83,10 @@ export function CrossChainSwapRouteView({
 export function VerticalDivider({
   className,
   count,
-}: { className?: string; count: number }) {
+}: {
+  className?: string
+  count: number
+}) {
   return (
     <div className={classNames('flex flex-col gap-1', className)}>
       {Array.from({ length: count }).map((_, i) => {
@@ -220,11 +223,7 @@ function SwapAction({
   )
 }
 
-function BridgeAction({
-  toolDetails,
-}: {
-  toolDetails: CrossChainToolDetails
-}) {
+function BridgeAction({ toolDetails }: { toolDetails: CrossChainToolDetails }) {
   return (
     <span className="inline-flex items-center gap-1 text-xs leading-3 text-muted-foreground whitespace-nowrap">
       Via{' '}

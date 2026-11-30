@@ -4,13 +4,13 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
 import { Amount } from 'sushi'
 import {
+  computeSushiSwapV2PoolAddress,
   type EvmCurrency,
   type EvmToken,
+  isSushiSwapV2ChainId,
   SUSHISWAP_V2_FACTORY_ADDRESS,
   type SushiSwapV2ChainId,
   SushiSwapV2Pool,
-  computeSushiSwapV2PoolAddress,
-  isSushiSwapV2ChainId,
   sushiSwapV2PairAbi_getReserves,
 } from 'sushi/evm'
 import type { Address } from 'viem'

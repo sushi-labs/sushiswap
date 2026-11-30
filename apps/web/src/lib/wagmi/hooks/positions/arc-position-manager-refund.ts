@@ -4,7 +4,7 @@ import {
   nonfungiblePositionManagerAbi_multicall,
   nonfungiblePositionManagerAbi_refundETH,
 } from 'sushi/evm'
-import { type Hex, encodeFunctionData, isAddressEqual } from 'viem'
+import { encodeFunctionData, type Hex, isAddressEqual } from 'viem'
 
 const ARC_V1_POSITION_MANAGER = '0xf27f32580a399bDb55b6E1F025B8985c97e2A9D5'
 

@@ -1,13 +1,13 @@
 'use client'
 
-import { ChevronRightIcon } from '@heroicons/react-v1/solid'
 import { ArrowRightIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'
+import { ChevronRightIcon } from '@heroicons/react-v1/solid'
 import {
+  getExplorerUrl,
   type Token as OrbsToken,
   type Order,
   OrderStatus,
-  getExplorerUrl,
   useDerivedHistoryOrder,
   useOrderHistoryPanel,
 } from '@orbs-network/spot-react'
@@ -18,6 +18,7 @@ import {
   AccordionTrigger,
   Button,
   Currency,
+  classNames,
   DialogContent,
   DialogTitle,
   DialogTrigger,
@@ -31,7 +32,6 @@ import {
   List,
   Progress,
   SkeletonCircle,
-  classNames,
 } from '@sushiswap/ui'
 import {
   type FC,

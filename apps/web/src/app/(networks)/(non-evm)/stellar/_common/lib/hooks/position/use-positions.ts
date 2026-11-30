@@ -103,7 +103,9 @@ export function useUncollectedFees({
  */
 export function useCollectFees({
   isLegacy = false,
-}: { isLegacy?: boolean } = {}) {
+}: {
+  isLegacy?: boolean
+} = {}) {
   const queryClient = useQueryClient()
 
   return useMutation({

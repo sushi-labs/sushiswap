@@ -4,13 +4,15 @@ import { type ReactElement, type ReactNode, useMemo } from 'react'
 import { useSvmTradeQuote } from 'src/lib/hooks/react-query/trade/use-svm-trade-quote'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { ZERO } from 'sushi'
-import { type SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId } from 'sushi/svm'
 import { useDerivedStateSimpleSwap } from './derivedstate-simple-swap-provider'
 import { SimpleSwapTradeQuoteContext } from './simple-swap-trade-quote-context'
 
 export function SvmSimpleSwapTradeQuoteProvider({
   children,
-}: { children: ReactNode }): ReactElement {
+}: {
+  children: ReactNode
+}): ReactElement {
   const quote = useQuote()
   const value = useMemo(() => ({ namespace: 'svm' as const, quote }), [quote])
   return (

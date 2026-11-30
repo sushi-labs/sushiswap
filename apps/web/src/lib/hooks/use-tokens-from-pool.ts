@@ -8,8 +8,8 @@ import {
   type EvmID,
   EvmNative,
   EvmToken,
-  type PoolId,
   isEvmAddress,
+  type PoolId,
 } from 'sushi/evm'
 
 export function getLiquidityTokenFromPool(pool: PoolId) {

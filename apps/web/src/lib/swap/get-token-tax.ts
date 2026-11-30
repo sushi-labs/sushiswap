@@ -1,6 +1,6 @@
 import { type Amount, Fraction, Percent } from 'sushi'
 import type { EvmCurrency } from 'sushi/evm'
-import { type Hex, decodeErrorResult } from 'viem'
+import { decodeErrorResult, type Hex } from 'viem'
 
 const MAX_TOKEN_TAX = new Percent({ numerator: 1_000, denominator: 10_000 }) // 10%
 

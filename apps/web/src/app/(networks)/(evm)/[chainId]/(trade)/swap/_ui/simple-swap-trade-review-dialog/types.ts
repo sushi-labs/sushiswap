@@ -7,7 +7,10 @@ export type SimpleSwapTradeReviewDialogProps = {
   children({
     error,
     isSuccess,
-  }: { error: Error | null; isSuccess: boolean }): ReactNode
+  }: {
+    error: Error | null
+    isSuccess: boolean
+  }): ReactNode
   autoConfirm?: boolean
   variant?: SimpleSwapTradeReviewDialogVariant
 }

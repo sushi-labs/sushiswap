@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { act, createElement, useState } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { EvmChainId } from 'sushi/evm'
 import type { Address } from 'viem'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

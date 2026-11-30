@@ -9,7 +9,10 @@ import type { ChainId } from 'sushi'
 export const useAnalyticsDayBuckets = ({
   chainId,
   enabled,
-}: { chainId: ChainId; enabled: boolean }) => {
+}: {
+  chainId: ChainId
+  enabled: boolean
+}) => {
   return useQuery({
     queryKey: ['useAnalyticsDayBuckets', { chainId }],
     queryFn: async () => {

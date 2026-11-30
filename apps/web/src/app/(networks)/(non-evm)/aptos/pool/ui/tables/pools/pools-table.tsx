@@ -8,7 +8,7 @@ import {
   SkeletonText,
 } from '@sushiswap/ui'
 import type { ColumnDef, SortingState, TableState } from '@tanstack/react-table'
-import React, { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { type TopPool, useTopPools } from '~aptos/pool/lib/use-top-pools'
 import {

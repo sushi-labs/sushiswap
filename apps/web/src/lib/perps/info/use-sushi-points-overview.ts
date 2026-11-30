@@ -1,5 +1,5 @@
-import { getPerpsPointsOverview } from '@sushiswap/graph-client/data-api'
 import type { PerpsPointsSeason } from '@sushiswap/graph-client/data-api'
+import { getPerpsPointsOverview } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import type { EvmAddress } from 'sushi/evm'
 import { sushiPointsQueryKeys } from '../sushi-points'

@@ -1,11 +1,10 @@
 'use client'
 
 import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu'
+import classNames from 'classnames'
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import * as React from 'react'
-
-import classNames from 'classnames'
 import { buttonVariants } from './button'
 
 const NavigationMenu = React.forwardRef<
@@ -163,8 +162,8 @@ export {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-  NavigationMenuViewport,
   NavigationMenuPrimitive,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+  navigationMenuTriggerStyle,
 }

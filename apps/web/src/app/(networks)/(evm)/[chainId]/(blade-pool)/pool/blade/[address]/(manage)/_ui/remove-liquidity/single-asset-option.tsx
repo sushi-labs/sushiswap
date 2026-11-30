@@ -1,4 +1,4 @@
-import { Currency, List, classNames } from '@sushiswap/ui'
+import { Currency, classNames, List } from '@sushiswap/ui'
 import type { Ref } from 'react'
 import { type Amount, formatUSD } from 'sushi'
 import type { EvmCurrency } from 'sushi/evm'

@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { FilecoinNaked } from '../naked/filecoin-naked'
-
 import type { IconComponent } from '../../../types'
+import { FilecoinNaked } from '../naked/filecoin-naked'
 
 export const FilecoinCircle: IconComponent = (props) => (
   <FilecoinNaked

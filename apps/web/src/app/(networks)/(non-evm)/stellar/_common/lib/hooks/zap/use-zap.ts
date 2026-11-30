@@ -13,7 +13,7 @@ import type { StellarContractAddress, StellarToken } from 'sushi/stellar'
 import { invalidateStellarBalances } from '~evm/_common/ui/balance-provider/use-stellar-balances'
 import type { RouteWithTokens } from '~stellar/swap/lib/swap-get-route'
 import { calculateAmountOutMinimum } from '../../services/router-service'
-import { DEFAULT_TIMEOUT, contractAddresses } from '../../soroban'
+import { contractAddresses, DEFAULT_TIMEOUT } from '../../soroban'
 import { getZapRouterContractClient } from '../../soroban/client'
 import {
   type AssembledTransactionLike,
@@ -24,8 +24,8 @@ import {
 import { extractErrorMessage } from '../../utils/error-helpers'
 import { parseLiquidityAmount } from '../../utils/liquidity-amounts'
 import {
-  type PoolOracleHints,
   executeWithOracleHints,
+  type PoolOracleHints,
 } from '../../utils/slot-hint-helpers'
 import { getStellarTxnLink } from '../../utils/stellarchain-helpers'
 

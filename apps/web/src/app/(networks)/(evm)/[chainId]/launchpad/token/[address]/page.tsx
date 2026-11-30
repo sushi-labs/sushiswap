@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import {
   type EvmAddress,
-  type LaunchpadV2ChainId,
   isEvmAddress,
   isLaunchpadV2ChainId,
+  type LaunchpadV2ChainId,
   normalizeEvmAddress,
 } from 'sushi/evm'
 import { getCachedLaunchpadTokenDefinition } from '../../_lib/get-cached-launchpad-token-definition'

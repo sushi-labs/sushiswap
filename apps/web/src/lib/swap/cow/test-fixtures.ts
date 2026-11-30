@@ -3,7 +3,7 @@ import { type EvmAddress, EvmChainId, EvmToken } from 'sushi/evm'
 import { privateKeyToAccount } from 'viem/accounts'
 import type { CowLimitChainId } from './chains'
 import { prepareCowOrder } from './order'
-import { type CowOrder, type PreparedCowOrder, cowOrderSchema } from './schema'
+import { type CowOrder, cowOrderSchema, type PreparedCowOrder } from './schema'
 
 export const owner = privateKeyToAccount(
   '0x0000000000000000000000000000000000000000000000000000000000000001',

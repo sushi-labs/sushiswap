@@ -1,4 +1,3 @@
-import React from 'react'
 import { formatNumberWithDecimals } from '~aptos/_common/lib/common/format-number-with-decimals'
 import { CurrencyInput } from '~aptos/_common/ui/currency/currency-input/currency-input'
 import {

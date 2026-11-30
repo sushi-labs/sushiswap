@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import {
   BUILDER_FEE_PERPS,
-  type UserPositionsItemType,
   formatPrice,
+  type UserPositionsItemType,
   useExecuteOrders,
   useMidPrice,
 } from 'src/lib/perps'
@@ -12,7 +12,9 @@ import { useAssetListState } from '../asset-selector'
 
 export const MarketQuickClose = ({
   position,
-}: { position: UserPositionsItemType }) => {
+}: {
+  position: UserPositionsItemType
+}) => {
   const { executeOrders, isPending } = useExecuteOrders()
   const { midPrice } = useMidPrice({
     assetString: position.position.coin,

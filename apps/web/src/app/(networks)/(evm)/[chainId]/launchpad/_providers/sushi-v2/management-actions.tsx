@@ -3,7 +3,7 @@ import {
   FireIcon,
   UserCircleIcon,
 } from '@heroicons/react/24/outline'
-import { Button, Message, TextField, classNames } from '@sushiswap/ui'
+import { Button, classNames, Message, TextField } from '@sushiswap/ui'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import type { EvmAddress } from 'sushi/evm'
 import { isAddressEqual } from 'viem'
@@ -11,11 +11,11 @@ import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { shortenAddress } from '../../_lib/format'
 import type { LaunchpadTokenFor } from '../provider-types'
 import {
+  getSushiV2FeeDispositionTransitions,
   SUSHI_V2_FEE_DISPOSITION_DESCRIPTIONS,
   SUSHI_V2_FEE_DISPOSITION_LABELS,
   SUSHI_V2_FEE_DISPOSITION_ORDER,
   type SushiV2FeeDisposition,
-  getSushiV2FeeDispositionTransitions,
 } from './contract'
 
 export function SushiV2ManagementActions({

@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import React, { type FC, type ReactNode } from 'react'
+import { type FC, type ReactNode } from 'react'
 
 import { ListControl, type ListControlProps } from './list-control'
 import { ListItem, type ListItemComponent } from './list-item'

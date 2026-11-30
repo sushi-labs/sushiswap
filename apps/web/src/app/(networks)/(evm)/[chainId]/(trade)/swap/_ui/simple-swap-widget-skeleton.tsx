@@ -5,7 +5,9 @@ import { CurrencyInputSkeleton } from 'src/lib/wagmi/components/web3-input/curre
 // The sell and buy inputs, shared by trade modes with their own extra fields.
 function SimpleSwapInputsSkeleton({
   label = 'Buy',
-}: { label?: string }): React.JSX.Element {
+}: {
+  label?: string
+}): React.JSX.Element {
   return (
     <>
       <CurrencyInputSkeleton

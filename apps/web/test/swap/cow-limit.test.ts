@@ -1,7 +1,7 @@
 import { OrderSigningUtils } from '@cowprotocol/cow-sdk'
 import type { Page } from '@playwright/test'
 import { getCowSettlement, getCowSpender } from 'src/lib/swap/cow/order'
-import { EvmNative, USDC, evmAddress } from 'sushi/evm'
+import { EvmNative, evmAddress, USDC } from 'sushi/evm'
 import {
   concatHex,
   erc20Abi,

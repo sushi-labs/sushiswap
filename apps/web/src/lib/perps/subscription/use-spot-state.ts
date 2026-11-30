@@ -7,7 +7,7 @@ import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import type { EvmAddress } from 'sushi/evm'
 import { hlWebSocketTransport } from '../transports'
-import { type TokenBalance, isTokenBalance } from '../utils'
+import { isTokenBalance, type TokenBalance } from '../utils'
 
 type SpotStateEventWithTokenBalances = Omit<SpotStateEvent, 'spotState'> & {
   spotState?: Omit<NonNullable<SpotStateEvent['spotState']>, 'balances'> & {

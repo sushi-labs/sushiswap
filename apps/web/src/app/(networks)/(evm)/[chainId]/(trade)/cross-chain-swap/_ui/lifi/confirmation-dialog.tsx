@@ -378,7 +378,10 @@ export const Divider = () => {
 export const GetStateComponent = ({
   state,
   index,
-}: { state: StepState; index: number }) => {
+}: {
+  state: StepState
+  index: number
+}) => {
   if (state === StepState.NotStarted) return <Pending>{index}</Pending>
   if (state === StepState.Sign) return <Loading />
   if (state === StepState.Pending) return <Loading />

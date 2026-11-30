@@ -2,26 +2,25 @@
 
 import {
   CardContent,
+  CardDescription,
   CardHeader,
-  SkeletonText,
+  CardTitle,
   classNames,
+  SkeletonBox,
+  SkeletonText,
 } from '@sushiswap/ui'
-import { CardDescription, CardTitle } from '@sushiswap/ui'
-import { SkeletonBox } from '@sushiswap/ui'
 import format from 'date-fns/format'
-import { type FC, useCallback, useMemo } from 'react'
-import { formatNumber, formatPercent } from 'sushi'
-
-import { useBarChartData } from 'src/lib/stake'
-import { BarChartPeriod, chartPeriods } from './bar-chart-periods'
-import { BarChartType } from './bar-chart-types'
-
 import type { EChartOption } from 'echarts'
-import ReactEChartsCore from 'echarts-for-react/lib/core'
 import { LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import ReactEChartsCore from 'echarts-for-react/lib/core'
+import { type FC, useCallback, useMemo } from 'react'
+import { useBarChartData } from 'src/lib/stake'
+import { formatNumber, formatPercent } from 'sushi'
+import { BarChartPeriod, chartPeriods } from './bar-chart-periods'
+import { BarChartType } from './bar-chart-types'
 
 interface BarChartProps {
   chart: BarChartType.APR | BarChartType.TotalSupply

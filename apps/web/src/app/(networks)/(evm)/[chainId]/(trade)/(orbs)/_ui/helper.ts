@@ -1,4 +1,4 @@
-import { OrderType, Partners, getConfig } from '@orbs-network/spot-react'
+import { getConfig, OrderType, Partners } from '@orbs-network/spot-react'
 
 export const getTwapOrderTitle = (orderType?: OrderType) => {
   if (!orderType) return 'DCA'

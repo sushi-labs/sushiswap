@@ -1,4 +1,4 @@
-import { ZapEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
+import { sendAnalyticsEvent, ZapEventName } from '@sushiswap/telemetry'
 import {
   Card,
   CardDescription,

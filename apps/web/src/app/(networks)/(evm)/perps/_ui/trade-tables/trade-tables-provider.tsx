@@ -1,8 +1,8 @@
 'use client'
 import { usePathname } from 'next/navigation'
 import {
-  type FC,
   createContext,
+  type FC,
   useCallback,
   useContext,
   useEffect,

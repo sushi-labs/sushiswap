@@ -1,10 +1,9 @@
 'use client'
 
 import * as ContextMenuPrimitive from '@radix-ui/react-context-menu'
+import classNames from 'classnames'
 import { Check, ChevronRight, Circle } from 'lucide-react'
 import * as React from 'react'
-
-import classNames from 'classnames'
 
 const ContextMenu = ContextMenuPrimitive.Root
 

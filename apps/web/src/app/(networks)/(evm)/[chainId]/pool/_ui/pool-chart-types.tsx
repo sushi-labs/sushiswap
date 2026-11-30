@@ -1,5 +1,4 @@
 import { Toggle } from '@sushiswap/ui'
-import React from 'react'
 
 export enum PoolChartType {
   Volume = 'Volume',

@@ -1,9 +1,9 @@
 'use client'
 
 import {
-  type PropsWithChildren,
   createContext,
   memo,
+  type PropsWithChildren,
   useContext,
   useEffect,
   useMemo,
@@ -73,7 +73,7 @@ export const Trace = memo(
 
     // Impressions should only be logged on mount or if `shouldLogImpression` toggles
     // (ie if the component becomes "viewed"), but not if/when other deps update.
-    // biome-ignore lint/correctness/useExhaustiveDependencies:
+    // biome-ignore lint/correctness/useExhaustiveDependencies: Log impressions only when visibility changes.
     useEffect(() => {
       if (shouldLogImpression) {
         sendAnalyticsEvent(name ?? DEFAULT_EVENT, {

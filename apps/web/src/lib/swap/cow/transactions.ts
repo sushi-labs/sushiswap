@@ -1,5 +1,5 @@
 import { type EvmAddress, weth9Abi_deposit } from 'sushi/evm'
-import { type Hex, encodeFunctionData } from 'viem'
+import { encodeFunctionData, type Hex } from 'viem'
 import type { CowLimitChainId } from './chains'
 import { COW_SETTLEMENT_ABI, getCowSettlement } from './order'
 

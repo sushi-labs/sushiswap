@@ -3,8 +3,8 @@
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import {
-  TWAP_SUPPORTED_CHAIN_IDS,
   isTwapSupportedChainId,
+  TWAP_SUPPORTED_CHAIN_IDS,
 } from 'src/lib/swap/twap/supported-chain-ids'
 import { Header } from '../../header'
 import { DerivedstateSimpleSwapProvider } from '../../swap/_ui/derivedstate-simple-swap-provider'

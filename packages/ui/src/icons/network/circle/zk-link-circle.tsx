@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 import type { IconComponent } from '../../../types'
 import { ZKLinkNaked } from '../naked/zk-link-naked'
 

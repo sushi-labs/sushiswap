@@ -6,7 +6,9 @@ import { useNetwork } from './use-network'
 
 export const fetchBaseTokensQueryFn = async ({
   network,
-}: { network: SupportedNetwork }) => {
+}: {
+  network: SupportedNetwork
+}) => {
   const baseTokens = tokenlists[network].tokens
 
   return baseTokens.reduce<Record<string, Token>>(
@@ -32,7 +34,9 @@ export const fetchBaseTokensQueryFn = async ({
 
 export function getBaseTokensWithoutKey({
   network,
-}: { network: SupportedNetwork }) {
+}: {
+  network: SupportedNetwork
+}) {
   const baseTokens = tokenlists[network].tokens
 
   const tokens = Object.values(baseTokens)

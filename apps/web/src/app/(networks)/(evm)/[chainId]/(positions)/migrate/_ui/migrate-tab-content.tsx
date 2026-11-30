@@ -1,5 +1,6 @@
 'use client'
 
+import { useIsMounted } from '@sushiswap/hooks'
 import {
   CardDescription,
   CardHeader,
@@ -7,11 +8,9 @@ import {
   Carousel,
   Container,
 } from '@sushiswap/ui'
-import React, { type FC } from 'react'
-import { type SushiSwapV2ChainId, isSushiSwapV3ChainId } from 'sushi/evm'
-
-import { useIsMounted } from '@sushiswap/hooks'
+import { type FC } from 'react'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
+import { isSushiSwapV3ChainId, type SushiSwapV2ChainId } from 'sushi/evm'
 import { useConnection } from 'wagmi'
 import { PositionCard, PositionCardSkeleton } from './position-card'
 import { PositionCardList } from './position-card-list'

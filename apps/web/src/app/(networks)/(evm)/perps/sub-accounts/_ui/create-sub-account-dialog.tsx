@@ -27,7 +27,9 @@ import { PerpsChecker } from '~evm/perps/_ui/perps-checker'
 
 export function CreateSubAccountDialog({
   trigger,
-}: { trigger?: ReactNode }): ReactElement {
+}: {
+  trigger?: ReactNode
+}): ReactElement {
   const masterAddress = useAccount('evm')
 
   return (

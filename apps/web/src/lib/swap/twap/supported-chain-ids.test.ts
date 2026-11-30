@@ -1,4 +1,4 @@
-import { Partners, getPartnerChains } from '@orbs-network/spot-react'
+import { getPartnerChains, Partners } from '@orbs-network/spot-react'
 import { describe, expect, it } from 'vitest'
 import { TWAP_SUPPORTED_CHAIN_IDS } from './supported-chain-ids'
 

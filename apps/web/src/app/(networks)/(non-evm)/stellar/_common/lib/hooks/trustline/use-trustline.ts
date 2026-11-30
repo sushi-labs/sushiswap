@@ -14,10 +14,10 @@ import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { getStellarWalletKit } from 'src/lib/wallet/namespaces/stellar/config'
 import { ChainId } from 'sushi'
 import {
+  isStellarAccountAddress,
   type StellarAccountAddress,
   type StellarContractAddress,
   type StellarToken,
-  isStellarAccountAddress,
 } from 'sushi/stellar'
 import { invalidateStellarBalances } from '~evm/_common/ui/balance-provider/use-stellar-balances'
 import { NETWORK_PASSPHRASE } from '../../constants'

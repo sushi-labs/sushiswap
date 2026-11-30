@@ -1,5 +1,6 @@
 import {
   Button,
+  classNames,
   type NavigationElement,
   type NavigationElementDropdown,
   NavigationElementType,
@@ -9,7 +10,6 @@ import {
   NavigationMenuLink,
   NavigationMenuPrimitive,
   NavigationMenuTrigger,
-  classNames,
   navigationElementShowMap,
   navigationMenuTriggerStyle,
 } from '@sushiswap/ui'

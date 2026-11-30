@@ -13,7 +13,7 @@ import {
 } from '@cowprotocol/cow-sdk'
 import { ViemAdapter } from '@cowprotocol/sdk-viem-adapter'
 import { type EvmAddress, isEvmAddressEqual } from 'sushi/evm'
-import { http, type Hex, createPublicClient, parseAbi } from 'viem'
+import { createPublicClient, type Hex, http, parseAbi } from 'viem'
 import { mainnet } from 'viem/chains'
 import * as z from 'zod'
 import { getRemainingSellAmount } from './amounts'

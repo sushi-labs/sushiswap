@@ -18,12 +18,12 @@ import {
 } from 'react'
 import {
   BUILDER_FEE_PERPS,
-  type UserPositionsItemType,
   currencyFormatter,
   formatPrice,
   getSizeAndPercentageFromInput,
   getSizeAndPercentageFromPercentageInput,
   getTextColorClass,
+  type UserPositionsItemType,
   useAllMids,
   useExecuteOrders,
   useMidPrice,

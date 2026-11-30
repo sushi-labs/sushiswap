@@ -1,9 +1,9 @@
 'use client'
 
 import {
+  hydrateV3Pool,
   type RawV3Pool,
   type VaultV1,
-  hydrateV3Pool,
 } from '@sushiswap/graph-client/data-api'
 import { Carousel, SkeletonBox } from '@sushiswap/ui'
 import { type FC, useCallback, useMemo } from 'react'

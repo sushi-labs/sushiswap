@@ -8,7 +8,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@sushiswap/ui'
-import * as React from 'react'
 
 const meta = {
   title: 'Primitives/Tooltip',

@@ -1,10 +1,10 @@
 import { Slot } from '@sushiswap/ui'
 import {
-  type ReactNode,
-  Suspense,
   cloneElement,
   isValidElement,
   lazy,
+  type ReactNode,
+  Suspense,
 } from 'react'
 import type { ConnectWalletButtonProps } from './types'
 

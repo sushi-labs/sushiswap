@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
-import { type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { valueTransferTestTrade } from 'src/lib/swap/value-transfer/trade-test-fixtures'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LayerZeroXSwapProvider, useLayerZeroXSwap } from './xswap-provider'

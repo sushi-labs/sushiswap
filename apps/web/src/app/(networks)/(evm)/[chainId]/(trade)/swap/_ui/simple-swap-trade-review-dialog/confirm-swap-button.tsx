@@ -7,7 +7,7 @@ import {
   TraceEvent,
 } from '@sushiswap/telemetry'
 import { Button } from '@sushiswap/ui'
-import React, { type FC } from 'react'
+import { type FC } from 'react'
 import { NativeAddress } from 'src/lib/constants'
 import type {
   UseEvmTradeReturn,

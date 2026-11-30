@@ -5,10 +5,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import type { Amount } from 'sushi'
 import {
@@ -125,5 +125,5 @@ function RevokeApproveERC20({
   )
 }
 
-export { RevokeApproveERC20 }
 export type { RevokeApproveERC20Props }
+export { RevokeApproveERC20 }

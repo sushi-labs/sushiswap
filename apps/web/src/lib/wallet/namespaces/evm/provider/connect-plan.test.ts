@@ -1,6 +1,5 @@
 import { mock } from '@wagmi/connectors'
 import {
-  http,
   type Config,
   type Connection,
   type CreateConnectorFn,
@@ -9,6 +8,7 @@ import {
   createStorage,
   disconnect,
   getConnections,
+  http,
   noopStorage,
 } from '@wagmi/core'
 import { createLazyConnector } from 'src/lib/wagmi/config/connector-utils'

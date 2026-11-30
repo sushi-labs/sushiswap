@@ -2,16 +2,19 @@ import { useWallet } from '@aptos-labs/wallet-adapter-react'
 import { MagnifyingGlassIcon } from '@heroicons/react/20/solid'
 import {
   Button,
+  classNames,
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
   List,
+  SkeletonCircle,
+  SkeletonText,
   TextField,
 } from '@sushiswap/ui'
-import { SkeletonCircle, SkeletonText } from '@sushiswap/ui'
-import { DialogHeader, DialogTitle, DialogTrigger } from '@sushiswap/ui'
-import { classNames } from '@sushiswap/ui'
-import React, {
+import {
   type CSSProperties,
   type ReactElement,
   type ReactNode,
@@ -219,7 +222,10 @@ export default function TokenSelector({
 const CommonTokenButton = ({
   token,
   onSelect,
-}: { token: Token; onSelect: (token: Token) => void }) => {
+}: {
+  token: Token
+  onSelect: (token: Token) => void
+}) => {
   return (
     <Button
       onClick={() => onSelect(token)}
