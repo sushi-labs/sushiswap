@@ -1184,6 +1184,11 @@ enum Protocol {
 type Token {
   id: ID!
   chainId: Int!
+
+  """
+  Native currency is 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, already
+  translated from the zero address V4 uses on chain.
+  """
   address: String!
   name: String!
   symbol: String!
@@ -2875,7 +2880,9 @@ scalar ContractAddress
 """A field whose value is a Solana address"""
 scalar SvmAddress
 
-"""A field whose value is an EVM address"""
+"""
+A field whose value is an EVM address. Native currency is 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, already translated from the zero address protocols such as Uniswap V4 use on chain; the zero address never denotes native currency.
+"""
 scalar EvmAddress
 
 """A field whose value is a Stellar account address (G…)"""

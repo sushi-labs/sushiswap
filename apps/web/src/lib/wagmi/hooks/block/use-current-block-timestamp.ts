@@ -2,8 +2,12 @@
 
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
-import { multicall3Abi_getCurrentBlockTimestamp } from 'sushi/evm'
+import {
+  type EvmChainId,
+  multicall3Abi_getCurrentBlockTimestamp,
+} from 'sushi/evm'
 import { useBlockNumber, useReadContract } from 'wagmi'
+import { isPublicEvmChainId } from '../../config/viem'
 import {
   MULTICALL_3_ADDRESS,
   type Multicall3ChainId,
@@ -18,20 +22,27 @@ export function getCurrentBlockTimestampReadConfig(chainId: Multicall3ChainId) {
 }
 
 export const useCurrentBlockTimestamp = (
-  chainId: Multicall3ChainId,
+  chainId: EvmChainId,
   enabled = true,
 ) => {
   const queryClient = useQueryClient()
+  const config = isPublicEvmChainId(chainId)
+    ? getCurrentBlockTimestampReadConfig(chainId)
+    : undefined
   const query = useReadContract({
-    ...getCurrentBlockTimestampReadConfig(chainId),
+    ...config,
     abi: multicall3Abi_getCurrentBlockTimestamp,
     functionName: 'getCurrentBlockTimestamp',
     query: {
-      enabled,
+      enabled: enabled && !!config,
     },
   })
 
-  const { data: blockNumber } = useBlockNumber({ chainId, watch: true })
+  const { data: blockNumber } = useBlockNumber({
+    chainId: config?.chainId,
+    watch: !!config,
+    query: { enabled: !!config },
+  })
 
   useEffect(() => {
     if (blockNumber) {

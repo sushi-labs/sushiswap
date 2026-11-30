@@ -10,7 +10,11 @@ import {
   getPersistedConnectorFactories,
 } from './persisted-connectors'
 import { publicWagmiConfig } from './public'
-import { getPublicRpcUrl, publicTransports } from './viem'
+import {
+  getPublicRpcUrl,
+  type PublicEvmChainId,
+  publicTransports,
+} from './viem'
 
 export const DEFAULT_POLLING_INTERVAL = 4_000
 
@@ -34,7 +38,7 @@ export const createProductionConfig = () => {
   const storage = createConnectorRestoringStorage()
   const transports = Object.keys(publicTransports).reduce(
     (acc, chainId) => {
-      const evmChainId = Number(chainId) as EvmChainId
+      const evmChainId = Number(chainId) as PublicEvmChainId
       const transportUrl = getPublicRpcUrl(evmChainId)
 
       const isDrpc =

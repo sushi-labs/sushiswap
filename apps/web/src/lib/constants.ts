@@ -9,6 +9,7 @@ export const SUSHI_DATA_API_HOST =
   PROD_SUSHI_DATA_API_HOST
 
 export const SushiSwapCmsProtocols = [
+  SushiSwapProtocol.SUSHISWAP_V4,
   SushiSwapProtocol.SUSHISWAP_V3,
   SushiSwapProtocol.SUSHISWAP_V2,
 ]

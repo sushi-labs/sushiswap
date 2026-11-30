@@ -1,21 +1,17 @@
 'use client'
 
-import {
-  hydrateV3Pool,
-  type RawV3Pool,
-  type VaultV1,
-} from '@sushiswap/graph-client/data-api'
+import type { VaultV1 } from '@sushiswap/graph-client/data-api'
 import { Carousel, SkeletonBox } from '@sushiswap/ui'
 import { type FC, useCallback, useMemo } from 'react'
 import { SteerPoolCard } from './steer-pool-card'
+import type { SteerVaultPool } from './steer-strategies'
 
 interface SteerCarousel {
-  pool: RawV3Pool
+  pool: SteerVaultPool
   vaults: VaultV1[]
 }
 
-export const SteerCarousel: FC<SteerCarousel> = ({ pool: rawPool, vaults }) => {
-  const pool = useMemo(() => hydrateV3Pool(rawPool), [rawPool])
+export const SteerCarousel: FC<SteerCarousel> = ({ pool, vaults }) => {
   const enabledVaults = useMemo(
     () => vaults.filter((vault) => vault.isEnabled),
     [vaults],
@@ -23,7 +19,7 @@ export const SteerCarousel: FC<SteerCarousel> = ({ pool: rawPool, vaults }) => {
   const render = useCallback(
     (vault: VaultV1) => {
       return (
-        <div className="w-[400px]">
+        <div className="w-[400px] h-full">
           <SteerPoolCard key={vault.id} pool={pool} vault={vault} />
         </div>
       )
@@ -33,7 +29,8 @@ export const SteerCarousel: FC<SteerCarousel> = ({ pool: rawPool, vaults }) => {
 
   return enabledVaults?.length > 0 ? (
     <Carousel
-      containerWidth={1700}
+      contained
+      slideWidth={420}
       slides={enabledVaults}
       render={render}
       className="mt-0 pt-0"
@@ -55,7 +52,8 @@ export const SteerCarouselLoading: FC = () => {
 
   return (
     <Carousel
-      containerWidth={1700}
+      contained
+      slideWidth={420}
       slides={slides}
       render={render}
       className="px-2 mt-0 pt-0"

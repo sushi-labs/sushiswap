@@ -3,6 +3,14 @@ import { describe, expect, test } from 'vitest'
 import { publicChains, publicTransports } from './viem'
 
 describe('publicChains', () => {
+  test('omits retired chains that are still in the V4 SDK canary', () => {
+    const ids = new Set<number>(publicChains.map(({ id }) => id))
+
+    expect(ids.has(EvmChainId.HARMONY)).toBe(false)
+    expect(ids.has(EvmChainId.BLAST)).toBe(false)
+    expect(ids.has(EvmChainId.ZKLINK)).toBe(false)
+  })
+
   test.each(publicChains)(
     'preserves public chain metadata and overrides only Privy for $name',
     (chain) => {

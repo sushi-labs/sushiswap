@@ -6,7 +6,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  classNames,
   LinkInternal,
   Separator,
   Stat,
@@ -15,34 +14,25 @@ import {
 } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { formatPercent, formatUSD } from 'sushi'
-import {
-  getEvmChainById,
-  type PoolWithFeeAprs,
-  type PoolWithIncentives,
-} from 'sushi/evm'
 import { APRHoverCard } from '~evm/[chainId]/_ui/apr-hover-card'
+import { getSteerVaultHref } from '../utils/get-steer-vault-href'
 import { SteerLiquidityDistributionWidget } from './steer-liquidity-distribution-widget/steer-liquidity-distribution-widget'
+import type { SteerVaultPool } from './steer-strategies'
 
 interface SteerPoolCardProps {
-  pool: PoolWithIncentives<PoolWithFeeAprs>
+  pool: SteerVaultPool
   vault: VaultV1
 }
 
 export const SteerPoolCard: FC<SteerPoolCardProps> = ({ pool, vault }) => {
   return (
-    <LinkInternal
-      href={`/${getEvmChainById(vault.chainId).key}/pool/v3/${vault.poolAddress}/smart/${
-        vault.address
-      }`}
-    >
-      <Card
-        className={classNames(
-          'max-w-[400px] hover:border-blue-300 hover:shadow-md',
-        )}
-      >
-        <CardHeader className="pb-4">
+    <LinkInternal href={getSteerVaultHref(vault)} className="block h-full">
+      <Card className="flex flex-col h-full max-w-[400px] hover:border-blue-300 hover:shadow-md">
+        <CardHeader className="pb-4 flex-1">
           <CardTitle>{vault.strategy}</CardTitle>
-          <CardDescription>{vault.description}</CardDescription>
+          <CardDescription className="flex-1">
+            {vault.description?.trim() || 'No strategy description available.'}
+          </CardDescription>
           <Button className="mt-2 border border-accent" variant="secondary">
             Deposit
           </Button>

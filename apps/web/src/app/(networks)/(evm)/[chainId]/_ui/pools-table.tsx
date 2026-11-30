@@ -46,6 +46,7 @@ import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { usePoolsInfinite } from 'src/lib/hooks/api/use-pools-infinite'
+import { POOL_PATH_SEGMENTS } from 'src/lib/pool/pool-path-segment'
 import {
   type EvmAddress,
   EvmNative,
@@ -71,8 +72,12 @@ const COLUMNS = [
   APR_WITH_REWARDS_COLUMN,
   {
     id: 'actions',
-    cell: ({ row }) =>
-      row.original.protocol === 'SUSHISWAP_V3' ? (
+    cell: ({ row }) => {
+      const poolPath = `/${getEvmChainById(row.original.chainId).key}/pool/${
+        POOL_PATH_SEGMENTS[row.original.protocol]
+      }/${row.original.address}`
+
+      return row.original.protocol !== SushiSwapProtocol.SUSHISWAP_V2 ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button icon={EllipsisHorizontalIcon} variant="ghost" size="sm">
@@ -82,9 +87,18 @@ const COLUMNS = [
           <DropdownMenuContent align="end" className="w-fit">
             <DropdownMenuLabel>
               {row.original.name}
-              <Chip variant="blue" className="ml-2">
-                SushiSwap V3
-              </Chip>
+              {row.original.protocol === SushiSwapProtocol.SUSHISWAP_V3 ? (
+                <Chip variant="blue" className="ml-2">
+                  SushiSwap V3
+                </Chip>
+              ) : (
+                <Chip
+                  variant="ghost"
+                  className="ml-2 bg-purple-500/10 text-purple-500"
+                >
+                  SushiSwap V4
+                </Chip>
+              )}
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
@@ -93,9 +107,7 @@ const COLUMNS = [
                   onClick={(e) => e.stopPropagation()}
                   shallow={true}
                   className="flex items-center"
-                  href={`/${getEvmChainById(row.original.chainId).key}/pool/v3/${
-                    row.original.address
-                  }`}
+                  href={poolPath}
                 >
                   <ArrowDownRightIcon width={16} height={16} className="mr-2" />
                   Pool details
@@ -106,9 +118,7 @@ const COLUMNS = [
                   onClick={(e) => e.stopPropagation()}
                   shallow={true}
                   className="flex items-center"
-                  href={`/${getEvmChainById(row.original.chainId).key}/pool/v3/${
-                    row.original.address
-                  }/create`}
+                  href={`${poolPath}/create`}
                 >
                   <PlusIcon width={16} height={16} className="mr-2" />
                   Create position
@@ -125,9 +135,7 @@ const COLUMNS = [
                         onClick={(e) => e.stopPropagation()}
                         shallow={true}
                         className="flex items-center"
-                        href={`/${getEvmChainById(row.original.chainId).key}/pool/v3/${
-                          row.original.address
-                        }/smart`}
+                        href={`${poolPath}/smart`}
                       >
                         <span className="relative">
                           <LightBulbIcon
@@ -154,52 +162,57 @@ const COLUMNS = [
                 </Tooltip>
               </TooltipProvider>
             </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <TooltipProvider>
-                <Tooltip delayDuration={0}>
-                  <TooltipTrigger
-                    asChild={isMerklChainId(row.original.chainId)}
-                  >
-                    <DropdownMenuItem
-                      asChild
-                      disabled={!isMerklChainId(row.original.chainId)}
-                    >
-                      <Link
-                        onClick={(e) => e.stopPropagation()}
-                        shallow={true}
-                        className="flex items-center"
-                        href={`/${
-                          getEvmChainById(row.original.chainId).key
-                        }/pool/incentivize?fromCurrency=${
-                          row.original.token0Address ===
-                          EvmNative.fromChainId(row.original.chainId).wrap()
-                            .address
-                            ? 'NATIVE'
-                            : row.original.token0Address
-                        }&toCurrency=${
-                          row.original.token1Address ===
-                          EvmNative.fromChainId(row.original.chainId).wrap()
-                            .address
-                            ? 'NATIVE'
-                            : row.original.token1Address
-                        }&feeAmount=${row.original.swapFee * 10_000 * 100}`}
+            {/* The incentive form only supports V3 pools */}
+            {row.original.protocol === SushiSwapProtocol.SUSHISWAP_V3 ? (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <TooltipProvider>
+                    <Tooltip delayDuration={0}>
+                      <TooltipTrigger
+                        asChild={isMerklChainId(row.original.chainId)}
                       >
-                        <GiftIcon width={16} height={16} className="mr-2" />
-                        Add incentive
-                      </Link>
-                    </DropdownMenuItem>
-                  </TooltipTrigger>
-                  <TooltipContent side="left" className="max-w-[240px]">
-                    <p>
-                      {!isMerklChainId(row.original.chainId)
-                        ? 'Not available on this network'
-                        : 'Add rewards to a pool to incentivize liquidity providers joining in.'}
-                    </p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            </DropdownMenuGroup>
+                        <DropdownMenuItem
+                          asChild
+                          disabled={!isMerklChainId(row.original.chainId)}
+                        >
+                          <Link
+                            onClick={(e) => e.stopPropagation()}
+                            shallow={true}
+                            className="flex items-center"
+                            href={`/${
+                              getEvmChainById(row.original.chainId).key
+                            }/pool/incentivize?fromCurrency=${
+                              row.original.token0Address ===
+                              EvmNative.fromChainId(row.original.chainId).wrap()
+                                .address
+                                ? 'NATIVE'
+                                : row.original.token0Address
+                            }&toCurrency=${
+                              row.original.token1Address ===
+                              EvmNative.fromChainId(row.original.chainId).wrap()
+                                .address
+                                ? 'NATIVE'
+                                : row.original.token1Address
+                            }&feeAmount=${row.original.swapFee * 10_000 * 100}`}
+                          >
+                            <GiftIcon width={16} height={16} className="mr-2" />
+                            Add incentive
+                          </Link>
+                        </DropdownMenuItem>
+                      </TooltipTrigger>
+                      <TooltipContent side="left" className="max-w-[240px]">
+                        <p>
+                          {!isMerklChainId(row.original.chainId)
+                            ? 'Not available on this network'
+                            : 'Add rewards to a pool to incentivize liquidity providers joining in.'}
+                        </p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                </DropdownMenuGroup>
+              </>
+            ) : null}
           </DropdownMenuContent>
         </DropdownMenu>
       ) : (
@@ -249,7 +262,8 @@ const COLUMNS = [
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-      ),
+      )
+    },
     size: 80,
     meta: {
       disableLink: true,
@@ -372,7 +386,7 @@ export const PoolsTable: FC<PoolsTableProps> = ({
           loading={isLoading}
           linkFormatter={(row) =>
             `/${getEvmChainById(row.chainId).key}/pool/${
-              row.protocol === SushiSwapProtocol.SUSHISWAP_V2 ? 'v2' : 'v3'
+              POOL_PATH_SEGMENTS[row.protocol]
             }/${row.address}`
           }
           rowRenderer={rowRenderer}

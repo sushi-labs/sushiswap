@@ -2,6 +2,7 @@
 
 import { act, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
+import { Bound } from 'src/lib/constants'
 import type { WalletNamespace } from 'src/lib/wallet/types'
 import { Percent } from 'sushi'
 import {
@@ -138,8 +139,8 @@ async function render({
         existingPosition={existingPosition}
         position={position}
         price={undefined}
-        pricesAtTicks={{}}
-        ticksAtLimit={{}}
+        pricesAtTicks={{ [Bound.LOWER]: undefined, [Bound.UPPER]: undefined }}
+        ticksAtLimit={{ [Bound.LOWER]: false, [Bound.UPPER]: false }}
         noLiquidity={!position}
         tokenId={existingPosition ? '1' : undefined}
         onSuccess={vi.fn()}

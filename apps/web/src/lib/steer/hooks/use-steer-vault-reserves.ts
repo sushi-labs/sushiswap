@@ -3,7 +3,7 @@ import { useEffect, useMemo } from 'react'
 import { useWatchByBlock } from 'src/lib/wagmi/hooks/watch/use-watch-by-block'
 import { getChainIdAddressFromId } from 'sushi'
 import type { EvmID } from 'sushi/evm'
-import { useReadContract, useReadContracts, useSimulateContract } from 'wagmi'
+import { useReadContracts } from 'wagmi'
 import {
   getVaultsReservesContracts,
   getVaultsReservesSelect,
@@ -67,15 +67,16 @@ export const useSteerVaultReserves = ({
     [vaultId],
   )
 
-  const contract = useMemo(() => {
-    return getVaultsReservesContracts({ vaultIds: vaultId ? [vaultId] : [] })[0]
+  const contracts = useMemo(() => {
+    return getVaultsReservesContracts({ vaultIds: vaultId ? [vaultId] : [] })
   }, [vaultId])
 
-  const query = useSimulateContract({
-    ...contract,
+  const query = useReadContracts({
+    contracts,
+    allowFailure: false,
     query: {
       enabled: Boolean(enabled && vaultId),
-      select: ({ result }) => getVaultsReservesSelect(vaultId!, result),
+      select: ([result]) => getVaultsReservesSelect(vaultId!, result!),
     },
   })
 

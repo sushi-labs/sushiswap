@@ -8,6 +8,18 @@ function drpc(network: string): ReturnType<typeof http> {
   })
 }
 
+// The V4 SDK canary still lists these networks after the app retired them.
+const retiredChainIds = [
+  EvmChainId.HARMONY,
+  EvmChainId.BLAST,
+  EvmChainId.ZKLINK,
+] as const
+
+export type PublicEvmChainId = Exclude<
+  EvmChainId,
+  (typeof retiredChainIds)[number]
+>
+
 export const publicTransports = {
   [EvmChainId.ARBITRUM]: drpc('arbitrum'),
   [EvmChainId.AVALANCHE]: drpc('avalanche'),
@@ -62,7 +74,7 @@ export const publicTransports = {
   [EvmChainId.SEPOLIA]: http('https://sepolia.drpc.live'),
   [EvmChainId.TATARA]: http('https://rpc.tatara.katanarpc.com'),
   [EvmChainId.BOKUTO]: http('https://rpc-bokuto.katanarpc.com'),
-} as const satisfies Record<EvmChainId, Transport>
+} as const satisfies Record<PublicEvmChainId, Transport>
 
 function mapTuple<const Items extends readonly unknown[], Result>(
   items: Items,
@@ -71,31 +83,49 @@ function mapTuple<const Items extends readonly unknown[], Result>(
   return items.map(mapper) as unknown as { [Index in keyof Items]: Result }
 }
 
-export function getPublicRpcUrl(chainId: EvmChainId): string {
+export function isPublicEvmChainId(
+  chainId: number,
+): chainId is PublicEvmChainId {
+  return Object.hasOwn(publicTransports, chainId)
+}
+
+export function getPublicRpcUrl(chainId: PublicEvmChainId): string {
   const rpcUrl = publicTransports[chainId]({ chain: undefined }).value?.url
 
   if (!rpcUrl) throw new Error(`Missing public RPC URL for chain ${chainId}`)
   return rpcUrl
 }
 
-export const publicChains = mapTuple(evmChains, ({ viemChain }) => {
-  const rpcUrl = getPublicRpcUrl(viemChain.id)
+type PublicSourceChain = Extract<
+  (typeof evmChains)[number],
+  { viemChain: { id: PublicEvmChainId } }
+>
+const [firstPublicChain, ...remainingPublicChains] = evmChains.filter(
+  (chain): chain is PublicSourceChain => isPublicEvmChainId(chain.viemChain.id),
+)
+if (!firstPublicChain) throw new Error('No public EVM chain is configured')
 
-  return {
-    ...viemChain,
-    rpcUrls: {
-      ...viemChain.rpcUrls,
-      // External wallets need a public URL for Arc.
-      ...(viemChain.id === EvmChainId.ARC
-        ? { default: { http: ['https://rpc.quicknode.mainnet.arc.io'] } }
-        : {}),
-      // Privy's own browser clients also use the BotID-protected RPC proxy.
-      privyWalletOverride: {
-        http: [rpcUrl],
+export const publicChains = mapTuple(
+  [firstPublicChain, ...remainingPublicChains],
+  ({ viemChain }) => {
+    const rpcUrl = getPublicRpcUrl(viemChain.id)
+
+    return {
+      ...viemChain,
+      rpcUrls: {
+        ...viemChain.rpcUrls,
+        // External wallets need a public URL for Arc.
+        ...(viemChain.id === EvmChainId.ARC
+          ? { default: { http: ['https://rpc.quicknode.mainnet.arc.io'] } }
+          : {}),
+        // Privy's own browser clients also use the BotID-protected RPC proxy.
+        privyWalletOverride: {
+          http: [rpcUrl],
+        },
       },
-    },
-  }
-}) satisfies Readonly<Chain[]>
+    }
+  },
+) satisfies Readonly<Chain[]>
 
 export function fromEntriesConst<
   const Pairs extends readonly (readonly [PropertyKey, any])[],

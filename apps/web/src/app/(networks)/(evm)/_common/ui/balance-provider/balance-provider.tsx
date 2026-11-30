@@ -11,6 +11,7 @@ import {
   useRef,
 } from 'react'
 import { NativeAddress } from 'src/lib/constants'
+import { isPublicEvmChainId } from 'src/lib/wagmi/config/viem'
 import { LowercaseMap } from 'sushi'
 import {
   type EvmChainId,
@@ -169,6 +170,7 @@ export function BalanceProvider({ children }: BalanceProviderContextProps) {
 
   const refetchChain = useCallback(
     async (chainId: EvmChainId, options?: { force?: boolean }) => {
+      if (!isPublicEvmChainId(chainId)) return
       const chain = getOrCreateChain(state, chainId)
       if (chain.isFetching || !state.account) return
       if (

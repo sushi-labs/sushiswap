@@ -1,15 +1,18 @@
-import { getTokenList } from '@sushiswap/graph-client/data-api'
+import {
+  getTokenList,
+  isTokenListChainId,
+} from '@sushiswap/graph-client/data-api'
 import { Ratelimit } from '@upstash/ratelimit'
 import { ipAddress } from '@vercel/functions'
 import { type NextRequest, NextResponse } from 'next/server'
 import { rateLimit } from 'src/lib/rate-limit'
+import { isPublicEvmChainId } from 'src/lib/wagmi/config/viem'
 import { formatPercent } from 'sushi'
 import {
   type EvmChainId,
   EvmToken,
   isSushiSwapV3ChainId,
   Position,
-  type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
 } from 'sushi/evm'
 import { getAddress } from 'viem'
@@ -34,14 +37,18 @@ async function getPrices({
 }
 
 const schema = z.object({
-  chainId: z.coerce
-    .number()
-    .refine((chainId) => isSushiSwapV3ChainId(chainId as EvmChainId), {
-      message: 'Invalid chainId',
-    })
-    .transform((chainId) => {
-      return chainId as SushiSwapV3ChainId
-    }),
+  chainId: z.coerce.number().transform((chainId, context) => {
+    if (
+      isPublicEvmChainId(chainId) &&
+      isSushiSwapV3ChainId(chainId) &&
+      isTokenListChainId(chainId)
+    ) {
+      return chainId
+    }
+
+    context.addIssue({ code: 'custom', message: 'Invalid chainId' })
+    return z.NEVER
+  }),
   positionId: z.coerce.bigint().positive(),
 })
 

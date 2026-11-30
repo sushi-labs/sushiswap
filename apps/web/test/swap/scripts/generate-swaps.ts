@@ -4,7 +4,10 @@ import {
   type UseEvmTradeParams,
 } from 'src/lib/hooks/react-query'
 import { API_BASE_URL } from 'src/lib/swap/api-base-url'
-import { publicClientConfig } from 'src/lib/wagmi/config/viem'
+import {
+  isPublicEvmChainId,
+  publicClientConfig,
+} from 'src/lib/wagmi/config/viem'
 import { Amount } from 'sushi'
 import { EvmChainId, EvmNative, USDC, USDT, WBTC } from 'sushi/evm'
 import { createPublicClient, stringify } from 'viem'
@@ -31,7 +34,7 @@ if (Number.isNaN(chainId)) {
   throw new Error(`Chain ID must be a number, got ${chainIdArg}`)
 }
 
-if (!isSwapApiEnabledChainId(chainId)) {
+if (!isSwapApiEnabledChainId(chainId) || !isPublicEvmChainId(chainId)) {
   throw new Error(`Chain ID ${chainId} is not supported by the swap API`)
 }
 
