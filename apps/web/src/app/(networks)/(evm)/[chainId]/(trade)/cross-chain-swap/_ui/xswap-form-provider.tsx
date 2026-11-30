@@ -3,10 +3,10 @@
 import { nanoid } from 'nanoid'
 import { usePathname, useSearchParams } from 'next/navigation'
 import {
+  createContext,
   type Dispatch,
   type FC,
   type SetStateAction,
-  createContext,
   useCallback,
   useContext,
   useEffect,
@@ -14,13 +14,13 @@ import {
   useState,
 } from 'react'
 import {
-  type LifiXSwapSupportedChainId,
   isLifiXSwapSupportedChainId,
+  type LifiXSwapSupportedChainId,
 } from 'src/config'
 import { replaceNetworkSlug } from 'src/lib/network'
 import {
-  type NearIntentsSupportedChainId,
   isNearIntentsChainId,
+  type NearIntentsSupportedChainId,
 } from 'src/lib/swap/near-intents'
 import { useUnifiedSwap } from 'src/lib/swap/unified-swap-context'
 import { EvmChainId } from 'sushi/evm'
@@ -324,10 +324,10 @@ function useXSwapForm<
 }
 
 export {
-  XSwapFormProvider,
   useXSwapForm,
+  type XSwapChainId,
+  type XSwapFormMutators,
+  XSwapFormProvider,
   type XSwapFormState,
   type XSwapFormStateValues,
-  type XSwapFormMutators,
-  type XSwapChainId,
 }

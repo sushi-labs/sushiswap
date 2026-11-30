@@ -1,13 +1,12 @@
 'use client'
 
-import { useDebounce, useOnClickOutside } from '@sushiswap/hooks'
-import { LinkInternal, SkeletonText, classNames } from '@sushiswap/ui'
-import { useRef, useState } from 'react'
-
 import { SearchIcon } from '@heroicons/react-v1/outline'
 import { XIcon } from '@heroicons/react-v1/solid'
 import { getFaqAnswerSearch } from '@sushiswap/graph-client/strapi'
+import { useDebounce, useOnClickOutside } from '@sushiswap/hooks'
+import { classNames, LinkInternal, SkeletonText } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
+import { useRef, useState } from 'react'
 
 export function SearchBox() {
   const ref = useRef<HTMLDivElement>(null)

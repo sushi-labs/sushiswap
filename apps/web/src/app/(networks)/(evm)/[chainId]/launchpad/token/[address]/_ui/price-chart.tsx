@@ -11,8 +11,8 @@ import type {
 } from 'public/trading-view/charting_library/charting_library'
 import { widget } from 'public/trading-view/charting_library/charting_library.esm.js'
 import {
-  type RefObject,
   memo,
+  type RefObject,
   useCallback,
   useEffect,
   useMemo,
@@ -23,10 +23,10 @@ import type { EvmAddress, LaunchpadV2ChainId } from 'sushi/evm'
 import { formatUnits } from 'viem'
 import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import {
-  DEFAULT_LAUNCHPAD_CHART_MODE,
-  type LaunchpadChartMode,
   createLaunchpadDatafeed,
+  DEFAULT_LAUNCHPAD_CHART_MODE,
   getLaunchpadChartSymbol,
+  type LaunchpadChartMode,
 } from './datafeed'
 
 const POSITIVE_COLOR = '#1ca67d'

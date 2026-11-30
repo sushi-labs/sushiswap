@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { PlasmaNaked } from '../naked/plasma-naked'
-
 import type { IconComponent } from '../../../types'
+import { PlasmaNaked } from '../naked/plasma-naked'
 
 export const PlasmaCircle: IconComponent = (props) => (
   <PlasmaNaked

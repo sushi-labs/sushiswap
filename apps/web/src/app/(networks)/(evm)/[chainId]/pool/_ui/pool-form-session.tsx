@@ -11,7 +11,9 @@ import {
 
 export function PoolFormSession({
   children,
-}: { children: ReactNode }): ReactElement {
+}: {
+  children: ReactNode
+}): ReactElement {
   const [visit, setVisit] = useState(0)
   const hasVisited = useRef(false)
 

@@ -9,8 +9,9 @@
 
 @layer base {
   :root {
-    --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI",
-      "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+    --font-sans:
+      "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+      "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
       "Helvetica Neue", sans-serif;
     --font-orbitron: "Orbitron Variable", var(--font-sans);
 
@@ -119,6 +120,7 @@ body {
 
 *.scroll {
   overflow-y: overlay !important;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: Fallback for browsers without overlay scrollbars. */
   overflow-y: scroll;
 }
 
@@ -133,8 +135,9 @@ body {
   background-clip: padding-box;
   background-color: rgba(0, 0, 0, 0.25);
   -webkit-border-radius: 7px;
-  -webkit-box-shadow: inset -1px -1px 0px rgba(255, 255, 255, 0.05), inset 1px
-    1px 0px rgba(255, 255, 255, 0.05);
+  -webkit-box-shadow:
+    inset -1px -1px 0px rgba(255, 255, 255, 0.05),
+    inset 1px 1px 0px rgba(255, 255, 255, 0.05);
 }
 
 html[class="dark"] *.scroll::-webkit-scrollbar-thumb {
@@ -143,8 +146,9 @@ html[class="dark"] *.scroll::-webkit-scrollbar-thumb {
   background-clip: padding-box;
   background-color: rgba(255, 255, 255, 0.25);
   -webkit-border-radius: 7px;
-  -webkit-box-shadow: inset -1px -1px 0px rgba(0, 0, 0, 0.05), inset 1px 1px 0px
-    rgba(0, 0, 0, 0.05);
+  -webkit-box-shadow:
+    inset -1px -1px 0px rgba(0, 0, 0, 0.05),
+    inset 1px 1px 0px rgba(0, 0, 0, 0.05);
 }
 
 *.scroll::-webkit-scrollbar-button {
@@ -205,9 +209,12 @@ html[class="dark"] *.scroll::-webkit-scrollbar-thumb {
       rgba(248, 83, 161, 0.8) 82.29%,
       rgba(250, 82, 160, 0.8) 100%
     );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;

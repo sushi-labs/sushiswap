@@ -1,10 +1,9 @@
 'use client'
 
 import * as TabsPrimitive from '@radix-ui/react-tabs'
-import { type VariantProps, cva } from 'class-variance-authority'
-import * as React from 'react'
-
+import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
+import * as React from 'react'
 
 const Tabs = TabsPrimitive.Root
 

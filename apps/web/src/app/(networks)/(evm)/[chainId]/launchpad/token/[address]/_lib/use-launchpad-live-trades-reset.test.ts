@@ -1,8 +1,8 @@
 import type { LaunchpadTradeConnection } from '@sushiswap/graph-client/data-api'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
-  EMPTY_TRADE_CONNECTION,
   clearLaunchpadCandleSnapshot,
+  EMPTY_TRADE_CONNECTION,
   publishLaunchpadCandleSnapshot,
 } from './launchpad-stream'
 import { useLaunchpadLiveTrades } from './use-launchpad-live-trades'

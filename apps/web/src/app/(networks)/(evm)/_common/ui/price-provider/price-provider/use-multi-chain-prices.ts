@@ -11,19 +11,26 @@ import type { PriceMap } from './use-prices'
 export function useMultiChainPrices({
   chainIds,
   enabled = true,
-}: { chainIds: readonly EvmChainId[] | undefined; enabled?: boolean }) {
+}: {
+  chainIds: readonly EvmChainId[] | undefined
+  enabled?: boolean
+}) {
   // Important to use state, not state.chains directly, as the reference to state.chains won't be changing and the component won't re-render
   // It's not best practice, but it's controlled here in the hook and not exposed
   const { state, mutate } = usePriceProvider()
 
   useEffect(() => {
     if (state.ready && chainIds && enabled) {
-      chainIds.forEach((id) => mutate.incrementChainId(id))
+      chainIds.forEach((id) => {
+        mutate.incrementChainId(id)
+      })
     }
 
     return () => {
       if (state.ready && chainIds && enabled) {
-        chainIds.forEach((id) => mutate.decrementChainId(id))
+        chainIds.forEach((id) => {
+          mutate.decrementChainId(id)
+        })
       }
     }
   }, [chainIds, enabled, mutate, state.ready])

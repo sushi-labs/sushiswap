@@ -1,5 +1,5 @@
 import type { TrendingTokensChainId } from '@sushiswap/graph-client/data-api'
-import { List, classNames } from '@sushiswap/ui'
+import { classNames, List } from '@sushiswap/ui'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { useTrendingTokens } from '../hooks/use-trending-tokens'
 import { useTokenSelectorTheme } from '../token-selector-theme'

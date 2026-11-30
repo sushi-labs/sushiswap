@@ -1,9 +1,9 @@
 import { getDatabase } from '../database.js'
 import { updateEvent } from '../events.js'
 import {
+  isPromiseNotification,
   type PromiseNotification,
   type ResolvedNotification,
-  isPromiseNotification,
 } from '../types'
 
 export async function addNotification(

@@ -6,9 +6,13 @@ import {
   useAddresses,
   useInputErrors,
 } from '@orbs-network/spot-react'
-import { type ButtonProps, DialogTrigger, classNames } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import React, { type FC } from 'react'
+import {
+  Button,
+  type ButtonProps,
+  classNames,
+  DialogTrigger,
+} from '@sushiswap/ui'
+import type { FC } from 'react'
 import { APPROVE_TAG_SWAP } from 'src/lib/constants'
 import { useWrapNative } from 'src/lib/wagmi/hooks/wnative/use-wrap-native'
 import { Checker } from 'src/lib/wagmi/systems/checker'

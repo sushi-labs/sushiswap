@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { Timer } from '@sushiswap/ui'
 import { expect, within } from 'storybook/test'
 import { withFixedTime } from '../components/fixed-time'
+
 const meta = {
   title: 'Primitives/Timer',
   component: Timer,

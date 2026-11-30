@@ -3,7 +3,11 @@
 import { ChevronDownIcon } from '@heroicons/react-v1/solid'
 import { useMutationObserver } from '@sushiswap/hooks'
 import {
+  Button,
   Chip,
+  Command,
+  CommandGroup,
+  CommandItem,
   CommandList,
   HoverCard,
   HoverCardContent,
@@ -15,8 +19,6 @@ import {
   PopoverTrigger,
   Separator,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { Command, CommandGroup, CommandItem } from '@sushiswap/ui'
 import { CheckIcon } from '@sushiswap/ui/icons/check-icon'
 import React, { type FC, useCallback, useState, useTransition } from 'react'
 import {

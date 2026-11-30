@@ -1,5 +1,5 @@
 import type { TokenListChainId } from '@sushiswap/graph-client/data-api'
-import { List, classNames } from '@sushiswap/ui'
+import { classNames, List } from '@sushiswap/ui'
 import { useEffect, useMemo } from 'react'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
@@ -21,7 +21,9 @@ interface TokenSelectorMyTokens<TChainId extends TokenListChainId> {
 
 export function TokenSelectorMyTokensShell({
   children,
-}: { children: React.ReactNode }): React.JSX.Element {
+}: {
+  children: React.ReactNode
+}): React.JSX.Element {
   const theme = useTokenSelectorTheme()
 
   return (

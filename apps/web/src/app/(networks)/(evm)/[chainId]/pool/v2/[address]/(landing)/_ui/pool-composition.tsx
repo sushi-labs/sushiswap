@@ -1,6 +1,6 @@
 'use client'
 
-import { type RawV2Pool, hydrateV2Pool } from '@sushiswap/graph-client/data-api'
+import { hydrateV2Pool, type RawV2Pool } from '@sushiswap/graph-client/data-api'
 import { type ReactElement, useMemo } from 'react'
 import { Amount } from 'sushi'
 import { LiquidityAllocationCard } from '~evm/[chainId]/pool/_ui/liquidity-allocation-card'

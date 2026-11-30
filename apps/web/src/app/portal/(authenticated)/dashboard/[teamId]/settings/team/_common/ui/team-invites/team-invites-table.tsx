@@ -12,7 +12,7 @@ import {
 } from '@sushiswap/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import {
   useSession,
   useStyroClient,

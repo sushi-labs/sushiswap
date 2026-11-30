@@ -3,13 +3,13 @@ import * as StellarSdk from '@stellar/stellar-sdk'
 import { NETWORK_PASSPHRASE } from 'src/app/(networks)/(non-evm)/stellar/_common/lib/constants'
 import { nativeFromChainId, newToken } from 'src/lib/currency-from-chain-id'
 import {
+  isStellarAccountAddress,
+  isStellarContractAddress,
   STELLAR_XLM_ADDRESS,
   type StellarAccountAddress,
   StellarChainId,
   type StellarContractAddress,
   StellarToken,
-  isStellarAccountAddress,
-  isStellarContractAddress,
 } from 'sushi/stellar'
 import { getAddress } from 'viem'
 import {

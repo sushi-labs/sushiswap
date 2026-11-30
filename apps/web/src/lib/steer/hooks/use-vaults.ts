@@ -2,8 +2,8 @@
 
 import {
   type GetVaults,
-  type VaultV1,
   getVaults,
+  type VaultV1,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 

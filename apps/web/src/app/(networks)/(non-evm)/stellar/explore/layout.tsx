@@ -10,7 +10,9 @@ export const metadata: Metadata = {
 
 export default function ExplorePoolsLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <>
       <main className="flex flex-col h-full flex-1 animate-slide">

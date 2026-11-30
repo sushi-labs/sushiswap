@@ -2,8 +2,8 @@
 
 import type { UseQueryResult } from '@tanstack/react-query'
 import {
-  type ReactNode,
   createContext,
+  type ReactNode,
   useCallback,
   useContext,
   useEffect,
@@ -19,7 +19,7 @@ import { EvmChainId, isEvmChainId } from 'sushi/evm'
 import { usePublicClient } from 'wagmi'
 import { useLifiXSwap } from '../lifi/xswap-provider'
 import { useNearIntentsXSwap } from '../near-intents/xswap-provider'
-import { type XSwapFormMutators, useXSwapForm } from '../xswap-form-provider'
+import { useXSwapForm, type XSwapFormMutators } from '../xswap-form-provider'
 import { useSharedLayerZeroExecutions } from './execution-state-context'
 import {
   type LayerZeroExecutionState,
@@ -60,7 +60,10 @@ const LayerZeroXSwapContext = createContext<
 export function LayerZeroXSwapProvider({
   children,
   enabled = true,
-}: { children: ReactNode; enabled?: boolean }): ReactNode {
+}: {
+  children: ReactNode
+  enabled?: boolean
+}): ReactNode {
   const executionState = useSharedLayerZeroExecutions()
   return executionState ? (
     <LayerZeroXSwapRuntime enabled={enabled} executionState={executionState}>
@@ -76,7 +79,10 @@ export function LayerZeroXSwapProvider({
 function LocalLayerZeroXSwapProvider({
   children,
   enabled,
-}: { children: ReactNode; enabled: boolean }): ReactNode {
+}: {
+  children: ReactNode
+  enabled: boolean
+}): ReactNode {
   const executionState = useLayerZeroExecutions()
   return (
     <LayerZeroXSwapRuntime enabled={enabled} executionState={executionState}>

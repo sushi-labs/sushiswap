@@ -2,8 +2,8 @@ import { classNames } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import {
-  type UserBorrowLendInterestItemType,
   getTextColorClass,
+  type UserBorrowLendInterestItemType,
 } from 'src/lib/perps'
 import { columnBodyMeta } from '../_common'
 

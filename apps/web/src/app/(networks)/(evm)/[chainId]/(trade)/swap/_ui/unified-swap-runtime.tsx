@@ -9,12 +9,12 @@ import { getNetworkName, replaceNetworkSlug } from 'src/lib/network'
 import { isNearIntentsChainId } from 'src/lib/swap/near-intents'
 import { SwapTokenSelectorContext } from 'src/lib/swap/swap-token-selector-context'
 import {
-  type UnifiedSwapChainId,
   getUnifiedSwapParams,
   isCurrentUnifiedSwapInput,
   isUnifiedSwapChainId,
   selectUnifiedSwapToken,
   switchUnifiedSwapTokens,
+  type UnifiedSwapChainId,
 } from 'src/lib/swap/unified-swap'
 import {
   UnifiedSwapContext,

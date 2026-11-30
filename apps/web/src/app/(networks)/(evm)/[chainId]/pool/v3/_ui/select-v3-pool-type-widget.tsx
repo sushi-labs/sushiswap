@@ -4,9 +4,9 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   FormSection,
   Toggle,
-  classNames,
 } from '@sushiswap/ui'
 import type { FC } from 'react'
 

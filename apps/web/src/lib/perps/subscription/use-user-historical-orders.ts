@@ -10,7 +10,9 @@ import { hlWebSocketTransport } from '../transports'
 
 export const useUserHistoricalOrders = ({
   address,
-}: { address?: EvmAddress }) => {
+}: {
+  address?: EvmAddress
+}) => {
   const queryClient = useQueryClient()
   const query = useQuery<UserHistoricalOrdersEvent>({
     queryKey: ['useUserHistoricalOrders', address],
@@ -20,7 +22,7 @@ export const useUserHistoricalOrders = ({
 
   useEffect(() => {
     if (!address) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await userHistoricalOrders(
         { transport: hlWebSocketTransport },

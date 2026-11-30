@@ -10,12 +10,12 @@ import ms from 'ms'
 import {
   type BladeChainId,
   type EvmAddress,
-  SushiSwapProtocol,
-  type SushiSwapV2ChainId,
-  type SushiSwapV3ChainId,
   isBladeChainId,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
+  SushiSwapProtocol,
+  type SushiSwapV2ChainId,
+  type SushiSwapV3ChainId,
 } from 'sushi/evm'
 
 interface UsePoolGraphDataParams {

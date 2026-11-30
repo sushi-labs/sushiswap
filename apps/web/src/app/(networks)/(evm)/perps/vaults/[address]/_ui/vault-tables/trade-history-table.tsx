@@ -13,7 +13,7 @@ import {
   TIME_COLUMN,
   TRADE_VALUE_COLUMN,
 } from '~evm/perps/_ui/trade-tables/trade-history-table/columns'
-import { type VaultFilterType, useVaultTables } from './vault-tables-provider'
+import { useVaultTables, type VaultFilterType } from './vault-tables-provider'
 
 const COLUMNS = [
   TIME_COLUMN,

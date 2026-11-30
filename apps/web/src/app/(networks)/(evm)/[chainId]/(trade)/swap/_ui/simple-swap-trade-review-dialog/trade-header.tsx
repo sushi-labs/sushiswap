@@ -1,10 +1,10 @@
 'use client'
 
 import {
+  classNames,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  classNames,
 } from '@sushiswap/ui'
 import type { SimpleSwapTradeReviewDialogVariant } from '../simple-swap-trade-review-dialog'
 

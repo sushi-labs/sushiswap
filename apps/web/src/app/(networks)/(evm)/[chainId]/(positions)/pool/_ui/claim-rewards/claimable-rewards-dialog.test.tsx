@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type PropsWithChildren, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type PropsWithChildren } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import type { ClaimableRewards } from 'src/lib/hooks/react-query'
 import type { useClaimRewards } from 'src/lib/wagmi/hooks/rewards/hooks/use-claim-rewards'
 import { Amount } from 'sushi'
@@ -69,6 +69,8 @@ beforeEach(() => {
   )
   vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(320)
   vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(560)
+  vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(320)
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(560)
   container = document.createElement('div')
   document.body.append(container)
   root = createRoot(container)

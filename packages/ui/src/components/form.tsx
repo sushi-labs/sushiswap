@@ -2,6 +2,7 @@
 
 import type * as LabelPrimitive from '@radix-ui/react-label'
 import { Slot } from '@radix-ui/react-slot'
+import classNames from 'classnames'
 import * as React from 'react'
 import {
   Controller,
@@ -12,8 +13,6 @@ import {
   useForm,
   useFormContext,
 } from 'react-hook-form'
-
-import classNames from 'classnames'
 import { CardDescription, CardHeader, CardTitle } from './card'
 import { Label } from './label'
 
@@ -242,7 +241,7 @@ export {
   FormLabel,
   FormMessage,
   FormSection,
+  formClassnames,
   useForm,
   useFormField,
-  formClassnames,
 }

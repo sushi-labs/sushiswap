@@ -39,9 +39,9 @@ import { ClaimableFeesActionCell } from './claimable-fees-action-cell'
 import { ClaimableFeesAmountCell } from './claimable-fees-amount-cell'
 import { ClaimableFeesChainCell } from './claimable-fees-chain-cell'
 import {
+  createFeesActionColumn,
   FEES_AMOUNT_COLUMN,
   FEES_CHAIN_COLUMN,
-  createFeesActionColumn,
 } from './columns'
 
 export type ClaimableFees = {

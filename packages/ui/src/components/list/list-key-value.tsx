@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import React, { type FC, type ReactNode } from 'react'
+import type { FC, ReactNode } from 'react'
 
 import { SkeletonText } from '../skeleton'
 

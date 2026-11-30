@@ -4,20 +4,14 @@ import {
 } from '@heroicons/react/20/solid'
 import { Button } from '@sushiswap/ui'
 import {
+  select,
   type ZoomBehavior,
   type ZoomTransform,
-  select,
   zoom,
   zoomIdentity,
   zoomTransform,
 } from 'd3'
-import React, {
-  type FC,
-  useCallback,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-} from 'react'
+import { type FC, useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 
 import type { ZoomLevels } from './types'
 

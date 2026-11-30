@@ -2,8 +2,8 @@
 
 import { usePathname } from 'next/navigation'
 import {
-  type UnifiedSwapChainId,
   isUnifiedSwapChainId,
+  type UnifiedSwapChainId,
 } from 'src/lib/swap/unified-swap'
 import { getChainByKey, isChainKey } from 'sushi'
 

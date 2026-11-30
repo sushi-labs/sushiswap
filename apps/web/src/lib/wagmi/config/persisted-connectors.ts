@@ -1,13 +1,13 @@
 import {
   type CreateConnectorFn,
-  type Storage,
   createStorage,
+  type Storage,
 } from '@wagmi/core'
 import { safeConnectorDefinition } from 'src/lib/wallet/namespaces/evm/adapters/safe-definition'
 import { walletConnectConnectorDefinition } from 'src/lib/wallet/namespaces/evm/adapters/walletconnect-definition'
 import {
-  type LazyConnectorDefinition,
   createLazyConnector,
+  type LazyConnectorDefinition,
 } from './connector-utils'
 
 // MetaMask and Coinbase are restored through EIP-6963 discovery. Registering

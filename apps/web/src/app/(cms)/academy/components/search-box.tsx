@@ -1,7 +1,7 @@
 'use client'
 
 import { MagnifyingGlassIcon } from '@heroicons/react/24/solid'
-import { IconButton, classNames } from '@sushiswap/ui'
+import { classNames, IconButton } from '@sushiswap/ui'
 import { useRouter } from 'next/navigation'
 import { useCallback, useState } from 'react'
 

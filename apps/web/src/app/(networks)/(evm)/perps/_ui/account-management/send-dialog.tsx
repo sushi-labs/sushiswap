@@ -2,6 +2,7 @@
 
 import {
   Button,
+  classNames,
   PerpsDialog,
   PerpsDialogContent,
   PerpsDialogDescription,
@@ -13,7 +14,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import {
   type ReactNode,
@@ -24,9 +24,9 @@ import {
 } from 'react'
 import {
   type BalanceItemType,
-  type SendableAssetType,
   currencyFormatter,
   perpsNumberFormatter,
+  type SendableAssetType,
   useSendAsset,
   useSendableAssets,
 } from 'src/lib/perps'

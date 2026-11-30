@@ -3,7 +3,9 @@ import { updateEvent } from '../events.js'
 
 export async function clearNotifications({
   account,
-}: { account: string | `0x${string}` | undefined }) {
+}: {
+  account: string | `0x${string}` | undefined
+}) {
   const database = await getDatabase()
 
   if (!database) {

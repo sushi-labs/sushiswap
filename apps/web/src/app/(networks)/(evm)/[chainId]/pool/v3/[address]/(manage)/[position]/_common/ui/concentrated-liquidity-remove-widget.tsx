@@ -17,11 +17,11 @@ import {
   CardContent,
   CardGroup,
   Currency,
+  classNames,
   DialogFooter,
   Dots,
   List,
   Switch,
-  classNames,
 } from '@sushiswap/ui'
 import { type FC, useCallback, useMemo, useRef, useState } from 'react'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
@@ -37,12 +37,12 @@ import {
   type EvmAddress,
   type EvmCurrency,
   EvmNative,
+  getEvmChainById,
+  isSushiSwapV3ChainId,
   NonfungiblePositionManager,
   type Position,
   SUSHISWAP_V3_POSITION_MANAGER,
   type SushiSwapV3ChainId,
-  getEvmChainById,
-  isSushiSwapV3ChainId,
   unwrapEvmToken,
 } from 'sushi/evm'
 import type { Hex, SendTransactionReturnType } from 'viem'

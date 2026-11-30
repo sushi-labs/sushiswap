@@ -1,12 +1,11 @@
 'use client'
 
 import type { DialogProps } from '@radix-ui/react-dialog'
+import { useIsMounted } from '@sushiswap/hooks'
+import classNames from 'classnames'
 import { Command as CommandPrimitive } from 'cmdk'
 import { Search } from 'lucide-react'
 import * as React from 'react'
-
-import { useIsMounted } from '@sushiswap/hooks'
-import classNames from 'classnames'
 import { Dialog, DialogContent } from './dialog'
 
 const Command = React.forwardRef<

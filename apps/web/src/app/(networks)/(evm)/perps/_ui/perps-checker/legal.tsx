@@ -4,6 +4,7 @@ import { useIsMounted } from '@sushiswap/hooks'
 import {
   Button,
   type ButtonProps,
+  Dots,
   // Checkbox,
   // Dialog,
   // DialogContent,
@@ -12,7 +13,6 @@ import {
   // DialogTitle,
   // DialogTrigger,
 } from '@sushiswap/ui'
-import { Dots } from '@sushiswap/ui'
 // import { useQueryClient } from '@tanstack/react-query'
 import type {
   FC,
@@ -21,6 +21,7 @@ import type {
 } from 'react'
 import { useLegalCheck } from 'src/lib/perps'
 import { useAccount } from 'src/lib/wallet'
+
 // import { parseSignature } from 'viem'
 
 const Legal: FC<ButtonProps> = ({

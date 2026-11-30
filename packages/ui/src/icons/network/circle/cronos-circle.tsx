@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { CronosNaked } from '../naked/cronos-naked'
-
 import type { IconComponent } from '../../../types'
+import { CronosNaked } from '../naked/cronos-naked'
 
 export const CronosCircle: IconComponent = (props) => (
   <CronosNaked

@@ -1,8 +1,8 @@
 import {
   type EvmAddress,
   EvmChainId,
-  type SushiSwapV3ChainId,
   getSushiSwapV3SubgraphUrl,
+  type SushiSwapV3ChainId,
 } from 'sushi/evm'
 import { getSubgraphUrl } from '../../../../lib/get-subgraph-url.js'
 import { type RequestOptions, request } from '../../../../lib/request.js'

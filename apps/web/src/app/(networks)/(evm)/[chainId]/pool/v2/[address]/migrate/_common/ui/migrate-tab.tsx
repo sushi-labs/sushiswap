@@ -1,10 +1,11 @@
 'use client'
 
-import { SwitchHorizontalIcon } from '@heroicons/react-v1/solid'
 import { Cog6ToothIcon } from '@heroicons/react/24/outline'
-import { type RawV2Pool, hydrateV2Pool } from '@sushiswap/graph-client/data-api'
+import { SwitchHorizontalIcon } from '@heroicons/react-v1/solid'
+import { hydrateV2Pool, type RawV2Pool } from '@sushiswap/graph-client/data-api'
 import { SlippageToleranceStorageKey, TTLStorageKey } from '@sushiswap/hooks'
 import {
+  Button,
   Card,
   CardContent,
   CardCurrencyAmountItem,
@@ -30,7 +31,6 @@ import {
   SettingsModule,
   SettingsOverlay,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
 import { type FC, useMemo, useState } from 'react'
 import { APPROVE_TAG_MIGRATE, Bound, Field } from 'src/lib/constants'
 import { useV2Pool } from 'src/lib/hooks/api/use-v2-pool'
@@ -42,8 +42,8 @@ import {
   DialogReview,
 } from 'src/lib/transaction-dialog'
 import {
-  V3MigrateContractConfig,
   useV3Migrate,
+  V3MigrateContractConfig,
 } from 'src/lib/wagmi/hooks/migrate/hooks/use-v3-migrate'
 import type { V3MigrateChainId } from 'src/lib/wagmi/hooks/migrate/types'
 import { useSushiSwapV2Pool } from 'src/lib/wagmi/hooks/pools/hooks/use-sushi-swap-v2-pools'
@@ -57,16 +57,16 @@ import {
   useApproved,
   withCheckerRoot,
 } from 'src/lib/wagmi/systems/checker/provider'
-import { Amount, type Fraction, Price, ZERO, formatUSD } from 'sushi'
+import { Amount, type Fraction, formatUSD, Price, ZERO } from 'sushi'
 import {
+  getEvmChainById,
   Position,
+  priceToClosestTick,
   type SushiSwapV2ChainId,
   type SushiSwapV3ChainId,
   SushiSwapV3FeeAmount,
   SushiSwapV3Pool,
   TickMath,
-  getEvmChainById,
-  priceToClosestTick,
   unwrapEvmToken,
 } from 'sushi/evm'
 import type { Address } from 'viem'

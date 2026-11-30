@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import {
   STELLAR_USDC,
   STELLAR_XLM,
@@ -24,7 +24,9 @@ vi.mock('~stellar/_common/lib/hooks/trustline/use-trustline', () => ({
 vi.mock('~stellar/_common/ui/trustline/create-trustline-button', () => ({
   CreateTrustlineButton: ({
     tokens,
-  }: { tokens: { code: string; issuer: StellarAccountAddress }[] }) => (
+  }: {
+    tokens: { code: string; issuer: StellarAccountAddress }[]
+  }) => (
     <button type="button" onClick={() => mocks.create(tokens)}>
       Create trustline
     </button>

@@ -1,9 +1,8 @@
-import { type VariantProps, cva } from 'class-variance-authority'
+import { cva, type VariantProps } from 'class-variance-authority'
+import classNames from 'classnames'
 import { CodeXml, Shuffle } from 'lucide-react'
 import Link from 'next/link'
 import * as React from 'react'
-
-import classNames from 'classnames'
 import { DiscordIcon } from '../icons/discord-icon'
 import { GithubIcon } from '../icons/github-icon'
 import { SushiIcon } from '../icons/sushi-icon'
@@ -17,7 +16,6 @@ import {
 } from './accordion'
 import { buttonVariants } from './button'
 import { LinkInternal } from './link'
-import { navigationMenuTriggerStyle } from './navigation-menu'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -25,6 +23,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from './navigation-menu'
 
 const PRODUCT_NAVIGATION_LINKS = [
@@ -279,6 +278,7 @@ const Navigation: React.FC<NavProps> = ({
             </div>
           )
       }
+      return []
     })
   }, [_leftElements])
 

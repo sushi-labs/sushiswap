@@ -9,7 +9,9 @@ import { getSwapEdgeConfig } from './get-swap-edge-config'
 
 async function ConfiguredSwap({
   chainId,
-}: { chainId: UnifiedSwapChainId }): Promise<ReactElement> {
+}: {
+  chainId: UnifiedSwapChainId
+}): Promise<ReactElement> {
   const swapConfig = await getSwapEdgeConfig()
   // Only cross-chain mode waits for its live maintenance configuration.
   const crossChainConfig = getCrossChainSwapEdgeConfig()
@@ -26,7 +28,9 @@ async function ConfiguredSwap({
 
 export function UnifiedSwap({
   chainId,
-}: { chainId: UnifiedSwapChainId }): ReactElement {
+}: {
+  chainId: UnifiedSwapChainId
+}): ReactElement {
   return (
     <Container maxWidth="xl">
       <Suspense

@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { valueTransferTestTrade } from 'src/lib/swap/value-transfer/trade-test-fixtures'
 import {
   DialogType,
@@ -35,7 +35,9 @@ vi.mock('@sushiswap/ui', () => ({
 vi.mock('./layerzero/execution-confirmation', () => ({
   LayerZeroExecutionConfirmation: ({
     execution,
-  }: { execution?: { id: string; txHash?: string } }) => {
+  }: {
+    execution?: { id: string; txHash?: string }
+  }) => {
     const { open } = useDialog(DialogType.Confirm)
     return open ? (
       <div data-confirmation={execution?.id}>{execution?.txHash}</div>

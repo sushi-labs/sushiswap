@@ -2,25 +2,25 @@ import { PaperAirplaneIcon } from '@heroicons/react/24/outline'
 import type { PortfolioWalletToken } from '@sushiswap/graph-client/data-api'
 import {
   Currency,
+  classNames,
   FormattedNumber,
   IconButton,
-  classNames,
 } from '@sushiswap/ui'
 import React, { useCallback, useMemo, useState } from 'react'
 import { useWallets } from 'src/lib/wallet/hooks/use-wallets'
 import { formatPercent, formatUSD, getChainById, getNativeAddress } from 'sushi'
 import { EvmNative, EvmToken, isEvmAddress, isEvmChainId } from 'sushi/evm'
 import {
-  StellarToken,
   isStellarChainId,
   isStellarContractAddress,
+  StellarToken,
 } from 'sushi/stellar'
 import {
+  isSvmAddress,
+  isSvmChainId,
   type SvmChainId,
   SvmNative,
   SvmToken,
-  isSvmAddress,
-  isSvmChainId,
 } from 'sushi/svm'
 import { formatUnits } from 'viem'
 import { BalanceProvider } from '~evm/_common/ui/balance-provider/balance-provider'

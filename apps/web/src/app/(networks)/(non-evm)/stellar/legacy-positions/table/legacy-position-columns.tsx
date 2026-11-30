@@ -6,11 +6,11 @@ import { LegacyPositionMigrateCell } from './legacy-position-migrate-cell'
 import { LegacyPositionPrincipalCell } from './legacy-position-principal-cell'
 
 export {
+  APR_COLUMN,
   POSITION_NAME_COLUMN,
   PRICE_RANGE_COLUMN,
-  VALUE_COLUMN,
   SIZE_COLUMN,
-  APR_COLUMN,
+  VALUE_COLUMN,
 } from '~stellar/_common/ui/pools/positions-table/position-columns'
 
 export const PRINCIPAL_COLUMN: ColumnDef<IPositionRowData, unknown> = {

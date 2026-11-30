@@ -1,10 +1,13 @@
 import { ArrowDownIcon } from '@heroicons/react/24/outline'
 import { useInterval } from '@sushiswap/hooks'
-import { LinkInternal, typographyVariants } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { Container } from '@sushiswap/ui'
+import {
+  Button,
+  Container,
+  LinkInternal,
+  typographyVariants,
+} from '@sushiswap/ui'
 import { motion } from 'framer-motion'
-import React, { type FC, useEffect, useState } from 'react'
+import { type FC, useEffect, useState } from 'react'
 import { CurrencyInput } from 'src/lib/wagmi/components/web3-input/currency'
 import { ChainId } from 'sushi'
 import { EvmNative, SUSHI } from 'sushi/evm'

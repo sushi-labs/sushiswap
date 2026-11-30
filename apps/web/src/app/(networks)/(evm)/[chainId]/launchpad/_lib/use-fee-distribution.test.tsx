@@ -1,16 +1,16 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { EvmChainId } from 'sushi/evm'
 import { custom, defineChain, encodeFunctionResult } from 'viem'
 import { expect, it, vi } from 'vitest'
-import { WagmiContext, createConfig } from 'wagmi'
+import { createConfig, WagmiContext } from 'wagmi'
 import { SUSHI_V1_LAUNCHPAD_ABI } from '../_providers/sushi-v1/contract'
 import { SUSHI_V2_LAUNCHPAD_ABI } from '../_providers/sushi-v2/contract'
 import { useFeeDistribution } from './use-fee-distribution'

@@ -1,11 +1,11 @@
 'use client'
 
-import { ExternalLinkIcon } from '@heroicons/react-v1/solid'
 import {
   ArrowDownTrayIcon,
   ArrowsRightLeftIcon,
   LinkIcon,
 } from '@heroicons/react/24/outline'
+import { ExternalLinkIcon } from '@heroicons/react-v1/solid'
 import { createErrorToast } from '@sushiswap/notifications'
 import {
   Button,
@@ -30,11 +30,11 @@ import {
 } from 'react'
 import {
   type BalanceItemType,
+  getHyperliquidCoinIconUrl,
+  perpsNumberFormatter,
   type TradeHistoryItemType,
   type TwapFillHistoryItemType,
   type UserPositionsItemType,
-  getHyperliquidCoinIconUrl,
-  perpsNumberFormatter,
   useActiveAssetData,
   useSushiReferralOverview,
 } from 'src/lib/perps'

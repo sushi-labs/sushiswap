@@ -1,9 +1,14 @@
 'use client'
 
 import { useIsMounted } from '@sushiswap/hooks'
-import { Button, SelectIcon, TextField, classNames } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
-import { SkeletonBox } from '@sushiswap/ui'
+import {
+  Button,
+  Currency,
+  classNames,
+  SelectIcon,
+  SkeletonBox,
+  TextField,
+} from '@sushiswap/ui'
 import {
   type ReactNode,
   useCallback,

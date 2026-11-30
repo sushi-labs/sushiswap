@@ -114,7 +114,11 @@ const ProgressBar = ({
   start,
   end,
   current,
-}: { start: number; end: number; current: number }) => {
+}: {
+  start: number
+  end: number
+  current: number
+}) => {
   const progress = useMemo(() => {
     if (current <= start) return 0
     if (current >= end) return 100

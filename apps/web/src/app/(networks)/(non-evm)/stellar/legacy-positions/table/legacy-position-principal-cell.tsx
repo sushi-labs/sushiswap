@@ -7,7 +7,9 @@ import type { PendingMigration } from '../types'
 
 export const LegacyPositionPrincipalCell = ({
   data,
-}: { data: IPositionRowData }) => {
+}: {
+  data: IPositionRowData
+}) => {
   const {
     tokenId,
     token0,

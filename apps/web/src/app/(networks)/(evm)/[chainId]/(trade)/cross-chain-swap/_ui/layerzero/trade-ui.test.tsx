@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import {
+  act,
   type ComponentProps,
   type PropsWithChildren,
   type ReactNode,
-  act,
 } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type { ValueTransferTrade as LayerZeroQuote } from 'src/lib/swap/value-transfer/trade'
 import { valueTransferTestTrade } from 'src/lib/swap/value-transfer/trade-test-fixtures'
 import { Amount } from 'sushi'

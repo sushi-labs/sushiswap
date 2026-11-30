@@ -1,15 +1,15 @@
 /** @vitest-environment jsdom */
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { type ReactNode, act, useEffect } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ReactNode, useEffect } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { Amount } from 'sushi'
 import { USDC } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { StepState } from './confirmation-dialog'
 import {
-  type LifiTrackingRecord,
   getLifiTrackingId,
+  type LifiTrackingRecord,
   useSharedLifiTracking,
 } from './tracking-context'
 import { LifiTrackingProvider } from './tracking-provider'
@@ -98,7 +98,9 @@ describe('shared LI.FI tracking', () => {
 
   function CurrentReview({
     record,
-  }: { record?: LifiTrackingRecord }): ReactNode {
+  }: {
+    record?: LifiTrackingRecord
+  }): ReactNode {
     const tracking = useSharedLifiTracking()
     if (!tracking) throw new Error('Missing shared tracker')
     shared = tracking

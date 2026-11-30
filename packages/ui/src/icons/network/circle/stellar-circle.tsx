@@ -1,6 +1,5 @@
-import { StellarNaked } from '../naked/stellar-naked'
-
 import type { IconComponent } from '../../../types'
+import { StellarNaked } from '../naked/stellar-naked'
 
 export const StellarCircle: IconComponent = (props) => (
   <StellarNaked

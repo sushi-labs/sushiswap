@@ -1,8 +1,8 @@
 import {
-  type TokenListChainId,
   isTokenListChainId,
+  type TokenListChainId,
 } from '@sushiswap/graph-client/data-api'
-import { List, classNames } from '@sushiswap/ui'
+import { classNames, List } from '@sushiswap/ui'
 import { useMemo } from 'react'
 import type { WalletAddressFor } from 'src/lib/wallet'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'

@@ -1,13 +1,13 @@
 /** @vitest-environment jsdom */
 
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { EvmChainId } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  useXSwapForm,
   XSwapFormProvider,
   type XSwapFormState,
-  useXSwapForm,
 } from './xswap-form-provider'
 
 vi.mock('next/navigation', () => ({

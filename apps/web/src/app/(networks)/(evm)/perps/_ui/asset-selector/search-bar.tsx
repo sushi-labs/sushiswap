@@ -1,7 +1,7 @@
-import { XIcon } from '@heroicons/react-v1/solid'
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
+import { XIcon } from '@heroicons/react-v1/solid'
 import { useBreakpoint } from '@sushiswap/hooks'
-import { IconButton, TextField, classNames } from '@sushiswap/ui'
+import { classNames, IconButton, TextField } from '@sushiswap/ui'
 import { useAssetSelectorState } from './asset-selector-provider'
 
 export const SearchBar = () => {

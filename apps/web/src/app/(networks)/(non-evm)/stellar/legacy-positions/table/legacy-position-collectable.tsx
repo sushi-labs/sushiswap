@@ -2,7 +2,9 @@ import type { IPositionRowData } from '~stellar/_common/ui/pools/positions-table
 
 export const LegacyPositionCollectableCell = ({
   data,
-}: { data: IPositionRowData }) => {
+}: {
+  data: IPositionRowData
+}) => {
   const { token0, token1, feesToken0, feesToken1 } = data
 
   return (

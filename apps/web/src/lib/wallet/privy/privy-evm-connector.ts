@@ -9,14 +9,14 @@ import { findPersistedConnectorIdMatching } from 'src/lib/wagmi/config/persisted
 import {
   type Address,
   type EIP1193Provider,
-  SwitchChainError,
   getAddress,
   numberToHex,
+  SwitchChainError,
 } from 'viem'
 import { hasStoredPrivySession, isPrivyOAuthCallback } from '../privy-storage'
 import {
-  type DeferredPrivyEvmProvider,
   createDeferredPrivyEvmProvider,
+  type DeferredPrivyEvmProvider,
 } from './privy-evm-provider'
 import {
   type PrivyRuntimeStore,

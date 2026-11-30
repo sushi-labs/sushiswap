@@ -122,7 +122,9 @@ export const useV3Zap = ({ query, ...params }: UseV3ZapParams) => {
       url.searchParams.set('poolToken1', pool.token1.address)
       url.searchParams.set('poolFeeTier', `${pool.fee}`)
 
-      ticks.forEach((tick) => url.searchParams.append('ticks', `${tick}`))
+      ticks.forEach((tick) => {
+        url.searchParams.append('ticks', `${tick}`)
+      })
       if (receiver) url.searchParams.set('receiver', `${receiver}`)
 
       const response = await fetch(url.toString(), {

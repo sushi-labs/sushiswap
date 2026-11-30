@@ -3,11 +3,11 @@
 import { InterfaceModalName, Trace, useTrace } from '@sushiswap/telemetry'
 import {
   Currency,
+  classNames,
   DialogContent,
   DialogFooter,
   List,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { type ReactElement, useEffect, useRef } from 'react'
 import {

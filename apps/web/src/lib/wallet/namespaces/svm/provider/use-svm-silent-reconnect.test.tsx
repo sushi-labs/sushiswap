@@ -2,8 +2,8 @@
 
 import { ConnectorClient } from '@solana/connector'
 import type { Wallet } from '@wallet-standard/base'
-import { StrictMode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, StrictMode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { getConnectorConfig } from 'src/app/(networks)/(non-evm)/solana/_common/config/connector'
 import { setPrivySvmReconnect } from 'src/lib/wallet/privy-storage'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'

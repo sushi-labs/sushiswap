@@ -1,8 +1,8 @@
 import {
   Button,
+  buttonVariants,
   DialogClose,
   LinkInternal,
-  buttonVariants,
 } from '@sushiswap/ui'
 import type { Row } from '@tanstack/react-table'
 import type { ReactNode } from 'react'

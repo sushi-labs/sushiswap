@@ -2,7 +2,6 @@ import {
   getTokenFallbackIconStyle,
   getTokenFallbackMonogram,
 } from '@sushiswap/ui'
-import React from 'react'
 import type { Token } from '~aptos/_common/lib/types/token'
 
 interface CurrencyIcon {

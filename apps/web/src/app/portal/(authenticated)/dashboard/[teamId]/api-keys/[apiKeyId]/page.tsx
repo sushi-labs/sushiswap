@@ -6,7 +6,9 @@ import { ApiKeyRestrictionsCard } from './_common/ui/api-key-restrictions/api-ke
 
 export default async function Page({
   params,
-}: { params: Promise<{ teamId: string; apiKeyId: string }> }) {
+}: {
+  params: Promise<{ teamId: string; apiKeyId: string }>
+}) {
   const { teamId, apiKeyId } = await params
 
   return (

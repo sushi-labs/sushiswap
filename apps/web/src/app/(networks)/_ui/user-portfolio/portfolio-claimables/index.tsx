@@ -1,11 +1,11 @@
 import {
-  type PortfolioFarmClaim,
   getPortfolioClaimables,
+  type PortfolioFarmClaim,
 } from '@sushiswap/graph-client/data-api'
 import { Accordion, SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import { formatUSD } from 'sushi'
 import type { Address } from 'viem'
 import { useConnection } from 'wagmi'

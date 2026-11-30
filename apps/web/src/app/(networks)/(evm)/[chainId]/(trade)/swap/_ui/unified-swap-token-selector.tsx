@@ -10,8 +10,8 @@ import { useUnifiedSwap } from 'src/lib/swap/unified-swap-context'
 import { AdditionalCurrenciesProvider } from 'src/lib/wagmi/components/token-selector/additional-currencies-provider'
 import type { TokenSelectorChainId } from 'src/lib/wagmi/components/token-selector/config'
 import {
-  type TokenSelectorSelection,
   isTokenSelectorPair,
+  type TokenSelectorSelection,
 } from 'src/lib/wagmi/components/token-selector/selection'
 import { TokenSelector } from 'src/lib/wagmi/components/token-selector/token-selector'
 import { isWNativeSupported } from 'sushi'

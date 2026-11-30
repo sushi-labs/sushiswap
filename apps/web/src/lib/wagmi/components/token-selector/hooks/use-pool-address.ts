@@ -1,6 +1,6 @@
 import {
-  type TokenListChainId,
   getTokenList,
+  type TokenListChainId,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import { readContracts } from '@wagmi/core'

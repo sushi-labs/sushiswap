@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import {
-  UNIFIED_SWAP_CHAIN_IDS,
   isUnifiedSwapChainId,
+  UNIFIED_SWAP_CHAIN_IDS,
 } from 'src/lib/swap/unified-swap'
 import { isEvmChainId } from 'sushi/evm'
 import { getStaticChainParams } from '~evm/[chainId]/get-static-chain-params'

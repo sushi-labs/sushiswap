@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { PalmNaked } from '../naked/palm-naked'
-
 import type { IconComponent } from '../../../types'
+import { PalmNaked } from '../naked/palm-naked'
 
 export const PalmCircle: IconComponent = (props) => (
   <PalmNaked

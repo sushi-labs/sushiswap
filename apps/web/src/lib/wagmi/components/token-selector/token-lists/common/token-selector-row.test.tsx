@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ButtonHTMLAttributes, type PropsWithChildren, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ButtonHTMLAttributes, type PropsWithChildren } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { EvmChainId, EvmToken } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

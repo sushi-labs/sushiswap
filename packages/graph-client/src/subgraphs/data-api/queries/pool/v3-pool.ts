@@ -6,6 +6,7 @@ import {
   type EvmChainId,
   type EvmID,
   EvmToken,
+  isSushiSwapV3ChainId,
   type PoolBase,
   type PoolHasSteerVaults,
   type PoolHistory1D,
@@ -15,7 +16,6 @@ import {
   type RewarderType,
   type SerializedEvmToken,
   SushiSwapProtocol,
-  isSushiSwapV3ChainId,
 } from 'sushi/evm'
 import type { Address } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'

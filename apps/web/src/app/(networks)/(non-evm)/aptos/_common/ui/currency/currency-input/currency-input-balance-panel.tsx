@@ -1,6 +1,6 @@
-import { SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonText } from '@sushiswap/ui'
 import { WalletIcon } from '@sushiswap/ui/icons/wallet-icon'
-import React, { type FC, useMemo } from 'react'
+import { type FC, useMemo } from 'react'
 import { Fraction } from 'sushi'
 
 interface CurrencyInputBalancePanel {

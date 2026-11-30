@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { FuseNaked } from '../naked/fuse-naked'
-
 import type { IconComponent } from '../../../types'
+import { FuseNaked } from '../naked/fuse-naked'
 
 export const FuseCircle: IconComponent = (props) => (
   <FuseNaked

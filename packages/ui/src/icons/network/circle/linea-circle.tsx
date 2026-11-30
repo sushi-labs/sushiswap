@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { LineaNaked } from '../naked/linea-naked'
-
 import type { IconComponent } from '../../../types'
+import { LineaNaked } from '../naked/linea-naked'
 
 export const LineaCircle: IconComponent = (props) => (
   <LineaNaked

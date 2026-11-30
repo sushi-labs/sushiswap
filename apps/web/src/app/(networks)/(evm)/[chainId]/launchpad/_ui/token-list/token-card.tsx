@@ -1,9 +1,9 @@
 'use client'
 import { useMediaQuery } from '@sushiswap/hooks'
-import { Badge, SkeletonBox, SkeletonCircle, classNames } from '@sushiswap/ui'
+import { Badge, classNames, SkeletonBox, SkeletonCircle } from '@sushiswap/ui'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef } from 'react'
-import { SUSHI, getEvmChainById } from 'sushi/evm'
+import { getEvmChainById, SUSHI } from 'sushi/evm'
 import { isAddressEqual } from 'viem'
 import {
   formatLaunchpadAge,

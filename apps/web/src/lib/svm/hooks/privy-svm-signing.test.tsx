@@ -2,7 +2,7 @@
 
 import type { ReadonlyUint8Array } from '@solana/kit'
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type { SvmAddress, SvmTxHash } from 'sushi/svm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useSvmSignAndSendTransaction } from './use-svm-sign-and-send-transaction'

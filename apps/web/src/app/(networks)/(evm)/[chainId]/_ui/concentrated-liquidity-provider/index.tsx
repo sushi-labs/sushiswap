@@ -1,9 +1,9 @@
 'use client'
 
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useCallback,
   useContext,
   useMemo,
@@ -17,16 +17,16 @@ import {
   type EvmCurrency,
   EvmNative,
   type EvmToken,
+  encodeSqrtRatioX96,
+  getPriceRangeWithTokenRatio,
+  nearestUsableTick,
   Position,
+  priceToClosestTick,
   type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
   SushiSwapV3Pool,
   TICK_SPACINGS,
   TickMath,
-  encodeSqrtRatioX96,
-  getPriceRangeWithTokenRatio,
-  nearestUsableTick,
-  priceToClosestTick,
   tickToPrice,
 } from 'sushi/evm'
 import {

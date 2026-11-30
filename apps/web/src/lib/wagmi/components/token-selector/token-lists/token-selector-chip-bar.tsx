@@ -8,14 +8,14 @@ import {
 } from '@sushiswap/telemetry'
 import {
   Button,
+  buttonIconVariants,
   Currency,
   IconButton,
   OverflowX,
-  buttonIconVariants,
 } from '@sushiswap/ui'
 import { NativeAddress } from 'src/lib/constants'
 import { type EvmCurrency, isEvmChainId } from 'sushi/evm'
-import { type SvmCurrency, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmCurrency } from 'sushi/svm'
 import type { TokenSelectorChainId } from '../config'
 import { useChipTokens } from '../hooks/use-chip-tokens'
 import { useTokenSelectorTheme } from '../token-selector-theme'

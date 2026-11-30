@@ -8,8 +8,8 @@ import {
   parseLiquidityAmount,
 } from '../../src/app/(networks)/(non-evm)/stellar/_common/lib/utils/liquidity-amounts'
 import {
-  TICK_SPACINGS,
   getSqrtRatioAtTick,
+  TICK_SPACINGS,
 } from '../../src/app/(networks)/(non-evm)/stellar/_common/lib/utils/ticks'
 
 type Vector = {

@@ -1,10 +1,10 @@
 import { ExternalLinkIcon } from '@heroicons/react-v1/solid'
 import {
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
   LinkExternal,
-  classNames,
 } from '@sushiswap/ui'
 import { useMemo } from 'react'
 import {

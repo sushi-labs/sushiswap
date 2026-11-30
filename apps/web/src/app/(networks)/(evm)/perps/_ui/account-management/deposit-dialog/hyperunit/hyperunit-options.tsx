@@ -5,10 +5,10 @@ import {
 import { useCopyClipboard } from '@sushiswap/hooks'
 import {
   Button,
+  classNames,
   IconButton,
   LinkExternal,
   SkeletonBox,
-  classNames,
 } from '@sushiswap/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { useDepositAddress, useHUEstimateFees } from 'src/lib/perps'

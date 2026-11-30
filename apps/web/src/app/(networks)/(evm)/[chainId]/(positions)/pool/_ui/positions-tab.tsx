@@ -1,15 +1,14 @@
 'use client'
 
 import { Card, CardHeader, CardTitle, Tabs, TabsContent } from '@sushiswap/ui'
-import {} from '@sushiswap/ui'
 import type { FC } from 'react'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import {
   type BladeChainId,
-  type SushiSwapChainId,
   getEvmChainById,
   isSushiSwapV2ChainId,
+  type SushiSwapChainId,
 } from 'sushi/evm'
 import { V2MigrationNotice } from '~evm/[chainId]/_ui/v2-migration-notice'
 import { ConcentratedPositionsTable } from '~evm/[chainId]/pool/_ui/concentrated-positions-table/concentrated-positions-table'

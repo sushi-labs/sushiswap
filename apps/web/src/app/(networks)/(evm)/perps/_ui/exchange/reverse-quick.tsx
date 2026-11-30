@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import {
   BUILDER_FEE_PERPS,
-  type UserPositionsItemType,
   formatPrice,
   formatSize,
+  type UserPositionsItemType,
   useExecuteOrders,
   useMidPrice,
 } from 'src/lib/perps'
@@ -13,7 +13,9 @@ import { useAssetListState } from '../asset-selector'
 
 export const ReverseQuick = ({
   position,
-}: { position: UserPositionsItemType }) => {
+}: {
+  position: UserPositionsItemType
+}) => {
   const { executeOrders, isPending } = useExecuteOrders()
   const { midPrice } = useMidPrice({
     assetString: position.position.coin,

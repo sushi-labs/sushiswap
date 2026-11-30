@@ -1,5 +1,4 @@
 import { SkeletonBox } from '@sushiswap/ui'
-import React from 'react'
 
 const SteerVaultLoadingPage = () => {
   return (

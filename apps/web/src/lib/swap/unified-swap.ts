@@ -1,8 +1,8 @@
 import {
-  LIFI_XSWAP_SUPPORTED_CHAIN_IDS,
-  SUPPORTED_NETWORKS,
   getSortedChainIds,
   isSupportedChainId,
+  LIFI_XSWAP_SUPPORTED_CHAIN_IDS,
+  SUPPORTED_NETWORKS,
 } from 'src/config'
 import { isEvmChainId } from 'sushi/evm'
 import { MvmChainId } from 'sushi/mvm'

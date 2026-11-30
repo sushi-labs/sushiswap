@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type PropsWithChildren, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type PropsWithChildren } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { Amount, Fraction } from 'sushi'
 import { type EvmAddress, EvmChainId, EvmToken } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

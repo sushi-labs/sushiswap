@@ -1,7 +1,7 @@
 'use client'
 
-import { Module, Partners, SpotProvider } from '@orbs-network/spot-react'
 import type { Token as OrbsToken } from '@orbs-network/spot-react'
+import { Module, Partners, SpotProvider } from '@orbs-network/spot-react'
 import { useParams } from 'next/navigation'
 import { type ReactNode, useMemo } from 'react'
 import { TWAP_MIN_CHUNK_SIZE_USD } from 'src/lib/swap/twap'

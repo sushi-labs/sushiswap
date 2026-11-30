@@ -1,7 +1,7 @@
 import {
   type EvmAddress,
-  type LaunchpadV2ChainId,
   isLaunchpadV2ChainId,
+  type LaunchpadV2ChainId,
   szevm,
 } from 'sushi/evm'
 import * as z from 'zod'

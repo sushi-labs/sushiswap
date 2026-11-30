@@ -5,10 +5,10 @@ import type {
 } from '@nktkas/hyperliquid'
 import { describe, expect, it } from 'vitest'
 import {
-  type SubAccountTransferAsset,
   getSubAccountTransferAmountError,
   getSubAccountTransferAssets,
   getSubAccountTransferRoute,
+  type SubAccountTransferAsset,
 } from './utils'
 
 const usdc: SpotMetaResponse['tokens'][number] = {

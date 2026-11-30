@@ -1,7 +1,6 @@
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
-import type { ChainId } from 'sushi'
-
 import { getNetworkName } from 'src/lib/network'
+import type { ChainId } from 'sushi'
 
 export const SwapInputLabel = ({
   chainId,

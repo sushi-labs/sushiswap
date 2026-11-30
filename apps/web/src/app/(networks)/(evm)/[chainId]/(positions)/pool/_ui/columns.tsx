@@ -1,4 +1,4 @@
-import { SkeletonCircle, SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { formatPercent, formatUSD } from 'sushi'
 import {

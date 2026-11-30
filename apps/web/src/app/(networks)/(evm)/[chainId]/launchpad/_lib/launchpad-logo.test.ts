@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
-  MAX_LAUNCHPAD_LOGO_BYTES,
-  MAX_LAUNCHPAD_LOGO_DIMENSION,
   detectLaunchpadLogoContentType,
   fitLaunchpadLogoDimensions,
+  MAX_LAUNCHPAD_LOGO_BYTES,
+  MAX_LAUNCHPAD_LOGO_DIMENSION,
 } from './launchpad-logo'
 
 describe('launchpad logo validation', () => {

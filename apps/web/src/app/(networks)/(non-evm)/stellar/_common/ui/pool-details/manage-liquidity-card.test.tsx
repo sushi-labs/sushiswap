@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ButtonHTMLAttributes, type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { Amount } from 'sushi'
 import {
   STELLAR_USDC,
@@ -67,7 +67,10 @@ vi.mock('@sushiswap/ui', async () => {
     TabsTrigger: ({
       value,
       children,
-    }: { value: string; children: ReactNode }) => {
+    }: {
+      value: string
+      children: ReactNode
+    }) => {
       const { onValueChange } = useContext(TabsContext)
       return (
         <button type="button" onClick={() => onValueChange(value)}>
@@ -78,8 +81,10 @@ vi.mock('@sushiswap/ui', async () => {
     TabsContent: ({
       value,
       children,
-    }: { value: string; children: ReactNode }) =>
-      useContext(TabsContext).value === value ? children : null,
+    }: {
+      value: string
+      children: ReactNode
+    }) => (useContext(TabsContext).value === value ? children : null),
   }
 })
 vi.mock('src/lib/hooks/use-country-code', () => ({
@@ -110,7 +115,9 @@ vi.mock('../checker/trustline', () => ({
 vi.mock('~evm/[chainId]/pool/_ui/toggle-zap-card', () => ({
   ToggleZapCard: ({
     onCheckedChange,
-  }: { onCheckedChange(value: boolean): void }) => (
+  }: {
+    onCheckedChange(value: boolean): void
+  }) => (
     <button type="button" onClick={() => onCheckedChange(true)}>
       Enable zap
     </button>

@@ -1,5 +1,4 @@
-import { classNames } from '@sushiswap/ui'
-import { SkeletonText } from '@sushiswap/ui'
+import { classNames, SkeletonText } from '@sushiswap/ui'
 import { useMemo } from 'react'
 import { Amount, ZERO } from 'sushi'
 import type { BalanceChainId } from '~evm/_common/ui/balance-provider/types'

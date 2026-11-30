@@ -6,7 +6,7 @@ import {
   InterfaceEventName,
   TraceEvent,
 } from '@sushiswap/telemetry'
-import { Explainer, SkeletonBox, classNames } from '@sushiswap/ui'
+import { classNames, Explainer, SkeletonBox } from '@sushiswap/ui'
 import { useEffect, useMemo, useState } from 'react'
 import {
   NEAR_INTENTS_UI_FEE_DECIMAL,
@@ -15,12 +15,12 @@ import {
 import type { NearIntentsSupportedChainId } from 'src/lib/swap/near-intents/types'
 import { AddressToEnsResolver } from 'src/lib/wagmi/components/account/address-to-ens-resolver'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
-import { Amount, Price, formatUSD, getChainById, shortenAddress } from 'sushi'
+import { Amount, formatUSD, getChainById, Price, shortenAddress } from 'sushi'
 import { type EvmAddress, isEvmAddress } from 'sushi/evm'
 import {
-  type StellarAccountAddress,
   isStellarAccountAddress,
   isStellarChainId,
+  type StellarAccountAddress,
 } from 'sushi/stellar'
 import { getStellarAddressLink } from '~stellar/_common/lib/utils/stellarchain-helpers'
 import { useDetailsInteractionTracker } from '../../../_ui/details-interaction-tracker-provider'

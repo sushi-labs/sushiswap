@@ -2,7 +2,6 @@
 
 import type { Meta, StoryObj } from '@storybook/react'
 import { SkeletonCircle } from '@sushiswap/ui'
-import * as React from 'react'
 
 const meta = {
   title: 'Primitives/Skeleton/Circle',
@@ -24,8 +23,8 @@ export default meta
 type Story = StoryObj<typeof SkeletonCircle>
 
 export const Circle = {
-  args: {},
+  args: { radius: 30 },
   render: (args) => {
-    return <SkeletonCircle radius={30} {...args} />
+    return <SkeletonCircle {...args} />
   },
 } satisfies Story

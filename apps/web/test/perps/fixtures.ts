@@ -7,14 +7,14 @@ import { getAnvilPort } from '../constants'
 import { NetworkMocks } from '../intercept-anvil'
 import { installWalletConnectMocks } from '../walletconnect-mocks'
 import {
-  type PerpsApiMockController,
   installPerpsApiMocks,
   installPerpsWebSocketMocks,
+  type PerpsApiMockController,
 } from './api-mocks'
 import {
+  installPerpsWalletMocks,
   PERPS_TEST_ADDRESS,
   type PerpsWalletMocks,
-  installPerpsWalletMocks,
 } from './wallet'
 
 export const test = base.extend<{

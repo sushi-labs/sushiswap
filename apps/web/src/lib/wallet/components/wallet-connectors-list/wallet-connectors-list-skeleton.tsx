@@ -1,7 +1,6 @@
 'use client'
 
-import { Button, SkeletonText } from '@sushiswap/ui'
-import { SkeletonBox } from '@sushiswap/ui'
+import { Button, SkeletonBox, SkeletonText } from '@sushiswap/ui'
 
 export function WalletConnectorsListSkeleton() {
   return (

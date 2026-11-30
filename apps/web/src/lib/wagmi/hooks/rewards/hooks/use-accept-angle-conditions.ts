@@ -130,13 +130,13 @@ export const useAcceptAngleConditions = (
     },
   })
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Typecheck speedup
   const write = useMemo(
     () => {
       if (!simulation?.request) return
 
       return () => execute.writeContract(simulation.request as any)
     },
+    // biome-ignore lint/correctness/useExhaustiveDependencies: The const assertion reduces TypeScript inference work.
     [execute.writeContract, simulation] as const,
   )
 

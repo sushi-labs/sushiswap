@@ -1,9 +1,9 @@
 import type { Token } from '@sushiswap/graph-client/data-api'
 import {
+  classNames,
   SkeletonBox,
   SkeletonCircle,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'

@@ -1,4 +1,3 @@
-import React from 'react'
 import { SwapInputLabel } from 'src/app/(networks)/(evm)/[chainId]/(trade)/_ui/swap-input-label'
 import { ChainId } from 'sushi'
 import { formatNumberWithDecimals } from '~aptos/_common/lib/common/format-number-with-decimals'

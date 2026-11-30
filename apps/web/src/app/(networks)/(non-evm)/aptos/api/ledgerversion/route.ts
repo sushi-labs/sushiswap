@@ -40,7 +40,10 @@ async function getLatestVersion({ network }: { network: SupportedNetwork }) {
 async function getVersionTimestamp({
   version,
   network,
-}: { version: number; network: SupportedNetwork }) {
+}: {
+  version: number
+  network: SupportedNetwork
+}) {
   const response = await fetch(
     `${chains[network]}/v1/blocks/by_version/${version}`,
     {

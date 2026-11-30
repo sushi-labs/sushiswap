@@ -1,4 +1,4 @@
-import { type WalletName, useWallet } from '@aptos-labs/wallet-adapter-react'
+import { useWallet, type WalletName } from '@aptos-labs/wallet-adapter-react'
 import { ChevronRightIcon } from '@heroicons/react/24/outline'
 import { List } from '@sushiswap/ui'
 import type React from 'react'

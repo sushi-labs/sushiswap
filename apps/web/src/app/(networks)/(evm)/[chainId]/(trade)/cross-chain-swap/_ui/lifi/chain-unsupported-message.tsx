@@ -1,4 +1,4 @@
-import { Message, classNames } from '@sushiswap/ui'
+import { classNames, Message } from '@sushiswap/ui'
 
 interface CrossChainSwapChainUnsupportedMessageProps {
   className?: string

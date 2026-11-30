@@ -5,7 +5,7 @@ import { useDebounce, useIsMounted, useLocalStorage } from '@sushiswap/hooks'
 import { Button } from '@sushiswap/ui'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { type LaunchpadV2ChainId, getEvmChainById } from 'sushi/evm'
+import { getEvmChainById, type LaunchpadV2ChainId } from 'sushi/evm'
 import { isAddress } from 'viem'
 import { getLaunchpadProvidersForFilter } from '../../_lib/launchpad-provider'
 import { useLaunchpadStats } from '../../_lib/use-launchpad-stats'
@@ -22,7 +22,9 @@ import { LaunchpadHero } from './launchpad-hero'
 
 export function LaunchpadHomePage({
   chainId,
-}: { chainId: LaunchpadV2ChainId }) {
+}: {
+  chainId: LaunchpadV2ChainId
+}) {
   const chainKey = getEvmChainById(chainId).key
   const pathname = usePathname()
   const searchParams = useSearchParams()

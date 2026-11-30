@@ -22,11 +22,6 @@ import {
 import { getBase58Decoder } from '@solana/kit'
 import type { Wallet as StandardWallet } from '@wallet-standard/base'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import {
-  getPrivyLoginMethod,
-  setPrivyLoginMethod,
-  setPrivySvmReconnect,
-} from 'src/lib/wallet/privy-storage'
 import { createPrivySvmWallet } from 'src/lib/wallet/privy/create-privy-svm-wallet'
 import { privyRuntimeStore } from 'src/lib/wallet/privy/privy-runtime-store'
 import {
@@ -41,6 +36,11 @@ import type {
   PrivyRuntimeOperationHandlers,
   PrivySvmWallet,
 } from 'src/lib/wallet/privy/types'
+import {
+  getPrivyLoginMethod,
+  setPrivyLoginMethod,
+  setPrivySvmReconnect,
+} from 'src/lib/wallet/privy-storage'
 import type { WalletLoginMethod } from 'src/lib/wallet/types'
 import type { EvmAddress, EvmTxHash } from 'sushi/evm'
 import type { SvmAddress, SvmTxHash } from 'sushi/svm'

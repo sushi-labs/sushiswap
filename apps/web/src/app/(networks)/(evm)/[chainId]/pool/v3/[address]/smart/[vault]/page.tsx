@@ -1,7 +1,7 @@
 import {
-  type VaultV1,
   getVault,
   isSmartPoolChainId,
+  type VaultV1,
 } from '@sushiswap/graph-client/data-api'
 import formatDistanceStrict from 'date-fns/formatDistanceStrict'
 import formatDistanceToNow from 'date-fns/formatDistanceToNow'
@@ -21,7 +21,7 @@ import {
   isSushiSwapV3ChainId,
   tickToPrice,
 } from 'sushi/evm'
-import { type Address, type PublicClient, isAddress } from 'viem'
+import { type Address, isAddress, type PublicClient } from 'viem'
 import { getPublicClient } from 'wagmi/actions'
 import { getCachedV3Pool } from '../../_lib/get-cached-v3-pool'
 

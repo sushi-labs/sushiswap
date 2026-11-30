@@ -1,8 +1,8 @@
 'use client'
 
 import {
-  type FC,
   createContext,
+  type FC,
   useCallback,
   useContext,
   useEffect,
@@ -10,8 +10,8 @@ import {
   useState,
 } from 'react'
 import {
-  type LifiXSwapSupportedChainId,
   isLifiXSwapSupportedChainId,
+  type LifiXSwapSupportedChainId,
 } from 'src/config'
 import { nativeFromChainId } from 'src/lib/currency-from-chain-id'
 import { isSushiToken } from 'src/lib/functions'
@@ -31,10 +31,10 @@ import {
 } from 'sushi/evm'
 import { StellarChainId } from 'sushi/stellar'
 import {
-  type SvmAddress,
-  type SvmCurrency,
   isSvmChainId,
   isSvmStable,
+  type SvmAddress,
+  type SvmCurrency,
 } from 'sushi/svm'
 import {
   getDefaultCurrency,
@@ -43,9 +43,9 @@ import {
 } from '../../../_ui/derivedstate-swap-helpers'
 import { useValueTransferCatalog } from '../layerzero/hooks/use-value-transfer-catalog'
 import {
+  useXSwapForm,
   type XSwapFormMutators,
   type XSwapFormStateValues,
-  useXSwapForm,
 } from '../xswap-form-provider'
 
 const isCurrencyStable = (
@@ -255,7 +255,7 @@ const LifiXSwapProvider: FC<LifiXSwapProviderProps> = ({ children }) => {
     return isSushiToken(_token0) && isSushiToken(_token1)
   }, [_token0, _token1])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Clear the selected bridge when the swap amount or route order changes.
   useEffect(() => {
     setSelectedBridge(undefined)
   }, [swapAmount, routeOrder])
@@ -447,7 +447,7 @@ function useLifiXSwapSelectedTradeRoute<
 
 export {
   LifiXSwapProvider,
-  useLifiXSwapTradeRoutes,
-  useLifiXSwapSelectedTradeRoute,
   useLifiXSwap,
+  useLifiXSwapSelectedTradeRoute,
+  useLifiXSwapTradeRoutes,
 }

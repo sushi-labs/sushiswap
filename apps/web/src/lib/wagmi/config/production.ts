@@ -3,14 +3,14 @@ import type { Config } from '@wagmi/core'
 import { getRpcHeaders } from 'src/lib/rpc'
 import { privyEvmConnector } from 'src/lib/wallet/privy/privy-evm-connector'
 import { EvmChainId } from 'sushi/evm'
-import { http, createConfig } from 'wagmi'
+import { createConfig, http } from 'wagmi'
 import type { util } from 'zod'
 import {
   createConnectorRestoringStorage,
   getPersistedConnectorFactories,
 } from './persisted-connectors'
 import { publicWagmiConfig } from './public'
-import { publicTransports } from './viem'
+import { getPublicRpcUrl, publicTransports } from './viem'
 
 export const DEFAULT_POLLING_INTERVAL = 4_000
 
@@ -32,15 +32,16 @@ const pollingInterval = new Proxy(
 
 export const createProductionConfig = () => {
   const storage = createConnectorRestoringStorage()
-  const transports = Object.entries(publicTransports).reduce(
-    (acc, [chainId, transport]) => {
-      const transportUrl = transport({ chain: undefined }).value?.url!
+  const transports = Object.keys(publicTransports).reduce(
+    (acc, chainId) => {
+      const evmChainId = Number(chainId) as EvmChainId
+      const transportUrl = getPublicRpcUrl(evmChainId)
 
       const isDrpc =
         transportUrl.startsWith('https://lb.drpc.live/') ||
         transportUrl.includes('/api/rpc/')
 
-      acc[Number(chainId) as EvmChainId] = http(transportUrl, {
+      acc[evmChainId] = http(transportUrl, {
         fetchOptions: { headers: isDrpc ? getRpcHeaders() : undefined },
         onFetchRequest(_req) {
           if (typeof window !== 'undefined' && isDrpc) {

@@ -1,11 +1,11 @@
 import {
-  type NumberValue,
-  type ScaleLinear,
   axisBottom,
   type Axis as d3Axis,
+  type NumberValue,
+  type ScaleLinear,
   select,
 } from 'd3'
-import React, { type FC, useMemo } from 'react'
+import { type FC, useMemo } from 'react'
 
 interface AxisProps {
   axisGenerator: d3Axis<NumberValue>

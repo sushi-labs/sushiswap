@@ -1,5 +1,3 @@
-import React from 'react'
-
 import type { NakedNetworkIconComponent } from '../../../types'
 
 export const CoreNaked: NakedNetworkIconComponent = (props) => {

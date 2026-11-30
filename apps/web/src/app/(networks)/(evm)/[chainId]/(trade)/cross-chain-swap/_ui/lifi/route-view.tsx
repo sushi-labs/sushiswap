@@ -46,7 +46,9 @@ export function CrossChainSwapRouteView(
 
 function LifiRouteView({
   step,
-}: { step: UseCrossChainTradeStepReturn }): ReactElement {
+}: {
+  step: UseCrossChainTradeStepReturn
+}): ReactElement {
   const { srcStep, bridgeStep, dstStep } = useMemo(
     () => getCrossChainStepBreakdown(step),
     [step],
@@ -132,7 +134,10 @@ function RouteView({
 export function VerticalDivider({
   className,
   count,
-}: { className?: string; count: number }) {
+}: {
+  className?: string
+  count: number
+}) {
   return (
     <div className={classNames('flex flex-col gap-1', className)}>
       {Array.from({ length: count }).map((_, i) => {
@@ -267,11 +272,7 @@ function SwapAction({
   )
 }
 
-function BridgeAction({
-  toolDetails,
-}: {
-  toolDetails: CrossChainToolDetails
-}) {
+function BridgeAction({ toolDetails }: { toolDetails: CrossChainToolDetails }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-1 text-sm">
       Via{' '}

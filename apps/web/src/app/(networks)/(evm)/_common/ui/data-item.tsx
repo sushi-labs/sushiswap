@@ -1,4 +1,4 @@
-import { SkeletonBox, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonBox } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
 
 export const DataItem = ({

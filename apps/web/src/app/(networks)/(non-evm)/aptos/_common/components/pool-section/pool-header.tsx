@@ -2,13 +2,13 @@
 
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid'
 import {
+  Button,
   LinkExternal,
   LinkInternal,
   SkeletonCircle,
   SkeletonText,
   typographyVariants,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { networkNameToNetwork } from '~aptos/_common/config/chains'
 import { useNetwork } from '~aptos/_common/lib/common/use-network'

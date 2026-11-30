@@ -2,7 +2,9 @@ import type { IPositionRowData } from './positions-table'
 
 export const PositionCollectableFeesCell = ({
   data,
-}: { data: IPositionRowData }) => {
+}: {
+  data: IPositionRowData
+}) => {
   const { feesToken0, feesToken1, token0, token1 } = data
 
   return (

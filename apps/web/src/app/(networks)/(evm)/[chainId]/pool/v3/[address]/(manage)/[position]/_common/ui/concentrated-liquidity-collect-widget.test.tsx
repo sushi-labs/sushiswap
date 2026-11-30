@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { Amount } from 'sushi'
 import { EvmChainId, Position, SushiSwapV3Pool, USDC, WETH9 } from 'sushi/evm'
 import { type Hash, type TransactionReceipt, zeroAddress } from 'viem'
@@ -20,7 +20,9 @@ vi.mock('wagmi', () => ({
   usePublicClient: () => ({ waitForTransactionReceipt: mocks.waitForReceipt }),
   useSendTransaction: ({
     mutation,
-  }: { mutation: { onSuccess(hash: Hash): Promise<void> } }) => ({
+  }: {
+    mutation: { onSuccess(hash: Hash): Promise<void> }
+  }) => ({
     mutateAsync: async (request: unknown) => {
       mocks.send(request)
       await mutation.onSuccess('0x1234')

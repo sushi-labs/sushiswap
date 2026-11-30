@@ -7,11 +7,11 @@ import type {
   EChartsOption,
   TooltipComponentFormatterCallbackParams,
 } from 'echarts'
-import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { useTheme } from 'next-themes'
 import {
   type ReactElement,

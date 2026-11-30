@@ -2,8 +2,8 @@
 
 import { Popover } from '@sushiswap/ui'
 import {
-  type ReactNode,
   createContext,
+  type ReactNode,
   useContext,
   useId,
   useMemo,

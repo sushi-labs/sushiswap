@@ -1,5 +1,5 @@
 import { useLocalStorage } from '@sushiswap/hooks'
-import { Button, OverflowX, SkeletonBox, classNames } from '@sushiswap/ui'
+import { Button, classNames, OverflowX, SkeletonBox } from '@sushiswap/ui'
 import { SushiSubIcon } from '@sushiswap/ui/icons/sushi-sub-icon'
 import { useMemo } from 'react'
 import {

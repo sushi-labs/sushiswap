@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
 import { useEdgeConfig } from 'src/providers/edge-config-provider'
 import {
-  type SwapEdgeConfig,
   parseSwapEdgeConfig,
+  type SwapEdgeConfig,
 } from '~evm/[chainId]/(trade)/swap/swap-edge-config'
 
 export const useIsSwapMaintenance = () => {

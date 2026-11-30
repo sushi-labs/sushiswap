@@ -1,21 +1,20 @@
 'use client'
 
 import {
-  type RawV2Pool,
-  type V2Pool,
   getSushiV2Burns,
   getSushiV2Mints,
   getSushiV2Swaps,
+  type RawV2Pool,
+  type V2Pool,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import { type FC, useMemo, useState } from 'react'
-import type { Address, Hex } from 'viem'
-
 import {
-  type SushiSwapV2ChainId,
   getEvmChainById,
   isSushiSwapV2ChainId,
+  type SushiSwapV2ChainId,
 } from 'sushi/evm'
+import type { Address, Hex } from 'viem'
 import {
   type PoolTransactionFilter,
   PoolTransactionsCard,
@@ -215,5 +214,5 @@ const PoolTransactionsV2: FC<PoolTransactionsV2Props> = ({
   )
 }
 
-export { PoolTransactionsV2, useTransactionsV2 }
 export type { Transaction }
+export { PoolTransactionsV2, useTransactionsV2 }

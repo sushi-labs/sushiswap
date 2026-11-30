@@ -5,7 +5,9 @@ import { getUserServiceClient } from '../../../_common/lib/zitadel-client'
 
 export default async function Layout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   const authSession = await getSession()
 
   if (!authSession.isLoggedIn || authSession.user.email.isVerified) {

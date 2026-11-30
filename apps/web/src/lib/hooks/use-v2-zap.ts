@@ -71,7 +71,9 @@ export const useV2Zap = ({ query, ...params }: UseV2ZapParams) => {
       Object.entries(_params).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
           if (Array.isArray(value)) {
-            value.forEach((val) => url.searchParams.append(key, val))
+            value.forEach((val) => {
+              url.searchParams.append(key, val)
+            })
           } else {
             url.searchParams.append(key, value.toString())
           }

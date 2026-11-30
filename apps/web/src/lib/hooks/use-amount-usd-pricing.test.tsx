@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type { Provider } from 'src/app/(networks)/(evm)/_common/ui/price-provider/price-provider/types'
 import { Amount } from 'sushi'
 import { type SvmAddress, SvmChainId, SvmNative } from 'sushi/svm'

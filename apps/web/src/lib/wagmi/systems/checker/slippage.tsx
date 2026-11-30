@@ -47,4 +47,4 @@ function Slippage({
   )
 }
 
-export { Slippage, type SlippageProps, SLIPPAGE_WARNING_THRESHOLD }
+export { SLIPPAGE_WARNING_THRESHOLD, Slippage, type SlippageProps }

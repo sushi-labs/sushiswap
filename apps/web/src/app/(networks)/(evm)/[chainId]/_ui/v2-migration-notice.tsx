@@ -3,6 +3,7 @@ import { createErrorToast } from '@sushiswap/notifications'
 import {
   Button,
   Collapsible,
+  classNames,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -11,7 +12,6 @@ import {
   DialogTrigger,
   IconButton,
   Message,
-  classNames,
 } from '@sushiswap/ui'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo, useState } from 'react'

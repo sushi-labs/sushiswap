@@ -2,8 +2,16 @@ import type {
   UserTwapHistoryEvent,
   UserTwapSliceFillsEvent,
 } from '@nktkas/hyperliquid/api/subscription'
-import { Button, LinkInternal, classNames, useBreakpoint } from '@sushiswap/ui'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@sushiswap/ui'
+import {
+  Button,
+  classNames,
+  LinkInternal,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  useBreakpoint,
+} from '@sushiswap/ui'
 import { skipToken, useQuery } from '@tanstack/react-query'
 import { usePathname } from 'next/navigation'
 import { useMemo } from 'react'
@@ -27,9 +35,9 @@ import { ExportCsvButton } from './export-csv-button'
 import { TradeFilter } from './filters'
 import { INTEREST_HISTORY_START_TIME } from './interest-table'
 import {
+  getViewAllHref,
   TRADE_TABLES_TABS,
   type TradeTablesTabValue,
-  getViewAllHref,
   useTradeTables,
 } from './trade-tables-provider'
 

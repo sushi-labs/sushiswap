@@ -1,8 +1,8 @@
 'use client'
 
 import {
-  type PendingTokens,
   getPendingTokens,
+  type PendingTokens,
 } from '@sushiswap/graph-client/data-api/queries/token-list-submission'
 import { useQuery } from '@tanstack/react-query'
 

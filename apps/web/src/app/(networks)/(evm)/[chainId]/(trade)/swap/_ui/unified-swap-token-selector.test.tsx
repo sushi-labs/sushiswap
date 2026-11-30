@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type PropsWithChildren, type ReactElement, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type PropsWithChildren, type ReactElement } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import {
   UnifiedSwapContext,
   type UnifiedSwapState,
@@ -46,7 +46,9 @@ vi.mock(
   () => ({
     DesktopNetworkSelector: ({
       onSelect,
-    }: { onSelect(network: number): void }) => (
+    }: {
+      onSelect(network: number): void
+    }) => (
       <div data-network-layout="desktop">
         <button type="button" onClick={() => onSelect(EvmChainId.BASE)}>
           Browse Base
@@ -87,7 +89,9 @@ vi.mock('@sushiswap/ui', async () => {
     ),
     DialogTrigger: ({
       children,
-    }: { children: ReactElement<{ onClick(): void }> }) => {
+    }: {
+      children: ReactElement<{ onClick(): void }>
+    }) => {
       const dialog = useContext(DialogContext)
       return cloneElement(children, {
         onClick: () => dialog.onOpenChange(true),
@@ -110,7 +114,10 @@ vi.mock('@sushiswap/ui', async () => {
     TextField: ({
       value,
       onValueChange,
-    }: { value: string; onValueChange(value: string): void }) => (
+    }: {
+      value: string
+      onValueChange(value: string): void
+    }) => (
       <input
         aria-label="Search tokens"
         value={value}

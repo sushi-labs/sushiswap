@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { PolygonZKNaked } from '../naked/polygon-zk-naked'
-
 import type { IconComponent } from '../../../types'
+import { PolygonZKNaked } from '../naked/polygon-zk-naked'
 
 export const PolygonZKCircle: IconComponent = (props) => (
   <PolygonZKNaked

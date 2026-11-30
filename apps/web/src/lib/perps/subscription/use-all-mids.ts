@@ -16,7 +16,7 @@ export const useAllMids = () => {
   })
 
   useEffect(() => {
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await allMids(
         { transport: hlWebSocketTransport },

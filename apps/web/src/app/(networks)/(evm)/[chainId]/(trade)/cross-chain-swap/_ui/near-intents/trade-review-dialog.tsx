@@ -41,9 +41,9 @@ import {
 } from 'sushi'
 import { type EvmAddress, isEvmAddress } from 'sushi/evm'
 import {
-  type StellarAccountAddress,
   isStellarAccountAddress,
   isStellarChainId,
+  type StellarAccountAddress,
 } from 'sushi/stellar'
 import type { NearIntentsQuoteResponse } from '~evm/api/cross-chain/near-intents/schemas'
 import { getStellarAddressLink } from '~stellar/_common/lib/utils/stellarchain-helpers'
@@ -54,10 +54,10 @@ import { StepState } from '../lifi/confirmation-dialog'
 import { CrossChainSwapRouteView } from '../lifi/route-view'
 import { useXSwapRoutingLock } from '../xswap-routing-context'
 import {
+  getNearIntentsStatusStepState,
   NearIntentsConfirmationDialogContent,
   NearIntentsConfirmationDialogFooter,
   NearIntentsConfirmationDialogSteps,
-  getNearIntentsStatusStepState,
 } from './confirmation-dialog'
 import { useNearIntentsExecute } from './hooks/use-near-intents-execute'
 import { useNearIntentsSourceNetworkFee } from './hooks/use-near-intents-source-network-fee'

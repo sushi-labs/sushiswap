@@ -2,7 +2,7 @@
 
 import type { LifiXSwapSupportedChainId } from 'src/config'
 import type { EvmChainId } from 'sushi/evm'
-import { type SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId } from 'sushi/svm'
 import { useLifiXSwap } from '../../xswap-provider'
 import type {
   CrossChainSwapTradeReviewBase,

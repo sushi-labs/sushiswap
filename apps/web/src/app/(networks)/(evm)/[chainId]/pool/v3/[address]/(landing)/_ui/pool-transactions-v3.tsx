@@ -1,5 +1,6 @@
 'use client'
 
+import type { V3Pool } from '@sushiswap/graph-client/data-api'
 import {
   getSushiV3Burns,
   getSushiV3Collects,
@@ -8,12 +9,10 @@ import {
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import { type FC, useMemo, useState } from 'react'
-
-import type { V3Pool } from '@sushiswap/graph-client/data-api'
 import {
-  type SushiSwapV3ChainId,
   getEvmChainById,
   isSushiSwapV3ChainId,
+  type SushiSwapV3ChainId,
 } from 'sushi/evm'
 import type { Address, Hex } from 'viem'
 import {
@@ -246,5 +245,5 @@ const PoolTransactionsV3: FC<PoolTransactionsV3Props> = ({
   )
 }
 
-export { PoolTransactionsV3, useTransactionsV3 }
 export type { TransactionV3 }
+export { PoolTransactionsV3, useTransactionsV3 }

@@ -1,15 +1,15 @@
 'use client'
 
-import { Button } from '@sushiswap/ui'
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  LinkExternal,
 } from '@sushiswap/ui'
-import { LinkExternal } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { useConnection, useDisconnect } from 'wagmi'

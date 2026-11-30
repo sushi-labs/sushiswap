@@ -29,8 +29,8 @@ import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import {
   type EvmAddress,
-  type LaunchpadV2ChainId,
   getEvmChainById,
+  type LaunchpadV2ChainId,
 } from 'sushi/evm'
 import { isAddress, isAddressEqual } from 'viem'
 import {

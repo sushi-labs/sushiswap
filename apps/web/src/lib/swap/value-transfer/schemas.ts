@@ -1,9 +1,9 @@
 import { type EvmAddress, isEvmAddress } from 'sushi/evm'
 import {
-  type StellarAccountAddress,
   isStellarAccountAddress,
+  type StellarAccountAddress,
 } from 'sushi/stellar'
-import { type SvmAddress, isSvmAddress } from 'sushi/svm'
+import { isSvmAddress, type SvmAddress } from 'sushi/svm'
 import * as z from 'zod'
 import { getValueTransferQuoteExpiry } from './quote-expiry'
 

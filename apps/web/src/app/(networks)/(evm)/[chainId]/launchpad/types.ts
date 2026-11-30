@@ -2,8 +2,8 @@ export type {
   LaunchpadIndexingStatus,
   LaunchpadProvider,
   LaunchpadToken,
-  LaunchpadTokensInput,
   LaunchpadTokenSortField,
+  LaunchpadTokensInput,
   LaunchpadTrade,
   LaunchpadTradesInput,
 } from '@sushiswap/graph-client/data-api'

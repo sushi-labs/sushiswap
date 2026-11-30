@@ -7,12 +7,12 @@ import { useAgent } from '../agent'
 import { useRedeemSushiReferralCode } from '../exchange'
 import { useSushiReferralOverview } from '../info'
 import {
-  PENDING_PERPS_INVITE_KEY,
-  type PendingPerpsInvite,
   bindPendingPerpsInviteToAddress,
   canRetryPendingInvite,
   isAddressEligibleForPendingInvite,
   markPendingInviteAttempt,
+  PENDING_PERPS_INVITE_KEY,
+  type PendingPerpsInvite,
 } from '../pending-invite'
 
 export function AutoApplyInvite() {

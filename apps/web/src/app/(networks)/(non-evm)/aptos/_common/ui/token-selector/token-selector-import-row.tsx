@@ -9,7 +9,7 @@ import {
   DialogTrigger,
   List,
 } from '@sushiswap/ui'
-import React, { type FC, useCallback, useState } from 'react'
+import { type FC, useCallback, useState } from 'react'
 import { networkNameToNetwork } from '~aptos/_common/config/chains'
 import { useNetwork } from '~aptos/_common/lib/common/use-network'
 import type { Token } from '~aptos/_common/lib/types/token'

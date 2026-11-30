@@ -1,16 +1,15 @@
-import { ExternalLinkIcon } from '@heroicons/react-v1/solid'
 import PencilIcon from '@heroicons/react/20/solid/PencilIcon'
+import { ExternalLinkIcon } from '@heroicons/react-v1/solid'
 import {
   Chip,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import {
-  type UserPositionsItemType,
   currencyFormatter,
   formatPrice,
   getExistingPositionTpSlOrders,
@@ -18,6 +17,7 @@ import {
   getTextColorClass,
   getTextColorClassForHover,
   perpsNumberFormatter,
+  type UserPositionsItemType,
   useUserOpenOrders,
 } from 'src/lib/perps'
 import { AssetIcon, TableButton } from '../../_common'
@@ -515,8 +515,8 @@ const ViewOrders = ({ coin }: { coin: string }) => {
   }, [openOrders])
 
   if (
-    Boolean(existingTpOrder?.triggerPx) ||
-    Boolean(existingSlOrder?.triggerPx) ||
+    existingTpOrder?.triggerPx ||
+    existingSlOrder?.triggerPx ||
     !openOrders?.length
   ) {
     return (

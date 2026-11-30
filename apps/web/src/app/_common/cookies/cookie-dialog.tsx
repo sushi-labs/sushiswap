@@ -2,11 +2,11 @@
 
 import {
   Button,
+  classNames,
   Dialog,
   DialogTrigger,
   LinkExternal,
   Separator,
-  classNames,
 } from '@sushiswap/ui'
 import dynamic from 'next/dynamic'
 import { useSelectedLayoutSegments } from 'next/navigation'
@@ -19,11 +19,11 @@ import {
 } from 'react'
 import { announceCookieChange } from './announce-cookie-change'
 import {
+  alwaysEnabledCookieTypes,
   type CookieDialogVariant,
   type CookieType,
-  type ManageAction,
-  alwaysEnabledCookieTypes,
   cookieTypes,
+  type ManageAction,
 } from './cookie-types'
 
 const ManageCookieDialog = dynamic(() =>

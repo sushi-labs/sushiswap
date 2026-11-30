@@ -23,7 +23,10 @@ function getTab(pathname: string) {
 export default function Layout({
   children,
   params,
-}: { children: React.ReactNode; params: Promise<{ teamId: string }> }) {
+}: {
+  children: React.ReactNode
+  params: Promise<{ teamId: string }>
+}) {
   const pathname = usePathname()
   const router = useRouter()
 

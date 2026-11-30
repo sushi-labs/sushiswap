@@ -1,6 +1,6 @@
 'use client'
 
-import { SkeletonBox, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonBox } from '@sushiswap/ui'
 import { useEffect, useRef, useState } from 'react'
 import type { EvmAddress, LaunchpadV2ChainId } from 'sushi/evm'
 import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
@@ -13,9 +13,9 @@ import {
 } from '../../../_ui/_common/segmented-control'
 import {
   DEFAULT_LAUNCHPAD_MARKET_STATS_WINDOW,
+  getLaunchpadMarketActivity,
   LAUNCHPAD_MARKET_STATS_WINDOWS,
   type LaunchpadMarketStatsWindowKey,
-  getLaunchpadMarketActivity,
 } from '../_lib/launchpad-market-stats'
 import { useLaunchpadMarketStats } from '../_lib/use-launchpad-market-stats'
 

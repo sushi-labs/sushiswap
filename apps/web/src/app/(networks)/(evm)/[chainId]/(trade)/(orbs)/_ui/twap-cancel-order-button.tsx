@@ -13,8 +13,8 @@ import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import type { EvmChainId } from 'sushi/evm'
 import {
   type Address,
-  type SendTransactionReturnType,
   encodeFunctionData,
+  type SendTransactionReturnType,
 } from 'viem'
 import {
   useConnection,

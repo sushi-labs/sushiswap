@@ -5,9 +5,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { useRecentWallets } from 'src/lib/wallet/hooks/use-recent-wallets'
 import type { WalletWithState } from '../../../types'
 import {
-  StellarAdapterId,
   getStellarWalletId,
   getStellarWalletKit,
+  StellarAdapterId,
 } from '../config'
 
 const EMPTY_WALLETS: WalletWithState[] = []

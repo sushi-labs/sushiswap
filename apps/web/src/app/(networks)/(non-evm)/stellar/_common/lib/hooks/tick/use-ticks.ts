@@ -6,10 +6,10 @@ import { contractAddresses } from '../../soroban'
 import { getPoolLensContractClient } from '../../soroban/client'
 import type { PoolInfo } from '../../types/pool.type'
 import {
-  type FeeTier,
-  TICK_SPACINGS,
   alignTick,
+  type FeeTier,
   isFeeTier,
+  TICK_SPACINGS,
 } from '../../utils/ticks'
 
 export interface PopulatedTick {

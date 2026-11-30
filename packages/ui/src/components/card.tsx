@@ -1,13 +1,12 @@
-import { type VariantProps, cva } from 'class-variance-authority'
-import * as React from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
+import classNames from 'classnames'
 import type { ReactNode } from 'react'
+import * as React from 'react'
 import {
   type Amount,
   type Currency as GenericCurrency,
   unwrapToken,
 } from 'sushi'
-
-import classNames from 'classnames'
 import { Currency } from './currency'
 import { SkeletonText } from './skeleton'
 

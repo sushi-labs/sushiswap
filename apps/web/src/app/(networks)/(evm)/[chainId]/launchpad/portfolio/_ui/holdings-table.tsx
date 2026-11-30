@@ -1,7 +1,7 @@
 'use client'
 
 import type { LaunchpadUserHoldingsType } from '@sushiswap/graph-client/data-api'
-import { DataTableVirtual, SkeletonBox, classNames } from '@sushiswap/ui'
+import { classNames, DataTableVirtual, SkeletonBox } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { type EvmAddress, getEvmChainById } from 'sushi/evm'

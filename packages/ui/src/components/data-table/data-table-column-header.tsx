@@ -5,10 +5,9 @@ import {
   CaretSortIcon,
   CaretUpIcon,
 } from '@radix-ui/react-icons'
-import { type Header, flexRender } from '@tanstack/react-table'
-import { useCallback, useMemo } from 'react'
-
+import { flexRender, type Header } from '@tanstack/react-table'
 import classNames from 'classnames'
+import { useCallback, useMemo } from 'react'
 import { Button } from '../button'
 import {
   Tooltip,

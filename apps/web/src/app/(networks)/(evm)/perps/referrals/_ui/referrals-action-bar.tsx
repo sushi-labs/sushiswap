@@ -15,10 +15,10 @@ import {
 } from '@sushiswap/ui'
 import { useMemo, useState } from 'react'
 import {
+  currencyFormatter,
   PERPS_CLAIM_CHAIN_ID,
   REFERRAL_REGEX,
   REFERRAL_REGEX_FOR_INPUT,
-  currencyFormatter,
   useClaimPerpsRewards,
   useCreateSushiReferralCode,
   useIsSushiReferralAvailable,

@@ -7,15 +7,15 @@ import type {
   UserAbstractionResponse,
 } from '@nktkas/hyperliquid'
 import {
-  type ComponentProps,
-  type PropsWithChildren,
   act,
+  type ComponentProps,
   cloneElement,
   createContext,
   isValidElement,
+  type PropsWithChildren,
   useContext,
 } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type { EvmAddress } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SubAccountTransferDialog } from './sub-account-transfer-dialog'

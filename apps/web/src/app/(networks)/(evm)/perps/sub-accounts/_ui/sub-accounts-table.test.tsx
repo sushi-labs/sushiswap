@@ -6,8 +6,8 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
-import { type ComponentProps, type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ComponentProps, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SubAccountsTable } from './sub-accounts-table'
 
@@ -142,7 +142,9 @@ vi.mock('src/lib/perps/info/use-sub-accounts', () => ({
 vi.mock('./rename-sub-account-dialog', () => ({
   RenameSubAccountDialog: ({
     subAccount,
-  }: { subAccount: { name: string; subAccountUser: string } }) => (
+  }: {
+    subAccount: { name: string; subAccountUser: string }
+  }) => (
     <button
       type="button"
       aria-label={`Rename ${subAccount.name}`}
@@ -156,7 +158,10 @@ vi.mock('../../_ui/account-management/sub-account-transfer-dialog', () => ({
   SubAccountTransferDialog: ({
     subAccount,
     masterAddress,
-  }: { subAccount: { subAccountUser: string }; masterAddress: string }) => (
+  }: {
+    subAccount: { subAccountUser: string }
+    masterAddress: string
+  }) => (
     <button
       type="button"
       data-transfer={subAccount.subAccountUser}

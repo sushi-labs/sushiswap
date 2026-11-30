@@ -22,8 +22,8 @@ import {
 import { useClaimRewards } from 'src/lib/wagmi/hooks/rewards/hooks/use-claim-rewards'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
-import { type TxHashFor, formatUSD } from 'sushi'
-import { type MerklChainId, getEvmChainById } from 'sushi/evm'
+import { formatUSD, type TxHashFor } from 'sushi'
+import { getEvmChainById, type MerklChainId } from 'sushi/evm'
 import { useConnection } from 'wagmi'
 
 interface ClaimTransaction {

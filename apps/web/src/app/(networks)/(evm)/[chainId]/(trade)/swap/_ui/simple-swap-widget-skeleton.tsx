@@ -1,4 +1,4 @@
-import { SkeletonBox, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonBox } from '@sushiswap/ui'
 import { SwitchArrowsIcon } from '@sushiswap/ui/icons/switch-arrows-icon'
 import type { ReactElement } from 'react'
 import { CurrencyInputSkeleton } from 'src/lib/wagmi/components/web3-input/currency/currency-input-skeleton'
@@ -8,7 +8,9 @@ import { SwapInputLabel } from '../../_ui/swap-input-label'
 
 function SimpleSwapWidgetSkeleton({
   chainId,
-}: { chainId?: ChainId }): ReactElement {
+}: {
+  chainId?: ChainId
+}): ReactElement {
   return (
     <>
       <CurrencyInputSkeleton

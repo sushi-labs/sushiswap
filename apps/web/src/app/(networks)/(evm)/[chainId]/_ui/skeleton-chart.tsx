@@ -3,7 +3,10 @@ import { SkeletonChartLoadingStateMask, SkeletonChartXAxe } from '@sushiswap/ui'
 export function SkeletonChart({
   type,
   height = 200,
-}: { type: 'area' | 'bar'; height?: number }): React.ReactElement {
+}: {
+  type: 'area' | 'bar'
+  height?: number
+}): React.ReactElement {
   const top = 24
 
   return (

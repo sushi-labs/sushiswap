@@ -12,15 +12,15 @@ import {
   getFeeString,
   isAddressFeeWhitelisted,
 } from 'src/lib/swap/fee'
-import { Amount, Fraction, Percent, Price, ZERO, subtractSlippage } from 'sushi'
+import { Amount, Fraction, Percent, Price, subtractSlippage, ZERO } from 'sushi'
 import {
+  addGasMargin,
   type EvmCurrency,
   EvmNative,
-  UI_FEE_COLLECTOR_ADDRESS,
-  addGasMargin,
   isEvmWNativeSupported,
   isRedSnwapperChainId,
   isUIFeeCollectorChainId,
+  UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
 import { type Hex, stringify, zeroAddress } from 'viem'
 import { useConnection } from 'wagmi'
@@ -114,9 +114,9 @@ export const useEvmTradeQuery = (
         params.searchParams.set('simulate', 'false')
       else params.searchParams.set('simulate', 'true')
       if (onlyPools)
-        onlyPools.forEach((pool) =>
-          params.searchParams.append('onlyPools', pool),
-        )
+        onlyPools.forEach((pool) => {
+          params.searchParams.append('onlyPools', pool)
+        })
 
       const res = await fetch(params.toString())
       const json = await res.json()

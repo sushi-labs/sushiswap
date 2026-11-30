@@ -2,18 +2,17 @@
 
 import { usePathname } from 'next/navigation'
 import {
+  createContext,
   type Dispatch,
   type FC,
   type ReactNode,
   type SetStateAction,
-  createContext,
   useContext,
   useMemo,
 } from 'react'
-import * as z from 'zod'
-
 import { parseArgs } from 'src/lib/functions'
 import { useTypedSearchParams } from 'src/lib/hooks/use-typed-search-params'
+import * as z from 'zod'
 
 type FilterContext = z.TypeOf<typeof academySearchSchema>
 

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
 import type { LifiXSwapSupportedChainId } from 'src/config'
 import type { WalletAddressFor } from 'src/lib/wallet'
-import { type Amount, type Percent, getNativeAddress } from 'sushi'
+import { type Amount, getNativeAddress, type Percent } from 'sushi'
 import type { CrossChainRoutesResponse } from '~evm/api/cross-chain/routes/route'
 
 export interface UseCrossChainTradeRoutesParms<

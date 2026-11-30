@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ButtonHTMLAttributes, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ButtonHTMLAttributes } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { Amount } from 'sushi'
 import {
   STELLAR_USDC,

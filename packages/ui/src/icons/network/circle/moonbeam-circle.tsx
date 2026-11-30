@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { MoonbeamNaked } from '../naked/moonbeam-naked'
-
 import type { IconComponent } from '../../../types'
+import { MoonbeamNaked } from '../naked/moonbeam-naked'
 
 export const MoonbeamCircle: IconComponent = (props) => (
   <MoonbeamNaked

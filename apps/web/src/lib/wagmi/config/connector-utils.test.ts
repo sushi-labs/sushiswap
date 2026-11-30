@@ -1,5 +1,5 @@
 import { mock } from '@wagmi/connectors'
-import { http, type CreateConnectorFn, createConfig } from '@wagmi/core'
+import { type CreateConnectorFn, createConfig, http } from '@wagmi/core'
 import { mainnet } from 'viem/chains'
 import { describe, expect, it, vi } from 'vitest'
 import {

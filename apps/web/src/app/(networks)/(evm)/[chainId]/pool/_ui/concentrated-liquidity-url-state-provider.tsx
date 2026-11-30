@@ -1,10 +1,10 @@
 'use client'
 
 import { usePathname, useSearchParams } from 'next/navigation'
-import React, {
+import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useCallback,
   useContext,
   useEffect,
@@ -13,16 +13,16 @@ import React, {
 } from 'react'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
 import {
+  currencyFromShortCurrencyName,
   EvmChainId,
   type EvmCurrency,
   EvmNative,
   type EvmToken,
+  isEvmWNativeSupported,
+  isShortCurrencyName,
   SUSHISWAP_V3_SUPPORTED_CHAIN_IDS,
   type SushiSwapV3ChainId,
   SushiSwapV3FeeAmount,
-  currencyFromShortCurrencyName,
-  isEvmWNativeSupported,
-  isShortCurrencyName,
 } from 'sushi/evm'
 import { type Address, isAddress } from 'viem'
 import * as z from 'zod'

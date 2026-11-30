@@ -1,10 +1,10 @@
 import {
   Currency,
+  classNames,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { formatFee } from '~stellar/_common/lib/utils/format'
 import type { IPositionRowData } from './positions-table'

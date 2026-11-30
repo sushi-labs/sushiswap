@@ -8,12 +8,12 @@ import {
   useTriggerPricePanel,
 } from '@orbs-network/spot-react'
 import {
+  classNames,
   Explainer,
   IconButton,
   Switch,
   TextField,
   Toggle,
-  classNames,
 } from '@sushiswap/ui'
 import type * as React from 'react'
 import { useMemo } from 'react'

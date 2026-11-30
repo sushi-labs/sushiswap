@@ -1,11 +1,13 @@
 import type { V2Position } from '@sushiswap/graph-client/data-api'
-import { Button } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
-import { SkeletonBox, SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import {
+  Button,
   Card,
   CardContent,
+  Currency,
   LinkInternal,
+  SkeletonBox,
+  SkeletonCircle,
+  SkeletonText,
   Tooltip,
   TooltipContent,
   TooltipProvider,

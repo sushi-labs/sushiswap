@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { Suspense, act } from 'react'
-import { type Root, createRoot, hydrateRoot } from 'react-dom/client'
+import { act, Suspense } from 'react'
+import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { EvmChainId } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

@@ -10,7 +10,7 @@ import {
   ResponsiveDataTable,
   SkeletonText,
 } from '@sushiswap/ui'
-import { type Row, type SortingState, flexRender } from '@tanstack/react-table'
+import { flexRender, type Row, type SortingState } from '@tanstack/react-table'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { useTokens } from 'src/lib/hooks/api/use-tokens'

@@ -3,11 +3,11 @@ import { useCallback, useMemo } from 'react'
 import {
   BUILDER_FEE_PERPS,
   BUILDER_FEE_SPOT,
+  formatPrice,
+  formatSize,
   type OrderData,
   type PerpOrSpotAsset,
   type TwapOrder,
-  formatPrice,
-  formatSize,
   useExecuteOrders,
   useExecuteTwapOrder,
   useMidPrice,

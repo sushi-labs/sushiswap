@@ -29,7 +29,9 @@ export interface RemovePoolLiquidityParams {
 
 export const useRemoveLiquidity = ({
   isLegacy = false,
-}: { isLegacy?: boolean } = {}) => {
+}: {
+  isLegacy?: boolean
+} = {}) => {
   const { signTransaction, signAuthEntry, connectedAddress } =
     useStellarWallet()
   const queryClient = useQueryClient()

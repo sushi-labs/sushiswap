@@ -26,7 +26,7 @@ import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { usePoolsInfinite } from 'src/lib/hooks/api/use-pools-infinite'
-import { type EvmAddress, SushiSwapProtocol, getEvmChainById } from 'sushi/evm'
+import { type EvmAddress, getEvmChainById, SushiSwapProtocol } from 'sushi/evm'
 import {
   ACTION_COLUMN,
   APR_WITH_REWARDS_COLUMN,

@@ -4,6 +4,7 @@ import type { Table } from '@tanstack/react-table'
 import { DownTriangleIcon } from '../../icons/down-triangle-icon'
 import { Button } from '../button'
 import { Select, SelectContent, SelectItem, SelectPrimitive } from '../select'
+
 interface DataTableVirtualPaginationProps<TData> {
   table: Table<TData>
 }

@@ -1,14 +1,14 @@
 'use client'
-import { Button, TextField, classNames } from '@sushiswap/ui'
+import { Button, classNames, TextField } from '@sushiswap/ui'
 import { useCallback, useEffect, useState } from 'react'
 import {
-  type PerpOrSpotAsset,
-  type TpSlGainLossType,
   calculateGainFromTp,
   calculateLossFromSl,
   calculateSlFromLoss,
   calculateTpFromGain,
   formatPrice,
+  type PerpOrSpotAsset,
+  type TpSlGainLossType,
 } from 'src/lib/perps'
 import { PerpsCard } from './perps-card'
 

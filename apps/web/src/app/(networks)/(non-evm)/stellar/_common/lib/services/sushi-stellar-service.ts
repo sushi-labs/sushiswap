@@ -6,10 +6,10 @@ import {
 } from '../soroban/position-manager-helpers'
 import { parseLiquidityAmount } from '../utils/liquidity-amounts'
 import {
-  MAX_TICK_RANGE,
-  TICK_SPACINGS,
   isFeeTier,
   isTickAligned,
+  MAX_TICK_RANGE,
+  TICK_SPACINGS,
 } from '../utils/ticks'
 import { positionService } from './position-service'
 import type { AddLiquidityParams } from './swap-service'

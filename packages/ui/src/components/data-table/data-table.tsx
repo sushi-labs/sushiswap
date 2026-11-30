@@ -3,6 +3,13 @@
 import {
   type ColumnDef,
   type ColumnFiltersState,
+  flexRender,
+  getCoreRowModel,
+  getFacetedRowModel,
+  getFacetedUniqueValues,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
   type OnChangeFn,
   type PaginationState,
   type Row,
@@ -11,19 +18,11 @@ import {
   type TableMeta,
   type TableState,
   type Table as TableType,
-  type VisibilityState,
-  flexRender,
-  getCoreRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
   useReactTable,
+  type VisibilityState,
 } from '@tanstack/react-table'
-import { default as React, type ReactNode } from 'react'
-
 import classNames from 'classnames'
+import { default as React, type ReactNode } from 'react'
 import {
   Table,
   TableBody,
@@ -37,7 +36,6 @@ import { DataTableColumnHeader } from './data-table-column-header'
 import { DataTablePagination } from './data-table-pagination'
 
 declare module '@tanstack/react-table' {
-  // biome-ignore lint/correctness/noUnusedVariables: module augmentation of @tanstack/react-table
   interface ColumnMeta<TData extends RowData, TValue> {
     body?: {
       className?: string
