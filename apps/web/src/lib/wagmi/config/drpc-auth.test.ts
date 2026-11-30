@@ -1,6 +1,7 @@
 import { getRpcHeaders, getRpcUrl } from 'src/lib/rpc'
 import { EvmChainId } from 'sushi/evm'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import type { PublicEvmChainId } from './viem'
 
 beforeEach(() => {
   vi.resetModules()
@@ -12,7 +13,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function request(chainId: EvmChainId = EvmChainId.ETHEREUM) {
+async function request(chainId: PublicEvmChainId = EvmChainId.ETHEREUM) {
   const fetch = vi
     .fn()
     .mockResolvedValue(new Response('{"jsonrpc":"2.0","id":1,"result":"0x1"}'))

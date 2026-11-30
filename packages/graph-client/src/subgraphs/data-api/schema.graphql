@@ -2394,6 +2394,13 @@ type TerminalMarket {
   marketCap0Usd: Float
   marketCap1Usd: Float
   asOf: Int!
+  isStale: Boolean!
+
+  """
+  Whether verification and projection cover the market state block. False can
+  mean the state is newer than chain finality, not that ingestion is behind.
+  """
+  canonicalComplete: Boolean!
   pricingComplete: Boolean!
   verifiedThrough: BigInt
   marketRevision: BigInt!
@@ -2461,6 +2468,12 @@ type TerminalMetrics {
   tvlChangePercent: TerminalNullableWindowValues!
   asOf: String!
   source: String!
+
+  """
+  Whether the market snapshot is missing or older than two minutes.
+  Independent of finality, verification progress and USD pricing coverage.
+  """
+  isStale: Boolean!
 }
 
 type TerminalVolumeCoverage {
@@ -2780,7 +2793,41 @@ type PendingToken {
   security: TokenSecurity
 }
 
+enum TokenSecurityCheck {
+  is_open_source
+  is_proxy
+  is_mintable
+  can_take_back_ownership
+  owner_change_balance
+  hidden_owner
+  selfdestruct
+  external_call
+  gas_abuse
+  buy_tax
+  sell_tax
+  transfer_fee
+  is_buyable
+  is_sell_limit
+  slippage_modifiable
+  is_honeypot
+  transfer_pausable
+  is_blacklisted
+  is_whitelisted
+  is_anti_whale
+  trading_cooldown
+  is_fake_token
+  is_airdrop_scam
+  trust_list
+}
+
+type TokenSecurityFinding {
+  check: TokenSecurityCheck!
+  value: Boolean!
+}
+
 type TokenSecurity {
+  """Checks recorded for this scan. Null when no findings were stored."""
+  findings: [TokenSecurityFinding!]
   isOpenSource: Boolean!
   isProxy: Boolean!
   isMintable: Boolean!

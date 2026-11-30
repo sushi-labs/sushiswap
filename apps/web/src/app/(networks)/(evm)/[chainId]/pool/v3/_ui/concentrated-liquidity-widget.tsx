@@ -116,17 +116,9 @@ export const ConcentratedLiquidityWidget: FC<ConcentratedLiquidityWidget> = (
     isZapSupportedChainId(chainId) && !existingPosition && !tokenId && pool,
   )
 
-  useEffect(() => {
-    if (isZapSupported) {
-      setIsZapModeEnabled(true)
-    } else {
-      setIsZapModeEnabled(false)
-    }
-  }, [isZapSupported])
-
   const widget = (
     <div className={classNames('flex flex-col gap-4')}>
-      {!!existingPosition && !isOwner && !isOwnerLoading ? (
+      {existingPosition && !isOwner && !isOwnerLoading ? (
         <Message size="sm" variant="destructive">
           You are not the owner of this LP position. You will not be able to
           withdraw the liquidity from this position unless you own the following
@@ -349,37 +341,43 @@ const WidgetContent: FC<WidgetContentProps> = ({
           <Checker.Connect namespace="evm" fullWidth>
             <Checker.Network fullWidth chainId={chainId}>
               <Checker.Amounts fullWidth chainId={chainId} amounts={amounts}>
-                <Checker.Slippage
-                  fullWidth
-                  slippageTolerance={slippagePercent}
-                  text="Continue With High Slippage"
+                <Checker.Guard
+                  guardWhen={position?.liquidity === 0n}
+                  guardText="Amount too small for this range"
                 >
-                  <Checker.ApproveERC20
+                  <Checker.Slippage
                     fullWidth
-                    id="approve-erc20-0"
-                    amount={parsedAmounts[Field.CURRENCY_A]}
-                    contract={SUSHISWAP_V3_POSITION_MANAGER[chainId]}
-                    enabled={!depositADisabled}
+                    slippageTolerance={slippagePercent}
+                    text="Continue With High Slippage"
                   >
                     <Checker.ApproveERC20
                       fullWidth
-                      id="approve-erc20-1"
-                      amount={parsedAmounts[Field.CURRENCY_B]}
+                      id="approve-erc20-0"
+                      amount={parsedAmounts[Field.CURRENCY_A]}
                       contract={SUSHISWAP_V3_POSITION_MANAGER[chainId]}
-                      enabled={!depositBDisabled}
+                      enabled={!depositADisabled}
                     >
-                      <DialogTrigger asChild>
-                        <Button
-                          fullWidth
-                          size="xl"
-                          testId="add-liquidity-preview"
-                        >
-                          Preview
-                        </Button>
-                      </DialogTrigger>
+                      <Checker.ApproveERC20
+                        fullWidth
+                        id="approve-erc20-1"
+                        amount={parsedAmounts[Field.CURRENCY_B]}
+                        contract={SUSHISWAP_V3_POSITION_MANAGER[chainId]}
+                        enabled={!depositBDisabled}
+                      >
+                        <DialogTrigger asChild>
+                          <Button
+                            fullWidth
+                            size="xl"
+                            testId="add-liquidity-preview"
+                            disabled={!position}
+                          >
+                            Preview
+                          </Button>
+                        </DialogTrigger>
+                      </Checker.ApproveERC20>
                     </Checker.ApproveERC20>
-                  </Checker.ApproveERC20>
-                </Checker.Slippage>
+                  </Checker.Slippage>
+                </Checker.Guard>
               </Checker.Amounts>
             </Checker.Network>
           </Checker.Connect>

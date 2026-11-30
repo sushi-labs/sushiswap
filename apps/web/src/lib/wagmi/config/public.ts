@@ -1,5 +1,6 @@
 import type { Config, CreateConfigParameters } from '@wagmi/core'
-import { publicChains, publicTransports } from './viem'
+import type { evmChains } from 'sushi/evm'
+import { type PublicEvmChainId, publicChains, publicTransports } from './viem'
 
 export const publicWagmiConfig = {
   chains: publicChains,
@@ -16,7 +17,12 @@ type _PublicWagmiConfig = Config<
   (typeof publicWagmiConfig)['transports']
 >
 
+type SdkChain = (typeof evmChains)[number]['viemChain']
+type RetiredSdkChain = Exclude<SdkChain, { id: PublicEvmChainId }>
+
 // Speedup
 export type PublicWagmiConfig = Omit<_PublicWagmiConfig, 'chains'> & {
-  chains: [_PublicWagmiConfig['chains'][number]]
+  // Keep the SDK's chain ID types at hook boundaries. The runtime config
+  // above only registers chains with an active transport.
+  chains: [_PublicWagmiConfig['chains'][number] | RetiredSdkChain]
 }

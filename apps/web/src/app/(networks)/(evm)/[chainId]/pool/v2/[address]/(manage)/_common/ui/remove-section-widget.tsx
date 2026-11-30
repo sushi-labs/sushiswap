@@ -19,7 +19,7 @@ import {
   WidgetHeader,
   WidgetTitle,
 } from '@sushiswap/ui'
-import { type FC, type ReactNode } from 'react'
+import type { FC, ReactNode } from 'react'
 import { getDefaultTTL } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { type Amount, ZERO } from 'sushi'
 import type { EvmChainId, EvmCurrency } from 'sushi/evm'

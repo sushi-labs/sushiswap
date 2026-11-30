@@ -223,7 +223,7 @@ export const useMasterChef: UseMasterChef = ({
 
   const [sushiBalance, balance, pendingSushi] = useMemo(() => {
     const _sushiBalance = data?.[0] ? data?.[0] : undefined
-    const _balance = data?.[1] ? (data?.[1] as [bigint, bigint])[0] : undefined
+    const _balance = data?.[1] ? (data[1] as [bigint, bigint])[0] : undefined
 
     const _pendingSushi = data?.[2] ? data?.[2] : undefined
     const balance = token

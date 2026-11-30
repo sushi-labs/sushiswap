@@ -1,5 +1,5 @@
 import { Toggle } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 
 export enum BarChartPeriod {
   Day = '1D',

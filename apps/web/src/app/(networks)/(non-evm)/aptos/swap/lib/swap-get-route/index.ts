@@ -132,9 +132,7 @@ export async function getSwapRoute({
     } else {
       graph.set(coins_data[1], [coins_data[0]])
     }
-
-    return data
-  }, {})
+  })
 
   const bestRoute = await getBestRouteWithWorker({
     amountIn,

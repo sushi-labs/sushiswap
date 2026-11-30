@@ -11,6 +11,7 @@ import {
   useRef,
 } from 'react'
 import { NativeAddress } from 'src/lib/constants'
+import { isPublicEvmChainId } from 'src/lib/wagmi/config/viem'
 import { LowercaseMap } from 'sushi'
 import {
   type EvmChainId,
@@ -169,6 +170,7 @@ export function BalanceProvider({ children }: BalanceProviderContextProps) {
 
   const refetchChain = useCallback(
     async (chainId: EvmChainId, options?: { force?: boolean }) => {
+      if (!isPublicEvmChainId(chainId)) return
       const chain = getOrCreateChain(state, chainId)
       if (chain.isFetching || !state.account) return
       if (
@@ -288,7 +290,9 @@ export function BalanceProvider({ children }: BalanceProviderContextProps) {
   }, [account])
 
   const updateAll = useCallback(() => {
-    state.chains.forEach((_, chainId) => refetchChain(chainId))
+    state.chains.forEach((_, chainId) => {
+      refetchChain(chainId)
+    })
   }, [state, refetchChain])
 
   useEffect(() => {
@@ -323,7 +327,9 @@ export function BalanceProvider({ children }: BalanceProviderContextProps) {
   )
 
   const updateAllIfStaleOrMissing = useCallback(() => {
-    state.chains.forEach((_, chainId) => updateIfStaleOrMissing(chainId))
+    state.chains.forEach((_, chainId) => {
+      updateIfStaleOrMissing(chainId)
+    })
   }, [state, updateIfStaleOrMissing])
 
   useEffect(() => {

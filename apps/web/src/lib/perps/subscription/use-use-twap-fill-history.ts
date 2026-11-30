@@ -22,7 +22,7 @@ export const useUserTwapFillHistory = ({
 
   useEffect(() => {
     if (!address) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await userTwapSliceFills(
         { transport: hlWebSocketTransport },

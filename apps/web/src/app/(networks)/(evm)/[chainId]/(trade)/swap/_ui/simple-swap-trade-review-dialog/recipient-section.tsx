@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, classNames, List } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { type ChainId, getChainById, shortenAddress } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
 import type { SimpleSwapTradeReviewDialogVariant } from '../simple-swap-trade-review-dialog'

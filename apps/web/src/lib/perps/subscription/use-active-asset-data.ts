@@ -27,7 +27,7 @@ export const useActiveAssetData = ({
     if (!address) return
     if (!assetString) return
     if (isSpotCoinString(assetString)) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await activeAssetData(
         { transport: hlWebSocketTransport },

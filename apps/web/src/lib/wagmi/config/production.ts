@@ -10,7 +10,11 @@ import {
   getPersistedConnectorFactories,
 } from './persisted-connectors'
 import { publicWagmiConfig } from './public'
-import { publicTransports } from './viem'
+import {
+  getPublicRpcUrl,
+  type PublicEvmChainId,
+  publicTransports,
+} from './viem'
 
 export const DEFAULT_POLLING_INTERVAL = 4_000
 
@@ -32,15 +36,16 @@ const pollingInterval = new Proxy(
 
 export const createProductionConfig = () => {
   const storage = createConnectorRestoringStorage()
-  const transports = Object.entries(publicTransports).reduce(
-    (acc, [chainId, transport]) => {
-      const transportUrl = transport({ chain: undefined }).value?.url!
+  const transports = Object.keys(publicTransports).reduce(
+    (acc, chainId) => {
+      const evmChainId = Number(chainId) as PublicEvmChainId
+      const transportUrl = getPublicRpcUrl(evmChainId)
 
       const isDrpc =
         transportUrl.startsWith('https://lb.drpc.live/') ||
         transportUrl.includes('/api/rpc/')
 
-      acc[Number(chainId) as EvmChainId] = http(transportUrl, {
+      acc[evmChainId] = http(transportUrl, {
         fetchOptions: { headers: isDrpc ? getRpcHeaders() : undefined },
         onFetchRequest(_req) {
           if (typeof window !== 'undefined' && isDrpc) {

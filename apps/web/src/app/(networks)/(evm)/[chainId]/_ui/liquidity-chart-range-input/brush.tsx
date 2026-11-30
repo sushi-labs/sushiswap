@@ -193,7 +193,7 @@ export const Brush: FC<BrushProps> = ({
   }, [brushExtent, xScale])
 
   // show labels when local brush changes
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Show the labels again when the brush extent changes.
   useEffect(() => {
     setShowLabels(true)
     const timeout = setTimeout(() => setShowLabels(false), 1500)

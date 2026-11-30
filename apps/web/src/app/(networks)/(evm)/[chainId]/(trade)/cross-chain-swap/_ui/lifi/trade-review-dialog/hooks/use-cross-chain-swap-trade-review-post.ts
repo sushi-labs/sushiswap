@@ -65,7 +65,7 @@ export function useCrossChainSwapTradeReviewPost<
 
   const { refetchChain } = useRefetchBalances()
 
-  //biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Run destination tracking when the destination transaction hash arrives.
   useEffect(() => {
     const txHash = lifiData?.receiving?.txHash
     const route = tradeReview.routeRef.current
@@ -160,7 +160,7 @@ export function useCrossChainSwapTradeReviewPost<
     }
   }, [lifiData?.status, lifiData?.substatus, tracking.setStepStates])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Create the bridge toast when the LiFi explorer link arrives.
   useEffect(() => {
     if (
       !lifiData?.lifiExplorerLink ||

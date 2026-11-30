@@ -72,7 +72,7 @@ export const Zoom: FC<ZoomProps> = ({
     [svg],
   )
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Rebind the D3 zoom behavior when the chart geometry or scale changes.
   useEffect(() => {
     if (!svg) return
 
@@ -99,7 +99,7 @@ export const Zoom: FC<ZoomProps> = ({
     zoomLevels.min,
   ])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Reset the zoom when the available zoom levels change.
   useEffect(() => {
     // reset zoom to initial on zoomLevel change
     zoomInitial()

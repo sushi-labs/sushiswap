@@ -108,9 +108,9 @@ export const useEvmTradeQuoteQuery = (
       params.searchParams.set('fee', `${fee}`)
       params.searchParams.set('feeBy', 'output')
       if (onlyPools)
-        onlyPools.forEach((pool) =>
-          params.searchParams.append('onlyPools', pool),
-        )
+        onlyPools.forEach((pool) => {
+          params.searchParams.append('onlyPools', pool)
+        })
 
       applyPoolExclusion(fromToken, toToken, params.searchParams)
 

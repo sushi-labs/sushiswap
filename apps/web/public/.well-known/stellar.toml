@@ -1,0 +1,13 @@
+VERSION = "2.7.0"
+ACCOUNTS = ["GC37GLWOPSIOXNHYGH5ZS3TTU7EAFMN6OPX5Q2NWWXRKCIVY37JXJFZE"]
+
+[DOCUMENTATION]
+ORG_NAME = "Sushi Holdings Limited"
+ORG_URL = "https://www.sushi.com"
+
+[[CURRENCIES]]
+code = "SUSHI"
+issuer = "GC37GLWOPSIOXNHYGH5ZS3TTU7EAFMN6OPX5Q2NWWXRKCIVY37JXJFZE"
+name = "SushiToken"
+display_decimals = 7
+is_unlimited = true

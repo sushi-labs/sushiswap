@@ -422,7 +422,7 @@ export const EditTpSlPositionDialog = ({
                 setType={setType}
                 inputSize="sm"
               />
-              {Boolean(existingSlOrder) && Boolean(existingTpOrder) ? null : (
+              {existingSlOrder && existingTpOrder ? null : (
                 <>
                   <div className="flex flex-col gap-2">
                     <CheckboxSetting

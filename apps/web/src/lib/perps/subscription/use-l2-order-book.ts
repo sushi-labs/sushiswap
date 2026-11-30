@@ -116,7 +116,7 @@ export const useL2OrderBook = ({
   useEffect(() => {
     if (!assetString) return
 
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await l2Book(
         { transport: hlWebSocketTransport },

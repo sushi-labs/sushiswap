@@ -1,4 +1,7 @@
-import { publicClientConfig } from 'src/lib/wagmi/config/viem'
+import {
+  type PublicEvmChainId,
+  publicClientConfig,
+} from 'src/lib/wagmi/config/viem'
 import {
   computeSushiSwapV3PoolAddress,
   type EvmToken,
@@ -60,7 +63,7 @@ export const getPool = async ({
   token0: EvmToken
   token1: EvmToken
   feeAmount: SushiSwapV3FeeAmount
-  chainId: SushiSwapV3ChainId
+  chainId: SushiSwapV3ChainId & PublicEvmChainId
 }) => {
   const client = createClient(publicClientConfig[chainId])
 

@@ -139,7 +139,6 @@ export const PoolChartGraph: FC<PoolChartProps> = ({
         extraCssText:
           'z-index: 1000; padding: 0 !important; box-shadow: none !important',
         responsive: true,
-        // @ts-ignore
         backgroundColor: 'transparent',
         textStyle: {
           fontSize: 12,
@@ -177,7 +176,7 @@ export const PoolChartGraph: FC<PoolChartProps> = ({
       toolbox: {
         show: false,
       },
-      color: [(tailwind.theme?.colors?.blue as Record<string, string>)['500']],
+      color: [tailwind.theme.colors.blue['500']],
       grid: {
         top: 0,
         left: 0,
@@ -224,7 +223,6 @@ export const PoolChartGraph: FC<PoolChartProps> = ({
             },
           },
           areaStyle: {
-            // @ts-ignore
             color: tailwind.theme.colors.blue['500'],
           },
           animationEasing: 'elasticOut',

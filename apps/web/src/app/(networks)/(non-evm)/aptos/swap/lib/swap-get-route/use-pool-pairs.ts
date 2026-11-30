@@ -54,6 +54,7 @@ export async function usePoolPairs() {
             inverse = true
             return true
           }
+          return false
         })
 
         if (reserves?.length) {

@@ -93,7 +93,6 @@ export const BarChartGraph: FC<BarChartProps> = ({ chart, period }) => {
         extraCssText:
           'z-index: 1000; padding: 0 !important; box-shadow: none !important',
         responsive: true,
-        // @ts-ignore
         backgroundColor: 'transparent',
         textStyle: {
           fontSize: 12,

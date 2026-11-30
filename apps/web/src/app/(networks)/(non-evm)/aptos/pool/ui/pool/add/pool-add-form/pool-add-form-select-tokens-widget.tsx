@@ -1,5 +1,5 @@
 import { Button, FormSection, SelectIcon } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { CurrencyIcon } from '~aptos/_common/ui/currency/currency-icon'
 import TokenSelector from '~aptos/_common/ui/token-selector/token-selector'
 import {

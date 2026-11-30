@@ -13,7 +13,7 @@ import {
   LinkInternal,
   typographyVariants,
 } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { POOL_PATH_SEGMENTS } from 'src/lib/pool/pool-path-segment'
 import { formatPercent, shortenAddress } from 'sushi'
 import {
@@ -140,13 +140,11 @@ export const PoolHeader: FC<PoolHeader> = ({
             </div>
           </div>
           {showAddLiquidityButton ? (
-            <Button asChild>
-              <LinkInternal
-                href={`/${getEvmChainById(pool.chainId).key}/pool/${POOL_PATH_SEGMENTS[pool.protocol]}/${pool.address}/${protocol.addLiquidityPage}`}
-              >
-                Add Liquidity
-              </LinkInternal>
-            </Button>
+            <LinkInternal
+              href={`/${getEvmChainById(pool.chainId).key}/pool/${POOL_PATH_SEGMENTS[pool.protocol]}/${pool.address}/${protocol.addLiquidityPage}`}
+            >
+              <Button>Add Liquidity</Button>
+            </LinkInternal>
           ) : null}
         </div>
       </div>

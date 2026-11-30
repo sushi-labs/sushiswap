@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocalStorage } from '@sushiswap/hooks'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { EvmChainId } from 'sushi/evm'
 
 import { NetworkIcon } from '../../icons/network-icon'

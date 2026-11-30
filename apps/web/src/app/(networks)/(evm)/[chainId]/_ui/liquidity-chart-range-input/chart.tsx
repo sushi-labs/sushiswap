@@ -71,7 +71,7 @@ export const Chart: FC<LiquidityChartRangeInputProps> = ({
     zoom,
   ])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Reset the zoom when the available zoom levels change.
   useEffect(() => {
     // reset zoom as necessary
     setZoom(null)

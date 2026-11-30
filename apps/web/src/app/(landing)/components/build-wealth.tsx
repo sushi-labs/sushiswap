@@ -1,6 +1,6 @@
 import { Container } from '@sushiswap/ui'
 import Image from 'next/legacy/image'
-import { type FC } from 'react'
+import type { FC } from 'react'
 
 import { ExpandableCard } from './expandable-card'
 
