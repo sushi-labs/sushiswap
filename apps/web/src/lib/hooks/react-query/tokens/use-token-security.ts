@@ -5,8 +5,8 @@ import {
   type TokenSecurityResponse,
   summarizeTokenSecurity,
 } from 'src/lib/token-security'
-import { EvmToken, isTokenSecurityChainId } from 'sushi/evm'
-import type { SvmToken } from 'sushi/svm'
+import { type EvmToken, isTokenSecurityChainId } from 'sushi/evm'
+import { type SvmToken, isSvmChainId } from 'sushi/svm'
 import * as z from 'zod'
 
 const bit = z
@@ -41,7 +41,6 @@ const solanaBit = z.preprocess(
   bit,
 )
 
-const trusted = bit.transform((value) => value || null)
 const currentTransferFee = z
   .object({ fee_rate: hasFee, maximum_fee: hasFee })
   .transform(({ fee_rate, maximum_fee }) => {
@@ -86,7 +85,7 @@ const tokenSecuritySchema = z
     trading_cooldown: bit,
     fake_token: z.object({ value: bit }).nullish().catch(null),
     is_airdrop_scam: bit,
-    trust_list: trusted,
+    trust_list: bit,
   })
   .transform<TokenSecurity>(
     ({ cannot_buy, fake_token, cannot_sell_all, transfer_tax, ...data }) => ({
@@ -107,7 +106,7 @@ const solanaTokenSecuritySchema = z
       .object({ current_fee_rate: currentTransferFee })
       .nullish()
       .catch(null),
-    trusted_token: trusted,
+    trusted_token: bit,
   })
   .transform<TokenSecurity>((data) => ({
     is_mintable: data.mintable,
@@ -236,6 +235,10 @@ async function fetchDeFiResponse(currency: EvmToken): Promise<TokenSecurity> {
   }
 }
 
+function isSvmToken(currency: EvmToken | SvmToken): currency is SvmToken {
+  return isSvmChainId(currency.chainId)
+}
+
 async function fetchTokenSecurityQueryFn(
   currency: EvmToken | SvmToken | undefined,
 ): Promise<TokenSecurityResponse> {
@@ -243,15 +246,14 @@ async function fetchTokenSecurityQueryFn(
     throw new Error('A token is required for a security scan')
   }
 
-  const goPlusResponsePromise =
-    currency instanceof EvmToken
-      ? isTokenSecurityChainId(currency.chainId)
-        ? fetchGoPlusResponse(currency)
-        : Promise.resolve(undefined)
-      : fetchGoPlusSolanaResponse(currency)
+  const goPlusResponsePromise = isSvmToken(currency)
+    ? fetchGoPlusSolanaResponse(currency)
+    : isTokenSecurityChainId(currency.chainId)
+      ? fetchGoPlusResponse(currency)
+      : Promise.resolve(undefined)
 
   const deFiResponsePromise =
-    currency instanceof EvmToken && isTokenScannerChainId(currency.chainId)
+    !isSvmToken(currency) && isTokenScannerChainId(currency.chainId)
       ? fetchDeFiResponse(currency)
       : Promise.resolve(undefined)
 

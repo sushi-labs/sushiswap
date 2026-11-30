@@ -127,13 +127,18 @@ it.each([
     )
 
     expect(report.isFoT).toBe(hasFee)
-    expect(report.rows).toHaveLength(4)
+    expect(report.rows).toHaveLength(5)
     expect(report.rows).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ check: 'is_mintable', goPlus: false }),
         expect.objectContaining({ check: 'freezable', goPlus: true }),
         expect.objectContaining({ check: 'non_transferable', goPlus: false }),
         expect.objectContaining({ check: 'transfer_fee', goPlus: hasFee }),
+        expect.objectContaining({
+          check: 'trust_list',
+          goPlus: false,
+          isIssue: true,
+        }),
       ]),
     )
   },

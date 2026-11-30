@@ -57,7 +57,6 @@ export function TokenSelectorImportRow<TChainId extends TokenSelectorChainId>({
     chainId: currency.chainId,
     approvalStatus: currency.metadata.approvalStatus,
   })
-  console.log(currency, bypassTokenSecurityCheck, 'bypassTokenSecurityCheck')
   const securityCurrency = isStellarChainId(currency.chainId)
     ? undefined
     : (currency as EvmToken | SvmToken)

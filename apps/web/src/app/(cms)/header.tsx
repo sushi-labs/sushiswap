@@ -52,14 +52,19 @@ export async function Header() {
     },
     {
       title: 'Learn',
-      items: difficulties.map(({ name, shortDescription, slug }) => ({
-        title: shortDescription || name,
-        href:
-          slug === 'technical'
-            ? DOCS_URL
-            : `/academy/explore?difficulty=${slug}`,
-        description: '',
-      })),
+      items: difficulties.flatMap(({ shortDescription, slug }) => {
+        if (!shortDescription) return []
+        return [
+          {
+            title: shortDescription,
+            href:
+              slug === 'technical'
+                ? DOCS_URL
+                : `/academy/explore?difficulty=${slug}`,
+            description: '',
+          },
+        ]
+      }),
       show: 'desktop',
       type: NavigationElementType.Dropdown,
     },

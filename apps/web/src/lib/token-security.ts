@@ -25,7 +25,7 @@ export const TokenSecurityLabel = {
   trading_cooldown: 'Trading Cooldown',
   is_fake_token: 'Fake Token',
   is_airdrop_scam: 'Airdrop Scam',
-  trust_list: 'GoPlus Trust List',
+  trust_list: 'Trusted',
 }
 
 export const TokenSecurityMessage: Record<TokenSecurityCheck, string> = {
@@ -80,7 +80,7 @@ export const TokenSecurityMessage: Record<TokenSecurityCheck, string> = {
   //Info security
   is_fake_token: 'Whether or not this token is fake or real.',
   is_airdrop_scam: 'Whether or not this token is an airdrop scam',
-  trust_list: 'GoPlus identified this token as widely recognized.',
+  trust_list: 'Whether or not this token is a famous and trustworthy one.',
 }
 
 export type TokenSecurityCheck = keyof typeof TokenSecurityLabel
@@ -106,8 +106,11 @@ export function isTokenSecurityIssue(
   check: TokenSecurityCheck,
   value: boolean | null,
 ): boolean {
-  if (check === 'trust_list') return false
-  if (check === 'is_open_source' || check === 'is_buyable')
+  if (
+    check === 'is_open_source' ||
+    check === 'is_buyable' ||
+    check === 'trust_list'
+  )
     return value === false
   return value === true
 }
