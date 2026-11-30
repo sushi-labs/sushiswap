@@ -68,7 +68,7 @@ describe('VaultCard', () => {
         />,
       )
 
-      expect(html).toContain('>NVIDIA</h2>')
+      expect(html).toContain('>NVIDIA</a>')
       expect(html).toContain(`>${token0.symbol} / ${token1.symbol}</p>`)
       expect(html).toContain('fill="#CCFF00"')
     },
@@ -77,7 +77,16 @@ describe('VaultCard', () => {
   it('shows the usual pair on a transparent icon slot without a verified stock', () => {
     const html = renderToStaticMarkup(<VaultCard vault={vault} />)
 
-    expect(html).toContain('>NVDA / USDG</h2>')
+    expect(html).toContain('>NVDA / USDG</a>')
+    expect(
+      html.split(`href="/robinhood/vaults/${vault.address}"`),
+    ).toHaveLength(2)
+    expect(html).toContain(
+      'aria-label="View details for NVDA / USDG Dynamic Range"',
+    )
+    expect(html).toContain(
+      `href="/robinhood/vaults/${vault.address}?action=deposit"`,
+    )
     expect(html).toContain('>Dynamic Range</p>')
     expect(html).not.toContain('fill="#CCFF00"')
     expect(html).not.toMatch(/\sbg-muted[\s"]/)

@@ -10,7 +10,7 @@ import {
   CardLabel,
   CardTitle,
 } from '@sushiswap/ui'
-import { type FC, useMemo } from 'react'
+import { type FC, type ReactNode, useMemo } from 'react'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Amount, formatUSD } from 'sushi'
 import { EvmToken } from 'sushi/evm'
@@ -20,9 +20,17 @@ import { useSteerAccountPosition } from '../../hooks'
 
 interface SteerPositionDetails {
   vault: VaultV1
+  actions?: ReactNode
+  emptyState?: ReactNode
+  unavailableState?: ReactNode
 }
 
-export const SteerPositionDetails: FC<SteerPositionDetails> = ({ vault }) => {
+export const SteerPositionDetails: FC<SteerPositionDetails> = ({
+  vault,
+  actions,
+  emptyState,
+  unavailableState,
+}) => {
   const { address } = useConnection()
   const { data: position, isLoading: isPositionLoading } =
     useSteerAccountPosition({
@@ -55,6 +63,11 @@ export const SteerPositionDetails: FC<SteerPositionDetails> = ({ vault }) => {
     [fiatValuesAmounts],
   )
 
+  if (!isPositionLoading) {
+    if (emptyState && position?.steerTokenBalance === 0n) return emptyState
+    if (unavailableState && !position) return unavailableState
+  }
+
   return (
     <>
       <CardHeader>
@@ -77,6 +90,7 @@ export const SteerPositionDetails: FC<SteerPositionDetails> = ({ vault }) => {
             />
           </CardGroup>
         </Connect>
+        {position && position.steerTokenBalance > 0n ? actions : null}
       </CardContent>
     </>
   )

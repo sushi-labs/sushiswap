@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useCallback, useMemo } from 'react'
 import { useWatchByInterval } from 'src/lib/wagmi/hooks/watch/use-watch-by-interval'
 import type { EvmID } from 'sushi/evm'
 import type { Address } from 'viem'
@@ -28,6 +29,7 @@ export const useSteerAccountPositions = ({
   account,
   enabled = true,
 }: UseSteerAccountPositions) => {
+  const queryClient = useQueryClient()
   const {
     data: accountBalances,
     isLoading: isAccountBalancesLoading,
@@ -82,17 +84,31 @@ export const useSteerAccountPositions = ({
     },
   })
 
-  useWatchByInterval({
-    keys: useMemo(
-      () => [
-        accountBalancesQueryKey,
-        totalSuppliesQueryKey,
-        vaultReservesQueryKey,
-      ],
-      [accountBalancesQueryKey, totalSuppliesQueryKey, vaultReservesQueryKey],
-    ),
-    interval: 10_000,
-  })
+  const queryKeys = useMemo(
+    () => [
+      accountBalancesQueryKey,
+      totalSuppliesQueryKey,
+      vaultReservesQueryKey,
+    ],
+    [accountBalancesQueryKey, totalSuppliesQueryKey, vaultReservesQueryKey],
+  )
+  useWatchByInterval({ keys: queryKeys, interval: 10_000 })
+
+  const canRefetch = Boolean(enabled && account && vaultIds?.length)
+  const refetch = useCallback(async (): Promise<void> => {
+    if (!canRefetch) return
+
+    // The position card can be unmounted when a deposit confirms.
+    await Promise.all(
+      queryKeys.map((queryKey) =>
+        queryClient.invalidateQueries({
+          queryKey,
+          exact: true,
+          refetchType: 'all',
+        }),
+      ),
+    )
+  }, [canRefetch, queryClient, queryKeys])
 
   const data = useMemo(() => {
     if (!accountBalances || !totalSupplies || !vaultReserves) return undefined
@@ -108,6 +124,7 @@ export const useSteerAccountPositions = ({
 
   return {
     data,
+    refetch,
     isLoading:
       isAccountBalancesLoading ||
       isTotalSuppliesLoading ||

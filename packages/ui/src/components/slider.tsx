@@ -10,10 +10,18 @@ const Slider = React.forwardRef<
     trackClassName?: string
     rangeClassName?: string
     thumbClassName?: string
+    thumbAriaLabel?: string
   }
 >(
   (
-    { className, trackClassName, rangeClassName, thumbClassName, ...props },
+    {
+      className,
+      trackClassName,
+      rangeClassName,
+      thumbClassName,
+      thumbAriaLabel,
+      ...props
+    },
     ref,
   ) => (
     <SliderPrimitive.Root
@@ -38,6 +46,7 @@ const Slider = React.forwardRef<
         props.defaultValue.map((_el, i) => (
           <SliderPrimitive.Thumb
             key={i}
+            aria-label={thumbAriaLabel}
             className={classNames(
               'block h-5 w-5 rounded-full border-2 border-pink bg-pink hover:ring-4 ring-offset-background ring-accent transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
               thumbClassName,
@@ -48,6 +57,7 @@ const Slider = React.forwardRef<
         props.value.map((_el, i) => (
           <SliderPrimitive.Thumb
             key={i}
+            aria-label={thumbAriaLabel}
             className={classNames(
               'block h-5 w-5 rounded-full border-2 border-pink bg-pink hover:ring-4 ring-offset-background ring-accent transition-colors disabled:pointer-events-none disabled:opacity-50',
               thumbClassName,
@@ -56,6 +66,7 @@ const Slider = React.forwardRef<
         ))
       ) : (
         <SliderPrimitive.Thumb
+          aria-label={thumbAriaLabel}
           className={classNames(
             'block h-5 w-5 rounded-full border-2 border-pink bg-pink hover:ring-4 ring-offset-background ring-accent transition-colors disabled:pointer-events-none disabled:opacity-50',
             thumbClassName,

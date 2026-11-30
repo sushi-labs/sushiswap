@@ -5,8 +5,7 @@ import { Card, SkeletonBox } from '@sushiswap/ui'
 import { type ReactElement, useMemo } from 'react'
 import { useRobinhoodStockTokens } from 'src/lib/robinhood/use-robinhood-stock-tokens'
 import { useSmartPools } from 'src/lib/steer/hooks'
-import { EvmChainId } from 'sushi/evm'
-import { matchesVaultSearch } from '../_lib/vaults'
+import { isRobinhoodVault, matchesVaultSearch } from '../_lib/vaults'
 import { VaultCard } from './vault-card'
 
 const GRID_CLASS_NAME = 'grid gap-0 md:gap-4 lg:grid-cols-2'
@@ -20,7 +19,7 @@ export function VaultsList({
 }): ReactElement {
   const { data, isLoading, isError } = useSmartPools({ chainId })
   const { data: stockTokens } = useRobinhoodStockTokens(
-    data?.some((vault) => vault.chainId === EvmChainId.ROBINHOOD) ?? false,
+    data?.some(isRobinhoodVault) ?? false,
   )
   const vaults = useMemo(
     () =>

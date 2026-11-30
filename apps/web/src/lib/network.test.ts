@@ -2,6 +2,25 @@ import { EvmChainId } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
 import { replaceNetworkSlug } from './network'
 
+describe('switching vault networks', () => {
+  const address = '0x0000000000000000000000000000000000000001'
+
+  it.each([
+    '/ethereum/vaults',
+    `/ethereum/vaults/${address}`,
+    `/1/vaults/${address}`,
+  ])('opens the destination network vault index from %s', (pathname) => {
+    expect(replaceNetworkSlug(EvmChainId.BASE, pathname)).toBe('/base/vaults')
+  })
+
+  it.each([`/ethereum/vaults/${address}`, `/1/vaults/${address}`])(
+    'keeps the vault detail on the same network at %s',
+    (pathname) => {
+      expect(replaceNetworkSlug(EvmChainId.ETHEREUM, pathname)).toBe(pathname)
+    },
+  )
+})
+
 describe('switching launchpad networks', () => {
   it.each([
     ['/launch', '/arc/launchpad'],

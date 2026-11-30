@@ -10,8 +10,10 @@ export const getNetworkKey = (network: ChainId) => {
 }
 
 export const replaceNetworkSlug = (network: ChainId, pathname: string) => {
-  if (pathname === '/launch' || pathname.split('/')[2] === 'launchpad') {
-    const section = pathname.split('/')[3]
+  const pathSegments = pathname.split('/')
+  const [, currentNetwork, page, section] = pathSegments
+
+  if (pathname === '/launch' || page === 'launchpad') {
     const suffix = ['create', 'portfolio', 'manage'].includes(section)
       ? `/${section}`
       : ''
@@ -26,7 +28,13 @@ export const replaceNetworkSlug = (network: ChainId, pathname: string) => {
     }
     return `/${getNetworkKey(network)}/explore/pools`
   }
-  const pathSegments = pathname.split('/')
+  if (page === 'vaults' && section) {
+    const networkKey = getNetworkKey(network)
+    if (currentNetwork === networkKey || currentNetwork === String(network)) {
+      return pathname
+    }
+    return `/${networkKey}/vaults`
+  }
   pathSegments[1] = getNetworkKey(network)
   return pathSegments.join('/')
 }

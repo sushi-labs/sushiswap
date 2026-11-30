@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 
 export function VaultsHeader(): ReactElement {
   return (
-    <header className="flex flex-col gap-2 md:gap-4">
+    <header className="flex flex-col md:gap-2">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl md:text-4xl font-medium">Vaults</h1>
         <a

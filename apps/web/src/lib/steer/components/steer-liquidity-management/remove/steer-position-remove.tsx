@@ -17,14 +17,16 @@ import {
   IconButton,
   SettingsModule,
   SettingsOverlay,
+  Slider,
 } from '@sushiswap/ui'
-import { type FC, useCallback, useMemo, useState } from 'react'
+import { type FC, useCallback, useMemo, useRef, useState } from 'react'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { steerMultiPositionManagerAbi } from 'src/lib/steer/abi/steer-multi-position-manager'
 import { useSteerAccountPosition } from 'src/lib/steer/hooks'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
 import { StockTokenRegion } from 'src/lib/wagmi/systems/checker/stock-token-region'
+import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
 import { Amount, Percent, subtractSlippage } from 'sushi'
 import { EvmToken } from 'sushi/evm'
 import { type SendTransactionReturnType, UserRejectedRequestError } from 'viem'
@@ -39,24 +41,27 @@ import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch
 
 interface SteerPositionRemoveProps {
   vault: VaultV1
+  onConfirmed?: () => void
 }
 
 export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
   vault,
+  onConfirmed,
 }) => {
-  const client = usePublicClient()
+  const client = usePublicClient({ chainId: vault.chainId })
   const { address: account, chain } = useConnection()
+  const formRef = useRef<HTMLDivElement>(null)
   const [value, setValue] = useState<string>('0')
   const [slippagePercent] = useSlippageTolerance(
     SlippageToleranceStorageKey.RemoveLiquidity,
   )
   const debouncedValue = useDebounce(value, 300)
 
-  const { data: position, isLoading: isPositionLoading } =
-    useSteerAccountPosition({
-      account: account,
-      vaultId: vault.id,
-    })
+  const {
+    data: position,
+    isLoading: isPositionLoading,
+    refetch: refetchPosition,
+  } = useSteerAccountPosition({ account, vaultId: vault.id })
 
   const [token0, token1] = useMemo(() => {
     const token0 = new EvmToken(vault.token0)
@@ -95,15 +100,11 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
   const { refetchChain: refetchBalances } = useRefetchBalances()
 
   const onSuccess = useCallback(
-    (hash: SendTransactionReturnType) => {
-      setValue('0')
+    async (hash: SendTransactionReturnType) => {
+      if (!onConfirmed) setValue('0')
+      const receipt = waitForSuccessfulReceipt(client, hash)
 
-      const receipt = client.waitForTransactionReceipt({ hash })
-      receipt.then(() => {
-        refetchBalances(vault.chainId)
-      })
-
-      const ts = new Date().getTime()
+      const ts = Date.now()
       void createToast({
         account,
         type: 'burn',
@@ -118,14 +119,26 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
         timestamp: ts,
         groupTimestamp: ts,
       })
+
+      try {
+        await receipt
+      } catch {
+        return
+      }
+
+      void refetchPosition()
+      if (formRef.current) onConfirmed?.()
+      refetchBalances(vault.chainId)
     },
     [
       refetchBalances,
+      refetchPosition,
       client,
       account,
       vault.chainId,
       token0.symbol,
       token1.symbol,
+      onConfirmed,
     ],
   )
 
@@ -182,7 +195,9 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
   const { mutateAsync: writeContractAsync, isPending: isWritePending } =
     useWriteContract({
       mutation: {
-        onSuccess,
+        onMutate: () => onSuccess,
+        onSuccess: (hash, _request, handleSubmission) =>
+          handleSubmission?.(hash),
         onError,
       },
     })
@@ -199,6 +214,7 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
 
   return (
     <div
+      ref={formRef}
       className={classNames(
         isPositionLoading || position?.steerTokenBalance === 0n
           ? 'opacity-40 pointer-events-none'
@@ -207,13 +223,11 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
       )}
     >
       <div className="p-3 pb-2 space-y-2 overflow-hidden bg-white border rounded-xl dark:bg-secondary border-accent">
-        <div className="flex justify-between gap-4">
+        <div className="flex flex-wrap justify-between gap-3">
           <div>
-            <h1 className="py-1 text-3xl text-gray-900 dark:text-slate-50">
-              {value}%
-            </h1>
+            <p className="py-1 text-3xl text-primary">{value}%</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant={value === '25' ? 'default' : 'secondary'}
               size="sm"
@@ -266,13 +280,14 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
           </div>
         </div>
         <div className="px-1 pt-2 pb-3">
-          <input
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            type="range"
-            min="1"
-            max="100"
-            className="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer range-lg dark:bg-gray-700"
+          <Slider
+            value={[Math.max(1, Number(value))]}
+            onValueChange={([percentage]) => setValue(String(percentage))}
+            thumbAriaLabel="Percentage to withdraw"
+            min={1}
+            max={100}
+            step={1}
+            className="cursor-pointer"
           />
         </div>
       </div>

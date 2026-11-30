@@ -19,6 +19,15 @@ describe('vaults URL rewrites', () => {
     expect(rewrite.searchParams.get('tab')).toBe('my-vaults')
   })
 
+  it('preserves the address and search params when rewriting a vault detail', async () => {
+    const address = '0x0000000000000000000000000000000000000001'
+    const response = await request(`/base/vaults/${address}?action=deposit`)
+    const rewrite = new URL(response.headers.get('x-middleware-rewrite') ?? '')
+
+    expect(rewrite.pathname).toBe(`/8453/vaults/${address}`)
+    expect(rewrite.searchParams.get('action')).toBe('deposit')
+  })
+
   it('preserves the perps vaults route', async () => {
     const response = await request('/perps/vaults')
 

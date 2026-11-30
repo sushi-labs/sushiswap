@@ -17,7 +17,7 @@ import {
   Dots,
   List,
 } from '@sushiswap/ui'
-import { type FC, type ReactNode, useCallback, useMemo } from 'react'
+import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
 import { APPROVE_TAG_ADD_STEER } from 'src/lib/constants'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { steerPeripheryAbi } from 'src/lib/steer/abi/steer-periphery'
@@ -29,6 +29,7 @@ import {
   DialogReview,
 } from 'src/lib/transaction-dialog'
 import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
+import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
 import { Amount, formatUSD, subtractSlippage } from 'sushi'
 import { getEvmChainById } from 'sushi/evm'
 import {
@@ -41,7 +42,6 @@ import {
   useConnection,
   usePublicClient,
   useSimulateContract,
-  useWaitForTransactionReceipt,
   useWriteContract,
 } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
@@ -51,28 +51,33 @@ import { useSteerPositionAddDerivedInfo } from './steer-position-add-provider'
 interface SteerPositionAddReviewModalProps {
   vault: VaultV1
   onSuccess: () => void
+  onConfirmed?: () => void
   successLink?: string
   children: ReactNode
 }
 
 export const SteerPositionAddReviewModal: FC<
   SteerPositionAddReviewModalProps
-> = ({ vault, onSuccess: _onSuccess, successLink, children }) => {
+> = ({ vault, onSuccess: onSubmitted, onConfirmed, successLink, children }) => {
   const { currencies, parsedAmounts } = useSteerPositionAddDerivedInfo({
     vault,
   })
 
-  const client = usePublicClient()
+  const client = usePublicClient({ chainId: vault.chainId })
   const { address, chain } = useConnection()
+  const [receiptStatus, setReceiptStatus] = useState<
+    'pending' | 'success' | 'error'
+  >('pending')
   const [slippagePercent] = useSlippageTolerance(
     SlippageToleranceStorageKey.AddLiquidity,
   )
   const { approved } = useApproved(APPROVE_TAG_ADD_STEER)
 
-  const { data: accountPosition } = useSteerAccountPosition({
-    account: address,
-    vaultId: vault.id,
-  })
+  const { data: accountPosition, refetch: refetchPosition } =
+    useSteerAccountPosition({
+      account: address,
+      vaultId: vault.id,
+    })
   const accountPositionAmountsArray = useMemo(() => {
     if (!currencies || !accountPosition) return null
 
@@ -103,29 +108,35 @@ export const SteerPositionAddReviewModal: FC<
         : null,
     [parsedAmounts],
   )
-  const newPositionValues = useTokenAmountDollarValues({
+  const depositValues = useTokenAmountDollarValues({
     chainId: vault.chainId,
     amounts: parsedAmountsArray,
   })
-  const newPositionValue = useMemo(
-    () => newPositionValues.reduce((acc, cur) => acc + cur, 0),
-    [newPositionValues],
-  )
+  const depositValue = depositValues.reduce((sum, value) => sum + value, 0)
+  const newPositionValue =
+    accountPosition && parsedAmounts
+      ? accountPositionValue + depositValue
+      : null
 
   const { refetchChain: refetchBalances } = useRefetchBalances()
 
   const onSuccess = useCallback(
     (hash: SendTransactionReturnType) => {
-      _onSuccess()
+      onSubmitted()
+      setReceiptStatus('pending')
+      const receipt = waitForSuccessfulReceipt(client, hash)
 
-      if (!currencies) return
+      void receipt.then(
+        () => {
+          setReceiptStatus('success')
+          void refetchPosition()
+          onConfirmed?.()
+          refetchBalances(vault.chainId)
+        },
+        () => setReceiptStatus('error'),
+      )
 
-      const receipt = client.waitForTransactionReceipt({ hash })
-      receipt.then(() => {
-        refetchBalances(vault.chainId)
-      })
-
-      const ts = new Date().getTime()
+      const ts = Date.now()
       void createToast({
         account: address,
         type: 'mint',
@@ -133,15 +144,25 @@ export const SteerPositionAddReviewModal: FC<
         txHash: hash,
         promise: receipt,
         summary: {
-          pending: `Adding liquidity to the ${currencies.CURRENCY_A?.symbol}/${currencies.CURRENCY_B?.symbol} Liquidity Vault`,
-          completed: `Successfully added liquidity to the ${currencies.CURRENCY_A?.symbol}/${currencies.CURRENCY_B?.symbol} Liquidity Vault`,
+          pending: `Adding liquidity to the ${vault.token0.symbol}/${vault.token1.symbol} Liquidity Vault`,
+          completed: `Successfully added liquidity to the ${vault.token0.symbol}/${vault.token1.symbol} Liquidity Vault`,
           failed: 'Something went wrong when adding liquidity',
         },
         timestamp: ts,
         groupTimestamp: ts,
       })
     },
-    [refetchBalances, client, currencies, address, vault.chainId, _onSuccess],
+    [
+      refetchBalances,
+      refetchPosition,
+      client,
+      address,
+      vault.chainId,
+      vault.token0.symbol,
+      vault.token1.symbol,
+      onSubmitted,
+      onConfirmed,
+    ],
   )
 
   const onError = useCallback((e: Error) => {
@@ -197,13 +218,15 @@ export const SteerPositionAddReviewModal: FC<
     data: hash,
   } = useWriteContract({
     mutation: {
-      onSuccess,
+      onMutate: () => onSuccess,
+      onSuccess: (hash, _request, handleSubmission) => handleSubmission?.(hash),
       onError,
     },
   })
 
+  const isConfirming = Boolean(hash && receiptStatus === 'pending')
   const write = useMemo(() => {
-    if (!simulation) return undefined
+    if (!simulation || isConfirming) return undefined
 
     return async (confirm: () => void) => {
       try {
@@ -212,12 +235,7 @@ export const SteerPositionAddReviewModal: FC<
         confirm()
       } catch {}
     }
-  }, [writeContractAsync, simulation])
-
-  const { status } = useWaitForTransactionReceipt({
-    chainId: vault.chainId,
-    hash,
-  })
+  }, [writeContractAsync, simulation, isConfirming])
 
   return (
     <DialogProvider>
@@ -240,13 +258,15 @@ export const SteerPositionAddReviewModal: FC<
                 </List>
                 <List className="!pt-0">
                   <List.Control>
-                    {accountPosition?.steerTokenBalance !== 0n && (
+                    {(accountPosition?.steerTokenBalance ?? 0n) > 0n && (
                       <List.KeyValue flex title="Current Position Value">
                         {formatUSD(accountPositionValue)}
                       </List.KeyValue>
                     )}
                     <List.KeyValue flex title="New Position Value">
-                      {formatUSD(newPositionValue)}
+                      {newPositionValue === null
+                        ? '—'
+                        : formatUSD(newPositionValue)}
                     </List.KeyValue>
                   </List.Control>
                 </List>
@@ -312,7 +332,7 @@ export const SteerPositionAddReviewModal: FC<
       </DialogReview>
       <DialogConfirm
         chainId={vault.chainId}
-        status={status}
+        status={receiptStatus}
         testId="add-concentrated-liquidity-confirmation-modal"
         successMessage={`You successfully added liquidity to the ${vault.token0.symbol}/${vault.token1.symbol} pair`}
         txHash={hash}

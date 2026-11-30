@@ -9,10 +9,9 @@ import {
   SkeletonText,
 } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
-import { useAmountUsd } from 'src/lib/hooks/use-amount-usd'
-import { useCurrencyIconColor } from 'src/lib/hooks/use-currency-icon-color'
+import { useAllocationAsset } from 'src/lib/hooks/use-allocation-asset'
 import { type Amount, formatUSD } from 'sushi'
-import { EvmChainId, type EvmCurrency, unwrapEvmToken } from 'sushi/evm'
+import type { EvmCurrency } from 'sushi/evm'
 
 const totalFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -25,18 +24,6 @@ const shareFormatter = new Intl.NumberFormat('en-US', {
   style: 'percent',
   maximumFractionDigits: 1,
 })
-
-function useAllocationAsset(amount: Amount<EvmCurrency> | undefined) {
-  const currency =
-    amount && amount.currency.chainId === EvmChainId.ARC
-      ? amount.currency
-      : amount && unwrapEvmToken(amount.currency)
-  const color = useCurrencyIconColor(currency)
-  const isZero = amount?.amount === 0n
-  const { data, isLoading } = useAmountUsd({ amount, enabled: !isZero })
-
-  return { amount, currency, color, value: isZero ? 0 : data, isLoading }
-}
 
 interface LiquidityAllocationCardProps {
   title: string
@@ -51,8 +38,8 @@ export function LiquidityAllocationCard({
   amount1,
   isLoading = false,
 }: LiquidityAllocationCardProps): ReactElement {
-  const first = useAllocationAsset(amount0)
-  const second = useAllocationAsset(amount1)
+  const first = useAllocationAsset({ amount: amount0 })
+  const second = useAllocationAsset({ amount: amount1 })
   const total =
     first.value !== undefined && second.value !== undefined
       ? first.value + second.value
