@@ -1,7 +1,12 @@
-import { Badge, TooltipContent } from '@sushiswap/ui'
-import { Tooltip, TooltipProvider, TooltipTrigger } from '@sushiswap/ui'
+import {
+  Badge,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@sushiswap/ui'
 import { AptosCircle } from '@sushiswap/ui/icons/network/circle/aptos-circle'
-import React, { type FC } from 'react'
+import { type FC } from 'react'
 // import { ProtocolBadge } from 'src/ui/pool/pool-name-cell'
 import { formatNumber } from 'sushi'
 import { CurrencyIcon } from '~aptos/_common/ui/currency/currency-icon'

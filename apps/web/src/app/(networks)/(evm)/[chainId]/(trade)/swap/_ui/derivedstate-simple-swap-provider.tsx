@@ -9,7 +9,7 @@ import {
   useMemo,
   useState,
 } from 'react'
-import { type SupportedChainId, isSupportedChainId } from 'src/config'
+import { isSupportedChainId, type SupportedChainId } from 'src/config'
 import type { DirectPool } from 'src/lib/swap/direct-pool'
 import { useUnifiedSwap } from 'src/lib/swap/unified-swap-context'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
@@ -429,9 +429,9 @@ function useDerivedStateSimpleSwap<TChainId extends SupportedChainId>() {
   return context
 }
 
-export { DerivedstateSimpleSwapProvider, useDerivedStateSimpleSwap }
 export {
-  useSimpleSwapTradeQuote,
   useEvmSimpleSwapTradeQuote,
+  useSimpleSwapTradeQuote,
   useSvmSimpleSwapTradeQuote,
 } from './simple-swap-trade-quote-context'
+export { DerivedstateSimpleSwapProvider, useDerivedStateSimpleSwap }

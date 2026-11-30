@@ -1,5 +1,5 @@
 import { Button, type ButtonProps } from '@sushiswap/ui'
-import React, { type FC } from 'react'
+import { type FC } from 'react'
 
 interface GuardProps extends ButtonProps {
   guardWhen: boolean

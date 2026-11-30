@@ -1,6 +1,5 @@
 import { getDifficulties } from '@sushiswap/graph-client/strapi'
 import { type NavigationElement, NavigationElementType } from '@sushiswap/ui'
-import React from 'react'
 import { EXPLORE_NAVIGATION_LINKS } from '../_common/header-elements'
 import { Navigation } from '../_common/navigation'
 import { DOCS_URL } from './constants'

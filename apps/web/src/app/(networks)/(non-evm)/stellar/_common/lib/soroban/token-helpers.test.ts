@@ -1,4 +1,4 @@
-import { StellarChainId, isStellarContractAddress } from 'sushi/stellar'
+import { isStellarContractAddress, StellarChainId } from 'sushi/stellar'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { contractAddresses } from './contracts'
 import { getTokenBalance } from './token-helpers'

@@ -2,10 +2,10 @@ import type { LaunchpadV2ChainId } from 'sushi/evm'
 import { hashTypedData } from 'viem'
 import { describe, expect, it } from 'vitest'
 import {
-  LAUNCHPAD_METADATA_DESCRIPTION_MAX_BYTES,
   buildLaunchpadMetadataDocument,
   buildUpdateMetadataTypedData,
   canSubmitLaunchpadMetadataSignature,
+  LAUNCHPAD_METADATA_DESCRIPTION_MAX_BYTES,
   launchpadMetadataDescriptionSchema,
 } from './launchpad-metadata'
 

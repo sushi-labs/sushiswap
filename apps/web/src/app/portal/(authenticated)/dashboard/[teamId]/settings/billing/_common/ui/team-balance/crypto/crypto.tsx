@@ -3,12 +3,12 @@
 import { createErrorToast, createToast } from '@sushiswap/notifications'
 import {
   Button,
+  classNames,
   Dots,
   SkeletonBox,
   SkeletonText,
   Tabs,
   TabsContent,
-  classNames,
 } from '@sushiswap/ui'
 import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
@@ -34,9 +34,14 @@ import { Amount, shortenAddress } from 'sushi'
 import { type EvmChainId, EvmToken, erc20Abi_transfer } from 'sushi/evm'
 import type { Address, Hex } from 'viem'
 import { encodePacked } from 'viem/utils'
-import { useWriteContract } from 'wagmi'
-import { usePublicClient, useSimulateContract } from 'wagmi'
-import { useChainId, useConnection, useDisconnect } from 'wagmi'
+import {
+  useChainId,
+  useConnection,
+  useDisconnect,
+  usePublicClient,
+  useSimulateContract,
+  useWriteContract,
+} from 'wagmi'
 import { BalanceProvider } from '~evm/_common/ui/balance-provider/balance-provider'
 import { PriceProvider } from '~evm/_common/ui/price-provider/price-provider/price-provider'
 
@@ -176,7 +181,10 @@ function Deposit({
 function DepositTab({
   teamId,
   onTxConfirmed,
-}: { teamId: string; onTxConfirmed: (txData: TxData) => void }) {
+}: {
+  teamId: string
+  onTxConfirmed: (txData: TxData) => void
+}) {
   const { address } = useConnection()
   const { mutate: disconnect } = useDisconnect()
   const chainId = useChainId()

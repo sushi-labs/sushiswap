@@ -2,6 +2,7 @@ import { Bars3Icon } from '@heroicons/react/24/outline'
 import { isSmartPoolChainId } from '@sushiswap/graph-client/data-api'
 import {
   Button,
+  classNames,
   type NavigationElement,
   type NavigationElementDropdown,
   NavigationElementType,
@@ -11,7 +12,6 @@ import {
   NavigationMenuLink,
   NavigationMenuPrimitive,
   NavigationMenuTrigger,
-  classNames,
   navigationElementShowMap,
   navigationMenuTriggerStyle,
 } from '@sushiswap/ui'

@@ -1,6 +1,12 @@
 'use client'
 
+import { Cog6ToothIcon } from '@heroicons/react/24/outline'
+import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
+import { createToast } from '@sushiswap/notifications'
+import { sendAnalyticsEvent, ZapEventName } from '@sushiswap/telemetry'
 import {
+  Button,
+  classNames,
   DialogTrigger,
   Dots,
   FormSection,
@@ -8,9 +14,7 @@ import {
   Message,
   SettingsModule,
   SettingsOverlay,
-  classNames,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
 import {
   type FC,
   useCallback,
@@ -19,21 +23,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {
-  type EvmCurrency,
-  type Position,
-  SUSHISWAP_V3_POSITION_MANAGER,
-  type SushiSwapV3ChainId,
-  type SushiSwapV3FeeAmount,
-  TickMath,
-  defaultCurrency,
-  isEvmWNativeSupported,
-} from 'sushi/evm'
-
-import { Cog6ToothIcon } from '@heroicons/react/24/outline'
-import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
-import { createToast } from '@sushiswap/notifications'
-import { ZapEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
 import { isZapSupportedChainId } from 'src/config'
@@ -56,6 +45,16 @@ import {
   withCheckerRoot,
 } from 'src/lib/wagmi/systems/checker/provider'
 import { Amount, Percent } from 'sushi'
+import {
+  defaultCurrency,
+  type EvmCurrency,
+  isEvmWNativeSupported,
+  type Position,
+  SUSHISWAP_V3_POSITION_MANAGER,
+  type SushiSwapV3ChainId,
+  type SushiSwapV3FeeAmount,
+  TickMath,
+} from 'sushi/evm'
 import type { SendTransactionReturnType } from 'viem'
 import {
   useConnection,
@@ -63,12 +62,12 @@ import {
   usePublicClient,
   useSendTransaction,
 } from 'wagmi'
+import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import {
   useConcentratedDerivedMintInfo,
   useConcentratedMintActionHandlers,
   useConcentratedMintState,
 } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
-import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { ToggleZapCard } from '../../_ui/toggle-zap-card'
 import { AddSectionReviewModalConcentrated } from './add-section-review-modal-concentrated'
 import { V3ZapInfoCard } from './v3-zap-info-card'

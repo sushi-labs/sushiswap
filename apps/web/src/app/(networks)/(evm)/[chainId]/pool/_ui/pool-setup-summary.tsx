@@ -3,8 +3,8 @@ import type { ReactElement } from 'react'
 import {
   type EvmChainId,
   type EvmCurrency,
-  type SushiSwapV3FeeAmount,
   getEvmChainById,
+  type SushiSwapV3FeeAmount,
 } from 'sushi/evm'
 
 type PoolSetupSummaryProps = {

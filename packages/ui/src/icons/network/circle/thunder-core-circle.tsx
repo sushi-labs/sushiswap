@@ -1,8 +1,5 @@
-import React from 'react'
-
-import { ThunderCoreNaked } from '../naked/thunder-core-naked'
-
 import type { IconComponent } from '../../../types'
+import { ThunderCoreNaked } from '../naked/thunder-core-naked'
 
 export const ThunderCoreCircle: IconComponent = (props) => (
   <ThunderCoreNaked

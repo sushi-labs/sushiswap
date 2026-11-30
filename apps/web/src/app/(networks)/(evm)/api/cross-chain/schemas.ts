@@ -1,23 +1,23 @@
 import {
-  type LifiXSwapSupportedChainId,
   isLifiXSwapSupportedChainId,
+  type LifiXSwapSupportedChainId,
 } from 'src/config'
 import { isSushiTokenChainId } from 'src/lib/functions'
 import {
   type EvmAddress,
   type EvmChainId,
-  STABLES,
-  SUSHI,
   isEvmAddress,
   isEvmChainId,
+  STABLES,
+  SUSHI,
 } from 'sushi/evm'
 import {
+  isSvmAddress,
+  isSvmChainId,
   SVM_STABLES,
   type SvmAddress,
   SvmChainId,
   type SvmChainId as SvmChainIdType,
-  isSvmAddress,
-  isSvmChainId,
 } from 'sushi/svm'
 import type { Hex } from 'viem'
 import * as z from 'zod'
@@ -566,12 +566,12 @@ function actionSchema<
 }
 
 export {
-  type LifiChainId,
   getAddressSchema,
+  type LifiChainId,
   lifiChainIdSchema,
-  sushiChainIdSchema,
-  stepSchema,
   type Step,
+  stepSchema,
+  sushiChainIdSchema,
   tokenSchema,
   transactionRequestSchema,
 }

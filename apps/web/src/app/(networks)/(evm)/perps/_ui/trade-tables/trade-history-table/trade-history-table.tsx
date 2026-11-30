@@ -43,7 +43,9 @@ const MOBILE_COLUMNS = [
 
 export const TradeHistoryTable = ({
   isViewAll = false,
-}: { isViewAll?: boolean }) => {
+}: {
+  isViewAll?: boolean
+}) => {
   const { isLg } = useBreakpoint('lg')
   const { data, isLoading, isError } = useTradeHistory({ isViewAll })
   const [sorting, setSorting] = useState([{ id: 'time', desc: true }])

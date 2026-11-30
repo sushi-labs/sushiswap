@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { ZetaChainNaked } from '../naked/zeta-chain-naked'
-
 import type { IconComponent } from '../../../types'
+import { ZetaChainNaked } from '../naked/zeta-chain-naked'
 
 export const ZetaChainCircle: IconComponent = (props) => (
   <ZetaChainNaked

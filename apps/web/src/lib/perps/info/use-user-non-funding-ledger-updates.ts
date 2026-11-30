@@ -1,13 +1,13 @@
 import {
   type SubAccounts2Response,
-  type UserNonFundingLedgerUpdatesResponse,
   subAccounts2,
+  type UserNonFundingLedgerUpdatesResponse,
   userNonFundingLedgerUpdates,
 } from '@nktkas/hyperliquid/api/info'
 import { useQuery } from '@tanstack/react-query'
 import type { EvmAddress } from 'sushi/evm'
 import { hlHttpTransport } from '../transports'
-import { SPOT_ASSETS_TO_REWRITE, perpsNumberFormatter } from '../utils'
+import { perpsNumberFormatter, SPOT_ASSETS_TO_REWRITE } from '../utils'
 
 const HYPERUNIT_API = 'https://api.hyperunit.xyz'
 const ARBITRUM_CHAIN_ID = 42161

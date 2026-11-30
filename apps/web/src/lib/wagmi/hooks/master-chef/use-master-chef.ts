@@ -9,17 +9,17 @@ import {
   ChefType,
   EvmChainId,
   type EvmToken,
+  erc20Abi_balanceOf,
   MASTERCHEF_ADDRESS,
   MASTERCHEF_V2_ADDRESS,
   MINICHEF_ADDRESS,
-  SUSHI,
-  SUSHI_ADDRESS,
-  erc20Abi_balanceOf,
   masterChefV1Abi_deposit,
   masterChefV2Abi_batch,
   masterChefV2Abi_harvest,
   masterChefV2Abi_harvestFromMasterChef,
   miniChefV2Abi_harvest,
+  SUSHI,
+  SUSHI_ADDRESS,
 } from 'sushi/evm'
 import { type Address, encodeFunctionData } from 'viem'
 import {

@@ -13,7 +13,11 @@ export function StrapiBannerContent({
   banner,
   cookie: _cookie,
   className,
-}: { banner: Banner; cookie: RequestCookie | undefined; className?: string }) {
+}: {
+  banner: Banner
+  cookie: RequestCookie | undefined
+  className?: string
+}) {
   const [cookie, setCookie] = useState<RequestCookie | undefined>(_cookie)
   const [isImageLoading, setImageLoading] = useState(true)
 

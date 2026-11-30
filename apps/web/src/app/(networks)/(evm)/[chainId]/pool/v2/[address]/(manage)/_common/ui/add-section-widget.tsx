@@ -2,15 +2,17 @@ import { Cog6ToothIcon } from '@heroicons/react/24/outline'
 import { PlusIcon } from '@heroicons/react/24/solid'
 import { SlippageToleranceStorageKey, TTLStorageKey } from '@sushiswap/hooks'
 import {
+  IconButton,
+  SettingsModule,
+  SettingsOverlay,
+  Widget,
   WidgetAction,
   WidgetDescription,
   WidgetFooter,
+  WidgetHeader,
   WidgetTitle,
 } from '@sushiswap/ui'
-import { IconButton } from '@sushiswap/ui'
-import { SettingsModule, SettingsOverlay } from '@sushiswap/ui'
-import { Widget, WidgetHeader } from '@sushiswap/ui'
-import React, { type FC, type ReactNode } from 'react'
+import { type FC, type ReactNode } from 'react'
 import { isZapSupportedChainId } from 'src/config'
 import { Web3Input } from 'src/lib/wagmi/components/web3-input'
 import { getDefaultTTL } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'

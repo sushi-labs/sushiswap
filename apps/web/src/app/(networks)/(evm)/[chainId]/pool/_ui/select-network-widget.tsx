@@ -1,6 +1,6 @@
 import { Button, FormSection, SelectIcon } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
-import React, { type FC, memo } from 'react'
+import { type FC, memo } from 'react'
 import { NetworkSelector } from 'src/lib/wagmi/components/network-selector'
 import { type EvmChainId, getEvmChainById } from 'sushi/evm'
 

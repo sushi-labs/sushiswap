@@ -1,11 +1,11 @@
 import { publicClientConfig } from 'src/lib/wagmi/config/viem'
 import {
+  computeSushiSwapV3PoolAddress,
   type EvmToken,
   SUSHISWAP_V3_FACTORY_ADDRESS,
   type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
   SushiSwapV3Pool,
-  computeSushiSwapV3PoolAddress,
 } from 'sushi/evm'
 import { type Address, createClient } from 'viem'
 import { multicall } from 'viem/actions'

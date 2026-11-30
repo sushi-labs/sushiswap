@@ -3,10 +3,10 @@
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import {
   Button,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import Link from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
@@ -113,7 +113,10 @@ function isSwapModeChainId(chainId: number): chainId is ChainId {
 export const SwapModeButtons = ({
   chainId: chainIdProp,
   activePathname,
-}: { chainId?: number; activePathname?: string }) => {
+}: {
+  chainId?: number
+  activePathname?: string
+}) => {
   const { chainId: paramsChainId } = useParams<{ chainId?: string }>()
   const chainId = chainIdProp ?? Number(paramsChainId)
   const detectedPathname = usePathname()

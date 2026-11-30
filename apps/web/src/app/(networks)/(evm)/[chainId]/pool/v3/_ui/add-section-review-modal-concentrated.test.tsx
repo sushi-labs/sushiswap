@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ComponentProps, type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ComponentProps, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import type { WalletNamespace } from 'src/lib/wallet/types'
 import { Amount, Percent, Price } from 'sushi'
 import {
@@ -38,7 +38,9 @@ vi.mock('wagmi', () => ({
   }),
   useSendTransaction: ({
     mutation,
-  }: { mutation: { onSuccess(hash: Hash): void } }) => ({
+  }: {
+    mutation: { onSuccess(hash: Hash): void }
+  }) => ({
     mutateAsync: async (request: unknown) => {
       const hash = await mocks.send(request)
       await mutation.onSuccess(hash)
@@ -88,8 +90,9 @@ vi.mock('src/lib/transaction-dialog', () => ({
   DialogProvider: ({ children }: { children: ReactNode }) => children,
   DialogReview: ({
     children,
-  }: { children(props: { confirm(): void }): ReactNode }) =>
-    children({ confirm: vi.fn() }),
+  }: {
+    children(props: { confirm(): void }): ReactNode
+  }) => children({ confirm: vi.fn() }),
   DialogConfirm: () => null,
 }))
 vi.mock('@sushiswap/ui', async (importOriginal) => {

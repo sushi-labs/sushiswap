@@ -12,6 +12,7 @@ import {
   Button,
   Chip,
   Currency,
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -25,7 +26,6 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type { ColumnDef } from '@tanstack/react-table'
@@ -35,9 +35,9 @@ import { formatNumber, formatPercent, formatUSD } from 'sushi'
 import {
   EvmNative,
   EvmToken,
-  type SushiSwapProtocol,
   getEvmChainById,
   isMerklChainId,
+  type SushiSwapProtocol,
 } from 'sushi/evm'
 import { APRWithRewardsHoverCard } from './apr-with-rewards-hover-card'
 import { KatanaStakingAPRHoverCard } from './katana-staking-apr-hover-card'

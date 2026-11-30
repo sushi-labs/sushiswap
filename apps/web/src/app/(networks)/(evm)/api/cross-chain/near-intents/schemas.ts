@@ -6,14 +6,14 @@ import {
 } from '@defuse-protocol/one-click-sdk-typescript'
 import { checkTrustlineRequired } from 'src/app/(networks)/(non-evm)/stellar/_common/lib/soroban/trustline-helpers'
 import {
-  type NearIntentsDepositAddress,
-  type NearIntentsSdkToken,
-  type NearIntentsSupportedChainId,
   buildNearIntentsAppFees,
   formatDeadline,
   getDepositMode,
   getPreviewAddressPlaceholder,
   isNearIntentsChainId,
+  type NearIntentsDepositAddress,
+  type NearIntentsSdkToken,
+  type NearIntentsSupportedChainId,
 } from 'src/lib/swap/near-intents'
 import { filterSupportedTokens } from 'src/lib/swap/near-intents/tokens'
 import { isEvmAddress } from 'sushi/evm'

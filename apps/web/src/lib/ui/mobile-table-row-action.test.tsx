@@ -1,8 +1,8 @@
 /** @vitest-environment jsdom */
 
-import { type ReactNode, act } from 'react'
+import { act, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MobileTableRowAction } from '../../../../../packages/ui/src/components/mobile-table/mobile-table-row-action'
 

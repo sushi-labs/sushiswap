@@ -1,7 +1,7 @@
 'use client'
 
 import { Toggle } from '@sushiswap/ui'
-import React, { type FC, useCallback, useState, useTransition } from 'react'
+import { type FC, useCallback, useState, useTransition } from 'react'
 import {
   usePoolFilters,
   useSetPoolFilters,

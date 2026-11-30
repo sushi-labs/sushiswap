@@ -18,7 +18,10 @@ import type { Erc20Deposit } from './team-balance-changes-table'
 export function Erc20DepositDialog({
   children,
   erc20Deposit,
-}: { children: React.ReactNode; erc20Deposit: Erc20Deposit }) {
+}: {
+  children: React.ReactNode
+  erc20Deposit: Erc20Deposit
+}) {
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>

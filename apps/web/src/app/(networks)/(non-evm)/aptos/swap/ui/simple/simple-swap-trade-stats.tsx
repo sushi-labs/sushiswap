@@ -1,7 +1,6 @@
 import { useWallet } from '@aptos-labs/wallet-adapter-react'
 import { Transition } from '@headlessui/react'
-import { SkeletonBox, classNames } from '@sushiswap/ui'
-import React from 'react'
+import { classNames, SkeletonBox } from '@sushiswap/ui'
 import { networkNameToNetwork } from '~aptos/_common/config/chains'
 import { formatNumberWithDecimals } from '~aptos/_common/lib/common/format-number-with-decimals'
 import { useNetwork } from '~aptos/_common/lib/common/use-network'

@@ -5,15 +5,15 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { memo, useCallback, useMemo, useState } from 'react'
 import {
-  type UserOpenOrdersItemType,
   getTextColorClass,
   getTextColorClassForHover,
   perpsNumberFormatter,
+  type UserOpenOrdersItemType,
 } from 'src/lib/perps'
 import { InlineEdit, TableButton } from '../../_common'
 import { CancelAllOpenOrdersDialog } from '../../exchange'
 import { useAssetState } from '../../trade-widget'
-import { ViewTpSlDialog, columnBodyMeta } from '../_common'
+import { columnBodyMeta, ViewTpSlDialog } from '../_common'
 
 export const TIME_COLUMN: ColumnDef<UserOpenOrdersItemType, unknown> = {
   id: 'timestamp',

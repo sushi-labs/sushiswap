@@ -4,6 +4,7 @@ import {
   Button,
   ChipInput,
   Currency,
+  classNames,
   DateField,
   DialogContent,
   DialogDescription,
@@ -20,7 +21,6 @@ import {
   Slider,
   Switch,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
 import format from 'date-fns/format'
 import getUnixTime from 'date-fns/getUnixTime'
@@ -52,13 +52,13 @@ import {
   EvmChainId,
   type EvmCurrency,
   type EvmToken,
-  MERKL_SUPPORTED_CHAIN_IDS,
-  type SushiSwapV3ChainId,
-  SushiSwapV3Pool,
   getEvmChainById,
   isEvmWNativeSupported,
   isMerklChainId,
   isSushiSwapV3ChainId,
+  MERKL_SUPPORTED_CHAIN_IDS,
+  type SushiSwapV3ChainId,
+  SushiSwapV3Pool,
 } from 'sushi/evm'
 import { zeroAddress } from 'viem'
 import { useConnection, useWaitForTransactionReceipt } from 'wagmi'

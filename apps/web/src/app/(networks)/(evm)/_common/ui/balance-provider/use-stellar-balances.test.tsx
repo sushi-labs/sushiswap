@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { type ReactElement, act } from 'react'
+import { act, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { CurrencyInput } from 'src/lib/wagmi/components/web3-input/currency'
 import { Amounts } from 'src/lib/wagmi/systems/checker/amounts'

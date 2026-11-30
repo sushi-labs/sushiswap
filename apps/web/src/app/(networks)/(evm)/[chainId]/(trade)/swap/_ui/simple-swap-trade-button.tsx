@@ -1,7 +1,6 @@
 'use client'
 
-import { DialogTrigger } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
+import { Button, DialogTrigger } from '@sushiswap/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
@@ -26,10 +25,10 @@ import { Success } from 'src/lib/wagmi/systems/checker/success'
 import { ZERO } from 'sushi'
 import {
   type EvmChainId,
-  RED_SNWAPPER_ADDRESS,
   isRedSnwapperChainId,
+  RED_SNWAPPER_ADDRESS,
 } from 'sushi/evm'
-import { type SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId } from 'sushi/svm'
 import {
   useDerivedStateSimpleSwap,
   useSimpleSwapTradeQuote,

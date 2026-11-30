@@ -1,17 +1,17 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { EvmChainId } from 'sushi/evm'
 import { custom, defineChain, encodeFunctionResult, zeroAddress } from 'viem'
 import { expect, it, vi } from 'vitest'
-import { WagmiContext, createConfig } from 'wagmi'
-import { SUSHI_V2_LAUNCHPAD_ABI, getSushiV2LaunchpadAddress } from './contract'
+import { createConfig, WagmiContext } from 'wagmi'
+import { getSushiV2LaunchpadAddress, SUSHI_V2_LAUNCHPAD_ABI } from './contract'
 import { useSushiV2LaunchInfo } from './use-launch-info'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })

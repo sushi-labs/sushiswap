@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { EVM_DEFAULT_BASES, isEvmChainId } from 'sushi/evm'
-import { STELLAR_DEFAULT_BASES, isStellarChainId } from 'sushi/stellar'
-import { SVM_DEFAULT_BASES, isSvmChainId } from 'sushi/svm'
+import { isStellarChainId, STELLAR_DEFAULT_BASES } from 'sushi/stellar'
+import { isSvmChainId, SVM_DEFAULT_BASES } from 'sushi/svm'
 import type { TokenSelectorChainId } from '../config'
 
 interface UseChipTokens<TChainId extends TokenSelectorChainId> {

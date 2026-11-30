@@ -6,10 +6,10 @@ import {
   InterfaceEventName,
   TraceEvent,
 } from '@sushiswap/telemetry'
-import { Explainer, SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, Explainer, SkeletonText } from '@sushiswap/ui'
 import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
-import { Price, formatUSD, getChainById, shortenAddress } from 'sushi'
+import { formatUSD, getChainById, Price, shortenAddress } from 'sushi'
 import { useDetailsInteractionTracker } from '../../../_ui/details-interaction-tracker-provider'
 import { TokenRate } from '../../../_ui/token-rate'
 import { TradeStatRow } from '../../../_ui/trade-stat-row'

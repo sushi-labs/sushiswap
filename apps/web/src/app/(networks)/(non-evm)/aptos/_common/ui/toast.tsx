@@ -3,7 +3,6 @@ import {
   ToastButtons,
   ToastContent,
 } from '@sushiswap/notifications'
-import React from 'react'
 import { toast } from 'react-toastify'
 
 interface Props {

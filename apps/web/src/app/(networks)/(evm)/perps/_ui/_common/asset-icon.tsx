@@ -2,7 +2,7 @@
 import { classNames } from '@sushiswap/ui'
 import { UnknownTokenIcon } from '@sushiswap/ui/icons/unknown-token-icon'
 import { useEffect, useMemo, useState } from 'react'
-import { type PerpOrSpotAsset, getHyperliquidCoinIconUrl } from 'src/lib/perps'
+import { getHyperliquidCoinIconUrl, type PerpOrSpotAsset } from 'src/lib/perps'
 
 const sizes = {
   default: 'w-6 h-6',
@@ -13,7 +13,10 @@ const sizes = {
 export const AssetIcon = ({
   asset,
   size = 'default',
-}: { asset?: PerpOrSpotAsset; size?: 'default' | 'sm' | 'xl' }) => {
+}: {
+  asset?: PerpOrSpotAsset
+  size?: 'default' | 'sm' | 'xl'
+}) => {
   const [imageErr, setImageErr] = useState(false)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: reset imageErr on asset change

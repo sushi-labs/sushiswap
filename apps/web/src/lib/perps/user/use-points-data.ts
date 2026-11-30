@@ -1,7 +1,7 @@
 'use client'
 import {
-  type PerpsPointsSeason,
   getPerpsPointsOverview,
+  type PerpsPointsSeason,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import type { EvmAddress } from 'sushi/evm'

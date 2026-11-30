@@ -58,7 +58,9 @@ const MOBILE_COLUMNS = [
 
 export const OrderHistoryTable = ({
   isViewAll = false,
-}: { isViewAll?: boolean }) => {
+}: {
+  isViewAll?: boolean
+}) => {
   const { isLg } = useBreakpoint('lg')
 
   const { data, isLoading, isError } = useOrderHistory({ isViewAll })

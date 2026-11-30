@@ -14,7 +14,9 @@ import { TrendingTokenCarousel } from './trending-token-carousel'
 
 function TrendingTokensSection({
   children,
-}: { children: ReactNode }): ReactElement {
+}: {
+  children: ReactNode
+}): ReactElement {
   return (
     <div className="w-full min-w-0 lg:w-[440px]">
       <h4 className="uppercase font-bold text-sm mb-2">Trending Now</h4>
@@ -34,7 +36,9 @@ export function TrendingTokensSkeleton(): ReactElement {
 
 export function TrendingTokens({
   chainId,
-}: { chainId: LaunchpadV2ChainId }): ReactElement {
+}: {
+  chainId: LaunchpadV2ChainId
+}): ReactElement {
   const { data: stockTokens } = useRobinhoodStockTokens()
   const { data, isPending, isError } = useLaunchpadTokens(
     {

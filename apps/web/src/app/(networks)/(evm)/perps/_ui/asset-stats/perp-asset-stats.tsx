@@ -1,9 +1,9 @@
 'use client'
 import {
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { useEffect, useMemo, useState } from 'react'
 import {

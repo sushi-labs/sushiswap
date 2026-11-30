@@ -2,8 +2,7 @@ import { createProductionConfig } from './production'
 import type { PublicWagmiConfig } from './public'
 import { createTestConfig } from './test'
 
-export { createProductionConfig }
-export { createTestConfig }
+export { createProductionConfig, createTestConfig }
 
 const createWagmiConfig = () => {
   const isTest = process.env.NEXT_PUBLIC_APP_ENV === 'test'

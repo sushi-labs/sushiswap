@@ -2,16 +2,16 @@ import {
   ExclamationTriangleIcon,
   HandThumbUpIcon,
 } from '@heroicons/react/24/solid'
-import { Explainer, Loader, SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, Explainer, Loader, SkeletonText } from '@sushiswap/ui'
 import { DeFiIcon } from '@sushiswap/ui/icons/de-fi-icon'
 import { GoPlusLabsIcon } from '@sushiswap/ui/icons/go-plus-labs-icon'
 import { useMemo } from 'react'
 import {
+  isTokenSecurityIssue,
   type TokenSecurity,
   TokenSecurityLabel,
   TokenSecurityMessage,
   type TokenSecurityResponse,
-  isTokenSecurityIssue,
 } from 'src/lib/hooks/react-query/tokens/use-token-security'
 import type { EvmToken } from 'sushi/evm'
 import type { SvmToken } from 'sushi/svm'

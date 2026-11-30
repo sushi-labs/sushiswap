@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { MantleNaked } from '../naked/mantle-naked'
-
 import type { IconComponent } from '../../../types'
+import { MantleNaked } from '../naked/mantle-naked'
 
 export const MantleCircle: IconComponent = (props) => (
   <MantleNaked

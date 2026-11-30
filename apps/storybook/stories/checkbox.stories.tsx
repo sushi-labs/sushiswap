@@ -2,7 +2,6 @@
 
 import type { Meta, StoryObj } from '@storybook/react'
 import { Checkbox } from '@sushiswap/ui'
-import * as React from 'react'
 
 const meta = {
   title: 'Primitives/Checkbox',

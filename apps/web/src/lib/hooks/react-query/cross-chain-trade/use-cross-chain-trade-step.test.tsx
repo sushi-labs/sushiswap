@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { warningSeverity } from 'src/lib/swap/warning-severity'
 import { Fraction } from 'sushi'
 import { EvmChainId, EvmNative } from 'sushi/evm'

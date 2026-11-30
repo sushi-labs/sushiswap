@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useValueTransferCatalog } from './use-value-transfer-catalog'
 

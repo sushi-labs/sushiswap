@@ -1,10 +1,9 @@
 'use client'
 
 import * as TogglePrimitive from '@radix-ui/react-toggle'
-import { type VariantProps, cva } from 'class-variance-authority'
-import * as React from 'react'
-
+import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
+import * as React from 'react'
 
 const toggleVariants = cva(
   [
@@ -79,4 +78,4 @@ const ToggleGroup = React.forwardRef<
 
 ToggleGroup.displayName = 'ToggleGroup'
 
-export { Toggle, toggleVariants, ToggleGroup }
+export { Toggle, ToggleGroup, toggleVariants }

@@ -29,9 +29,9 @@ import { ClaimableRewardsActionCell } from '~evm/_common/ui/claim-rewards/claima
 import { ClaimableRewardsAmountCell } from '~evm/_common/ui/claim-rewards/claimable-rewards-amount-cell'
 import { ClaimableRewardsChainCell } from '~evm/_common/ui/claim-rewards/claimable-rewards-chain-cell'
 import {
+  createRewardsActionColumn,
   REWARDS_AMOUNT_COLUMN,
   REWARDS_CHAIN_COLUMN,
-  createRewardsActionColumn,
 } from '~evm/_common/ui/claim-rewards/columns'
 import { ReviewRewardsClaim } from './review-rewards-claim'
 

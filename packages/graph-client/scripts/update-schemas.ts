@@ -1,6 +1,5 @@
-import { buildClientSchema, getIntrospectionQuery, printSchema } from 'graphql'
-
 import fs from 'node:fs'
+import { buildClientSchema, getIntrospectionQuery, printSchema } from 'graphql'
 
 const schemas = {
   bentobox: 'api.studio.thegraph.com/query/32073/bentobox-ethereum/v0.0.1',

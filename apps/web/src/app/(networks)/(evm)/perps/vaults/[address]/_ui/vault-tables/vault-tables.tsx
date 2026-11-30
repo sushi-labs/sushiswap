@@ -1,5 +1,11 @@
-import { Button, classNames } from '@sushiswap/ui'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@sushiswap/ui'
+import {
+  Button,
+  classNames,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@sushiswap/ui'
 import { useMemo } from 'react'
 import { useVaultBalances, useVaultPositions } from 'src/lib/perps'
 import { useVaultDetails } from 'src/lib/perps/info/use-vault-details'
@@ -7,15 +13,18 @@ import type { EvmAddress } from 'sushi/evm'
 import { PerpsCard } from '~evm/perps/_ui/_common'
 import { AggregateTradeHistory, VaultFilter } from './filters'
 import {
+  useVaultTables,
   VAULT_TABLES_TABS,
   type VaultTablesTabValue,
-  useVaultTables,
 } from './vault-tables-provider'
 
 export const VaultTables = ({
   vaultAddress,
   className,
-}: { vaultAddress: EvmAddress; className?: string }) => {
+}: {
+  vaultAddress: EvmAddress
+  className?: string
+}) => {
   const {
     state: { activeTab },
     mutate: { setActiveTab },

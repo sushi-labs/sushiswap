@@ -1,4 +1,4 @@
-import { Message, classNames } from '@sushiswap/ui'
+import { classNames, Message } from '@sushiswap/ui'
 import type { FC } from 'react'
 
 interface SlippageWarningProps {

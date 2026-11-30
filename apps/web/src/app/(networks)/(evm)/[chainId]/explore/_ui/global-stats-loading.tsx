@@ -34,7 +34,9 @@ function getLoadingChart({
 
 export function GlobalStatsLoading({
   chainId,
-}: { chainId: EvmChainId }): React.ReactElement {
+}: {
+  chainId: EvmChainId
+}): React.ReactElement {
   return (
     <GlobalStatsChartsLayout
       charts={[

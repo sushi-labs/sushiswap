@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import {
-  type SupportedNetwork,
   chains,
   isSupportedNetwork,
+  type SupportedNetwork,
 } from '~aptos/_common/config/chains'
 import { useNetwork } from './use-network'
 
@@ -110,7 +110,9 @@ export function useUserPool(address: string | undefined) {
 
 export function useUserHandle({
   userHandle,
-}: { userHandle: PoolUserInfo | undefined }) {
+}: {
+  userHandle: PoolUserInfo | undefined
+}) {
   const {
     network,
     contracts: { masterchef },

@@ -1,7 +1,7 @@
 import {
+  getTokenListBalances,
   type TokenListBalances,
   type TokenListChainId,
-  getTokenListBalances,
 } from '@sushiswap/graph-client/data-api'
 import { type CustomTokenMetadata, useCustomTokens } from '@sushiswap/hooks'
 import { useQuery } from '@tanstack/react-query'
@@ -10,8 +10,8 @@ import { useMemo } from 'react'
 import type { WalletAddressFor } from 'src/lib/wallet'
 import { Amount } from 'sushi'
 import {
-  type TokenListTokenMetadata,
   createTokenListCurrency,
+  type TokenListTokenMetadata,
 } from './token-list-token'
 
 interface UseMyTokens<TChainId extends TokenListChainId> {

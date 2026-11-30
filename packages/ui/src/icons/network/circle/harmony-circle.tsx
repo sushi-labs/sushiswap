@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { HarmonyNaked } from '../naked/harmony-naked'
-
 import type { IconComponent } from '../../../types'
+import { HarmonyNaked } from '../naked/harmony-naked'
 
 export const HarmonyCircle: IconComponent = (props) => (
   <HarmonyNaked

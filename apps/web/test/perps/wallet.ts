@@ -4,11 +4,11 @@ import {
   multicall3Abi_getEthBalance,
 } from 'sushi/evm'
 import {
-  type Hex,
   decodeFunctionData,
   encodeAbiParameters,
   encodeFunctionResult,
   erc20Abi,
+  type Hex,
   maxUint256,
   multicall3Abi,
   numberToHex,

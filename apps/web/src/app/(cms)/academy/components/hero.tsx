@@ -1,4 +1,4 @@
-import { LinkExternal, classNames } from '@sushiswap/ui'
+import { classNames, LinkExternal } from '@sushiswap/ui'
 import { DiscordIcon } from '@sushiswap/ui/icons/discord-icon'
 import { GithubIcon } from '@sushiswap/ui/icons/github-icon'
 import { TwitterIcon } from '@sushiswap/ui/icons/twitter-icon'

@@ -2,9 +2,9 @@
 
 import { useQuery } from '@tanstack/react-query'
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useContext,
   useMemo,
 } from 'react'
@@ -12,13 +12,13 @@ import { Amount, ChainId, type CurrencyMetadata, Fraction } from 'sushi'
 import {
   type EvmCurrency,
   EvmToken,
+  erc20Abi_balanceOf,
+  erc20Abi_totalSupply,
   MASTERCHEF_ADDRESS,
+  masterChefV1Abi_userInfo,
   SUSHI_ADDRESS,
   XSUSHI,
   XSUSHI_ADDRESS,
-  erc20Abi_balanceOf,
-  erc20Abi_totalSupply,
-  masterChefV1Abi_userInfo,
 } from 'sushi/evm'
 import { useConnection, useReadContract, useReadContracts } from 'wagmi'
 import { useAmountBalances } from '~evm/_common/ui/balance-provider/use-balances'

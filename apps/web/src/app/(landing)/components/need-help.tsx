@@ -1,11 +1,9 @@
-import { LinkExternal, LinkInternal } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { Container } from '@sushiswap/ui'
+import { Button, Container, LinkExternal, LinkInternal } from '@sushiswap/ui'
 import { DiscordIcon } from '@sushiswap/ui/icons/discord-icon'
 import { GithubIcon } from '@sushiswap/ui/icons/github-icon'
 import { TwitterIcon } from '@sushiswap/ui/icons/twitter-icon'
 import { YoutubeIcon } from '@sushiswap/ui/icons/youtube-icon'
-import React, { type FC } from 'react'
+import { type FC } from 'react'
 
 const SUPPORT_CHANNELS = [
   {

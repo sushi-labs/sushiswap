@@ -1,15 +1,17 @@
 /** @vitest-environment jsdom */
 
-import { type PropsWithChildren, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type PropsWithChildren } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import {
   type ValueTransferChainId as LayerZeroChainId,
   VALUE_TRANSFER_SUPPORTED_CHAIN_IDS,
 } from 'src/lib/swap/value-transfer/types'
 import { USDT } from 'sushi/evm'
+
 function getLayerZeroCurrency(chainId: LayerZeroChainId) {
   return chainId === -4 ? STELLAR_USDT0[-4] : USDT[1]
 }
+
 import { getCurrencyParam } from 'src/lib/swap/near-intents/tokens'
 import type { NearIntentsSupportedChainId } from 'src/lib/swap/near-intents/types'
 import type { CurrencyInputProps } from 'src/lib/wagmi/components/web3-input/currency'

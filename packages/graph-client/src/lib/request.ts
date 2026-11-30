@@ -1,6 +1,6 @@
 import {
-  type RequestExtendedOptions,
   request as _request,
+  type RequestExtendedOptions,
 } from 'graphql-request'
 
 export interface RequestOptions {

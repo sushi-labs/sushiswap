@@ -1,4 +1,4 @@
-import { UI_FEE_COLLECTOR_ADDRESS, isUIFeeCollectorChainId } from 'sushi/evm'
+import { isUIFeeCollectorChainId, UI_FEE_COLLECTOR_ADDRESS } from 'sushi/evm'
 import { StellarChainId } from 'sushi/stellar'
 import { isNearIntentsEvmChainId } from './chains'
 import type {

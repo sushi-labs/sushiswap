@@ -1,6 +1,6 @@
 'use client'
 
-import { type RawV2Pool, hydrateV2Pool } from '@sushiswap/graph-client/data-api'
+import { hydrateV2Pool, type RawV2Pool } from '@sushiswap/graph-client/data-api'
 import {
   Card,
   CardContent,

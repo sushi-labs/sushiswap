@@ -7,7 +7,7 @@ import {
   useSlippageTolerance,
 } from '@sushiswap/hooks'
 import classNames from 'classnames'
-import React, { type FC, type ReactNode } from 'react'
+import { type FC, type ReactNode } from 'react'
 
 import { DEFAULT_SLIPPAGE } from 'sushi/evm'
 import { Button } from '../button'

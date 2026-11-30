@@ -2,21 +2,20 @@
 import { XMarkIcon } from '@heroicons/react/24/solid'
 import { Slot } from '@radix-ui/react-slot'
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
+import { InterfaceEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
+import classNames from 'classnames'
+import Link from 'next/link'
 import {
+  createContext,
   type Dispatch,
   type FC,
   type ReactNode,
   type SetStateAction,
-  createContext,
   useCallback,
   useContext,
   useEffect,
   useState,
 } from 'react'
-
-import { InterfaceEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
-import classNames from 'classnames'
-import Link from 'next/link'
 import { ChainId } from 'sushi'
 import { Dialog, DialogOverlay, DialogPrimitive } from './dialog'
 import { IconButton } from './iconbutton'
@@ -174,7 +173,10 @@ interface ProviderProps {
     | (({
         open,
         setOpen,
-      }: { open: boolean; setOpen(open: boolean): void }) => ReactNode)
+      }: {
+        open: boolean
+        setOpen(open: boolean): void
+      }) => ReactNode)
     | ReactNode
 }
 

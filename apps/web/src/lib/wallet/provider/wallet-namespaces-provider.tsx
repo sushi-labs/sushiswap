@@ -22,7 +22,9 @@ const providers = ENABLED_WALLET_NAMESPACES.map(
 
 export function WalletNamespacesProviders({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return providers.reduceRight(
     (acc, Provider) => <Provider key={Provider.name}>{acc}</Provider>,
     children,

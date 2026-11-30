@@ -1,7 +1,9 @@
-import { type Page, expect } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { isZapSupportedChainId } from 'src/config'
 import { NativeAddress } from 'src/lib/constants'
 import {
+  computeSushiSwapV2PoolAddress,
+  computeSushiSwapV3PoolAddress,
   type EvmChainId,
   type EvmCurrency,
   EvmNative,
@@ -11,8 +13,6 @@ import {
   type SushiSwapV2ChainId,
   type SushiSwapV3ChainId,
   SushiSwapV3FeeAmount,
-  computeSushiSwapV2PoolAddress,
-  computeSushiSwapV3PoolAddress,
 } from 'sushi/evm'
 import type { TransactionReceipt } from 'viem'
 import { graphRequest } from '../api-mocks'

@@ -1,7 +1,6 @@
 import { Container, Separator } from '@sushiswap/ui'
 import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
-import React from 'react'
 import { getGhostBody } from 'src/app/(cms)/lib/ghost/ghost'
 import { legalPages } from '../config'
 

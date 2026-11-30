@@ -1,7 +1,7 @@
 'use client'
 
 import { Card, SkeletonBox } from '@sushiswap/ui'
-import { TooltipWithBounds, defaultStyles, useTooltip } from '@visx/tooltip'
+import { defaultStyles, TooltipWithBounds, useTooltip } from '@visx/tooltip'
 import { useTheme } from 'next-themes'
 import { useMemo, useState } from 'react'
 import { usePoolPairsChartData } from 'src/lib/pool/blade/use-pool-pairs-chart-data'

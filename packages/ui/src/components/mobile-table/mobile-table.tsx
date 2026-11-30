@@ -1,12 +1,12 @@
 'use client'
 
 import {
+  getCoreRowModel,
+  getSortedRowModel,
   type Row,
   type SortingState,
   type TableMeta,
   type TableOptions,
-  getCoreRowModel,
-  getSortedRowModel,
   useReactTable,
 } from '@tanstack/react-table'
 import classNames from 'classnames'

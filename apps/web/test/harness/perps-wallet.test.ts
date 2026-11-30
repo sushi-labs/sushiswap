@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test'
 import { EvmChainId, multicall3Abi_getEthBalance } from 'sushi/evm'
 import {
-  http,
   createPublicClient,
   createWalletClient,
   encodeFunctionData,
   erc20Abi,
+  http,
   numberToHex,
   parseEther,
 } from 'viem'

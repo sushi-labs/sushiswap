@@ -6,19 +6,19 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   LinkInternal,
   Separator,
   Stat,
   StatLabel,
   StatValue,
-  classNames,
 } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { formatPercent, formatUSD } from 'sushi'
 import {
+  getEvmChainById,
   type PoolWithFeeAprs,
   type PoolWithIncentives,
-  getEvmChainById,
 } from 'sushi/evm'
 import { APRHoverCard } from '~evm/[chainId]/_ui/apr-hover-card'
 import { SteerLiquidityDistributionWidget } from './steer-liquidity-distribution-widget/steer-liquidity-distribution-widget'

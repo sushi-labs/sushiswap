@@ -8,7 +8,9 @@ export const metadata: Metadata = {
 
 export default function CreatePoolLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <>
       <Container maxWidth="5xl" className="py-10 px-4">

@@ -11,8 +11,8 @@ import { useConnection, usePublicClient, useWriteContract } from 'wagmi'
 import { readContractsQueryKey } from 'wagmi/query'
 import { SUSHI_V1_LAUNCHPAD_ABI } from '../_providers/sushi-v1/contract'
 import {
-  SUSHI_V2_LAUNCHPAD_ABI,
   normalizeSushiV2Distribution,
+  SUSHI_V2_LAUNCHPAD_ABI,
 } from '../_providers/sushi-v2/contract'
 
 export function useFeeDistribution({

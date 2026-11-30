@@ -1,10 +1,10 @@
 import {
   Button,
+  classNames,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-  classNames,
   useBreakpoint,
 } from '@sushiswap/ui'
 import { useMemo } from 'react'

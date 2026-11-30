@@ -3,11 +3,11 @@
 import { XMarkIcon } from '@heroicons/react/24/solid'
 import type { Difficulty } from '@sushiswap/graph-client/strapi'
 import {
+  classNames,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { useCallback, useState } from 'react'
 import {

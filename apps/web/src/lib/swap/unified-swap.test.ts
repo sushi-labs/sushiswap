@@ -13,13 +13,13 @@ import {
   getQuoteCurrency,
 } from '~evm/[chainId]/(trade)/_ui/derivedstate-swap-helpers'
 import {
-  UNIFIED_SWAP_CHAIN_IDS,
   getUnifiedSwapDefaultToken,
   getUnifiedSwapParams,
   isCurrentUnifiedSwapInput,
   isUnifiedSwapChainId,
   selectUnifiedSwapToken,
   switchUnifiedSwapTokens,
+  UNIFIED_SWAP_CHAIN_IDS,
 } from './unified-swap'
 
 const ethereum = EvmChainId.ETHEREUM

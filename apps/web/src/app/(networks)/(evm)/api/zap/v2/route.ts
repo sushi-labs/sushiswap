@@ -1,11 +1,11 @@
 import type { NextRequest } from 'next/server'
 import {
   EVM_UI_FEE_BIPS,
-  type ZapSupportedChainId,
   isZapSupportedChainId,
+  type ZapSupportedChainId,
 } from 'src/config'
 import { sz } from 'sushi'
-import { UI_FEE_COLLECTOR_ADDRESS, isUIFeeCollectorChainId } from 'sushi/evm'
+import { isUIFeeCollectorChainId, UI_FEE_COLLECTOR_ADDRESS } from 'sushi/evm'
 import * as z from 'zod'
 
 const schema = z.object({

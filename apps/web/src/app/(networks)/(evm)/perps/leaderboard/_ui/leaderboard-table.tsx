@@ -1,5 +1,5 @@
 import type { PerpsLeaderboardEntry } from '@sushiswap/graph-client/data-api'
-import { SkeletonBox, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonBox } from '@sushiswap/ui'
 import { AnimatePresence, motion } from 'framer-motion'
 import { forwardRef, useEffect, useMemo, useRef, useState } from 'react'
 import {

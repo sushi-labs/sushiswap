@@ -16,8 +16,8 @@ function parseSwapEdgeConfig(value: unknown): SwapEdgeConfig {
 }
 
 export {
-  type SwapEdgeConfig,
   defaultSwapEdgeConfig,
   parseSwapEdgeConfig,
+  type SwapEdgeConfig,
   swapEdgeConfigSchema,
 }

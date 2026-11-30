@@ -1,7 +1,7 @@
 'use client'
 
 import { SkeletonBox } from '@sushiswap/ui'
-import React, { type FC, useMemo } from 'react'
+import { type FC, useMemo } from 'react'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
 import {
   type PoolId,

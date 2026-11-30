@@ -5,9 +5,9 @@ import ms from 'ms'
 import type { StellarContractAddress } from 'sushi/stellar'
 import { getCurrentSqrtPrice } from '../../soroban/pool-helpers'
 import {
+  calculateDependentAmount,
   type DependentAmount,
   type LiquidityField,
-  calculateDependentAmount,
 } from '../../utils/liquidity-amounts'
 import { usePoolInitialized } from './use-pool-initialized'
 

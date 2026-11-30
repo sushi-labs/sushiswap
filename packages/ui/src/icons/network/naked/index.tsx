@@ -101,9 +101,9 @@ export * from './stellar-naked'
 export * from './taiko-naked'
 export * from './telos-naked'
 export * from './x-layer-naked'
+export * from './zeta-chain-naked'
 export * from './zk-link-naked'
 export * from './zk-sync-naked'
-export * from './zeta-chain-naked'
 
 export const NETWORK_NAKED_ICON: Partial<
   Record<ChainId | string, IconComponent>

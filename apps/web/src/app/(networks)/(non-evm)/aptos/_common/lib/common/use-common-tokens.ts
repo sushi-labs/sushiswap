@@ -6,7 +6,9 @@ import { useNetwork } from './use-network'
 
 const fetchCommonTokensQueryFn = async ({
   network,
-}: { network: SupportedNetwork }) => {
+}: {
+  network: SupportedNetwork
+}) => {
   const baseTokens = tokenlists[network].tokens
 
   // Define a set of allowed symbols for filtering

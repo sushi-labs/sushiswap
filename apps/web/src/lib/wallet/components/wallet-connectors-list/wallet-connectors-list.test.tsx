@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ComponentType, act, useState } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ComponentType, useState } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { WalletWithState } from '../../types'
 import type { ConnectWalletButtonProps } from '../connect-wallet-button/types'

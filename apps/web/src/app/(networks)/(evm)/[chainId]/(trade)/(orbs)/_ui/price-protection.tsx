@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
   Collapsible,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardPrimitive,
@@ -16,10 +17,9 @@ import {
   Switch,
   TextField,
   Toggle,
-  classNames,
   typographyVariants,
 } from '@sushiswap/ui'
-import React, { type FC, useCallback } from 'react'
+import { type FC, useCallback } from 'react'
 import {
   AUTO_PRICE_PROTECTION,
   DEFAULT_PRICE_PROTECTION_PERCENT,

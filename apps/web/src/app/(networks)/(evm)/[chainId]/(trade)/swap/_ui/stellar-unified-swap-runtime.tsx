@@ -9,7 +9,9 @@ import { Providers as StellarWalletProvider } from '~stellar/providers'
 
 export function StellarUnifiedSwapRuntime({
   config,
-}: { config: SwapEdgeConfig }): ReactElement {
+}: {
+  config: SwapEdgeConfig
+}): ReactElement {
   return (
     <StellarWalletProvider>
       <EdgeProvider config={config}>

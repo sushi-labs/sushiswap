@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo } from 'react'
+import { useConcentratedLiquidityPool } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool'
 import {
   type EvmCurrency,
   type SushiSwapV3ChainId,
@@ -8,8 +9,6 @@ import {
   TICK_SPACINGS,
   tickToPrice,
 } from 'sushi/evm'
-
-import { useConcentratedLiquidityPool } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool'
 import computeSurroundingTicks from '../../functions'
 import { useTicks } from './use-ticks'
 

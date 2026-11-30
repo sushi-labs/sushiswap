@@ -2,19 +2,19 @@ import { Percent } from 'sushi'
 import {
   EvmChainId,
   EvmToken,
-  NonfungiblePositionManager,
-  Position,
-  SushiSwapV3FeeAmount,
-  SushiSwapV3Pool,
-  USDC,
   encodeSqrtRatioX96,
+  NonfungiblePositionManager,
   nonfungiblePositionManagerAbi_createAndInitializePoolIfNecessary,
   nonfungiblePositionManagerAbi_increaseLiquidity,
   nonfungiblePositionManagerAbi_mint,
   nonfungiblePositionManagerAbi_multicall,
   nonfungiblePositionManagerAbi_refundETH,
+  Position,
+  SushiSwapV3FeeAmount,
+  SushiSwapV3Pool,
+  USDC,
 } from 'sushi/evm'
-import { type Hex, decodeFunctionData } from 'viem'
+import { decodeFunctionData, type Hex } from 'viem'
 import { describe, expect, it } from 'vitest'
 import { withArcPositionManagerRefund } from './arc-position-manager-refund'
 

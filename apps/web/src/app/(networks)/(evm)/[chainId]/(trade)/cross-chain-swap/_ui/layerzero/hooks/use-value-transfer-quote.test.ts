@@ -4,6 +4,7 @@ import {
 } from 'src/lib/swap/value-transfer/trade-test-fixtures'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fetchValueTransferQuote } from './use-value-transfer-quote'
+
 const trade = valueTransferTestTrade()
 function params() {
   return {

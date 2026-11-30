@@ -1,6 +1,5 @@
-import type { Transaction, xdr } from '@stellar/stellar-sdk'
+import type { rpc, Transaction, xdr } from '@stellar/stellar-sdk'
 import { Account, TransactionBuilder } from '@stellar/stellar-sdk'
-import type { rpc } from '@stellar/stellar-sdk'
 import ms from 'ms'
 import { NETWORK_PASSPHRASE } from '../constants'
 import { SorobanClient } from './client'

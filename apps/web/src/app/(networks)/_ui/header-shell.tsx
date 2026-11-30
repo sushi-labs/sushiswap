@@ -1,6 +1,6 @@
 'use client'
 
-import { Navigation, classNames } from '@sushiswap/ui'
+import { classNames, Navigation } from '@sushiswap/ui'
 import { SushiIcon } from '@sushiswap/ui/icons/sushi-icon'
 import { SushiWithTextIcon } from '@sushiswap/ui/icons/sushi-with-text-icon'
 import type { ReactNode } from 'react'

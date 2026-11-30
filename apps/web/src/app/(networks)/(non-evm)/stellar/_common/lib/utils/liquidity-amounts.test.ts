@@ -1,4 +1,4 @@
-import { SqrtPriceMath, TickMath, encodeSqrtRatioX96 } from 'sushi/evm'
+import { encodeSqrtRatioX96, SqrtPriceMath, TickMath } from 'sushi/evm'
 import {
   STELLAR_USDC,
   STELLAR_XLM,

@@ -1,4 +1,4 @@
-import { Button, LinkExternal, classNames } from '@sushiswap/ui'
+import { Button, classNames, LinkExternal } from '@sushiswap/ui'
 import type { FC } from 'react'
 
 interface ToastButtons {

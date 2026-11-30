@@ -38,7 +38,9 @@ const MOBILE_COLUMNS = [
 
 export const FundingHistoryTable = ({
   isViewAll = false,
-}: { isViewAll?: boolean }) => {
+}: {
+  isViewAll?: boolean
+}) => {
   const { isLg } = useBreakpoint('lg')
   const { data, isLoading, isError } = useFundingHistory({ isViewAll })
   const [sorting, setSorting] = useState([{ id: 'timestamp', desc: true }])

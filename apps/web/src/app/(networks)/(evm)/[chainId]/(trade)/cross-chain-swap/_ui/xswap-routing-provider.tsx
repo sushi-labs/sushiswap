@@ -3,9 +3,9 @@
 import { type ReactNode, useState } from 'react'
 import { isLifiXSwapSupportedChainId } from 'src/config'
 import {
-  type RouteAvailability,
   canTryNextProvider,
   getPreferredProvider,
+  type RouteAvailability,
 } from 'src/lib/swap/cross-chain/route-availability'
 import { isValueTransferHypeRoute } from 'src/lib/swap/value-transfer/hype-route'
 import { LayerZeroXSwapProvider } from './layerzero/xswap-provider'
@@ -23,7 +23,9 @@ import {
 
 export function XSwapRoutingProvider({
   children,
-}: { children: ReactNode }): ReactNode {
+}: {
+  children: ReactNode
+}): ReactNode {
   const form = useXSwapForm()
   const preferValueTransfer = isValueTransferHypeRoute(form)
   const {

@@ -2,31 +2,31 @@
 
 import {
   type ColumnDef,
-  type Row,
   flexRender,
   getCoreRowModel,
+  type Row,
   useReactTable,
 } from '@tanstack/react-table'
 import {
-  type ComponentProps,
-  type MouseEvent,
-  type PropsWithChildren,
-  type ReactNode,
   act,
+  type ComponentProps,
   cloneElement,
   createContext,
   isValidElement,
+  type MouseEvent,
+  type PropsWithChildren,
+  type ReactNode,
   useContext,
   useState,
 } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type { TxHashFor } from 'sushi'
 import {
   EvmChainId,
   EvmNative,
+  getEvmChainById,
   NonfungiblePositionManager,
   type SushiSwapV3ChainId,
-  getEvmChainById,
 } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {

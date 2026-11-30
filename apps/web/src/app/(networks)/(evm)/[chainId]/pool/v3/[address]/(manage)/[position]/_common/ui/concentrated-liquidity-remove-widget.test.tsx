@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { Percent } from 'sushi'
 import { EvmChainId, Position, SushiSwapV3Pool, USDC, WETH9 } from 'sushi/evm'
 import { type Hash, type TransactionReceipt, zeroAddress } from 'viem'
@@ -19,7 +19,9 @@ vi.mock('wagmi', () => ({
   useCall: mocks.simulate,
   useSendTransaction: ({
     mutation,
-  }: { mutation: { onSuccess(hash: Hash): Promise<void> } }) => ({
+  }: {
+    mutation: { onSuccess(hash: Hash): Promise<void> }
+  }) => ({
     isPending: false,
     mutate: (request: unknown) => {
       mocks.send(request)

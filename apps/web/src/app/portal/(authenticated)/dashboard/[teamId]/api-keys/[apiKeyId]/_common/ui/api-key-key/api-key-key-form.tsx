@@ -5,6 +5,7 @@ import type { ResponseError, StyroResults } from '@sushiswap/styro-client'
 import {
   Button,
   Collapsible,
+  classNames,
   FormControl,
   FormField,
   FormItem,
@@ -14,7 +15,6 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
   useForm,
 } from '@sushiswap/ui'
 import { useMutation } from '@tanstack/react-query'

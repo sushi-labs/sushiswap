@@ -123,7 +123,9 @@ export function useLayerZeroExecutions(): LayerZeroExecutionState {
       ],
       queryFn: async ({
         signal,
-      }: { signal: AbortSignal }): Promise<LayerZeroDeliveryStatus> => {
+      }: {
+        signal: AbortSignal
+      }): Promise<LayerZeroDeliveryStatus> => {
         const params = new URLSearchParams({
           quoteId: execution.quote.quote.id,
         })

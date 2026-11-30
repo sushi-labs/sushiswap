@@ -18,8 +18,8 @@ import type { ColumnDef, SortingState } from '@tanstack/react-table'
 import { useState } from 'react'
 import { useStyroClient } from 'src/app/portal/_common/ui/auth-provider/auth-provider'
 import {
-  type Timeframe,
   possibleTimeframes,
+  type Timeframe,
   timeframeStrings,
 } from './constants'
 

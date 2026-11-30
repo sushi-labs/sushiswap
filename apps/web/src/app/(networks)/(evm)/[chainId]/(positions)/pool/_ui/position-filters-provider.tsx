@@ -3,17 +3,17 @@ import type { PoolChainId } from '@sushiswap/graph-client/data-api'
 import { useIsMounted, useLocalStorage } from '@sushiswap/hooks'
 import { useSearchParams } from 'next/navigation'
 import {
-  type FC,
   createContext,
+  type FC,
   useContext,
   useEffect,
   useMemo,
   useState,
 } from 'react'
 import {
-  SushiSwapProtocol,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
+  SushiSwapProtocol,
 } from 'sushi/evm'
 
 const createItems = (chainId: PoolChainId) => {

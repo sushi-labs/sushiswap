@@ -43,7 +43,9 @@ const MOBILE_COLUMNS = [
 
 export const DepositsWithdrawalsTable = ({
   isViewAll = false,
-}: { isViewAll?: boolean }) => {
+}: {
+  isViewAll?: boolean
+}) => {
   const { isLg } = useBreakpoint('lg')
   const {
     state: { activeAddress, activeAccount },

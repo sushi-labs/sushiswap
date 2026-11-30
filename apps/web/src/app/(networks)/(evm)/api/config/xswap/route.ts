@@ -1,5 +1,5 @@
 import { get } from '@vercel/edge-config'
-import { NextResponse, connection } from 'next/server'
+import { connection, NextResponse } from 'next/server'
 import * as z from 'zod'
 
 const schema = z.object({

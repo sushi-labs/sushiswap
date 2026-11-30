@@ -14,19 +14,19 @@ import { TOAST_AUTOCLOSE_TIME } from 'src/lib/constants'
 import { useTokenAmountDollarValues } from 'src/lib/hooks/use-token-amount-dollar-values'
 import { VALUE_TRANSFER_PENDING_HYPE_DEPLOYMENTS } from 'src/lib/swap/value-transfer/config'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
-import { Amount, Percent, formatUSD } from 'sushi'
+import { Amount, formatUSD, Percent } from 'sushi'
 import {
   type EvmAddress,
   EvmChainId,
   EvmNative,
   type EvmToken,
+  getEvmChainById,
+  isEvmWNativeSupported,
   type LaunchpadV2ChainId,
   SUSHI,
   USDG,
   WETH9,
   WNATIVE,
-  getEvmChainById,
-  isEvmWNativeSupported,
 } from 'sushi/evm'
 import { formatEther, isAddressEqual, parseEventLogs } from 'viem'
 import {
@@ -46,10 +46,10 @@ import {
   saveLaunchpadMetadata,
 } from '../../_lib/launchpad-metadata'
 import {
+  getSushiV2LaunchpadAddress,
   SUSHI_V2_FEE_DISPOSITION,
   SUSHI_V2_LAUNCHPAD_ABI,
   SUSHI_V2_LIQUIDITY_MODE,
-  getSushiV2LaunchpadAddress,
 } from '../../_providers/sushi-v2/contract'
 import { PageHeading } from '../../_ui/_common/page-heading'
 import {

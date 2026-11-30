@@ -9,10 +9,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  classNames,
   Popover,
   PopoverContent,
   PopoverTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { type ReactElement, useLayoutEffect, useRef, useState } from 'react'

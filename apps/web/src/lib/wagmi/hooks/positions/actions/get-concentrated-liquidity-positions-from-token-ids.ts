@@ -1,10 +1,10 @@
 import { readContracts } from '@wagmi/core/actions'
 import {
+  computeSushiSwapV3PoolAddress,
   SUSHISWAP_V3_FACTORY_ADDRESS,
   SUSHISWAP_V3_POSITION_HELPER,
   SUSHISWAP_V3_POSITION_MANAGER,
   type SushiSwapV3ChainId,
-  computeSushiSwapV3PoolAddress,
 } from 'sushi/evm'
 import type { PublicWagmiConfig } from '../../../config/public'
 import type { ConcentratedLiquidityPosition } from '../types'

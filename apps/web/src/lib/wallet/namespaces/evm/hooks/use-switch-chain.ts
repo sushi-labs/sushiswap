@@ -1,5 +1,5 @@
 'use client'
-// biome-ignore lint/nursery/noRestrictedImports: this wrapper is the sanctioned direct Wagmi switch-chain integration
+// biome-ignore lint/style/noRestrictedImports: this wrapper is the sanctioned direct Wagmi switch-chain integration
 import { useSwitchChain as useWagmiSwitchChain } from 'wagmi'
 
 export const useSwitchChain = (

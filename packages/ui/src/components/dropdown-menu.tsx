@@ -1,10 +1,9 @@
 'use client'
 
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
+import classNames from 'classnames'
 import { Check, ChevronRight, Circle } from 'lucide-react'
 import * as React from 'react'
-
-import classNames from 'classnames'
 
 const DropdownMenu = DropdownMenuPrimitive.Root
 

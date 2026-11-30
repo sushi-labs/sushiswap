@@ -3,7 +3,7 @@ import type { EvmToken } from 'sushi/evm'
 import { installApiMocks } from './api-mocks'
 import { chainId, getAnvilPort } from './constants'
 import { createERC20 } from './erc20'
-import { type ForkClient, createForkClient, stopFork } from './fork'
+import { createForkClient, type ForkClient, stopFork } from './fork'
 import { NetworkMocks } from './intercept-anvil'
 
 export type Fork = { url: string; client: ForkClient; token: EvmToken }

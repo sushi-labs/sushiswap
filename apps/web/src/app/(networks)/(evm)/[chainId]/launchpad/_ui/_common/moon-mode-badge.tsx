@@ -3,7 +3,9 @@ import { Rocket } from 'lucide-react'
 
 export const MoonModeBadge = ({
   size = 'default',
-}: { size?: 'default' | 'sm' }) => {
+}: {
+  size?: 'default' | 'sm'
+}) => {
   return (
     <div
       className={classNames(

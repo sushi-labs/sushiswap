@@ -1,8 +1,8 @@
 import { classNames } from '@sushiswap/ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  type OrderbookRow,
   getTextColorClass,
+  type OrderbookRow,
   perpsNumberFormatter,
 } from 'src/lib/perps'
 import { useAssetState } from '../trade-widget'

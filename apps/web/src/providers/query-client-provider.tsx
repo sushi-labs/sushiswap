@@ -1,10 +1,10 @@
 'use client'
 
 import {
-  QueryCache,
-  QueryClient,
   QueryClientProvider as _QueryClientProvider,
   isServer,
+  QueryCache,
+  QueryClient,
 } from '@tanstack/react-query'
 import type { FC, ReactNode } from 'react'
 

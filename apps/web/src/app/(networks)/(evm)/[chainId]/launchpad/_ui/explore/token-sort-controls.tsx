@@ -1,12 +1,12 @@
 'use client'
 
 import {
+  classNames,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-  classNames,
 } from '@sushiswap/ui'
 import type { LaunchpadTokenSortField } from '../../types'
 

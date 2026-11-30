@@ -23,7 +23,7 @@ import {
   Switch,
 } from '@sushiswap/ui'
 import { useMutation } from '@tanstack/react-query'
-import React, { type FC, type ReactNode, useMemo, useState } from 'react'
+import { type FC, type ReactNode, useMemo, useState } from 'react'
 import { logger } from 'src/lib/logger'
 import { ORBS_EXPLORER_URL } from 'src/lib/swap/twap'
 import {

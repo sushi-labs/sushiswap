@@ -17,16 +17,16 @@ import {
   isEvmChainId,
 } from 'sushi/evm'
 import {
-  type StellarChainId,
-  type StellarCurrency,
   isStellarAddress,
   isStellarChainId,
+  type StellarChainId,
+  type StellarCurrency,
 } from 'sushi/stellar'
 import {
-  type SvmChainId,
-  type SvmCurrency,
   isSvmAddress,
   isSvmChainId,
+  type SvmChainId,
+  type SvmCurrency,
   svmAddress,
 } from 'sushi/svm'
 import { useTransferEvmToken } from '../use-transfer-evm-token'

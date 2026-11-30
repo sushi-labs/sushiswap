@@ -1,5 +1,5 @@
-import { type ZoomTransform, max, scaleLinear } from 'd3'
-import React, { type FC, useEffect, useMemo, useState } from 'react'
+import { max, scaleLinear, type ZoomTransform } from 'd3'
+import { type FC, useEffect, useMemo, useState } from 'react'
 
 import { Area } from './area'
 import { AxisBottom } from './axis-bottom'

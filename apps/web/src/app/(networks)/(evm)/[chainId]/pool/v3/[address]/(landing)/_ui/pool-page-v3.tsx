@@ -1,6 +1,6 @@
 'use client'
 
-import { type RawV3Pool, hydrateV3Pool } from '@sushiswap/graph-client/data-api'
+import { hydrateV3Pool, type RawV3Pool } from '@sushiswap/graph-client/data-api'
 import {
   Button,
   Card,
@@ -9,11 +9,11 @@ import {
   CardLabel,
   CardTitle,
   Container,
+  classNames,
   LinkInternal,
   Message,
   Separator,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'

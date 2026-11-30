@@ -3,10 +3,9 @@
 import { CheckIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
 import * as SelectPrimitive from '@radix-ui/react-select'
 import classNames from 'classnames'
-import * as React from 'react'
-import type { FC } from 'react'
-
 import { ChevronUpIcon } from 'lucide-react'
+import type { FC } from 'react'
+import * as React from 'react'
 import { textFieldVariants } from './text-field'
 
 const Select = SelectPrimitive.Root
@@ -210,8 +209,8 @@ export {
   SelectIcon,
   SelectItem,
   SelectLabel,
+  SelectPrimitive,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-  SelectPrimitive,
 }

@@ -1,15 +1,15 @@
 'use client'
 
 import {
-  type V2Pool,
   getV2Pool,
   hydrateV2Pool,
+  type V2Pool,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { stringify } from 'src/instrumentation/bigint-json'
 import { Amount } from 'sushi'
-import { type PoolId, isSushiSwapV2ChainId } from 'sushi/evm'
+import { isSushiSwapV2ChainId, type PoolId } from 'sushi/evm'
 import { getLiquidityTokenFromPool } from '../use-tokens-from-pool'
 
 export const useV2Pool = (poolId: PoolId) => {

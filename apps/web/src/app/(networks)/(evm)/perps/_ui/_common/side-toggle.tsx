@@ -1,6 +1,7 @@
 'use client'
 import { Button, classNames } from '@sushiswap/ui'
 import { PerpsCard } from './perps-card'
+
 type DefaultSide = 'base' | 'quote'
 
 interface SideToggleProps<T extends string = DefaultSide> {

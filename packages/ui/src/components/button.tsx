@@ -1,9 +1,8 @@
 import { Slot } from '@radix-ui/react-slot'
-import { type VariantProps, cva } from 'class-variance-authority'
+import { cva, type VariantProps } from 'class-variance-authority'
+import classNames from 'classnames'
 import { Loader2 } from 'lucide-react'
 import * as React from 'react'
-
-import classNames from 'classnames'
 import type { IconComponent } from '../types'
 
 const buttonVariants = cva(

@@ -1,14 +1,14 @@
 'use client'
 
-import { ArrowLeftIcon } from '@heroicons/react-v1/solid'
 import { XMarkIcon } from '@heroicons/react/24/solid'
+import { ArrowLeftIcon } from '@heroicons/react-v1/solid'
 import {
+  classNames,
   IconButton,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import dynamic from 'next/dynamic'
 import { Suspense, useEffect, useRef, useState } from 'react'

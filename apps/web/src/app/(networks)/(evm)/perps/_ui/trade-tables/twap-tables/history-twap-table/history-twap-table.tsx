@@ -49,7 +49,9 @@ const MOBILE_COLUMNS = [
 
 export const HistoryTwapTable = ({
   isViewAll = false,
-}: { isViewAll?: boolean }) => {
+}: {
+  isViewAll?: boolean
+}) => {
   const { isLg } = useBreakpoint('lg')
   const { data, isLoading, isError } = useTwapHistory({ isViewAll })
   const [sorting, setSorting] = useState([{ id: 'timestamp', desc: true }])

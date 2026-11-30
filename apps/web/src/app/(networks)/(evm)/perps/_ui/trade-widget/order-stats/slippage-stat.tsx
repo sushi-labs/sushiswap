@@ -2,6 +2,7 @@
 import type { L2BookParameters } from '@nktkas/hyperliquid'
 import {
   Button,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
@@ -13,7 +14,6 @@ import {
   PerpsDialogTitle,
   PerpsDialogTrigger,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { formatSize, useL2OrderBook } from 'src/lib/perps'

@@ -6,6 +6,7 @@ import { SlippageToleranceStorageKey, TTLStorageKey } from '@sushiswap/hooks'
 import {
   Button,
   Currency,
+  classNames,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -17,12 +18,11 @@ import {
   SettingsModule,
   SettingsOverlay,
   WidgetAction,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { type FC, useState } from 'react'
-import { ProtocolBadge } from 'src/app/(networks)/(evm)/[chainId]/_ui/protocol-badge'
 import { BackButton } from 'src/app/(networks)/_ui/back-button'
+import { ProtocolBadge } from 'src/app/(networks)/(evm)/[chainId]/_ui/protocol-badge'
 import { useConcentratedPositionInfo } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-position-info'
 import { useConcentratedLiquidityPositionsFromTokenId } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-positions-from-token-id'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'

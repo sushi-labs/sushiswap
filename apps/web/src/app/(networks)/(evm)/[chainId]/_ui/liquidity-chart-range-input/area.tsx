@@ -1,5 +1,5 @@
-import { type ScaleLinear, area, curveStepAfter } from 'd3'
-import React, { type FC, useMemo } from 'react'
+import { area, curveStepAfter, type ScaleLinear } from 'd3'
+import { type FC, useMemo } from 'react'
 
 import type { ChartEntry } from './types'
 

@@ -6,10 +6,10 @@ import type {
 } from '@tanstack/react-table'
 import { useCallback, useMemo, useState } from 'react'
 import {
-  type UserOpenOrdersItemType,
   formatPrice,
   formatSize,
   prepModifyOrderData,
+  type UserOpenOrdersItemType,
   useCancelOpenOrders,
   useModifyOrder,
   useUserOpenOrders,
@@ -88,7 +88,9 @@ const getOpenOrdersColumns = ({
 
 export const OpenOrdersTable = ({
   isViewAll = false,
-}: { isViewAll?: boolean }) => {
+}: {
+  isViewAll?: boolean
+}) => {
   const { data, isLoading, isError } = useUserOpenOrders({ isViewAll })
   const { isLg } = useBreakpoint('lg')
   const [sorting, setSorting] = useState([{ id: 'timestamp', desc: true }])

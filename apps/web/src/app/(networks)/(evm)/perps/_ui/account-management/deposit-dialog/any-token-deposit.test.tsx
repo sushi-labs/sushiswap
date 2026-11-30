@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ComponentProps, type PropsWithChildren, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ComponentProps, type PropsWithChildren } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import type { PerpsDepositTransactionFees } from 'src/lib/perps/deposit/get-perps-deposit-transaction-fees'
 import {
   type LifiPerpsRoute,
@@ -156,7 +156,9 @@ vi.mock('~evm/_common/ui/price-provider/price-provider/use-prices', () => ({
 vi.mock('../../_common', () => ({
   InputWithKeyboard: ({
     setAmount,
-  }: { setAmount: (amount: string) => void }) => (
+  }: {
+    setAmount: (amount: string) => void
+  }) => (
     <button type="button" onClick={() => setAmount('1')}>
       Use one token
     </button>

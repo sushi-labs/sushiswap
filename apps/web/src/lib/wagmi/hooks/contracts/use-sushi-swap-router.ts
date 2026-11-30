@@ -6,7 +6,7 @@ import {
   type SushiSwapV2ChainId,
   sushiSwapV2RouterAbi,
 } from 'sushi/evm'
-import { type PublicClient, getContract } from 'viem'
+import { getContract, type PublicClient } from 'viem'
 import { usePublicClient, useWalletClient } from 'wagmi'
 
 export function useSushiSwapRouterContract(

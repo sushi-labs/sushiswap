@@ -1,8 +1,8 @@
 import { EvmChainId, EvmToken } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
 import {
-  type RobinhoodStockToken,
   isRobinhoodStockToken,
+  type RobinhoodStockToken,
   robinhoodStockTokensSchema,
 } from './stock-tokens'
 

@@ -32,18 +32,18 @@ import { usePoolInfo } from '~stellar/_common/lib/hooks/pool/use-pool-info'
 import { usePoolInitialized } from '~stellar/_common/lib/hooks/pool/use-pool-initialized'
 import { useTickRangeSelector } from '~stellar/_common/lib/hooks/tick/use-tick-range-selector'
 import {
-  type LiquidityField,
   calculateDependentAmount,
   getLiquidityAmounts,
+  type LiquidityField,
   parseStartingPrice,
   poolPrice,
 } from '~stellar/_common/lib/utils/liquidity-amounts'
 import {
-  MAX_TICK_RANGE,
   alignTick,
   clampTickRange,
   getSqrtRatioAtTick,
   getTickAtSqrtRatio,
+  MAX_TICK_RANGE,
 } from '~stellar/_common/lib/utils/ticks'
 import { LiquidityChartRangeInput } from '~stellar/_common/ui/liquidity-chart-range-input'
 import { TickRangeSelector } from '~stellar/_common/ui/tick-range-selector/tick-range-selector'

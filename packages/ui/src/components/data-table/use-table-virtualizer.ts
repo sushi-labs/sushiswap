@@ -2,9 +2,9 @@
 
 import { useIsomorphicLayoutEffect } from '@sushiswap/hooks'
 import {
-  type Virtualizer,
   useVirtualizer,
   useWindowVirtualizer,
+  type Virtualizer,
 } from '@tanstack/react-virtual'
 import { type RefObject, useState } from 'react'
 

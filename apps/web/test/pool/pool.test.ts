@@ -1,9 +1,9 @@
 import {
   EvmNative,
   Fee,
-  SushiSwapV3FeeAmount,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
+  SushiSwapV3FeeAmount,
 } from 'sushi/evm'
 import { graphRequest } from '../api-mocks'
 import { chainId, transactionTimeout } from '../constants'

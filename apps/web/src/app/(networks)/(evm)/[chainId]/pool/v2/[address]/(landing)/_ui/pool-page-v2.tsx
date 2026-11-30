@@ -1,6 +1,5 @@
-import { Container, Separator } from '@sushiswap/ui'
-
 import type { RawV2Pool } from '@sushiswap/graph-client/data-api'
+import { Container, Separator } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { PoolChartV2 } from './pool-chart-v2'
 import { PoolComposition } from './pool-composition'

@@ -37,7 +37,9 @@ export const INTEREST_HISTORY_START_TIME =
 
 export const InterestTable = ({
   isViewAll = false,
-}: { isViewAll?: boolean }) => {
+}: {
+  isViewAll?: boolean
+}) => {
   const { isLg } = useBreakpoint('lg')
   const {
     state: { activeAddress },

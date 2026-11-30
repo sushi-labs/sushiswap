@@ -1,9 +1,9 @@
 import { type SolanaTransaction, useTransactionSigner } from '@solana/connector'
 import { useConnector } from '@solana/connector/react'
 import {
-  type ReadonlyUint8Array,
   getSignatureFromTransaction,
   getTransactionDecoder,
+  type ReadonlyUint8Array,
 } from '@solana/kit'
 import { useCallback } from 'react'
 import { usePrivyEmbeddedWallet } from '../../wallet/hooks/use-privy-embedded'

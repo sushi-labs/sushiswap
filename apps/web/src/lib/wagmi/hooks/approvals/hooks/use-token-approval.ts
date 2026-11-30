@@ -11,8 +11,8 @@ import type { Amount } from 'sushi'
 import { type EvmAddress, type EvmCurrency, erc20Abi_approve } from 'sushi/evm'
 import {
   ContractFunctionZeroDataError,
-  type SendTransactionReturnType,
   maxUint256,
+  type SendTransactionReturnType,
 } from 'viem'
 import {
   useConnection,

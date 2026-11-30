@@ -2,7 +2,7 @@
 
 import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
 import { createToast } from '@sushiswap/notifications'
-import { ZapEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
+import { sendAnalyticsEvent, ZapEventName } from '@sushiswap/telemetry'
 import {
   Button,
   Dots,
@@ -52,19 +52,19 @@ import {
 import { PoolFinder } from 'src/lib/wagmi/systems/pool-finder/pool-finder'
 import { Amount, Percent, ZERO } from 'sushi'
 import {
+  defaultCurrency,
+  defaultQuoteCurrency,
   EvmChainId,
   type EvmCurrency,
+  getEvmChainById,
+  isEvmTestnetChainId,
+  isEvmWNativeSupported,
+  isSushiSwapV2ChainId,
   SUSHISWAP_V2_ROUTER_ADDRESS,
   SUSHISWAP_V2_SUPPORTED_CHAIN_IDS,
   type SushiSwapV2ChainId,
   type SushiSwapV2Pool,
   USDC,
-  defaultCurrency,
-  defaultQuoteCurrency,
-  getEvmChainById,
-  isEvmTestnetChainId,
-  isEvmWNativeSupported,
-  isSushiSwapV2ChainId,
 } from 'sushi/evm'
 import type { SendTransactionReturnType } from 'viem'
 import {

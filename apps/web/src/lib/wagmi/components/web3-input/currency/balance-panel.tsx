@@ -1,8 +1,7 @@
-import { SkeletonText, classNames } from '@sushiswap/ui'
+import { useIsMounted } from '@sushiswap/hooks'
+import { classNames, SkeletonText } from '@sushiswap/ui'
 import { useCallback } from 'react'
 import { Amount } from 'sushi'
-
-import { useIsMounted } from '@sushiswap/hooks'
 import type { BalanceChainId } from '~evm/_common/ui/balance-provider/types'
 import type { CurrencyInputProps } from './currency-input'
 import {

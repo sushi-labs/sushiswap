@@ -1,14 +1,13 @@
 'use client'
 
 import {
-  type V3PoolPricePeriod,
   getV3PoolPriceHistory,
+  type V3PoolPricePeriod,
 } from '@sushiswap/graph-client/data-api'
 import { Toggle, ToggleGroup } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import format from 'date-fns/format'
 import type { EChartsOption, MarkLineComponentOption } from 'echarts'
-import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { LineChart } from 'echarts/charts'
 import {
   GridComponent,
@@ -18,12 +17,13 @@ import {
 } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { useTheme } from 'next-themes'
 import { useMemo, useState } from 'react'
 import {
   type EvmAddress,
-  type SushiSwapV3ChainId,
   getSushiSwapV3SubgraphUrl,
+  type SushiSwapV3ChainId,
 } from 'sushi/evm'
 import { SkeletonChart } from '~evm/[chainId]/_ui/skeleton-chart'
 import {

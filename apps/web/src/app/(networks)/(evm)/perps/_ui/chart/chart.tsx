@@ -14,8 +14,8 @@ import type {
 import { widget } from 'public/trading-view/charting_library/charting_library.esm.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  TOAST_AUTOCLOSE_TIME,
   prepModifyOrderData,
+  TOAST_AUTOCLOSE_TIME,
   useAssetName,
   useCancelOpenOrders,
   useModifyOrder,
@@ -29,12 +29,12 @@ import { useAssetListState } from '../asset-selector'
 import { useAssetState } from '../trade-widget'
 import { registerNoDataSetter } from './datafeed'
 import {
-  NEGATIVE_COLOR,
-  POSITIVE_COLOR,
   applyCommonLineStyles,
   createChartWidgetOptions,
   formatPnlLabel,
   formatTriggerCondition,
+  NEGATIVE_COLOR,
+  POSITIVE_COLOR,
   removeAllOrderLines,
   removeLine,
 } from './utils'

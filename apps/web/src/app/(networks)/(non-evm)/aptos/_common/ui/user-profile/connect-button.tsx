@@ -1,4 +1,4 @@
-import { type WalletName, useWallet } from '@aptos-labs/wallet-adapter-react'
+import { useWallet, type WalletName } from '@aptos-labs/wallet-adapter-react'
 import {
   Button,
   type ButtonProps,
@@ -8,7 +8,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@sushiswap/ui'
-import React from 'react'
 
 export function ConnectButton(props: ButtonProps) {
   const { wallets, connect } = useWallet()

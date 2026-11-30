@@ -1,5 +1,5 @@
 'use client'
-import { Button, TextField, classNames } from '@sushiswap/ui'
+import { Button, classNames, TextField } from '@sushiswap/ui'
 import { useCallback, useState, useTransition } from 'react'
 
 export const LimitInput = ({

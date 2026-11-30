@@ -7,8 +7,8 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  TextField,
   formClassnames,
+  TextField,
 } from '@sushiswap/ui'
 import { useCallback } from 'react'
 import { useForm } from 'react-hook-form'

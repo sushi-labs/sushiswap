@@ -1,24 +1,24 @@
 'use client'
 
 import {
+  Button,
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  FormattedNumber,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
   LinkInternal,
   Separator,
+  SkeletonText,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { FormattedNumber } from '@sushiswap/ui'
-import { SkeletonText } from '@sushiswap/ui'
 import { type FC, useMemo, useState } from 'react'
 import { Bound } from 'src/lib/constants'
 import {
@@ -36,9 +36,9 @@ import { formatPercent } from 'sushi'
 import {
   type EvmAddress,
   EvmChainId,
-  type SushiSwapV3ChainId,
   getEvmChainById,
   isMerklChainId,
+  type SushiSwapV3ChainId,
   unwrapEvmToken,
 } from 'sushi/evm'
 import { useConnection } from 'wagmi'
@@ -471,7 +471,11 @@ export const V3PositionView = ({
   chainId,
   address,
   position,
-}: { chainId: SushiSwapV3ChainId; address: EvmAddress; position: string }) => {
+}: {
+  chainId: SushiSwapV3ChainId
+  address: EvmAddress
+  position: string
+}) => {
   return (
     <ConcentratedLiquidityProvider>
       <Component chainId={chainId} address={address} position={position} />

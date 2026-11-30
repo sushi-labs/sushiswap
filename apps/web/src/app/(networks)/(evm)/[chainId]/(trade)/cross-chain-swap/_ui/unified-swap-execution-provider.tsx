@@ -19,7 +19,9 @@ import { LifiTrackingProvider } from './lifi/tracking-provider'
 // switches between its same-chain and cross-chain runtimes.
 export function UnifiedSwapExecutionProvider({
   children,
-}: { children: ReactNode }): ReactNode {
+}: {
+  children: ReactNode
+}): ReactNode {
   const executionState = useLayerZeroExecutions()
 
   return (
@@ -36,7 +38,9 @@ export function UnifiedSwapExecutionProvider({
 
 function ExecutionTracker({
   executionState,
-}: { executionState: LayerZeroExecutionState }): ReactNode {
+}: {
+  executionState: LayerZeroExecutionState
+}): ReactNode {
   const [executionId, setExecutionId] = useState<string>()
   const { setOpen } = useDialog(DialogType.Confirm)
   const execution = executionState.executions.find(

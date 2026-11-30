@@ -5,7 +5,9 @@ import { UnifiedSwap } from './unified-swap'
 
 export default async function SwapSimplePage({
   params,
-}: { params: Promise<{ chainId: string }> }) {
+}: {
+  params: Promise<{ chainId: string }>
+}) {
   const chainId = Number((await params).chainId)
   if (!isUnifiedSwapChainId(chainId) || !isEvmChainId(chainId))
     return notFound()

@@ -1,10 +1,12 @@
-import { Button } from '@sushiswap/ui'
-import { Container } from '@sushiswap/ui'
-import { LinkExternal, LinkInternal } from '@sushiswap/ui'
-import { Separator } from '@sushiswap/ui'
-import { typographyVariants } from '@sushiswap/ui'
+import {
+  Button,
+  Container,
+  LinkExternal,
+  LinkInternal,
+  Separator,
+  typographyVariants,
+} from '@sushiswap/ui'
 import type { Metadata } from 'next'
-import React from 'react'
 import { CollabHubImage } from './collab-hub-image'
 import { FarmerImage } from './farmer-image'
 

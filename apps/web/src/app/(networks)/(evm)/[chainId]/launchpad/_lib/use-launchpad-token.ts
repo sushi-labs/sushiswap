@@ -1,8 +1,8 @@
 'use client'
 
 import {
-  type LaunchpadToken,
   getLaunchpadToken,
+  type LaunchpadToken,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'

@@ -6,7 +6,7 @@ import {
   SkeletonBox,
   SkeletonCircle,
 } from '@sushiswap/ui'
-import { type Row, flexRender } from '@tanstack/react-table'
+import { flexRender, type Row } from '@tanstack/react-table'
 import Link from 'next/link'
 import { useMemo } from 'react'
 import type { LaunchpadToken, LaunchpadTokenSortField } from '../../types'
@@ -81,7 +81,9 @@ export function TokenTable({
 
 function TokenMobileRow({
   row,
-}: { row: Row<LaunchpadToken> }): React.ReactElement {
+}: {
+  row: Row<LaunchpadToken>
+}): React.ReactElement {
   function renderCell(id: string): React.ReactNode {
     const cell = row.getVisibleCells().find((cell) => cell.column.id === id)
     return cell

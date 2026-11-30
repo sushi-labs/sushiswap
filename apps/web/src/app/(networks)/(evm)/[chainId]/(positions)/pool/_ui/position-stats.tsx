@@ -9,8 +9,12 @@ import { useClaimableRewards } from 'src/lib/hooks/react-query/rewards/use-claim
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatUSD, getChainById } from 'sushi'
-import { isSushiSwapV2ChainId, isSushiSwapV3ChainId } from 'sushi/evm'
-import { SushiSwapV3ChainIds, isEvmTestnetChainId } from 'sushi/evm'
+import {
+  isEvmTestnetChainId,
+  isSushiSwapV2ChainId,
+  isSushiSwapV3ChainId,
+  SushiSwapV3ChainIds,
+} from 'sushi/evm'
 import { useConnection } from 'wagmi'
 import { ClaimableFeesDialog } from './claim-fees/claimable-fees-dialog'
 import { ClaimableRewardsDialog } from './claim-rewards/claimable-rewards-dialog'
@@ -20,11 +24,7 @@ const CLAIM_SUPPORTED_CHAIN_IDS = SushiSwapV3ChainIds.filter(
   (chainId) => !isEvmTestnetChainId(chainId),
 )
 
-export const PositionStats = ({
-  chainId,
-}: {
-  chainId: PoolChainId
-}) => {
+export const PositionStats = ({ chainId }: { chainId: PoolChainId }) => {
   const address = useAccount('evm')
   const { address: rewardsAccount, isConnecting } = useConnection()
   const isMounted = useIsMounted()

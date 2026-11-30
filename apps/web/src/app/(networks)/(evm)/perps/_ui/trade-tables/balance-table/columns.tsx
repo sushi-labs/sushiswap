@@ -6,10 +6,10 @@ import { ExternalLinkIcon } from '@heroicons/react-v1/solid'
 import { useCopyClipboard } from '@sushiswap/hooks'
 import {
   Chip,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import {

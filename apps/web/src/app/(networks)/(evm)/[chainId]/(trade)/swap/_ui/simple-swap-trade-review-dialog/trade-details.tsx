@@ -2,10 +2,10 @@
 
 import {
   Currency,
+  classNames,
   List,
   SkeletonBox,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { useMemo } from 'react'
@@ -21,9 +21,9 @@ import {
   type warningSeverity,
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
-import { ChainId, type Percent, ZERO, getChainById } from 'sushi'
+import { ChainId, getChainById, type Percent, ZERO } from 'sushi'
 import { EvmNative } from 'sushi/evm'
-import { SvmNative, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, SvmNative } from 'sushi/svm'
 import { TradeAmounts } from './trade-amounts'
 
 export function TradeDetails<TChainId extends SupportedChainId>({

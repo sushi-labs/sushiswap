@@ -6,8 +6,8 @@ import type {
 import { allPerpMetas } from '@nktkas/hyperliquid/api/info'
 import {
   type AllDexsAssetCtxsEvent,
-  type SpotAssetCtxsEvent,
   allDexsAssetCtxs,
+  type SpotAssetCtxsEvent,
   spotAssetCtxs,
 } from '@nktkas/hyperliquid/api/subscription'
 import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query'

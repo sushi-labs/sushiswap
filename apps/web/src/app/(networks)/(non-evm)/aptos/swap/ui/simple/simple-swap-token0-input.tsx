@@ -1,4 +1,4 @@
-import React, { useEffect, useTransition } from 'react'
+import { useEffect, useTransition } from 'react'
 import { SwapInputLabel } from 'src/app/(networks)/(evm)/[chainId]/(trade)/_ui/swap-input-label'
 import { ChainId } from 'sushi'
 import { CurrencyInput } from '~aptos/_common/ui/currency/currency-input/currency-input'

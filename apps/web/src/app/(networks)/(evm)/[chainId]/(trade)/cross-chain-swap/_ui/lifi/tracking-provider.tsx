@@ -10,15 +10,17 @@ import {
 } from 'react'
 import { StepState } from './confirmation-dialog'
 import {
+  getLifiTrackingId,
   LifiTrackingContext,
   type LifiTrackingRecord,
-  getLifiTrackingId,
 } from './tracking-context'
 import { useLifiTracking } from './trade-review-dialog/hooks/use-lifi-tracking'
 
 export function LifiTrackingProvider({
   children,
-}: { children: ReactNode }): ReactNode {
+}: {
+  children: ReactNode
+}): ReactNode {
   const [records, setRecords] = useState<LifiTrackingRecord[]>([])
   const listeners = useRef(new Map<string, Set<() => void>>())
   const completed = useRef(new Set<string>())

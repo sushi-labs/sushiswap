@@ -1,4 +1,4 @@
-import { Button, Loader, classNames } from '@sushiswap/ui'
+import { Button, classNames, Loader } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { getChainById } from 'sushi'
 import { DEFAULT_CHAIN_ID_BY_NAMESPACE } from '../../config'

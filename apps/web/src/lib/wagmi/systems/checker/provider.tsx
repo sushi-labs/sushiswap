@@ -3,16 +3,16 @@
 import { watchAccount, watchChainId } from '@wagmi/core'
 import type React from 'react'
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useState,
 } from 'react'
-import type { SignTypedDataParameters, Signature as _Signature } from 'viem'
+import type { Signature as _Signature, SignTypedDataParameters } from 'viem'
 import { useConfig } from 'wagmi'
 
 type Signature = _Signature & Partial<SignTypedDataParameters>
@@ -180,8 +180,8 @@ export {
   CheckerProvider,
   type ProviderProps,
   useApproved,
-  useCheckerContext,
   useApprovedActions,
+  useCheckerContext,
   useSignature,
   withCheckerRoot,
 }

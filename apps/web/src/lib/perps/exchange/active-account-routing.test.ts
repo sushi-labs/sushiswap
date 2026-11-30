@@ -36,7 +36,9 @@ vi.mock('@sushiswap/notifications', () => ({
 vi.mock('@tanstack/react-query', () => ({
   useMutation<T>({
     mutationFn,
-  }: { mutationFn: (variables: T) => Promise<unknown> }) {
+  }: {
+    mutationFn: (variables: T) => Promise<unknown>
+  }) {
     return { mutateAsync: mutationFn }
   },
 }))

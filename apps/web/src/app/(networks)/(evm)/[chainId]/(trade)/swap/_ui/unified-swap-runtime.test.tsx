@@ -1,13 +1,13 @@
 /** @vitest-environment jsdom */
 
 import {
+  act,
   type ComponentType,
   type PropsWithChildren,
   Suspense,
-  act,
   useEffect,
 } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type { UnifiedSwapChainId } from 'src/lib/swap/unified-swap'
 import {
   type UnifiedSwapState,

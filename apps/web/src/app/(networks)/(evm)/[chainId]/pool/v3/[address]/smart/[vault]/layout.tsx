@@ -1,7 +1,7 @@
 import {
-  type VaultV1,
   getVault,
   isSmartPoolChainId,
+  type VaultV1,
 } from '@sushiswap/graph-client/data-api'
 import { Container } from '@sushiswap/ui'
 import { unstable_cache } from 'next/cache'

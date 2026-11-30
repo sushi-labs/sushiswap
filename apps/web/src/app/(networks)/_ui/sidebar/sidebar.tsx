@@ -3,11 +3,11 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import { useIsMounted } from '@sushiswap/hooks'
 import {
+  classNames,
   Dialog,
   DialogContent,
   DialogTitle,
   PopoverContent,
-  classNames,
   useBreakpoint,
 } from '@sushiswap/ui'
 import { type ReactNode, useMemo, useRef } from 'react'

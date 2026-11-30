@@ -2,8 +2,8 @@
 
 import { Cog6ToothIcon } from '@heroicons/react/24/outline'
 import {
-  type VaultV1,
   isSmartPoolChainId,
+  type VaultV1,
 } from '@sushiswap/graph-client/data-api'
 import { SlippageToleranceStorageKey, useDebounce } from '@sushiswap/hooks'
 import { createErrorToast, createToast } from '@sushiswap/notifications'
@@ -13,12 +13,12 @@ import {
   CardCurrencyAmountItem,
   CardGroup,
   CardLabel,
+  classNames,
   IconButton,
   SettingsModule,
   SettingsOverlay,
-  classNames,
 } from '@sushiswap/ui'
-import React, { type FC, useCallback, useMemo, useState } from 'react'
+import { type FC, useCallback, useMemo, useState } from 'react'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { steerMultiPositionManagerAbi } from 'src/lib/steer/abi/steer-multi-position-manager'
 import { useSteerAccountPosition } from 'src/lib/steer/hooks'

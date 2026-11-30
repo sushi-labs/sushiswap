@@ -3,10 +3,10 @@
 import {
   Card,
   Currency,
+  classNames,
   Separator,
   SkeletonCircle,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
 import { useAmountUsd } from 'src/lib/hooks/use-amount-usd'

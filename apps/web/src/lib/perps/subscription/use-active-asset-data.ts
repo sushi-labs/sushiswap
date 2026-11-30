@@ -12,7 +12,10 @@ import { isSpotCoinString } from '../utils'
 export const useActiveAssetData = ({
   address,
   assetString,
-}: { address: EvmAddress | undefined; assetString: string }) => {
+}: {
+  address: EvmAddress | undefined
+  assetString: string
+}) => {
   const queryClient = useQueryClient()
   const query = useQuery<ActiveAssetDataEvent>({
     queryKey: ['useActiveAssetData', address, assetString],

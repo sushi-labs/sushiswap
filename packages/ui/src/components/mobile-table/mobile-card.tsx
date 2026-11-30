@@ -1,7 +1,7 @@
 'use client'
 
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
-import { type Header, type Row, flexRender } from '@tanstack/react-table'
+import { flexRender, type Header, type Row } from '@tanstack/react-table'
 import classNames from 'classnames'
 import { type ReactElement, useEffect, useState } from 'react'
 import { IconButton } from '../iconbutton'

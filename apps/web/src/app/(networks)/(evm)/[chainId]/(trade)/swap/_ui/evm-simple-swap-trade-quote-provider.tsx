@@ -12,7 +12,9 @@ import { useEvmSimpleSwapTradeParams } from './use-evm-simple-swap-trade-params'
 
 export function EvmSimpleSwapTradeQuoteProvider({
   children,
-}: { children: ReactNode }): ReactElement {
+}: {
+  children: ReactNode
+}): ReactElement {
   const quote = useQuote()
   const value = useMemo(() => ({ namespace: 'evm' as const, quote }), [quote])
   return (

@@ -1,10 +1,9 @@
 'use client'
 
 import * as LabelPrimitive from '@radix-ui/react-label'
-import { type VariantProps, cva } from 'class-variance-authority'
-import * as React from 'react'
-
+import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
+import * as React from 'react'
 
 const labelVariants = cva(
   'text-sm font-medium dark:text-slate-200 [line-height:1] peer-disabled:cursor-not-allowed peer-disabled:opacity-70',

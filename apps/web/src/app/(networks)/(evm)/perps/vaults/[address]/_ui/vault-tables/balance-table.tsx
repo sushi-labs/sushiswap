@@ -11,7 +11,7 @@ import {
   TOTAL_BALANCE_COLUMN,
   USDC_VALUE_COLUMN,
 } from '~evm/perps/_ui/trade-tables/balance-table/columns'
-import { type VaultFilterType, useVaultTables } from './vault-tables-provider'
+import { useVaultTables, type VaultFilterType } from './vault-tables-provider'
 
 type BalanceAction = 'send' | 'transfer' | 'evm-core-transfer' | 'share-pnl'
 const getBalanceColumns = ({

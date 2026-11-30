@@ -1,8 +1,8 @@
 'use client'
 
 import type { VaultV1 } from '@sushiswap/graph-client/data-api'
-import { Chip, SkeletonBox, classNames } from '@sushiswap/ui'
-import React, { type FC, useMemo } from 'react'
+import { Chip, classNames, SkeletonBox } from '@sushiswap/ui'
+import { type FC, useMemo } from 'react'
 import { EvmToken, type SushiSwapV3ChainId } from 'sushi/evm'
 import { useConcentratedActiveLiquidity } from '../../../../lib/pool/v3/use-concentrated-active-liquidity'
 

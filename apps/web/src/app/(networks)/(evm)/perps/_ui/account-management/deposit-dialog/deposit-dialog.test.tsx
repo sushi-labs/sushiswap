@@ -1,16 +1,16 @@
 /** @vitest-environment jsdom */
 
 import {
-  type ComponentProps,
-  type PropsWithChildren,
-  type ReactElement,
   act,
+  type ComponentProps,
   cloneElement,
   createContext,
+  type PropsWithChildren,
+  type ReactElement,
   useContext,
   useState,
 } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { LifiPerpsDepositExecution } from 'src/lib/perps/deposit/use-lifi-perps-deposit-execution'
 import { EvmChainId } from 'sushi/evm'
@@ -192,9 +192,9 @@ vi.mock('./any-token-deposit', () => ({
 vi.mock('./hyperunit/hyperunit-options', () => ({
   HyperunitOptions: ({
     depositOption,
-  }: { depositOption: HyperunitDepositOption }) => (
-    <div data-testid="unit-deposit">{depositOption.label}</div>
-  ),
+  }: {
+    depositOption: HyperunitDepositOption
+  }) => <div data-testid="unit-deposit">{depositOption.label}</div>,
 }))
 vi.mock('./usdc-options', () => ({
   USDCOptions: ({ depositChainId }: { depositChainId: EvmChainId }) => (

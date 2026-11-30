@@ -12,7 +12,9 @@ export const metadata: Metadata = {
 
 export default function PoolLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <>
       <Header networks={POOL_SUPPORTED_NETWORKS} />

@@ -18,8 +18,8 @@ import {
   waitForTransaction,
 } from '../soroban/transaction-helpers'
 import {
-  type PoolOracleHints,
   executeWithOracleHints,
+  type PoolOracleHints,
 } from '../utils/slot-hint-helpers'
 
 export interface PositionInfo {

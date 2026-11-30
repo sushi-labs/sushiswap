@@ -1,12 +1,12 @@
 import { usePrevious } from '@sushiswap/hooks'
 import {
   type BrushBehavior,
+  brushX,
   type D3BrushEvent,
   type ScaleLinear,
-  brushX,
   select,
 } from 'd3'
-import React, {
+import {
   type FC,
   useCallback,
   useEffect,
@@ -15,7 +15,7 @@ import React, {
   useState,
 } from 'react'
 
-import { OffScreenHandle, brushHandleAccentPath, brushHandlePath } from './svg'
+import { brushHandleAccentPath, brushHandlePath, OffScreenHandle } from './svg'
 import { HandleType } from './types'
 
 const LABEL_WIDTH = 60

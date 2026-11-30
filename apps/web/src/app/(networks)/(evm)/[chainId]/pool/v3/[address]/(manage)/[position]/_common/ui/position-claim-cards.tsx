@@ -30,9 +30,9 @@ import { Checker } from 'src/lib/wagmi/systems/checker'
 import { Amount, formatUSD } from 'sushi'
 import {
   type EvmCurrency,
+  getEvmChainById,
   type MerklChainId,
   type SushiSwapV3ChainId,
-  getEvmChainById,
 } from 'sushi/evm'
 import { ClaimRewardsButton } from '~evm/_common/ui/claim-rewards/claim-rewards-button'
 import { ConcentratedLiquidityCollectWidget } from './concentrated-liquidity-collect-widget'

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { DataTableVirtual } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
+
 const meta = {
   title: 'Primitives/DataTableVirtual',
   component: DataTableVirtual,

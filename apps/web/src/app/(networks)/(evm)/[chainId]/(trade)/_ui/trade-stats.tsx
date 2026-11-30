@@ -3,10 +3,10 @@
 import { ChevronDownIcon } from '@heroicons/react-v1/solid'
 import {
   Collapsible,
+  classNames,
   IconButton,
   SkeletonCircle,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { GasIcon } from '@sushiswap/ui/icons/gas-icon'
 import type { ReactElement, ReactNode } from 'react'

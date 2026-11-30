@@ -8,7 +8,7 @@ import {
   DataTable,
 } from '@sushiswap/ui'
 import type { ColumnDef, PaginationState } from '@tanstack/react-table'
-import React, { type FC, useMemo, useState } from 'react'
+import { type FC, useMemo, useState } from 'react'
 import type { ClaimableRewards } from 'src/lib/hooks/react-query'
 import { useClaimableRewards } from 'src/lib/hooks/react-query/rewards/use-claimable-rewards'
 import { useConnection } from 'wagmi'

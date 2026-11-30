@@ -1,11 +1,11 @@
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 import { getPortfolioWallet } from '@sushiswap/graph-client/data-api'
 import {
+  classNames,
   SkeletonBox,
   SkeletonCircle,
   SkeletonText,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
