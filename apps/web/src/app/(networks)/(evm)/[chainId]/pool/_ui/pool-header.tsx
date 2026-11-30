@@ -8,7 +8,7 @@ import {
   LinkInternal,
   typographyVariants,
 } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { formatPercent, shortenAddress } from 'sushi'
 import {
   type EvmAddress,

@@ -515,8 +515,8 @@ const ViewOrders = ({ coin }: { coin: string }) => {
   }, [openOrders])
 
   if (
-    Boolean(existingTpOrder?.triggerPx) ||
-    Boolean(existingSlOrder?.triggerPx) ||
+    existingTpOrder?.triggerPx ||
+    existingSlOrder?.triggerPx ||
     !openOrders?.length
   ) {
     return (

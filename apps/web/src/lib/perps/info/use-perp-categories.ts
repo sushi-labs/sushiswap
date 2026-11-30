@@ -10,9 +10,9 @@ export const usePerpCategories = () => {
         transport: hlHttpTransport,
       })
       const uniqueCategories = new Set<string>()
-      data.forEach((category) =>
-        uniqueCategories.add(category[1]?.toLowerCase()),
-      )
+      data.forEach((category) => {
+        uniqueCategories.add(category[1]?.toLowerCase())
+      })
       const categoryMap = new Map<string, string[]>()
       data.forEach((category) => {
         const categoryName = category[1]?.toLowerCase()

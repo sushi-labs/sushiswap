@@ -21,12 +21,16 @@ export function useMultiChainPrices({
 
   useEffect(() => {
     if (state.ready && chainIds && enabled) {
-      chainIds.forEach((id) => mutate.incrementChainId(id))
+      chainIds.forEach((id) => {
+        mutate.incrementChainId(id)
+      })
     }
 
     return () => {
       if (state.ready && chainIds && enabled) {
-        chainIds.forEach((id) => mutate.decrementChainId(id))
+        chainIds.forEach((id) => {
+          mutate.decrementChainId(id)
+        })
       }
     }
   }, [chainIds, enabled, mutate, state.ready])

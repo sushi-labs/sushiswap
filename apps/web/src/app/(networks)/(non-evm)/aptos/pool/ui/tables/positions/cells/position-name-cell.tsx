@@ -4,7 +4,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { CurrencyIcon } from '~aptos/_common/ui/currency/currency-icon'
 import { CurrencyIconList } from '~aptos/_common/ui/currency/currency-icon-list'
 import { useFarms, useIsFarm } from '~aptos/pool/lib/farm/use-farms'

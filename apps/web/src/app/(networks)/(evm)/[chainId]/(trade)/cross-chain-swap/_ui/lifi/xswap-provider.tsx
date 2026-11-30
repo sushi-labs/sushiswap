@@ -255,7 +255,7 @@ const LifiXSwapProvider: FC<LifiXSwapProviderProps> = ({ children }) => {
     return isSushiToken(_token0) && isSushiToken(_token1)
   }, [_token0, _token1])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Clear the selected bridge when the swap amount or route order changes.
   useEffect(() => {
     setSelectedBridge(undefined)
   }, [swapAmount, routeOrder])

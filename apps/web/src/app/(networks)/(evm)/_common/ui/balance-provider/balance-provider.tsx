@@ -301,7 +301,9 @@ export function BalanceProvider({ children }: BalanceProviderContextProps) {
   }, [account])
 
   const updateAll = useCallback(() => {
-    state.chains.forEach((_, chainId) => refetchChain(chainId))
+    state.chains.forEach((_, chainId) => {
+      refetchChain(chainId)
+    })
   }, [state, refetchChain])
 
   useEffect(() => {
@@ -337,7 +339,9 @@ export function BalanceProvider({ children }: BalanceProviderContextProps) {
 
   const updateAllIfStaleOrMissing = useCallback(() => {
     pruneInactiveBalances(state)
-    state.chains.forEach((_, chainId) => updateIfStaleOrMissing(chainId))
+    state.chains.forEach((_, chainId) => {
+      updateIfStaleOrMissing(chainId)
+    })
   }, [state, updateIfStaleOrMissing])
 
   useEffect(() => {

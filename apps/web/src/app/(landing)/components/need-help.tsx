@@ -3,7 +3,7 @@ import { DiscordIcon } from '@sushiswap/ui/icons/discord-icon'
 import { GithubIcon } from '@sushiswap/ui/icons/github-icon'
 import { TwitterIcon } from '@sushiswap/ui/icons/twitter-icon'
 import { YoutubeIcon } from '@sushiswap/ui/icons/youtube-icon'
-import { type FC } from 'react'
+import type { FC } from 'react'
 
 const SUPPORT_CHANNELS = [
   {

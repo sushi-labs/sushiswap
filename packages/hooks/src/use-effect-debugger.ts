@@ -35,5 +35,6 @@ export const useEffectDebugger: UseEffectDebugger = (
     console.debug('[use-effect-debugger] ', changedDeps)
   }
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Forward the caller-provided dependency list.
   useEffect(effectHook, dependencies)
 }

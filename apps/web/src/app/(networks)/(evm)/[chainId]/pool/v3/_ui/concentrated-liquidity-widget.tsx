@@ -132,7 +132,7 @@ export const ConcentratedLiquidityWidget: FC<ConcentratedLiquidityWidget> = (
 
   const widget = (
     <div className={classNames('flex flex-col gap-4')}>
-      {!!existingPosition && !isOwner && !isOwnerLoading ? (
+      {existingPosition && !isOwner && !isOwnerLoading ? (
         <Message size="sm" variant="destructive">
           You are not the owner of this LP position. You will not be able to
           withdraw the liquidity from this position unless you own the following

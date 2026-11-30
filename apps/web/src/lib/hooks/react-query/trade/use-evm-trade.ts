@@ -114,9 +114,9 @@ export const useEvmTradeQuery = (
         params.searchParams.set('simulate', 'false')
       else params.searchParams.set('simulate', 'true')
       if (onlyPools)
-        onlyPools.forEach((pool) =>
-          params.searchParams.append('onlyPools', pool),
-        )
+        onlyPools.forEach((pool) => {
+          params.searchParams.append('onlyPools', pool)
+        })
 
       const res = await fetch(params.toString())
       const json = await res.json()

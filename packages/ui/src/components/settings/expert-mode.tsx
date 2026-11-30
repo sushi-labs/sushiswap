@@ -2,7 +2,7 @@
 
 import { LightBulbIcon } from '@heroicons/react/24/outline'
 import { useLocalStorage } from '@sushiswap/hooks'
-import { type FC } from 'react'
+import type { FC } from 'react'
 
 import { List } from '../list/list'
 import { Switch } from '../switch'

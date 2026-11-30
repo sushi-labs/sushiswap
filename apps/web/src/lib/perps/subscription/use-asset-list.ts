@@ -215,7 +215,7 @@ export const useAssetList = () => {
   const { data: spotMeta } = useSpotMeta()
   useEffect(() => {
     if (!spotMeta) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await spotAssetCtxs(
         { transport: hlWebSocketTransport },
@@ -239,7 +239,7 @@ export const useAssetList = () => {
 
   useEffect(() => {
     if (!spotMeta) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const perpsMeta = await allPerpMetas({
         transport: hlHttpTransport,

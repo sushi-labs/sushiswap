@@ -29,7 +29,9 @@ export async function fetchSvmBalances({
   )
 
   const balanceMap = new Map<SvmAddress, bigint>()
-  requestedMints.forEach((mint) => balanceMap.set(mint, 0n))
+  requestedMints.forEach((mint) => {
+    balanceMap.set(mint, 0n)
+  })
 
   const rpc = getSvmRpc()
 

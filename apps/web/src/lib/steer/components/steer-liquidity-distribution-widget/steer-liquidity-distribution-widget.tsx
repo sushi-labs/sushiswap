@@ -1,6 +1,6 @@
 import type { VaultV1 } from '@sushiswap/graph-client/data-api'
 import { CardTitle } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { SteerLiquidityInRangeChip } from './steer-liquidity-in-range-chip'
 import { SteerTokenDistributionBar } from './steer-token-distribution-bar'
 

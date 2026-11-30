@@ -20,7 +20,7 @@ function makeQueryClient() {
   })
 }
 
-let clientQueryClientSingleton: QueryClient | undefined = undefined
+let clientQueryClientSingleton: QueryClient | undefined
 const getQueryClient = () => {
   if (isServer) {
     // Server: always make a new query client

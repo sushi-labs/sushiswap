@@ -75,7 +75,7 @@ describe('CoW limit price controls', () => {
     const { setLimitPrice } = pricing
     useEffect(() => {
       if (orderPrice) setLimitPrice(orderPrice)
-    }, [orderPrice, setLimitPrice])
+    }, [orderPrice])
     return null
   }
 
