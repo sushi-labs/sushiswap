@@ -2,6 +2,7 @@
 
 import {
   Button,
+  classNames,
   PerpsDialog,
   PerpsDialogContent,
   PerpsDialogDescription,
@@ -13,7 +14,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import {
   type ReactNode,
@@ -25,12 +25,12 @@ import {
 import { NativeAddress } from 'src/lib/constants'
 import {
   BUILDER_FEE_SPOT,
-  type OrderData,
-  type SendableAssetType,
   currencyFormatter,
   formatPrice,
   formatSize,
+  type OrderData,
   perpsNumberFormatter,
+  type SendableAssetType,
   useExecuteOrders,
   useMidPrice,
   useSendAsset,

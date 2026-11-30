@@ -1,8 +1,7 @@
 // Button.stories.ts|tsx
 
 import type { Meta, StoryObj } from '@storybook/react'
-import { Button, type ButtonProps } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
+import { Button, type ButtonProps, Currency } from '@sushiswap/ui'
 import { DiscordIcon } from '@sushiswap/ui/icons/discord-icon'
 import * as React from 'react'
 import { ChainId } from 'sushi'

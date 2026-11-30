@@ -1,6 +1,7 @@
 'use client'
 import {
   Button,
+  classNames,
   FormField,
   Message,
   PerpsDialog,
@@ -10,7 +11,6 @@ import {
   PerpsDialogTitle,
   PerpsDialogTrigger,
   TextField,
-  classNames,
   useForm,
 } from '@sushiswap/ui'
 import { type ReactNode, useCallback, useState } from 'react'

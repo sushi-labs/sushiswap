@@ -2,6 +2,7 @@
 
 import {
   Button,
+  classNames,
   Dialog,
   DialogClose,
   DialogContent,
@@ -13,12 +14,11 @@ import {
   Dots,
   LinkInternal,
   Loader,
-  classNames,
 } from '@sushiswap/ui'
 import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
 import { FailedMarkIcon } from '@sushiswap/ui/icons/failed-mark-icon'
 import { type ReactNode, useMemo } from 'react'
-import { type ChainId, type TxHashFor, getChainById } from 'sushi'
+import { type ChainId, getChainById, type TxHashFor } from 'sushi'
 
 import { DialogType, useDialog } from './dialog-provider'
 

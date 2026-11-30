@@ -1,7 +1,7 @@
 import { TOKEN_PROGRAM_ADDRESS } from '@solana-program/token'
 import {
-  TOKEN_2022_PROGRAM_ADDRESS,
   findAssociatedTokenPda,
+  TOKEN_2022_PROGRAM_ADDRESS,
 } from '@solana-program/token-2022'
 import { getSvmRpc } from 'src/lib/svm/rpc'
 import { getNativeAddress } from 'sushi'
@@ -29,7 +29,9 @@ export async function fetchSvmBalances({
   )
 
   const balanceMap = new Map<SvmAddress, bigint>()
-  requestedMints.forEach((mint) => balanceMap.set(mint, 0n))
+  requestedMints.forEach((mint) => {
+    balanceMap.set(mint, 0n)
+  })
 
   const rpc = getSvmRpc()
 

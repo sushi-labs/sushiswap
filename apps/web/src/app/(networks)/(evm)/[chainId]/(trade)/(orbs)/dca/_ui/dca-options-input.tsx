@@ -6,6 +6,7 @@ import {
   useTradesPanel,
 } from '@orbs-network/spot-react'
 import {
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -15,7 +16,6 @@ import {
   FormattedNumber,
   SkeletonBox,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
 import { useCallback, useMemo } from 'react'
 import {

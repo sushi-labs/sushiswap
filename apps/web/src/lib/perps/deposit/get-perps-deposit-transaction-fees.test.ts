@@ -1,13 +1,13 @@
 import { EvmChainId, evmChains } from 'sushi/evm'
 import {
   type Chain,
-  type PublicClient,
   createPublicClient,
   custom,
+  type PublicClient,
   serializeTransaction,
   toHex,
 } from 'viem'
-import { type Mock, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, type Mock, vi } from 'vitest'
 import { ANY_TOKEN_ANY_CHAIN_DEPOSIT_CHAIN_IDS } from '~evm/perps/_ui/account-management/deposit-dialog/any-token-deposit-config'
 import { getPerpsDepositTransactionFees } from './get-perps-deposit-transaction-fees'
 

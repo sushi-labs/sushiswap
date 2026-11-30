@@ -29,19 +29,19 @@ import {
 } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
 import { Amount } from 'sushi'
 import {
+  addGasMargin,
   type EvmAddress,
   type EvmChainId,
   type EvmCurrency,
-  addGasMargin,
   evmNativeAddress,
   getEvmCurrencyAddress,
   isEvmChainId,
 } from 'sushi/evm'
 import { type SendTransactionReturnType, stringify } from 'viem'
 import { useConnection, usePublicClient, useSendTransaction } from 'wagmi'
-import { useDetailsInteractionTracker } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
+import { useDetailsInteractionTracker } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
 import { isUnwrapTrade, isWrapTrade } from '../common'
 import { useDerivedStateSimpleSwap } from '../derivedstate-simple-swap-provider'
 import type { SimpleSwapTradeReviewDialogVariant } from '../simple-swap-trade-review-dialog'

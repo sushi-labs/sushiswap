@@ -2,8 +2,8 @@
 
 import {
   type GetTokenAnalysis,
-  type TokenAnalysis,
   getTokenAnalysis,
+  type TokenAnalysis,
 } from '@sushiswap/graph-client/data-api/queries/token-list-submission'
 import { useQuery } from '@tanstack/react-query'
 import { isEvmAddress } from 'sushi/evm'

@@ -10,12 +10,12 @@ import {
 import {
   Button,
   Collapsible,
+  classNames,
   Explainer,
   IconButton,
   SkeletonBox,
   SkeletonCircle,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { GasIcon } from '@sushiswap/ui/icons/gas-icon'
 import { useEffect, useMemo, useState } from 'react'
@@ -26,12 +26,12 @@ import {
 import type { NearIntentsSupportedChainId } from 'src/lib/swap/near-intents/types'
 import { AddressToEnsResolver } from 'src/lib/wagmi/components/account/address-to-ens-resolver'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
-import { Amount, Price, formatUSD, getChainById, shortenAddress } from 'sushi'
+import { Amount, formatUSD, getChainById, Price, shortenAddress } from 'sushi'
 import { type EvmAddress, isEvmAddress } from 'sushi/evm'
 import {
-  type StellarAccountAddress,
   isStellarAccountAddress,
   isStellarChainId,
+  type StellarAccountAddress,
 } from 'sushi/stellar'
 import { getStellarAddressLink } from '~stellar/_common/lib/utils/stellarchain-helpers'
 import { useDetailsInteractionTracker } from '../../../_ui/details-interaction-tracker-provider'

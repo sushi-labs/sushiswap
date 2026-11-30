@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ComponentProps, type PropsWithChildren, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ComponentProps, type PropsWithChildren } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { Amount } from 'sushi'
 import { USDC } from 'sushi/evm'
 import { STELLAR_USDT0, StellarChainId, StellarToken } from 'sushi/stellar'

@@ -1,6 +1,5 @@
 import { SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
-import React from 'react'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
 import { formatUSD } from 'sushi'
 import { PoolNameCellV3 } from './pool-name-cell-v3'

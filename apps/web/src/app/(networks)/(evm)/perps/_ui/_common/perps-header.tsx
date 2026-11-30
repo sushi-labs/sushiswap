@@ -1,6 +1,6 @@
 'use client'
 
-import { LinkInternal, Navigation, classNames } from '@sushiswap/ui'
+import { classNames, LinkInternal, Navigation } from '@sushiswap/ui'
 import { SushiWithTextIcon } from '@sushiswap/ui/icons/sushi-with-text-icon'
 import type { FC } from 'react'
 import { WagmiHeaderComponents } from 'src/lib/wagmi/components/wagmi-header-components'

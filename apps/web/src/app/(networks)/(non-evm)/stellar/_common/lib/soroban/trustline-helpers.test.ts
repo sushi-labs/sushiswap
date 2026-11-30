@@ -1,9 +1,9 @@
 import { Asset, Horizon, Networks } from '@stellar/stellar-sdk'
 import {
+  isStellarContractAddress,
   STELLAR_USDC,
   STELLAR_XLM,
   StellarChainId,
-  isStellarContractAddress,
 } from 'sushi/stellar'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 

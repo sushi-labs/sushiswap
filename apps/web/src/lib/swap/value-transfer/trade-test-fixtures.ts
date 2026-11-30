@@ -1,6 +1,6 @@
 import { EvmChainId, USDC } from 'sushi/evm'
 import type { ValueTransferChain, ValueTransferQuote } from './schemas'
-import { type ValueTransferTrade, normalizeValueTransferTrade } from './trade'
+import { normalizeValueTransferTrade, type ValueTransferTrade } from './trade'
 
 export const valueTransferTestSource =
   '0x000000000000000000000000000000000000dEaD'

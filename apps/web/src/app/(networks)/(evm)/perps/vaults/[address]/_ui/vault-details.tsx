@@ -7,7 +7,7 @@ import type {
   VaultDetailsResponse,
 } from '@nktkas/hyperliquid'
 import { useCopyClipboard } from '@sushiswap/hooks'
-import { Button, IconButton, SkeletonBox, classNames } from '@sushiswap/ui'
+import { Button, classNames, IconButton, SkeletonBox } from '@sushiswap/ui'
 import { useMemo, useState } from 'react'
 import {
   currencyFormatter,
@@ -143,7 +143,10 @@ const getKey = (time: Timeframe) => {
 export const VaultDetails = ({
   vaultAddress,
   timeframe,
-}: { vaultAddress: EvmAddress; timeframe: Timeframe }) => {
+}: {
+  vaultAddress: EvmAddress
+  timeframe: Timeframe
+}) => {
   const address = useAccount('evm')
   const [isCopied, staticCopy] = useCopyClipboard()
   const [view, setView] = useState<(typeof OPTIONS)[number]>('about')

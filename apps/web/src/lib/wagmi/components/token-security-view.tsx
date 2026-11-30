@@ -3,18 +3,18 @@ import {
   HandThumbUpIcon,
 } from '@heroicons/react/24/solid'
 import { isTokenScannerChainId } from '@sushiswap/graph-client/de.fi'
-import { Explainer, Loader, SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, Explainer, Loader, SkeletonText } from '@sushiswap/ui'
 import { DeFiIcon } from '@sushiswap/ui/icons/de-fi-icon'
 import { GoPlusLabsIcon } from '@sushiswap/ui/icons/go-plus-labs-icon'
 import {
+  isTokenSecurityIssue,
   type TokenSecurityCheck,
   TokenSecurityLabel,
   TokenSecurityMessage,
   type TokenSecurityResponse,
-  isTokenSecurityIssue,
 } from 'src/lib/token-security'
 import type { EvmToken } from 'sushi/evm'
-import { type SvmToken, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmToken } from 'sushi/svm'
 
 export const TokenSecurityView = ({
   token,

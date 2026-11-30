@@ -4,9 +4,9 @@ import { StrKey } from '@stellar/stellar-sdk'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { usePathname, useSearchParams } from 'next/navigation'
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useCallback,
   useContext,
   useMemo,
@@ -14,11 +14,11 @@ import {
 } from 'react'
 import { Amount } from 'sushi'
 import {
+  isStellarContractAddress,
   STELLAR_USDT0,
   STELLAR_XLM,
   StellarChainId,
   type StellarToken,
-  isStellarContractAddress,
 } from 'sushi/stellar'
 import { getTokenByContract } from '~stellar/_common/lib/soroban/token-helpers'
 import SimpleSwapLoading from '~stellar/swap/loading'

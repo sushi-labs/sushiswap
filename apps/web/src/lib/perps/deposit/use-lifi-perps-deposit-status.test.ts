@@ -1,8 +1,8 @@
 import type { EvmTxHash } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
-  type LifiPerpsDepositStatus,
   classifyLifiPerpsDepositStatus,
+  type LifiPerpsDepositStatus,
   useLifiPerpsDepositStatus,
 } from './use-lifi-perps-deposit-status'
 

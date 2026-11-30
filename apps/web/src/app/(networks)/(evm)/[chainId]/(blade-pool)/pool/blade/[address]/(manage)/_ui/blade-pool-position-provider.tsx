@@ -3,9 +3,9 @@
 import type { BladePool } from '@sushiswap/graph-client/data-api'
 import { useQueryClient } from '@tanstack/react-query'
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useCallback,
   useContext,
   useEffect,

@@ -2,9 +2,9 @@ import {
   Card,
   CardContent,
   Collapsible,
+  classNames,
   FormattedNumber,
   SkeletonBox,
-  classNames,
 } from '@sushiswap/ui'
 import { EnsoIcon } from '@sushiswap/ui/icons/enso-icon'
 import { type FC, memo, useMemo } from 'react'
@@ -16,11 +16,11 @@ import {
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
 import { useTotalSupply } from 'src/lib/wagmi/hooks/tokens/use-total-supply'
-import { Amount, Percent, ZERO, formatUSD } from 'sushi'
+import { Amount, formatUSD, Percent, ZERO } from 'sushi'
 import { type EvmChainId, type EvmCurrency, SushiSwapV2Pool } from 'sushi/evm'
 import { useConnection } from 'wagmi'
-import { ZapRouteDialog } from '~evm/[chainId]/pool/_ui/zap-route-dialog'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
+import { ZapRouteDialog } from '~evm/[chainId]/pool/_ui/zap-route-dialog'
 
 interface V2ZapInfoCardProps {
   zapResponse: V2ZapResponse | undefined

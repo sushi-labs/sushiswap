@@ -248,7 +248,10 @@ export type BalanceItemType = ReturnType<typeof useBalances>['data'][number]
 export const useBalance = ({
   assetString,
   coin,
-}: { assetString: string; coin?: string }) => {
+}: {
+  assetString: string
+  coin?: string
+}) => {
   const { data: balances } = useBalances()
   return useMemo(() => {
     return balances?.find(

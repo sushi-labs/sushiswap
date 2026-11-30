@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { sz } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
-import { type SvmAddress, isSvmAddress } from 'sushi/svm'
+import { isSvmAddress, type SvmAddress } from 'sushi/svm'
 import { z } from 'zod'
 import { HYPERUNIT_BASE_URL } from './hyper-unit-base-url'
 
@@ -23,7 +23,11 @@ export const useDepositAddress = ({
   address,
   chainName,
   token,
-}: { address: EvmAddress | undefined; chainName: string; token: string }) => {
+}: {
+  address: EvmAddress | undefined
+  chainName: string
+  token: string
+}) => {
   return useQuery({
     queryKey: ['useDepositAddress', address, chainName, token],
     queryFn: async () => {

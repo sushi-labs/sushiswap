@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import {
-  type SupportedNetwork,
   networkNameToNetwork,
+  type SupportedNetwork,
 } from '~aptos/_common/config/chains'
 import { AptosSDK } from './aptos-sdk'
 import { useNetwork } from './use-network'

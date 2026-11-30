@@ -1,7 +1,7 @@
 import {
-  type PoolChainId,
   getPoolAddresses,
   isPoolChainId,
+  type PoolChainId,
 } from '@sushiswap/graph-client/data-api'
 import { Ratelimit } from '@upstash/ratelimit'
 import { ipAddress } from '@vercel/functions'

@@ -1,9 +1,9 @@
 import type { BladePool } from '@sushiswap/graph-client/data-api'
 import {
   Currency,
+  classNames,
   SkeletonCircle,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { CurrencyFiatIcon } from '@sushiswap/ui/icons/currency-fiat-icon'
 import type { ColumnDef } from '@tanstack/react-table'

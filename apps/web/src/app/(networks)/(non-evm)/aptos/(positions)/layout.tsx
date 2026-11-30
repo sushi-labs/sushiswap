@@ -7,7 +7,9 @@ import { NavigationItems } from './navigation-items'
 
 export default function PositionsLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <>
       <Header networks={POOL_SUPPORTED_NETWORKS} />

@@ -2,6 +2,7 @@ import { GiftIcon } from '@heroicons/react-v1/outline'
 import {
   Button,
   Chip,
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -9,7 +10,6 @@ import {
   DropdownMenuTrigger,
   LinkInternal,
   SelectIcon,
-  classNames,
 } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import {

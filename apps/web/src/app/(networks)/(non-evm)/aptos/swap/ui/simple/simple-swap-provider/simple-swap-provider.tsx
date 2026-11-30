@@ -2,9 +2,9 @@
 
 import { useSlippageTolerance } from '@sushiswap/hooks'
 import {
+  createContext,
   type FC,
   type ReactNode,
-  createContext,
   useCallback,
   useContext,
   useMemo,

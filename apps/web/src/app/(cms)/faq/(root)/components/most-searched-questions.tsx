@@ -26,7 +26,9 @@ function Question({ question, url }: FaqMostSearched[number]) {
 
 function MostSearchedQuestionsDesktop({
   questions,
-}: { questions: FaqMostSearched }) {
+}: {
+  questions: FaqMostSearched
+}) {
   const firstHalf = questions.slice(0, Math.ceil(questions.length / 2))
   const secondHalf = questions.slice(Math.ceil(questions.length / 2))
 
@@ -52,7 +54,9 @@ function MostSearchedQuestionsDesktop({
 
 function MostSearchedQuestionsMobile({
   questions,
-}: { questions: FaqMostSearched }) {
+}: {
+  questions: FaqMostSearched
+}) {
   return (
     <div className="divide-y divide-slate-500 divide-opacity-50 gap-y-4">
       {questions.map((topic, i) => (

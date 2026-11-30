@@ -1,15 +1,15 @@
 'use client'
 
 import {
-  type TrendingTokensChainId,
   isTokenListChainId,
   isTrendingTokensChainId,
+  type TrendingTokensChainId,
 } from '@sushiswap/graph-client/data-api'
 import { useMemo } from 'react'
 import type { WalletAddressFor } from 'src/lib/wallet'
 import { EVM_DEFAULT_BASES, isEvmChainId } from 'sushi/evm'
-import { STELLAR_DEFAULT_BASES, isStellarChainId } from 'sushi/stellar'
-import { SVM_DEFAULT_BASES, isSvmChainId } from 'sushi/svm'
+import { isStellarChainId, STELLAR_DEFAULT_BASES } from 'sushi/stellar'
+import { isSvmChainId, SVM_DEFAULT_BASES } from 'sushi/svm'
 import type { TokenSelectorChainId } from './config'
 import { useMyTokens } from './hooks/use-my-tokens'
 import { useSearchTokens } from './hooks/use-search-tokens'

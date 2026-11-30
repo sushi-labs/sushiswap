@@ -1,7 +1,17 @@
 import { useWallet } from '@aptos-labs/wallet-adapter-react'
-import { Button, CardFooter, CardTitle, Dots } from '@sushiswap/ui'
-import { Card, CardDescription, CardHeader } from '@sushiswap/ui'
-import { CardContent, CardGroup, CardItem, CardLabel } from '@sushiswap/ui'
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardGroup,
+  CardHeader,
+  CardItem,
+  CardLabel,
+  CardTitle,
+  Dots,
+} from '@sushiswap/ui'
 import { type FC, useState } from 'react'
 import { formatUSD } from 'sushi'
 import { networkNameToNetwork } from '~aptos/_common/config/chains'

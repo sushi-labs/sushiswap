@@ -4,11 +4,11 @@ import { ArrowLeftIcon, XMarkIcon } from '@heroicons/react/24/solid'
 import {
   Badge,
   Button,
+  classNames,
   DialogHeader,
   DialogPrimitive,
   DialogTitle,
   IconButton,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { useState } from 'react'

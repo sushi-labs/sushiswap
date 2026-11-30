@@ -1,12 +1,9 @@
 import { useWallet } from '@aptos-labs/wallet-adapter-react'
-import { networkNameToNetwork } from '~aptos/_common/config/chains'
-import { useNetwork } from '~aptos/_common/lib/common/use-network'
-import { createToast } from '~aptos/_common/ui/toast'
-
 import { useIsMounted } from '@sushiswap/hooks'
-import { Button, Dots } from '@sushiswap/ui'
 import {
+  Button,
   Card,
+  Dots,
   Message,
   Widget,
   WidgetDescription,
@@ -15,7 +12,10 @@ import {
   WidgetTitle,
 } from '@sushiswap/ui'
 import { type FC, useState } from 'react'
+import { networkNameToNetwork } from '~aptos/_common/config/chains'
 import { AptosSDK } from '~aptos/_common/lib/common/aptos-sdk'
+import { useNetwork } from '~aptos/_common/lib/common/use-network'
+import { createToast } from '~aptos/_common/ui/toast'
 import type { Pool } from '~aptos/pool/lib/convert-pool-to-sushi-pool'
 
 interface AddSectionStakeProps {

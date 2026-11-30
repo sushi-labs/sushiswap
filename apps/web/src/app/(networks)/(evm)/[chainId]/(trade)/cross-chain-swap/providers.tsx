@@ -1,11 +1,10 @@
-import { getCrossChainSwapEdgeConfig } from './get-cross-chain-swap-edge-config'
-
 import type { LifiXSwapSupportedChainId } from 'src/config'
 import type { NearIntentsSupportedChainId } from 'src/lib/swap/near-intents'
 import { EdgeProvider } from 'src/providers/edge-config-provider'
 import { LifiXSwapProvider } from './_ui/lifi/xswap-provider'
 import { XSwapFormProvider } from './_ui/xswap-form-provider'
 import { XSwapRoutingProvider } from './_ui/xswap-routing-provider'
+import { getCrossChainSwapEdgeConfig } from './get-cross-chain-swap-edge-config'
 
 export async function Providers({
   children,

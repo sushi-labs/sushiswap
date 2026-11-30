@@ -8,18 +8,18 @@ import {
   Trace,
 } from '@sushiswap/telemetry'
 import {
+  classNames,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  gtagEvent,
   PerpsDialogContent,
   TextField,
-  classNames,
-  gtagEvent,
 } from '@sushiswap/ui'
-import React, {
+import {
   type ReactNode,
   useCallback,
   useEffect,

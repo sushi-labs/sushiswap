@@ -25,7 +25,9 @@ export function useBuybackReserveTransactions({
     queryKey: ['useBuybackReserveTransactions', first],
     queryFn: ({
       pageParam,
-    }: { pageParam: GetBuybackReserveTransactions['after'] }) => {
+    }: {
+      pageParam: GetBuybackReserveTransactions['after']
+    }) => {
       return getBuybackReserveTransactions({
         ...BUYBACK_RESERVE_PARAMS,
         first,

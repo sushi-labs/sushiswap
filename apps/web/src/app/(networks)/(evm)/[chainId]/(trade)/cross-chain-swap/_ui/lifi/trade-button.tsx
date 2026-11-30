@@ -1,8 +1,7 @@
 'use client'
 
-import { DialogTrigger } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import React, { useEffect, useMemo, useState } from 'react'
+import { Button, DialogTrigger } from '@sushiswap/ui'
+import { useEffect, useMemo, useState } from 'react'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
 import type { LifiXSwapSupportedChainId } from 'src/config'

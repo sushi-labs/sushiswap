@@ -1,13 +1,16 @@
 'use client'
 
-import React, { type FC, type ReactNode } from 'react'
+import type { FC, ReactNode } from 'react'
 import { SimpleSwapErrorMessage } from '../simple-swap-error-message'
 
 export const ReviewIntro: FC<{
   renderChildren({
     error,
     isSuccess,
-  }: { error: Error | null; isSuccess: boolean }): ReactNode
+  }: {
+    error: Error | null
+    isSuccess: boolean
+  }): ReactNode
   swapQueryError: Error | null
   isSwapQuerySuccess: boolean
   isSwapQueryFetching: boolean

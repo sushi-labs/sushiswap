@@ -1,5 +1,4 @@
 import { Container, SkeletonBox } from '@sushiswap/ui'
-import React from 'react'
 import { OrbsBanner } from '../_ui/orbs-banner'
 
 export default function SwapDCALoading() {

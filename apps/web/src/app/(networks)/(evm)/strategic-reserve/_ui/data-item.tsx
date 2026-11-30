@@ -3,8 +3,8 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  SkeletonBox,
   classNames,
+  SkeletonBox,
 } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
 

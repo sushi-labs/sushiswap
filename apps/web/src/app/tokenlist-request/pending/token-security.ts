@@ -1,8 +1,8 @@
 import type { PendingTokens } from '@sushiswap/graph-client/data-api/queries/token-list-submission'
 import {
+  summarizeTokenSecurity,
   type TokenSecurity,
   type TokenSecurityResponse,
-  summarizeTokenSecurity,
 } from 'src/lib/token-security'
 
 export function getPendingTokenSecurity(

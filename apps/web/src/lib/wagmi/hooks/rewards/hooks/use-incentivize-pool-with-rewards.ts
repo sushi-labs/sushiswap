@@ -1,5 +1,7 @@
 import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useCallback } from 'react'
+import { logger } from 'src/lib/logger'
+import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import type { EvmChainId } from 'sushi/evm'
 import type { Address } from 'viem'
 import {
@@ -9,9 +11,6 @@ import {
   useSimulateContract,
   useWriteContract,
 } from 'wagmi'
-
-import { logger } from 'src/lib/logger'
-import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import type { SendTransactionReturnType } from 'wagmi/actions'
 import type { DistributionCreator } from '../abis/DistributionCreator'
 

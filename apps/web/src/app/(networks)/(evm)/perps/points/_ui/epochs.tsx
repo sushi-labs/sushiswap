@@ -1,12 +1,12 @@
 import type { PerpsPointsSeason } from '@sushiswap/graph-client/data-api'
-import { Button, SkeletonBox, SkeletonText, classNames } from '@sushiswap/ui'
+import { Button, classNames, SkeletonBox, SkeletonText } from '@sushiswap/ui'
 import { useMemo } from 'react'
 import { perpsNumberFormatter, useSushiPointsOverview } from 'src/lib/perps'
 import { useAccount } from 'src/lib/wallet'
 import { PerpsCard } from '~evm/perps/_ui/_common'
 import {
-  PERPS_POINTS_SEASONS,
   getSeasonText,
+  PERPS_POINTS_SEASONS,
 } from '~evm/perps/leaderboard/season-constants'
 
 export const Epochs = ({

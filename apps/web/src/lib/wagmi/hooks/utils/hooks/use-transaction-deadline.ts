@@ -41,7 +41,7 @@ export const useTransactionDeadline = ({
     queryKey: getTransactionDeadlineQueryKey(chainId, _ttl),
     queryFn: () => {
       const blockTimestamp = currentBlockTimestampQuery
-      let data = undefined
+      let data
 
       const ttl = _ttl > 0 ? BigInt(_ttl) : getDefaultTTL(chainId)
 

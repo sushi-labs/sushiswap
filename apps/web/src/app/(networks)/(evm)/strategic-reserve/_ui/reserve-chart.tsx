@@ -8,11 +8,11 @@ import {
   SkeletonBox,
 } from '@sushiswap/ui'
 import type { EChartsOption } from 'echarts'
-import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { useBuybackReserveHistory } from 'src/lib/hooks/react-query/buyback/use-buyback-reserve-history'

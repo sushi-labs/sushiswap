@@ -1,12 +1,12 @@
 import {
+  isLifiXSwapSupportedChainId,
   LIFI_XSWAP_SUPPORTED_CHAIN_IDS,
   type LifiXSwapSupportedChainId,
-  isLifiXSwapSupportedChainId,
 } from 'src/config'
 import {
+  isNearIntentsChainId,
   NEAR_INTENTS_SUPPORTED_CHAIN_IDS,
   type NearIntentsSupportedChainId,
-  isNearIntentsChainId,
 } from 'src/lib/swap/near-intents'
 
 export type ValueTransferChainId =

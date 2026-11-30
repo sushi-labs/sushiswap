@@ -1,12 +1,16 @@
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline'
-import { Button, LinkInternal, Message, classNames } from '@sushiswap/ui'
+import { Button, classNames, LinkInternal, Message } from '@sushiswap/ui'
 import { type EvmChainId, getEvmChainById, isBladeChainId } from 'sushi/evm'
 
 export const BladeSunsetNotice = ({
   className,
   includeCtaBtn = true,
   chainId,
-}: { className?: string; includeCtaBtn?: boolean; chainId?: EvmChainId }) => {
+}: {
+  className?: string
+  includeCtaBtn?: boolean
+  chainId?: EvmChainId
+}) => {
   return (
     <Message className={classNames(className ?? '')}>
       <p className="font-bold">Blade Pools Notice:</p>

@@ -17,7 +17,7 @@ import {
   SIZE_COLUMN,
   TIME_COLUMN,
 } from '~evm/perps/_ui/trade-tables/funding-history-table/columns'
-import { type VaultFilterType, useVaultTables } from './vault-tables-provider'
+import { useVaultTables, type VaultFilterType } from './vault-tables-provider'
 
 const COLUMNS = [
   TIME_COLUMN,

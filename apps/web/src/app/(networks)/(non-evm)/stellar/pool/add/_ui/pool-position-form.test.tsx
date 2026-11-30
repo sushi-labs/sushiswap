@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { getGasBalanceReserve } from 'src/lib/wagmi/components/web3-input/currency/native-balance-reserve'
 import { Amount } from 'sushi'
 import { TickMath } from 'sushi/evm'
@@ -15,8 +15,8 @@ import {
 import { parseUnits } from 'viem'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
-  TICK_SPACINGS,
   getSqrtRatioAtTick,
+  TICK_SPACINGS,
 } from '~stellar/_common/lib/utils/ticks'
 import { PoolPositionForm } from './pool-position-form'
 

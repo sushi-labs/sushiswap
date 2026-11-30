@@ -17,10 +17,10 @@ import { isLifiNoRouteResponse } from 'src/lib/swap/cross-chain/route-availabili
 import * as z from 'zod'
 import { postLifiRequest } from '../lifi-client'
 import {
-  type LifiChainId,
   getAddressSchema,
   isStableToStable,
   isSushiToSushi,
+  type LifiChainId,
   lifiChainIdSchema,
   lifiToSushiChainId,
   stepSchema,

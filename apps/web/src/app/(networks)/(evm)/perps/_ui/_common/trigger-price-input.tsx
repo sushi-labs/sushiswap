@@ -1,5 +1,5 @@
 'use client'
-import { TextField, classNames } from '@sushiswap/ui'
+import { classNames, TextField } from '@sushiswap/ui'
 import { useCallback, useState, useTransition } from 'react'
 
 export const TriggerPriceInput = ({

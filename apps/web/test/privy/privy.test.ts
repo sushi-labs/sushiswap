@@ -1,4 +1,4 @@
-import { type Page, expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import {
   PRIVY_EVM_CONNECTED_STORAGE_KEY,
   PRIVY_EVM_CONNECTOR_ID,

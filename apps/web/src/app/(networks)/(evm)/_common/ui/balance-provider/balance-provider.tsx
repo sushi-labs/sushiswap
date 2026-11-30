@@ -1,5 +1,6 @@
 'use client'
 
+import ms from 'ms'
 import {
   createContext,
   useCallback,
@@ -9,8 +10,6 @@ import {
   useReducer,
   useRef,
 } from 'react'
-
-import ms from 'ms'
 import { NativeAddress } from 'src/lib/constants'
 import { LowercaseMap } from 'sushi'
 import {
@@ -289,7 +288,9 @@ export function BalanceProvider({ children }: BalanceProviderContextProps) {
   }, [account])
 
   const updateAll = useCallback(() => {
-    state.chains.forEach((_, chainId) => refetchChain(chainId))
+    state.chains.forEach((_, chainId) => {
+      refetchChain(chainId)
+    })
   }, [state, refetchChain])
 
   useEffect(() => {
@@ -324,7 +325,9 @@ export function BalanceProvider({ children }: BalanceProviderContextProps) {
   )
 
   const updateAllIfStaleOrMissing = useCallback(() => {
-    state.chains.forEach((_, chainId) => updateIfStaleOrMissing(chainId))
+    state.chains.forEach((_, chainId) => {
+      updateIfStaleOrMissing(chainId)
+    })
   }, [state, updateIfStaleOrMissing])
 
   useEffect(() => {

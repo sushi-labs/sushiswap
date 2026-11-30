@@ -1,4 +1,4 @@
-import { EvmChainId, EvmNative, METH, USDC, USDT, rETH } from 'sushi/evm'
+import { EvmChainId, EvmNative, METH, rETH, USDC, USDT } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
 import { getEvmSwapFee } from './fee'
 

@@ -1,18 +1,17 @@
 'use client'
 
+import type { RawV2Pool } from '@sushiswap/graph-client/data-api'
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  SkeletonText,
 } from '@sushiswap/ui'
 import type { FC } from 'react'
-import { formatUSD } from 'sushi'
-
-import type { RawV2Pool } from '@sushiswap/graph-client/data-api'
-import { SkeletonText } from '@sushiswap/ui'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
+import { formatUSD } from 'sushi'
 import { useConnection } from 'wagmi'
 import { usePoolPosition } from '../../../_common/ui/pool-position-provider'
 import { PoolPositionDesktop } from './pool-position-desktop'

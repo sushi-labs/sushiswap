@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { type ComponentProps, type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ComponentProps, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { EvmChainId } from 'sushi/evm'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { HolderRewardsCell } from './holder-rewards-cell'

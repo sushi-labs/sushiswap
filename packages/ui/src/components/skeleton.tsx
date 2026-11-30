@@ -1,7 +1,6 @@
-import { type VariantProps, cva } from 'class-variance-authority'
-import type * as React from 'react'
-
+import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
+import type * as React from 'react'
 
 const skeletonBgColorClassName =
   'bg-black/[0.10] dark:bg-white/[0.10] black:bg-white/[0.25]'
@@ -99,7 +98,10 @@ type ChartType = 'area' | 'bar'
 function SkeletonChartLoadingStateMask({
   type,
   height,
-}: { type: ChartType; height: number }) {
+}: {
+  type: ChartType
+  height: number
+}) {
   switch (type) {
     case 'area':
       return (
@@ -151,11 +153,7 @@ function SkeletonChartLoadingStateMask({
   }
 }
 
-function SkeletonChartXAxe({
-  height,
-}: {
-  height: number
-}) {
+function SkeletonChartXAxe({ height }: { height: number }) {
   return (
     <svg transform={`translate(0, ${height})`}>
       <rect
@@ -277,9 +275,9 @@ function SkeletonChartYAxe() {
 
 export {
   SkeletonBox,
+  SkeletonChartLoadingStateMask,
+  SkeletonChartXAxe,
+  SkeletonChartYAxe,
   SkeletonCircle,
   SkeletonText,
-  SkeletonChartYAxe,
-  SkeletonChartXAxe,
-  SkeletonChartLoadingStateMask,
 }

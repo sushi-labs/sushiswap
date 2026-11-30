@@ -2,20 +2,19 @@
 
 import { useRouter } from 'next/navigation'
 import {
+  createContext,
   type Dispatch,
   type FC,
   type ReactNode,
   type SetStateAction,
-  createContext,
   useContext,
   useMemo,
   useState,
 } from 'react'
-import * as z from 'zod'
-
 import type { SushiSwapCmsProtocol } from 'src/lib/constants'
 import { parseArgs } from 'src/lib/functions'
 import { useTypedSearchParams } from 'src/lib/hooks/use-typed-search-params'
+import * as z from 'zod'
 import { POOL_TYPES } from '~evm/[chainId]/_ui/table-filters-pool-type'
 
 export const poolFiltersSchema = z.object({

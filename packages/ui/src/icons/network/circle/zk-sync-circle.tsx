@@ -1,9 +1,6 @@
-import * as React from 'react'
-
-import { ZKSyncNaked } from '../naked/zk-sync-naked'
-
 import classNames from 'classnames'
 import type { IconComponent } from '../../../types'
+import { ZKSyncNaked } from '../naked/zk-sync-naked'
 
 export const ZKSyncCircle: IconComponent = (props) => (
   <ZKSyncNaked

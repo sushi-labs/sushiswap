@@ -1,6 +1,5 @@
 import { PlusIcon } from '@heroicons/react/24/outline'
 import { Button, Container, LinkInternal } from '@sushiswap/ui'
-import React from 'react'
 import { TableFiltersSearchToken } from 'src/app/(networks)/_ui/table-filters-search-token'
 import { TableFiltersResetButton } from '~evm/[chainId]/_ui/table-filters-reset-button'
 import { PoolsTable } from '~stellar/_common/ui/explore-pools/pools-table'

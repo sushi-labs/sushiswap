@@ -2,8 +2,8 @@
 
 import {
   type GetSmartPools,
-  type SmartPoolsV1,
   getSmartPools,
+  type SmartPoolsV1,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 

@@ -1,14 +1,4 @@
 import type { SendTransactionModalUIOptions } from '@privy-io/react-auth'
-import {
-  TOKEN_PROGRAM_ADDRESS,
-  findAssociatedTokenPda,
-  getCreateAssociatedTokenIdempotentInstruction,
-  getTransferCheckedInstruction,
-} from '@solana-program/token'
-import {
-  TOKEN_2022_PROGRAM_ADDRESS,
-  getTransferCheckedInstruction as getTransferCheckedToken2022Instruction,
-} from '@solana-program/token-2022'
 import { useKitTransactionSigner } from '@solana/connector'
 import {
   appendTransactionMessageInstructions,
@@ -20,10 +10,20 @@ import {
   setTransactionMessageLifetimeUsingBlockhash,
 } from '@solana/kit'
 import {
-  type NotificationVariant,
+  findAssociatedTokenPda,
+  getCreateAssociatedTokenIdempotentInstruction,
+  getTransferCheckedInstruction,
+  TOKEN_PROGRAM_ADDRESS,
+} from '@solana-program/token'
+import {
+  getTransferCheckedInstruction as getTransferCheckedToken2022Instruction,
+  TOKEN_2022_PROGRAM_ADDRESS,
+} from '@solana-program/token-2022'
+import {
   createFailedToast,
   createInfoToast,
   createSuccessToast,
+  type NotificationVariant,
 } from '@sushiswap/notifications'
 import { useMutation } from '@tanstack/react-query'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'

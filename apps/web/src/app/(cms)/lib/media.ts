@@ -1,5 +1,4 @@
-import { Transformation } from '@cloudinary/url-gen'
-import { Cloudinary } from '@cloudinary/url-gen'
+import { Cloudinary, Transformation } from '@cloudinary/url-gen'
 import { edit } from '@cloudinary/url-gen/actions/animated'
 import { ifCondition } from '@cloudinary/url-gen/actions/conditional'
 import { quality } from '@cloudinary/url-gen/actions/delivery'

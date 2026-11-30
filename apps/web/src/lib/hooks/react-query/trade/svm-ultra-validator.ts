@@ -1,4 +1,4 @@
-import { type SvmAddress, isSvmAddress } from 'sushi/svm'
+import { isSvmAddress, type SvmAddress } from 'sushi/svm'
 import * as z from 'zod'
 
 const svmAddressSchema = z

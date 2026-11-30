@@ -11,12 +11,12 @@ import { NETWORK_PASSPHRASE } from 'src/app/(networks)/(non-evm)/stellar/_common
 import { TOAST_AUTOCLOSE_TIME } from 'src/lib/constants'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import {
+  isNearIntentsEvmChainId,
   type NearIntentsActiveExecution,
   type NearIntentsCurrencyEntry,
   type NearIntentsDepositAddress,
   type NearIntentsDepositAddressFor,
   type NearIntentsSupportedChainId,
-  isNearIntentsEvmChainId,
 } from 'src/lib/swap/near-intents'
 import {
   signNearIntentsStellarPayment,
@@ -28,12 +28,12 @@ import { getStellarWalletKit } from 'src/lib/wallet/namespaces/stellar/config'
 import { Amount, getChainById } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
 import {
-  type StellarAccountAddress,
-  type StellarToken,
   isStellarAccountAddress,
   isStellarChainId,
+  type StellarAccountAddress,
+  type StellarToken,
 } from 'sushi/stellar'
-import { type Hex, erc20Abi, getAddress } from 'viem'
+import { erc20Abi, getAddress, type Hex } from 'viem'
 import { usePublicClient, useSendTransaction, useWriteContract } from 'wagmi'
 import type { NearIntentsQuoteResponse } from '~evm/api/cross-chain/near-intents/schemas'
 import { useRefetchBalances } from '../../../../../../_common/ui/balance-provider/use-refetch-balances'

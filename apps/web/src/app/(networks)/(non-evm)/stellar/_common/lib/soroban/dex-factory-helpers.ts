@@ -8,9 +8,9 @@ import { FEE_TIERS, isFeeTier } from '../utils/ticks'
 import { getFactoryContractClient, getFactoryContractId } from './client'
 import {
   DEFAULT_TIMEOUT,
+  isAddressLower,
   MAX_SQRT_RATIO,
   MIN_SQRT_RATIO,
-  isAddressLower,
 } from './constants'
 import { contractAddresses } from './contracts'
 import { isPoolInitialized } from './pool-initialization'

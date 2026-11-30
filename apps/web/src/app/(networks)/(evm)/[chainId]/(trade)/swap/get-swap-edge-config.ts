@@ -1,9 +1,9 @@
 import { get } from '@vercel/edge-config'
 import { cacheLife } from 'next/cache'
 import {
-  type SwapEdgeConfig,
   defaultSwapEdgeConfig,
   parseSwapEdgeConfig,
+  type SwapEdgeConfig,
 } from './swap-edge-config'
 
 /**

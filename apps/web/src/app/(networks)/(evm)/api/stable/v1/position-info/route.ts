@@ -7,10 +7,10 @@ import { formatPercent } from 'sushi'
 import {
   type EvmChainId,
   EvmToken,
+  isSushiSwapV3ChainId,
   Position,
   type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
-  isSushiSwapV3ChainId,
 } from 'sushi/evm'
 import { getAddress } from 'viem'
 import * as z from 'zod'

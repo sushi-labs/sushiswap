@@ -2,10 +2,10 @@ import { classNames } from '@sushiswap/ui'
 import {
   Children,
   type ComponentProps,
-  type FC,
-  type ReactNode,
   cloneElement,
+  type FC,
   isValidElement,
+  type ReactNode,
 } from 'react'
 import type { CurrencyIcon } from './currency-icon'
 

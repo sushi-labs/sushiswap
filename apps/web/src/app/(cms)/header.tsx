@@ -3,7 +3,6 @@ import {
   type NavigationElement,
   NavigationElementType,
 } from '@sushiswap/ui'
-import React from 'react'
 import { EXPLORE_NAVIGATION_LINKS } from '../_common/header-elements'
 import { getAcademyDifficulties } from './academy/filter-options'
 import { DOCS_URL } from './constants'

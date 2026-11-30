@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { KavaNaked } from '../naked/kava-naked'
-
 import type { IconComponent } from '../../../types'
+import { KavaNaked } from '../naked/kava-naked'
 
 export const KavaCircle: IconComponent = (props) => (
   <KavaNaked

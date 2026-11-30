@@ -3,8 +3,8 @@
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
 import {
-  NoCrossChainRouteError,
   isNoRouteResponse,
+  NoCrossChainRouteError,
 } from 'src/lib/swap/cross-chain/route-availability'
 import type { NearIntentsSupportedChainId } from 'src/lib/swap/near-intents/types'
 import type { Amount } from 'sushi'

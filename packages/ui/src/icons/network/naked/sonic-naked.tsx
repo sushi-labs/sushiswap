@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 import { classNames } from '../../..'
 import type { NakedNetworkIconComponent } from '../../../types'
 

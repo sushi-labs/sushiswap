@@ -1,11 +1,10 @@
 'use client'
 
 import { PlusIcon } from '@heroicons/react/24/solid'
-import { Button, DialogTrigger, classNames } from '@sushiswap/ui'
-import React, { type FC, useMemo } from 'react'
-
 import type { VaultV1 } from '@sushiswap/graph-client/data-api'
 import { useIsMounted } from '@sushiswap/hooks'
+import { Button, classNames, DialogTrigger } from '@sushiswap/ui'
+import { type FC, useMemo } from 'react'
 import { APPROVE_TAG_ADD_STEER, Field } from 'src/lib/constants'
 import { STEER_PERIPHERY_ADDRESS } from 'src/lib/steer/config'
 import { Web3Input } from 'src/lib/wagmi/components/web3-input'

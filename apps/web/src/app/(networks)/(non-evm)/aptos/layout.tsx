@@ -14,7 +14,9 @@ export const metadata: Metadata = {
 
 export default function AptosLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <Suspense fallback={null}>
       <Providers>

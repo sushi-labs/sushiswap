@@ -3,20 +3,19 @@
 import { PlusIcon } from '@heroicons/react-v1/solid'
 import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
 import { createToast } from '@sushiswap/notifications'
-import { ZapEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
+import { sendAnalyticsEvent, ZapEventName } from '@sushiswap/telemetry'
 import { Button, Dots, FormSection, Loader } from '@sushiswap/ui'
-import { useRouter } from 'next/navigation'
-import { notFound } from 'next/navigation'
-import React, {
+import { notFound, useRouter } from 'next/navigation'
+import {
   type Dispatch,
   type FC,
   type ReactNode,
   type SetStateAction,
+  use,
   useCallback,
   useEffect,
   useMemo,
   useState,
-  use,
 } from 'react'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
@@ -44,20 +43,20 @@ import {
 import { PoolFinder } from 'src/lib/wagmi/systems/pool-finder/pool-finder'
 import { Amount, Percent, ZERO } from 'sushi'
 import {
+  defaultCurrency,
+  defaultQuoteCurrency,
   EvmChainId,
   EvmChainKey,
   type EvmCurrency,
+  getEvmChainById,
+  isEvmTestnetChainId,
+  isEvmWNativeSupported,
+  isSushiSwapV2ChainId,
   SUSHISWAP_V2_ROUTER_ADDRESS,
   SUSHISWAP_V2_SUPPORTED_CHAIN_IDS,
   type SushiSwapV2ChainId,
   type SushiSwapV2Pool,
   USDC,
-  defaultCurrency,
-  defaultQuoteCurrency,
-  getEvmChainById,
-  isEvmTestnetChainId,
-  isEvmWNativeSupported,
-  isSushiSwapV2ChainId,
 } from 'sushi/evm'
 import type { SendTransactionReturnType } from 'viem'
 import {

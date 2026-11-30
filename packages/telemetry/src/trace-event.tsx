@@ -1,11 +1,11 @@
 import type React from 'react'
 import {
   Children,
-  type PropsWithChildren,
-  type SyntheticEvent,
   cloneElement,
   isValidElement,
   memo,
+  type PropsWithChildren,
+  type SyntheticEvent,
 } from 'react'
 
 import { sendAnalyticsEvent } from './send-analytics-event'

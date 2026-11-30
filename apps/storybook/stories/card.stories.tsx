@@ -14,7 +14,6 @@ import {
   type CardProps,
   CardTitle,
 } from '@sushiswap/ui'
-import * as React from 'react'
 import { Amount, ChainId } from 'sushi'
 import { SUSHI, USDT } from 'sushi/evm'
 

@@ -3,8 +3,8 @@
 import { usePrevious } from '@sushiswap/hooks'
 import {
   InterfaceEventName,
-  WalletConnectionResult,
   sendAnalyticsEvent,
+  WalletConnectionResult,
 } from '@sushiswap/telemetry'
 import { Suspense, useEffect } from 'react'
 import { UserPortfolio } from 'src/app/(networks)/_ui/user-portfolio'

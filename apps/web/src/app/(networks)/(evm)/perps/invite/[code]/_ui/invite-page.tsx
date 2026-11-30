@@ -4,9 +4,9 @@ import { useLocalStorage } from '@sushiswap/hooks'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef } from 'react'
 import {
+  createPendingPerpsInvite,
   PENDING_PERPS_INVITE_KEY,
   type PendingPerpsInvite,
-  createPendingPerpsInvite,
 } from 'src/lib/perps/pending-invite'
 import { normalizePerpsReferralCode } from 'src/lib/perps/referral-code'
 import { PerpsCard } from '~evm/perps/_ui/_common'

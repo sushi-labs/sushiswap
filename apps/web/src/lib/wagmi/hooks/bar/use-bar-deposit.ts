@@ -2,6 +2,8 @@
 
 import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useCallback, useMemo } from 'react'
+import { logger } from 'src/lib/logger'
+import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import type { Amount } from 'sushi'
 import {
   EvmChainId,
@@ -16,9 +18,6 @@ import {
   useWriteContract,
 } from 'wagmi'
 import type { SendTransactionReturnType } from 'wagmi/actions'
-
-import { logger } from 'src/lib/logger'
-import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 
 interface UseBarDepositParams {

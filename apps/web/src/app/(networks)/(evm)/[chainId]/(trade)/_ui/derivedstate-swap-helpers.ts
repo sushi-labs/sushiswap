@@ -1,18 +1,18 @@
 import type { SupportedChainId } from 'src/config'
 import { isWNativeSupported, normalizeAddress } from 'sushi'
 import {
-  EvmChainId,
-  EvmNative,
-  USDC,
   defaultCurrency,
   defaultQuoteCurrency,
+  EvmChainId,
+  EvmNative,
   isEvmAddress,
   isEvmChainId,
+  USDC,
 } from 'sushi/evm'
 import {
-  SvmNative,
   isSvmAddress,
   isSvmChainId,
+  SvmNative,
   svmDefaultCurrency,
   svmDefaultQuoteCurrency,
 } from 'sushi/svm'

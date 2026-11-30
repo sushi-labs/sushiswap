@@ -7,9 +7,9 @@ import {
   CardTitle,
 } from '@sushiswap/ui'
 import {
+  dehydrate,
   HydrationBoundary,
   QueryClient,
-  dehydrate,
 } from '@tanstack/react-query'
 import { getUserStyroClient } from 'src/app/portal/_common/lib/styro/styro-client'
 import { CheckerRoleServer } from 'src/app/portal/_common/ui/checker/checker-role/checker-role-server'

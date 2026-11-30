@@ -2,9 +2,9 @@ import { getLaunchpadTokens } from '@sushiswap/graph-client/data-api'
 import type { MetadataRoute } from 'next'
 import { unstable_cache } from 'next/cache'
 import {
+  getEvmChainById,
   LAUNCHPAD_V2_SUPPORTED_CHAIN_IDS,
   type LaunchpadV2ChainId,
-  getEvmChainById,
 } from 'sushi/evm'
 import { getLaunchpadProvidersForFilter } from './launchpad-provider'
 import { getLaunchpadCreateUrl, getLaunchpadTokenUrl } from './launchpad-seo'

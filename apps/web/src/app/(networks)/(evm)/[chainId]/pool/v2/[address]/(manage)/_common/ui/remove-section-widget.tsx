@@ -1,26 +1,28 @@
 'use client'
 
 import { Cog6ToothIcon } from '@heroicons/react/24/outline'
+import { SlippageToleranceStorageKey, TTLStorageKey } from '@sushiswap/hooks'
 import {
+  Button,
   Card,
   CardCurrencyAmountItem,
   CardGroup,
   CardLabel,
+  IconButton,
   Message,
+  SettingsModule,
+  SettingsOverlay,
+  Widget,
   WidgetAction,
   WidgetDescription,
   WidgetFooter,
+  WidgetHeader,
+  WidgetTitle,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { IconButton } from '@sushiswap/ui'
-import { SettingsModule, SettingsOverlay } from '@sushiswap/ui'
-import { Widget, WidgetHeader, WidgetTitle } from '@sushiswap/ui'
-import React, { type FC, type ReactNode } from 'react'
+import type { FC, ReactNode } from 'react'
+import { getDefaultTTL } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { type Amount, ZERO } from 'sushi'
 import type { EvmChainId, EvmCurrency } from 'sushi/evm'
-
-import { SlippageToleranceStorageKey, TTLStorageKey } from '@sushiswap/hooks'
-import { getDefaultTTL } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { usePoolPosition } from '../../../_common/ui/pool-position-provider'
 
 interface RemoveSectionWidgetProps {

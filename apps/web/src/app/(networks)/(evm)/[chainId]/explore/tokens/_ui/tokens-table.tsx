@@ -15,13 +15,7 @@ import type {
   SortingState,
   TableState,
 } from '@tanstack/react-table'
-import React, {
-  type FC,
-  type ReactNode,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react'
+import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
 import { useTokens } from 'src/lib/hooks/api/use-tokens'
 import { getEvmChainById } from 'sushi/evm'
 import {

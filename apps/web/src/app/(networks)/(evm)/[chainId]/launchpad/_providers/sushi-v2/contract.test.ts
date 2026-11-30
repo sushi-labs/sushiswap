@@ -1,13 +1,13 @@
 import { EvmChainId } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
 import {
-  SUSHI_V2_FEE_DISPOSITION,
-  SUSHI_V2_FEE_DISPOSITION_ORDER,
-  SUSHI_V2_LIQUIDITY_MODE,
   getSushiV2FeeDispositionTransitions,
   getSushiV2FeeRoutes,
   getSushiV2LaunchpadAddress,
   normalizeSushiV2Distribution,
+  SUSHI_V2_FEE_DISPOSITION,
+  SUSHI_V2_FEE_DISPOSITION_ORDER,
+  SUSHI_V2_LIQUIDITY_MODE,
 } from './contract'
 
 describe('Sushi V2 launchpad contract adapter', () => {

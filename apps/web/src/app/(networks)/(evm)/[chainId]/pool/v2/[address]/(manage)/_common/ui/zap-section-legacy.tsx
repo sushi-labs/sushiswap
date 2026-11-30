@@ -3,7 +3,7 @@
 import { Cog6ToothIcon } from '@heroicons/react/24/outline'
 import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
 import { createToast } from '@sushiswap/notifications'
-import { ZapEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
+import { sendAnalyticsEvent, ZapEventName } from '@sushiswap/telemetry'
 import {
   Button,
   Dots,
@@ -36,11 +36,11 @@ import {
 } from 'src/lib/wagmi/systems/checker/provider'
 import { Amount, Percent } from 'sushi'
 import {
+  defaultCurrency,
   type EvmCurrency,
+  isEvmWNativeSupported,
   type SushiSwapV2ChainId,
   type SushiSwapV2Pool,
-  defaultCurrency,
-  isEvmWNativeSupported,
 } from 'sushi/evm'
 import type { SendTransactionReturnType } from 'viem'
 import {
@@ -49,9 +49,9 @@ import {
   usePublicClient,
   useSendTransaction,
 } from 'wagmi'
+import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { ToggleZapCard } from '~evm/[chainId]/pool/_ui/toggle-zap-card'
 import { V2ZapInfoCard } from '~evm/[chainId]/pool/v2/_common/ui/v2-zap-info-card'
-import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 
 interface ZapSectionLegacyProps {
   chainId: SushiSwapV2ChainId

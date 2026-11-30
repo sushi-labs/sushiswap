@@ -1,10 +1,9 @@
 'use client'
 
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
+import classNames from 'classnames'
 import { usePathname, useSearchParams } from 'next/navigation'
 import React, { type FC, Suspense, useCallback, useMemo } from 'react'
-
-import classNames from 'classnames'
 import { Button } from './button'
 import { LinkInternal } from './link'
 

@@ -1,7 +1,6 @@
+import classNames from 'classnames'
 import Link from 'next/link'
 import * as React from 'react'
-
-import classNames from 'classnames'
 
 const Table = React.forwardRef<
   HTMLTableElement,

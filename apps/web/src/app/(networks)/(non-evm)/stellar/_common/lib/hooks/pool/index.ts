@@ -6,7 +6,7 @@
  */
 
 export {
-  useRemoveLiquidity,
   type RemovePoolLiquidityParams,
+  useRemoveLiquidity,
 } from '../liquidity/use-remove-liquidity'
 export * from './use-pool-info'

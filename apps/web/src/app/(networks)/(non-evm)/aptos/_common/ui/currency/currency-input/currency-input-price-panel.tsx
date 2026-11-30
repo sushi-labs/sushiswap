@@ -1,5 +1,5 @@
 import { SkeletonText } from '@sushiswap/ui'
-import React, { type FC } from 'react'
+import type { FC } from 'react'
 
 interface CurrencyInputPricePanel {
   isLoading: boolean

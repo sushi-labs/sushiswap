@@ -2,12 +2,12 @@ import { Transition } from '@headlessui/react'
 import {
   Button,
   TextField,
+  textFieldVariants,
   Widget,
   WidgetDescription,
   WidgetFooter,
   WidgetHeader,
   WidgetTitle,
-  textFieldVariants,
 } from '@sushiswap/ui'
 import { type FC, Fragment, type ReactNode, useMemo } from 'react'
 import { formatUSD } from 'sushi'

@@ -16,4 +16,4 @@ async function getSwapEdgeConfig(): Promise<SwapEdgeConfig> {
   }
 }
 
-export { type SwapEdgeConfig, getSwapEdgeConfig }
+export { getSwapEdgeConfig, type SwapEdgeConfig }

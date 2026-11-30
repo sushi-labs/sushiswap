@@ -1,13 +1,13 @@
 import {
   Badge,
   Currency,
+  classNames,
   SkeletonCircle,
   SkeletonText,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type { ColumnDef } from '@tanstack/react-table'

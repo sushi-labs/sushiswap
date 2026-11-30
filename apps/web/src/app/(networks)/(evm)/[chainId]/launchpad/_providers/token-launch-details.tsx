@@ -6,7 +6,9 @@ import { SushiV2TokenLaunchDetails } from './sushi-v2/token-launch-details'
 
 export function TokenLaunchDetails({
   token,
-}: { token: LaunchpadToken }): ReactElement {
+}: {
+  token: LaunchpadToken
+}): ReactElement {
   switch (token.__typename) {
     case 'PoolsFunV1LaunchpadToken':
     case 'PoolsFunV2LaunchpadToken':

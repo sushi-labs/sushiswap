@@ -4,7 +4,7 @@ import {
   getProducts,
   getTopics,
 } from '@sushiswap/graph-client/strapi'
-import { type StyledDifficultySlug, isStyledDifficulty } from './constants'
+import { isStyledDifficulty, type StyledDifficultySlug } from './constants'
 
 export interface FilterOption {
   name: string

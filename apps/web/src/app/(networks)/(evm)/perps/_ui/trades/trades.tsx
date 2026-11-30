@@ -1,5 +1,5 @@
 import { ExternalLinkIcon } from '@heroicons/react-v1/solid'
-import { LinkExternal, SkeletonBox, classNames } from '@sushiswap/ui'
+import { classNames, LinkExternal, SkeletonBox } from '@sushiswap/ui'
 import { useMemo } from 'react'
 import {
   getHyperliquidExplorerUrl,

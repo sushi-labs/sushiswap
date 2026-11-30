@@ -1,5 +1,3 @@
-import * as React from 'react'
-
 import type { NakedNetworkIconComponent } from '../../../types'
 
 export const GnosisNaked: NakedNetworkIconComponent = (props) => (

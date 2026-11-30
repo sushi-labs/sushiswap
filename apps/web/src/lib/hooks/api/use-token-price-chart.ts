@@ -1,7 +1,7 @@
 import {
   type GetTokenPriceChart,
-  type TokenPriceChart,
   getTokenPriceChart,
+  type TokenPriceChart,
 } from '@sushiswap/graph-client/data-api/queries'
 import { useQuery } from '@tanstack/react-query'
 

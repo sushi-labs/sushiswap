@@ -14,7 +14,7 @@ export const useTrades = ({ assetString }: { assetString: string }) => {
 
   useEffect(() => {
     if (!assetString) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await trades(
         { transport: hlWebSocketTransport },

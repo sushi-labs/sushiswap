@@ -1,18 +1,5 @@
 'use client'
 
-import {
-  Collapsible,
-  Explainer,
-  IconButton,
-  SkeletonBox,
-  SkeletonCircle,
-  SkeletonText,
-  classNames,
-} from '@sushiswap/ui'
-import { useEffect, useMemo } from 'react'
-import { ZERO, formatUSD, getChainById, shortenAddress } from 'sushi'
-import { isAddress } from 'viem'
-
 import { ChevronDownIcon } from '@heroicons/react-v1/solid'
 import {
   BrowserEvent,
@@ -20,7 +7,17 @@ import {
   InterfaceEventName,
   TraceEvent,
 } from '@sushiswap/telemetry'
+import {
+  Collapsible,
+  classNames,
+  Explainer,
+  IconButton,
+  SkeletonBox,
+  SkeletonCircle,
+  SkeletonText,
+} from '@sushiswap/ui'
 import { GasIcon } from '@sushiswap/ui/icons/gas-icon'
+import { useEffect, useMemo } from 'react'
 import {
   EVM_UI_FEE_PERCENT,
   type LifiXSwapSupportedChainId,
@@ -34,6 +31,8 @@ import {
 } from 'src/lib/swap/warning-severity'
 import { AddressToEnsResolver } from 'src/lib/wagmi/components/account/address-to-ens-resolver'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
+import { formatUSD, getChainById, shortenAddress, ZERO } from 'sushi'
+import { isAddress } from 'viem'
 import { useDetailsInteractionTracker } from '../../../_ui/details-interaction-tracker-provider'
 import { CrossChainSwapFeesHoverCard } from './fees-hover-card'
 import { CrossChainSwapTokenRate } from './token-rate'

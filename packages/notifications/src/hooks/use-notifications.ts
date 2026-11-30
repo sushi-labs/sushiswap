@@ -8,7 +8,9 @@ import type { ResolvedNotification } from '../types.js'
 
 export const useNotifications = ({
   account,
-}: { account: string | `0x${string}` | undefined }) => {
+}: {
+  account: string | `0x${string}` | undefined
+}) => {
   const [notifications, setNotifications] = useState<
     ResolvedNotification[] | undefined
   >(undefined)

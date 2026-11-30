@@ -1,7 +1,7 @@
 'use client'
 import { Button, classNames } from '@sushiswap/ui'
 import { PerpsCard } from '~evm/perps/_ui/_common'
-import { PERPS_POINTS_SEASONS, getSeasonText } from '../season-constants'
+import { getSeasonText, PERPS_POINTS_SEASONS } from '../season-constants'
 import { useLeaderboardState } from './leaderboard-provider'
 
 export const LeaderboardSeasonOptions = () => {

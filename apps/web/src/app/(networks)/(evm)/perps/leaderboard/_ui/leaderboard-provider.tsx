@@ -3,8 +3,9 @@ import type {
   PerpsLeaderboardTimeframe,
   PerpsPointsSeason,
 } from '@sushiswap/graph-client/data-api'
-import { type FC, createContext, useContext, useMemo, useState } from 'react'
+import { createContext, type FC, useContext, useMemo, useState } from 'react'
 import { getCurrentSeason } from '../season-constants'
+
 interface State {
   mutate: {
     setSortBy: (sortBy: LeaderboardSortType) => void

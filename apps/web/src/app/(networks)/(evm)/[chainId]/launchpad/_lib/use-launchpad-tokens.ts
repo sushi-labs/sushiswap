@@ -1,8 +1,8 @@
 'use client'
 
 import {
-  type LaunchpadTokenConnection,
   getLaunchpadTokens,
+  type LaunchpadTokenConnection,
 } from '@sushiswap/graph-client/data-api'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import ms from 'ms'

@@ -1,9 +1,8 @@
 'use client'
 
 import * as SliderPrimitive from '@radix-ui/react-slider'
-import * as React from 'react'
-
 import classNames from 'classnames'
+import * as React from 'react'
 
 const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,

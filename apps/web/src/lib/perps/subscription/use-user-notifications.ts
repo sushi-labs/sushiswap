@@ -19,7 +19,7 @@ export const useUserNotifications = ({ address }: { address?: EvmAddress }) => {
     if (!address) return
 
     skipFirst.current = true
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await notification(
         { transport: hlWebSocketTransport },

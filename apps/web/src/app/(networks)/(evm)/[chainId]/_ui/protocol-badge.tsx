@@ -1,4 +1,4 @@
-import React, { type JSX } from 'react'
+import type { JSX } from 'react'
 import { SushiSwapProtocol } from 'sushi/evm'
 
 export const ProtocolBadge: Record<SushiSwapProtocol, JSX.Element> = {

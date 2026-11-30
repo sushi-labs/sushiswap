@@ -49,9 +49,9 @@ import { usePoolsInfinite } from 'src/lib/hooks/api/use-pools-infinite'
 import {
   type EvmAddress,
   EvmNative,
-  SushiSwapProtocol,
   getEvmChainById,
   isMerklChainId,
+  SushiSwapProtocol,
 } from 'sushi/evm'
 import {
   APR_WITH_REWARDS_COLUMN,

@@ -32,7 +32,9 @@ import { useLayerZeroXSwap } from './xswap-provider'
 
 export function LayerZeroTradeReviewDialog({
   children,
-}: { children: ReactNode }): ReactNode {
+}: {
+  children: ReactNode
+}): ReactNode {
   return (
     <DialogProvider>
       <LayerZeroTradeReviewDialogContent>
@@ -44,7 +46,9 @@ export function LayerZeroTradeReviewDialog({
 
 function LayerZeroTradeReviewDialogContent({
   children,
-}: { children: ReactNode }): ReactNode {
+}: {
+  children: ReactNode
+}): ReactNode {
   const {
     state: { token0, token1, executions, isSubmitting },
     previewQuote,

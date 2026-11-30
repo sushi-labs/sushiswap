@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
   Container,
+  classNames,
   DataTable,
   LinkExternal,
   List,
@@ -16,7 +17,6 @@ import {
   PopoverContent,
   PopoverTrigger,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { XIcon } from '@sushiswap/ui/icons/x-icon'

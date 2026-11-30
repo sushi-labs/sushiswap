@@ -3,14 +3,14 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import { useMemo } from 'react'
 import {
-  type OrderHistoryItemType,
   getPerpsDexAndCoin,
   getTextColorClass,
   getTextColorClassForHover,
+  type OrderHistoryItemType,
   perpsNumberFormatter,
 } from 'src/lib/perps'
 import { useAssetState } from '../../trade-widget'
-import { ViewTpSlDialog, columnBodyMeta } from '../_common'
+import { columnBodyMeta, ViewTpSlDialog } from '../_common'
 
 export const TIME_COLUMN: ColumnDef<OrderHistoryItemType, unknown> = {
   id: 'timestamp',

@@ -2,6 +2,7 @@
 import PencilIcon from '@heroicons/react/20/solid/PencilIcon'
 import {
   Button,
+  classNames,
   PerpsDialog,
   PerpsDialogContent,
   PerpsDialogDescription,
@@ -9,7 +10,6 @@ import {
   PerpsDialogInnerContent,
   PerpsDialogTitle,
   PerpsDialogTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import {
   type ReactNode,
@@ -20,8 +20,6 @@ import {
 } from 'react'
 import {
   BUILDER_FEE_PERPS,
-  type TpSlGainLossType,
-  type UserPositionsItemType,
   calculateGainFromTp,
   calculateLossFromSl,
   formatPrice,
@@ -29,6 +27,8 @@ import {
   getExistingPositionTpSlOrders,
   getTextColorClass,
   perpsNumberFormatter,
+  type TpSlGainLossType,
+  type UserPositionsItemType,
   useExecuteOrders,
   useSymbolSplit,
   useUserOpenOrders,
@@ -422,7 +422,7 @@ export const EditTpSlPositionDialog = ({
                 setType={setType}
                 inputSize="sm"
               />
-              {Boolean(existingSlOrder) && Boolean(existingTpOrder) ? null : (
+              {existingSlOrder && existingTpOrder ? null : (
                 <>
                   <div className="flex flex-col gap-2">
                     <CheckboxSetting

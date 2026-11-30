@@ -11,8 +11,8 @@ import type { Amount } from 'sushi'
 import { type EvmAddress, type EvmCurrency, erc20Abi_approve } from 'sushi/evm'
 import {
   ContractFunctionZeroDataError,
-  type SendTransactionReturnType,
   maxUint256,
+  type SendTransactionReturnType,
 } from 'viem'
 import {
   useConnection,
@@ -181,7 +181,6 @@ export const useTokenApproval = ({
     },
   })
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Typecheck speedup
   const write = useMemo(
     () => {
       if (!execute.mutate || !simulation?.request) return
@@ -189,6 +188,7 @@ export const useTokenApproval = ({
       return () => execute.mutate(simulation.request as any)
       // eslint-disable-next-line react-hooks/exhaustive-deps
     },
+    // biome-ignore lint/correctness/useExhaustiveDependencies: The const assertion reduces TypeScript inference work.
     [execute.mutate, simulation?.request] as const,
   )
 

@@ -25,7 +25,7 @@ import {
   TP_SL_COLUMN,
 } from '~evm/perps/_ui/trade-tables/positions-table/columns'
 import { useActiveAccountState } from '~evm/perps/active-account-provider'
-import { type VaultFilterType, useVaultTables } from './vault-tables-provider'
+import { useVaultTables, type VaultFilterType } from './vault-tables-provider'
 
 type PositionAction =
   | 'limit-close'

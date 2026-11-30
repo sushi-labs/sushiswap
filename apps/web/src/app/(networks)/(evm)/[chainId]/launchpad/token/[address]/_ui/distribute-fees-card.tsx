@@ -17,9 +17,9 @@ import { formatRawAmount, shortenAddress } from '../../../_lib/format'
 import { useFeeDistribution } from '../../../_lib/use-fee-distribution'
 import type { LaunchpadTokenFor } from '../../../_providers/provider-types'
 import {
+  getSushiV2FeeRoutes,
   HOLDER_REWARDS_ABI,
   type SushiV2FeeDestination,
-  getSushiV2FeeRoutes,
 } from '../../../_providers/sushi-v2/contract'
 import { useSushiV2LaunchInfo } from '../../../_providers/sushi-v2/use-launch-info'
 import { TokenAvatar } from '../../../_ui/_common/token-avatar'

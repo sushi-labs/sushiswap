@@ -1,6 +1,6 @@
 'use client'
 
-import { type StyroClient, createStyroClient } from '@sushiswap/styro-client'
+import { createStyroClient, type StyroClient } from '@sushiswap/styro-client'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { Session } from '../../lib/client-config'
 import { STYRO_BASE_PATH } from '../../lib/styro/config'

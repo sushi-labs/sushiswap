@@ -4,7 +4,7 @@ export const pairsUnique = (
   currencies: [EvmCurrency | undefined, EvmCurrency | undefined][],
 ) => {
   const pairsMap = new Map<string, [EvmToken, EvmToken]>()
-  currencies.map(([c1, c2]) => {
+  currencies.forEach(([c1, c2]) => {
     if (c1 && c2) {
       const addr1 = c1.wrap().address as string | undefined
       const addr2 = c2.wrap().address as string | undefined

@@ -5,10 +5,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  classNames,
 } from '@sushiswap/ui'
 
 interface CustomWithTooltipProps extends ButtonProps {

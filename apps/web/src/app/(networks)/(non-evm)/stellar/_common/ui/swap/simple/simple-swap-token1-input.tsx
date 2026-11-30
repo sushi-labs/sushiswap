@@ -1,4 +1,3 @@
-import React from 'react'
 import { CurrencyInput } from 'src/lib/wagmi/components/web3-input/currency'
 import { formatUnits } from 'viem'
 import {

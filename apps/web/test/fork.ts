@@ -1,9 +1,9 @@
 import { expect } from '@playwright/test'
 import type { EvmCurrency } from 'sushi/evm'
 import {
-  http,
   createTestClient,
   erc20Abi,
+  http,
   publicActions,
   walletActions,
 } from 'viem'

@@ -1,6 +1,5 @@
 import type { BlogArticle } from '@sushiswap/graph-client/strapi'
-import { LinkInternal } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
+import { Button, LinkInternal } from '@sushiswap/ui'
 import format from 'date-fns/format'
 import type { FC } from 'react'
 

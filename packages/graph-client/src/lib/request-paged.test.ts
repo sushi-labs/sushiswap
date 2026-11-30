@@ -2,8 +2,8 @@ import type { TadaDocumentNode } from 'gql.tada'
 import { ChainId } from 'sushi'
 import { MAX_FIRST } from 'sushi/evm'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { requestPaged } from './request-paged.js'
 import { request } from './request.js'
+import { requestPaged } from './request-paged.js'
 
 vi.mock('./request.js', () => ({ request: vi.fn() }))
 

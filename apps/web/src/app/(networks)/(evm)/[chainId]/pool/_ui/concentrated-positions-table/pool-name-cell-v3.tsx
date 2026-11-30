@@ -1,6 +1,4 @@
-import { classNames } from '@sushiswap/ui'
-import { Badge } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
+import { Badge, Currency, classNames } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type { Row } from '@tanstack/react-table'
 import { type FC, useMemo } from 'react'

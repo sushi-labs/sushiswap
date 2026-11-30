@@ -39,17 +39,17 @@ import {
 import { useAccount } from 'src/lib/wallet'
 import {
   Amount,
-  Percent,
   formatNumber,
   formatUSD,
   getNativeAddress,
+  Percent,
 } from 'sushi'
 import {
+  addGasMargin,
   DEFAULT_SLIPPAGE,
   type EvmCurrency,
   EvmNative,
   type EvmTxHash,
-  addGasMargin,
 } from 'sushi/evm'
 import { formatUnits, zeroAddress } from 'viem'
 import { useEstimateGas, usePublicClient, useSendTransaction } from 'wagmi'

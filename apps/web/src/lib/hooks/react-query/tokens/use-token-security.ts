@@ -1,12 +1,12 @@
 import { isTokenScannerChainId } from '@sushiswap/graph-client/de.fi'
 import { type UseQueryResult, useQuery } from '@tanstack/react-query'
 import {
+  summarizeTokenSecurity,
   type TokenSecurity,
   type TokenSecurityResponse,
-  summarizeTokenSecurity,
 } from 'src/lib/token-security'
 import { type EvmToken, isTokenSecurityChainId } from 'sushi/evm'
-import { type SvmToken, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmToken } from 'sushi/svm'
 import * as z from 'zod'
 
 const bit = z

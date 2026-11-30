@@ -1,5 +1,6 @@
 'use client'
 
+import type { V2Pool } from '@sushiswap/graph-client/data-api'
 import {
   SlippageToleranceStorageKey,
   TTLStorageKey,
@@ -19,16 +20,6 @@ import { APPROVE_TAG_REMOVE_LEGACY } from 'src/lib/constants'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { useTokensFromPool } from 'src/lib/hooks/use-tokens-from-pool'
 import { useUnderlyingTokenBalanceFromPool } from 'src/lib/hooks/use-underlying-token-balance-from-pool'
-import { Amount, Percent, subtractSlippage } from 'sushi'
-import {
-  EvmNative,
-  SUSHISWAP_V2_ROUTER_ADDRESS,
-  type SushiSwapV2ChainId,
-  addGasMargin,
-} from 'sushi/evm'
-import { type SendTransactionReturnType, encodeFunctionData } from 'viem'
-
-import type { V2Pool } from '@sushiswap/graph-client/data-api'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { getTokenPermitId } from 'src/lib/wagmi/hooks/approvals/hooks/token-permit-id'
@@ -49,6 +40,14 @@ import {
   useSignature,
   withCheckerRoot,
 } from 'src/lib/wagmi/systems/checker/provider'
+import { Amount, Percent, subtractSlippage } from 'sushi'
+import {
+  addGasMargin,
+  EvmNative,
+  SUSHISWAP_V2_ROUTER_ADDRESS,
+  type SushiSwapV2ChainId,
+} from 'sushi/evm'
+import { encodeFunctionData, type SendTransactionReturnType } from 'viem'
 import {
   type UseCallParameters,
   useCall,

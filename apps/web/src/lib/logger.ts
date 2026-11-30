@@ -1,4 +1,4 @@
-import { LogLevel, faro } from '@grafana/faro-web-sdk'
+import { faro, LogLevel } from '@grafana/faro-web-sdk'
 
 const pushLog = faro?.api?.pushLog ? faro.api.pushLog : () => {}
 const pushError = faro?.api?.pushError ? faro.api.pushError : () => {}

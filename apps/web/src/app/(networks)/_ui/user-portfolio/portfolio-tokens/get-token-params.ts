@@ -3,9 +3,9 @@ import type { ChainId } from 'sushi'
 import {
   type EvmAddress,
   EvmChainId,
+  evmNativeAddress,
   SUSHI,
   USDC,
-  evmNativeAddress,
 } from 'sushi/evm'
 
 const nativeAddressAliases: Partial<Record<ChainId, EvmAddress>> = {

@@ -1,9 +1,6 @@
-import * as React from 'react'
-
-import { EthereumNaked } from '../naked/ethereum-naked'
-
 import classNames from 'classnames'
 import type { IconComponent } from '../../../types'
+import { EthereumNaked } from '../naked/ethereum-naked'
 
 export const EthereumCircle: IconComponent = (props) => (
   <EthereumNaked

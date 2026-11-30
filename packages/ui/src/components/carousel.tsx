@@ -1,15 +1,14 @@
 'use client'
 
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
-import React, {
+import classNames from 'classnames'
+import {
   type ReactNode,
   useCallback,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react'
-
-import classNames from 'classnames'
 
 interface CarouselProps<T> {
   defaultSlide?: number

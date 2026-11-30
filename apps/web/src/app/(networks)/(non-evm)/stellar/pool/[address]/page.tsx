@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import {
-  type StellarContractAddress,
   isStellarContractAddress,
+  type StellarContractAddress,
 } from 'sushi/stellar'
 import { PoolPage } from './_ui/pool-page'
 

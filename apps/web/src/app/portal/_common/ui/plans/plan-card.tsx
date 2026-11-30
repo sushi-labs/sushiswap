@@ -7,9 +7,9 @@ import {
   CardHeader,
   CardTitle,
   CloudinaryImage,
+  classNames,
   FormattedNumber,
   List,
-  classNames,
   typographyVariants,
 } from '@sushiswap/ui'
 

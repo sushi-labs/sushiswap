@@ -7,7 +7,7 @@ import {
   CardTitle,
   SkeletonBox,
 } from '@sushiswap/ui'
-import React, { type FC } from 'react'
+import type { FC } from 'react'
 import { Bound } from 'src/lib/constants'
 import type { TickRangeSelectorState } from '~stellar/_common/lib/hooks/tick/use-tick-range-selector'
 import type { PoolInfo } from '~stellar/_common/lib/types/pool.type'
@@ -16,10 +16,10 @@ import {
   poolPrice,
 } from '~stellar/_common/lib/utils/liquidity-amounts'
 import {
-  MAX_TICK_RANGE,
   alignTick,
   getSqrtRatioAtTick,
   getTickAtSqrtRatio,
+  MAX_TICK_RANGE,
 } from '~stellar/_common/lib/utils/ticks'
 import { LiquidityChartRangeInput } from '../liquidity-chart-range-input'
 

@@ -1,8 +1,7 @@
-import NextImage from 'next/legacy/image'
-
 import { getAcademyArticles } from '@sushiswap/graph-client/strapi'
 import { Container, classNames } from '@sushiswap/ui'
 import { cacheLife } from 'next/cache'
+import NextImage from 'next/legacy/image'
 import { connection } from 'next/server'
 import { DEFAULT_SIDE_PADDING } from '../constants'
 import background from './assets/background.png'

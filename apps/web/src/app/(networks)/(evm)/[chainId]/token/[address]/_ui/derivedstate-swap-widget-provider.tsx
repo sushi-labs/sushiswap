@@ -1,21 +1,21 @@
 'use client'
 
 import {
-  type FC,
   createContext,
+  type FC,
   useCallback,
   useContext,
   useMemo,
   useState,
 } from 'react'
-import { type SupportedChainId, isSupportedChainId } from 'src/config'
+import { isSupportedChainId, type SupportedChainId } from 'src/config'
 import { useEvmTradeQuote } from 'src/lib/hooks/react-query/trade/use-evm-trade-quote'
 import { useSvmTradeQuote } from 'src/lib/hooks/react-query/trade/use-svm-trade-quote'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { useCarbonOffset } from 'src/lib/swap/use-carbon-offset'
 import { Amount, ZERO } from 'sushi'
 import { EvmChainId, isEvmChainId } from 'sushi/evm'
-import { type SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId } from 'sushi/svm'
 import { useGasPrice } from 'wagmi'
 
 interface State<TChainId extends SupportedChainId = SupportedChainId> {

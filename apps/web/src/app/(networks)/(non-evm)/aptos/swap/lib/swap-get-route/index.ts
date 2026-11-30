@@ -1,4 +1,4 @@
-import { type SupportedNetwork, chains } from '~aptos/_common/config/chains'
+import { chains, type SupportedNetwork } from '~aptos/_common/config/chains'
 import type { Token } from '~aptos/_common/lib/types/token'
 import type { Pool } from '~aptos/pool/lib/convert-pool-to-sushi-pool'
 import type { PoolReserve } from '~aptos/pool/lib/use-pools-reserves'
@@ -132,9 +132,7 @@ export async function getSwapRoute({
     } else {
       graph.set(coins_data[1], [coins_data[0]])
     }
-
-    return data
-  }, {})
+  })
 
   const bestRoute = await getBestRouteWithWorker({
     amountIn,

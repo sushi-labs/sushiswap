@@ -2,11 +2,11 @@
 
 import { XMarkIcon } from '@heroicons/react/24/solid'
 import {
+  classNames,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import {
   useAcademySearch,
