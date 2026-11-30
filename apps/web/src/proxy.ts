@@ -26,6 +26,7 @@ export const config = {
     '/:chainId/stop-loss/:path*',
     '/:chainId/take-profit/:path*',
     '/:chainId/explore/:path*',
+    '/:chainId/vaults/:path*',
     '/:chainId/pool/:path*',
     '/:chainId/token/:path*',
     '/:chainId/launchpad/:path*',
@@ -85,7 +86,7 @@ async function _proxy(req: NextRequest) {
   }
 
   const networkNameMatch = pathname.match(
-    /([\w-]+)(?=\/swap|\/limit|\/dca|\/stop-loss|\/take-profit|\/cross-chain-swap|\/explore|\/pool|\/token|\/launchpad|\/positions|\/rewards|\/migrate)/,
+    /([\w-]+)(?=\/swap|\/limit|\/dca|\/stop-loss|\/take-profit|\/cross-chain-swap|\/explore|\/vaults|\/pool|\/token|\/launchpad|\/positions|\/rewards|\/migrate)/,
   )
   if (networkNameMatch?.length) {
     let chain

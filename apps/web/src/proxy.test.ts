@@ -7,6 +7,25 @@ async function request(path: string): Promise<Response> {
   return proxy(new NextRequest(`http://localhost:3000${path}`))
 }
 
+describe('vaults URL rewrites', () => {
+  it.each([
+    ['ethereum', '1'],
+    ['base', '8453'],
+  ])('rewrites the %s vaults route to the chain ID', async (network, id) => {
+    const response = await request(`/${network}/vaults?tab=my-vaults`)
+    const rewrite = new URL(response.headers.get('x-middleware-rewrite') ?? '')
+
+    expect(rewrite.pathname).toBe(`/${id}/vaults`)
+    expect(rewrite.searchParams.get('tab')).toBe('my-vaults')
+  })
+
+  it('preserves the perps vaults route', async () => {
+    const response = await request('/perps/vaults')
+
+    expect(response.headers.has('x-middleware-rewrite')).toBe(false)
+  })
+})
+
 describe('swap URL validation', () => {
   it.each([
     'token0=NATIVE&token1=NATIVE&chainId1=42161',

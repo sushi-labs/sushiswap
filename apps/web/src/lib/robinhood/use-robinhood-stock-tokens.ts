@@ -7,12 +7,12 @@ import {
   robinhoodStockTokensSchema,
 } from './stock-tokens'
 
-export function useRobinhoodStockTokens(): UseQueryResult<
-  RobinhoodStockToken[],
-  Error
-> {
+export function useRobinhoodStockTokens(
+  enabled = true,
+): UseQueryResult<RobinhoodStockToken[], Error> {
   return useQuery({
     queryKey: ['robinhood', 'stock-tokens'],
+    enabled,
     queryFn: async ({ signal }) => {
       const response = await fetch('/api/robinhood/stock-tokens', { signal })
       if (!response.ok) {
