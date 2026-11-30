@@ -7,7 +7,7 @@ import {
   CardTitle,
   SkeletonBox,
 } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { Bound } from 'src/lib/constants'
 import type { TickRangeSelectorState } from '~stellar/_common/lib/hooks/tick/use-tick-range-selector'
 import type { PoolInfo } from '~stellar/_common/lib/types/pool.type'

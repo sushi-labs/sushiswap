@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, type ButtonProps } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import type { WalletNamespace } from 'src/lib/wallet'
 import { SelectWalletButton } from 'src/lib/wallet/components/select-wallet-button'
 import { isLivePrivyE2eEnabled } from 'src/lib/wallet/privy/privy-e2e-mode'

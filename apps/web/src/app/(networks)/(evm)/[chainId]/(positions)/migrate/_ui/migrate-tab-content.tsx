@@ -9,7 +9,7 @@ import {
   Carousel,
   Container,
 } from '@sushiswap/ui'
-import { type FC } from 'react'
+import type { FC } from 'react'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import { isSushiSwapV3ChainId, type SushiSwapV2ChainId } from 'sushi/evm'
 import { useConnection } from 'wagmi'

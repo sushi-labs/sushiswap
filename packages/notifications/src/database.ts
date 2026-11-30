@@ -10,7 +10,7 @@ interface NotificationDatabase extends DBSchema {
   }
 }
 
-let _database: IDBPDatabase<NotificationDatabase> | undefined = undefined
+let _database: IDBPDatabase<NotificationDatabase> | undefined
 
 export async function getDatabase() {
   if (typeof localStorage === 'undefined') {

@@ -120,6 +120,7 @@ body {
 
 *.scroll {
   overflow-y: overlay !important;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: Fallback for browsers without overlay scrollbars. */
   overflow-y: scroll;
 }
 

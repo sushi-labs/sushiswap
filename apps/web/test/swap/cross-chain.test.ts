@@ -112,13 +112,13 @@ async function xswap(
   const expectedSwappingText = new RegExp(
     `(Swapping .* ${inputCurrency.symbol}.* to bridge token .* ${outputCurrency.symbol}.*.)`,
   )
-  expect(page.getByText(expectedSwappingText)).toBeVisible()
+  await expect(page.getByText(expectedSwappingText)).toBeVisible()
 
   // If this text is duplicated elsewhere it could false positive
   const expectedSwapText = new RegExp(
     `(Swap .* ${inputCurrency.symbol}.* to bridge token .* ${outputCurrency.symbol}.*.)`,
   )
-  expect(page.getByText(expectedSwapText)).toBeVisible()
+  await expect(page.getByText(expectedSwapText)).toBeVisible()
 
   // Bridge pending
   await expect(page.getByText('Bridging to destination chain')).toBeVisible()
@@ -151,10 +151,10 @@ async function approve(page: Page, currency: EvmCurrency) {
     await approveButton.click()
 
     const expectedApprovingText = `Approving ${currency.symbol}`
-    expect(page.getByText(expectedApprovingText)).toBeVisible()
+    await expect(page.getByText(expectedApprovingText)).toBeVisible()
 
     const expectedApproveText = `Successfully approved ${currency.symbol}`
-    expect(page.getByText(expectedApproveText)).toBeVisible()
+    await expect(page.getByText(expectedApproveText)).toBeVisible()
   }
 }
 

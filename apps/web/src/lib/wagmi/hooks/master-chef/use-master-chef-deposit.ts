@@ -124,7 +124,6 @@ export const useMasterChefDeposit = ({
     },
   })
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Typecheck speedup
   const write = useMemo(
     () => {
       if (!simulation) return undefined
@@ -136,6 +135,7 @@ export const useMasterChefDeposit = ({
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
     },
+    // biome-ignore lint/correctness/useExhaustiveDependencies: The const assertion reduces TypeScript inference work.
     [simulation?.request, writeContractAsync] as const,
   )
 

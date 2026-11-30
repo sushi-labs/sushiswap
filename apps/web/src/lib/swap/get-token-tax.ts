@@ -11,7 +11,7 @@ export const getTokenTax = ({
   data: Hex
   expectedAmountOut: Amount<EvmCurrency>
 }) => {
-  let amountOut: bigint | undefined = undefined
+  let amountOut: bigint | undefined
 
   try {
     amountOut = decodeErrorResult({

@@ -278,6 +278,7 @@ const Navigation: React.FC<NavProps> = ({
             </div>
           )
       }
+      return []
     })
   }, [_leftElements])
 

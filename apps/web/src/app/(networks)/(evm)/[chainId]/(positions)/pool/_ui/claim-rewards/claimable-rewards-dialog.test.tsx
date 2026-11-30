@@ -69,6 +69,8 @@ beforeEach(() => {
   )
   vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(320)
   vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(560)
+  vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(320)
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(560)
   container = document.createElement('div')
   document.body.append(container)
   root = createRoot(container)

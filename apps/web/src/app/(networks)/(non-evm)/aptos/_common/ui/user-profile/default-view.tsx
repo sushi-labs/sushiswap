@@ -6,7 +6,7 @@ import {
   LinkIcon,
 } from '@heroicons/react/24/outline'
 import { ClipboardController, IconButton, SkeletonText } from '@sushiswap/ui'
-import { type Dispatch, type SetStateAction } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
 import { formatUSD } from 'sushi'
 import { networkNameToNetwork } from '~aptos/_common/config/chains'
 import { Aptos } from '~aptos/_common/config/coins'

@@ -43,7 +43,9 @@ export async function GET(request: NextRequest) {
   Object.entries(parsedParams).forEach(([key, value]) => {
     if (value !== undefined && value !== null) {
       if (Array.isArray(value)) {
-        value.forEach((val) => url.searchParams.append(key, val.toString()))
+        value.forEach((val) => {
+          url.searchParams.append(key, val.toString())
+        })
       } else {
         url.searchParams.append(key, value.toString())
       }

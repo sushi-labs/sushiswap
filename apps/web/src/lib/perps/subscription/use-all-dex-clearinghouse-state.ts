@@ -22,7 +22,7 @@ export const useAllDexClearinghouseState = ({
 
   useEffect(() => {
     if (!address) return
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     ;(async () => {
       const sub = await allDexsClearinghouseState(
         { transport: hlWebSocketTransport },

@@ -98,7 +98,7 @@ export const useActiveAsset = ({ assetString }: { assetString: string }) => {
   })
 
   useEffect(() => {
-    let unsubscribe: undefined | (() => Promise<void>) = undefined
+    let unsubscribe: undefined | (() => Promise<void>)
     if (isSpotCoinString(assetString)) {
       //ex: @1, @2
       //spot

@@ -1,7 +1,7 @@
-import { getDifficulties } from '@sushiswap/graph-client/strapi'
 import { type NavigationElement, NavigationElementType } from '@sushiswap/ui'
 import { EXPLORE_NAVIGATION_LINKS } from '../_common/header-elements'
 import { Navigation } from '../_common/navigation'
+import { getAcademyDifficulties } from './academy/filter-options'
 import { DOCS_URL } from './constants'
 
 interface HeaderLink {
@@ -19,7 +19,7 @@ export interface HeaderSection {
 }
 
 export async function Header() {
-  const difficulties = await getDifficulties()
+  const difficulties = await getAcademyDifficulties()
 
   const navData: NavigationElement[] = [
     {
@@ -48,15 +48,15 @@ export async function Header() {
     },
     {
       title: 'Learn',
-      items: difficulties?.flatMap(({ shortDescription, slug }) => {
+      items: difficulties.flatMap(({ shortDescription, slug }) => {
         if (!shortDescription) return []
-        const isTechnical = slug === 'technical'
         return [
           {
             title: shortDescription,
-            href: isTechnical
-              ? DOCS_URL
-              : `/academy/explore?difficulty=${slug}`,
+            href:
+              slug === 'technical'
+                ? DOCS_URL
+                : `/academy/explore?difficulty=${slug}`,
             description: '',
           },
         ]

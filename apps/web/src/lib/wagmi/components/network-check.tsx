@@ -16,7 +16,7 @@ export const NetworkCheck: FC<{ chainId: EvmChainId }> = ({ chainId }) => {
 
   // Delay couple seconds
   useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout> | undefined = undefined
+    let timeout: ReturnType<typeof setTimeout> | undefined
     if (isMounted && chain && chainId !== chain.id) {
       timeout = setTimeout(() => setOpen(true), 1500)
     } else {

@@ -67,19 +67,20 @@ export class SwapPage extends BaseActions {
     const approve = this.page.locator('[testdata-id=approve-erc20-button]', {
       hasText: `Approve ${currency.symbol}`,
     })
-    const swap = this.page.locator('[testdata-id=swap-button]')
+    const enabledApproval = approve.and(this.page.locator(':enabled'))
+    const swap = this.page.locator('[testdata-id=swap-button]:enabled')
     const priceImpact = this.page.locator('[testdata-id=price-impact-checkbox]')
-    await expect
-      .poll(
-        async () =>
-          (await approve.isVisible()) ||
-          (await swap.isEnabled()) ||
-          (await priceImpact.isVisible()),
+    await expect(
+      enabledApproval
+        .or(swap)
+        .or(priceImpact)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible()
+    if (await enabledApproval.isVisible()) {
+      await this.transact(`Approve ${currency.symbol}`, () =>
+        enabledApproval.click(),
       )
-      .toBe(true)
-    if (await approve.isVisible()) {
-      await expect(approve).toBeEnabled()
-      await this.transact(`Approve ${currency.symbol}`, () => approve.click())
       // Pending toasts can disappear before the next browser turn on Anvil.
       await expect(approve).toBeHidden()
     }

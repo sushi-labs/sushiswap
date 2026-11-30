@@ -16,7 +16,7 @@ import {
   Dots,
   List,
 } from '@sushiswap/ui'
-import { type FC, type ReactNode } from 'react'
+import type { FC, ReactNode } from 'react'
 import { DialogProvider, DialogReview } from 'src/lib/transaction-dialog'
 import { DEFAULT_SLIPPAGE } from 'sushi/evm'
 import { networkNameToNetwork } from '~aptos/_common/config/chains'

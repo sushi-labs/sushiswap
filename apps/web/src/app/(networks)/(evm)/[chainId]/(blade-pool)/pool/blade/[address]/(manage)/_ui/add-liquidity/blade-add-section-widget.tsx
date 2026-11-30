@@ -11,7 +11,7 @@ import {
   WidgetHeader,
   WidgetTitle,
 } from '@sushiswap/ui'
-import { type FC, type ReactNode } from 'react'
+import type { FC, ReactNode } from 'react'
 import { Web3Input } from 'src/lib/wagmi/components/web3-input'
 import { type EvmChainId, type EvmCurrency, EvmNative } from 'sushi/evm'
 

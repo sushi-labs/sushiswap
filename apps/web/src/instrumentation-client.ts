@@ -140,7 +140,7 @@ export function onRouterTransitionStart(
 
 if (!('structuredClone' in globalThis)) {
   import('@ungap/structured-clone').then((mod) => {
-    // @ts-ignore
+    // @ts-expect-error
     globalThis.structuredClone = mod.default
   })
 }

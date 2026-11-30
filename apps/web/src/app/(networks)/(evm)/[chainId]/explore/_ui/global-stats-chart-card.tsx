@@ -112,7 +112,9 @@ export function GlobalStatsChartsLayout({
         <Tabs
           value={activeChart}
           onValueChange={(value) => {
-            charts.forEach((chart) => chart.onDeselect?.())
+            charts.forEach((chart) => {
+              chart.onDeselect?.()
+            })
             setActiveChart(value)
           }}
         >

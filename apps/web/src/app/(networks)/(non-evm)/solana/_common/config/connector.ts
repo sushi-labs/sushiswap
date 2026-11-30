@@ -3,7 +3,7 @@ import {
   getDefaultConfig,
 } from '@solana/connector'
 
-let connectorConfigSingleton: ExtendedConnectorConfig | undefined = undefined
+let connectorConfigSingleton: ExtendedConnectorConfig | undefined
 export const getConnectorConfig = () => {
   if (typeof window === 'undefined') {
     return createConnectorConfig()
