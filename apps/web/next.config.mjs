@@ -1,15 +1,10 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import withBundleAnalyzer from '@next/bundle-analyzer'
 import { withBotId } from 'botid/next/config'
 import { createContentSecurityPolicy } from './content-security-policy.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-
-const bundleAnalyzer = withBundleAnalyzer({
-  enabled: false && process.env.NODE_ENV !== 'development',
-})
 
 function getSourceOrigin(value) {
   if (!value) return undefined
@@ -48,7 +43,7 @@ const contentSecurityPolicyHeader =
     : 'Content-Security-Policy'
 
 /** @type {import('next').NextConfig} */
-const nextConfig = bundleAnalyzer({
+const nextConfig = {
   cacheComponents: true,
   partialPrefetching: false,
   reactCompiler: process.env.REACT_COMPILER !== 'false',
@@ -215,6 +210,6 @@ const nextConfig = bundleAnalyzer({
       },
     ]
   },
-})
+}
 
 export default withBotId(nextConfig)
