@@ -1,4 +1,4 @@
-import { SkeletonBox, SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, SkeletonBox, SkeletonText } from '@sushiswap/ui'
 import { PricePanel } from './price-panel'
 
 interface CurrencyInputSkeletonProps {

@@ -1,7 +1,7 @@
 'use client'
 
-import { ArrowLeftIcon } from '@heroicons/react-v1/solid'
 import { XMarkIcon } from '@heroicons/react/24/solid'
+import { ArrowLeftIcon } from '@heroicons/react-v1/solid'
 import {
   IconButton,
   Tabs,

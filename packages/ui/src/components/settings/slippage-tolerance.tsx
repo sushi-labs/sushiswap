@@ -1,12 +1,12 @@
 import { RadioGroup } from '@headlessui/react'
 import { InformationCircleIcon } from '@heroicons/react/20/solid'
 import {
-  type SlippageToleranceStorageKey,
   normalizeSlippageTolerance,
+  type SlippageToleranceStorageKey,
   useSlippageTolerance,
 } from '@sushiswap/hooks'
 import classNames from 'classnames'
-import React, { type FC, useCallback, useEffect, useState } from 'react'
+import { type FC, useCallback, useEffect, useState } from 'react'
 
 import { DEFAULT_SLIPPAGE } from 'sushi/evm'
 import { Collapsible } from '../animation'

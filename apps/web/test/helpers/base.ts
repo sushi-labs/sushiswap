@@ -1,5 +1,5 @@
-import { type Locator, type Page, expect, test } from '@playwright/test'
-import { type TransactionReceipt, isHash, stringify } from 'viem'
+import { expect, type Locator, type Page, test } from '@playwright/test'
+import { isHash, stringify, type TransactionReceipt } from 'viem'
 import { transactionTimeout } from '../constants'
 import type { Fork } from '../fixtures'
 

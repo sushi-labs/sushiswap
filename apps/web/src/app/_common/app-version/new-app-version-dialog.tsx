@@ -3,12 +3,12 @@
 import {
   Button,
   Card,
+  cloudinaryFetchLoader,
   Dialog,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  cloudinaryFetchLoader,
 } from '@sushiswap/ui'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'

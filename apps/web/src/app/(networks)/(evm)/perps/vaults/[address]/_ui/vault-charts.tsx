@@ -1,12 +1,12 @@
 'use client'
 import {
   Button,
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
   SkeletonBox,
-  classNames,
 } from '@sushiswap/ui'
 import { DownTriangleIcon } from '@sushiswap/ui/icons/down-triangle-icon'
 import { useMemo, useState } from 'react'

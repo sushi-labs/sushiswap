@@ -1,19 +1,19 @@
 'use client'
 
 import {
-  type SushiV4LiquidityChanges,
-  type SushiV4Swaps,
-  type V4Pool,
   getSushiV4Burns,
   getSushiV4Mints,
   getSushiV4Swaps,
+  type SushiV4LiquidityChanges,
+  type SushiV4Swaps,
+  type V4Pool,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import { type FC, useState } from 'react'
 import {
   type PoolTransaction,
-  PoolTransactionType,
   PoolTransactionsCard,
+  PoolTransactionType,
 } from '~evm/[chainId]/pool/_ui/pool-transactions'
 
 type TransactionV4 = PoolTransaction & { pool: V4Pool }

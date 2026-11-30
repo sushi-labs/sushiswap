@@ -3,14 +3,14 @@
 import { useMemo } from 'react'
 import { useCurrencyPair } from 'src/lib/wagmi/hooks/tokens/use-currency-pair'
 import {
+  computeSushiSwapV4PoolId,
   type EvmCurrency,
   type SushiSwapV4ChainId,
   SushiSwapV4Pool,
   type SushiSwapV4PoolKey,
-  computeSushiSwapV4PoolId,
 } from 'sushi/evm'
 import type { Hex } from 'viem'
-import { type V4PoolSlot0, useV4PoolSlot0 } from './use-v4-pool-state'
+import { useV4PoolSlot0, type V4PoolSlot0 } from './use-v4-pool-state'
 
 function toV4Pool(slot0: V4PoolSlot0, currencies: [EvmCurrency, EvmCurrency]) {
   if (!slot0.isInitialized) return null

@@ -10,7 +10,7 @@ import {
   SUSHISWAP_V3_QUOTER,
   UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
-import { http, createPublicClient, defineChain, isHex, parseAbi } from 'viem'
+import { createPublicClient, defineChain, http, isHex, parseAbi } from 'viem'
 import { describe, expect, test } from 'vitest'
 import { applyOutputFee, encodeDirectPoolSwap, getBetterTrade } from './utils'
 

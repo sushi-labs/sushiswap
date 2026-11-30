@@ -1,11 +1,11 @@
 'use client'
 
 import {
-  type VaultV1,
   hydratePoolCurrency,
+  type VaultV1,
 } from '@sushiswap/graph-client/data-api'
 import { SkeletonBox } from '@sushiswap/ui'
-import React, { type FC, useMemo } from 'react'
+import { type FC, useMemo } from 'react'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
 import { useV4PoolDensityChartData } from 'src/lib/pool/v4'
 import {
@@ -13,8 +13,8 @@ import {
   SushiSwapProtocol,
   type SushiSwapV3ChainId,
   type SushiSwapV4ChainId,
-  TickMath,
   sushiSwapV4TickToPrice,
+  TickMath,
 } from 'sushi/evm'
 import type { Address, Hex } from 'viem'
 import { useConcentratedDerivedMintInfo } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'

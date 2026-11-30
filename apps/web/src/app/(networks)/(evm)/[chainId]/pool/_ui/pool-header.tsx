@@ -1,27 +1,27 @@
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid'
 import {
+  hydratePoolCurrency,
   type RawV2Pool,
   type RawV3Pool,
   type RawV4Pool,
-  hydratePoolCurrency,
 } from '@sushiswap/graph-client/data-api'
 import {
   Button,
   Currency,
+  classNames,
   LinkExternal,
   LinkInternal,
-  classNames,
   typographyVariants,
 } from '@sushiswap/ui'
-import React, { type FC } from 'react'
+import { type FC } from 'react'
 import { POOL_PATH_SEGMENTS } from 'src/lib/pool/pool-path-segment'
 import { formatPercent, shortenAddress } from 'sushi'
 import {
   EvmChainId,
   type EvmCurrency,
   EvmToken,
-  SushiSwapProtocol,
   getEvmChainById,
+  SushiSwapProtocol,
   unwrapEvmToken,
 } from 'sushi/evm'
 import type { Hex } from 'viem'

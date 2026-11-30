@@ -2,10 +2,10 @@ import classNames from 'classnames'
 import {
   Children,
   type ComponentProps,
-  type FC,
-  type ReactNode,
   cloneElement,
+  type FC,
   isValidElement,
+  type ReactNode,
 } from 'react'
 import type { Icon } from './icon'
 

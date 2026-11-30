@@ -1,7 +1,7 @@
 import {
-  type SushiSwapV4ChainId,
   getV4Pool,
   isSushiSwapV4ChainId,
+  type SushiSwapV4ChainId,
 } from '@sushiswap/graph-client/data-api'
 import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
@@ -10,7 +10,10 @@ import { type Hex, isHash } from 'viem'
 export async function getCachedV4Pool({
   chainId,
   poolId,
-}: { chainId: SushiSwapV4ChainId; poolId: Hex }) {
+}: {
+  chainId: SushiSwapV4ChainId
+  poolId: Hex
+}) {
   return unstable_cache(
     async () => getV4Pool({ chainId, poolId }, { retries: 3 }),
     ['v4', 'pool', `${chainId}:${poolId}`],

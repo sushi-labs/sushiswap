@@ -2,9 +2,9 @@
 
 import { classNames } from '@sushiswap/ui'
 import {
+  getLaunchpadProviderIconsForFilter,
   LAUNCHPAD_PROVIDER_FILTERS,
   type LaunchpadProviderFilter,
-  getLaunchpadProviderIconsForFilter,
 } from '../../_lib/launchpad-provider'
 import {
   SEGMENTED_GROUP,

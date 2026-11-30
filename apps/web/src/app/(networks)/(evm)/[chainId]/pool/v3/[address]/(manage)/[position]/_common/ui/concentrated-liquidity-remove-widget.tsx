@@ -14,6 +14,7 @@ import {
   useTrace,
 } from '@sushiswap/telemetry'
 import {
+  Button,
   Card,
   CardContent,
   CardCurrencyAmountItem,
@@ -21,6 +22,7 @@ import {
   CardGroup,
   CardLabel,
   Currency,
+  classNames,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -33,10 +35,8 @@ import {
   SettingsModule,
   SettingsOverlay,
   Switch,
-  classNames,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import React, { type FC, useCallback, useMemo, useState } from 'react'
+import { type FC, useCallback, useMemo, useState } from 'react'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { useTokenAmountDollarValues } from 'src/lib/hooks/use-token-amount-dollar-values'
 import { logger } from 'src/lib/logger'
@@ -56,22 +56,22 @@ import { Amount, Percent, ZERO } from 'sushi'
 import {
   type EvmCurrency,
   EvmNative,
+  getEvmChainById,
+  isSushiSwapV3ChainId,
   NonfungiblePositionManager,
   type Position,
   SUSHISWAP_V3_POSITION_MANAGER,
   type SushiSwapV3ChainId,
-  getEvmChainById,
-  isSushiSwapV3ChainId,
   unwrapEvmToken,
 } from 'sushi/evm'
 import type { Hex, SendTransactionReturnType } from 'viem'
 import {
   useCall,
+  useConnection,
+  usePublicClient,
   useSendTransaction,
   useWaitForTransactionReceipt,
 } from 'wagmi'
-import { useConnection } from 'wagmi'
-import { usePublicClient } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 
 interface ConcentratedLiquidityRemoveWidget {

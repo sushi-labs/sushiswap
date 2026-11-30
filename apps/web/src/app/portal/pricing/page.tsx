@@ -6,8 +6,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  Separator,
   classNames,
+  Separator,
   typographyVariants,
 } from '@sushiswap/ui'
 import { cacheLife } from 'next/cache'

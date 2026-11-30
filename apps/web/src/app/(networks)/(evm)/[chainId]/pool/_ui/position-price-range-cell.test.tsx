@@ -1,4 +1,4 @@
-import React, { isValidElement } from 'react'
+import { isValidElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it, vi } from 'vitest'
 import { PositionPriceRangeCell } from './position-price-range-cell'

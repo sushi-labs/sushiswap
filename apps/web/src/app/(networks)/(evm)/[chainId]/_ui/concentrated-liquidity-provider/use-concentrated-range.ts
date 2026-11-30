@@ -11,9 +11,9 @@ import {
 import { Price } from 'sushi'
 import {
   type EvmCurrency,
-  TickMath,
   getPriceRangeWithTokenRatio,
   sushiSwapV4PriceToClosestTick,
+  TickMath,
 } from 'sushi/evm'
 import type { RangeState } from './state'
 

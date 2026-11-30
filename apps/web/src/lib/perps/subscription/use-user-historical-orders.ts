@@ -10,7 +10,9 @@ import { hlWebSocketTransport } from '../transports'
 
 export const useUserHistoricalOrders = ({
   address,
-}: { address?: EvmAddress }) => {
+}: {
+  address?: EvmAddress
+}) => {
   const queryClient = useQueryClient()
   const query = useQuery<UserHistoricalOrdersEvent>({
     queryKey: ['useUserHistoricalOrders', address],

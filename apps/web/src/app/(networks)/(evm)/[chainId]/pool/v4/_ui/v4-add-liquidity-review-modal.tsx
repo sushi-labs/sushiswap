@@ -41,13 +41,13 @@ import {
 } from 'src/lib/wagmi/hooks/approvals/hooks/use-permit2-permit-batch'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
-import { type Amount, type Percent, formatPercent } from 'sushi'
+import { type Amount, formatPercent, type Percent } from 'sushi'
 import {
+  addSushiSwapV4LiquidityCallParameters,
   type EvmCurrency,
+  getEvmChainById,
   SUSHISWAP_V4_CL_POSITION_MANAGER,
   type SushiSwapV4ChainId,
-  addSushiSwapV4LiquidityCallParameters,
-  getEvmChainById,
 } from 'sushi/evm'
 import type { SendTransactionReturnType } from 'viem'
 import {

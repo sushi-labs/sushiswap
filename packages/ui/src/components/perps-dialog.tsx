@@ -1,7 +1,7 @@
 import XMarkIcon from '@heroicons/react/24/solid/XMarkIcon'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { useBreakpoint } from '@sushiswap/hooks'
-import { type VariantProps, cva } from 'class-variance-authority'
+import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
 import React, { useId } from 'react'
 import { IconButton } from './iconbutton'
@@ -218,13 +218,13 @@ PerpsDialogInnerContent.displayName = 'PerpsDialogInnerContent'
 
 export {
   PerpsDialog,
-  PerpsDialogTrigger,
-  PerpsDialogContent,
-  PerpsDialogHeader,
-  PerpsDialogTitle,
-  PerpsDialogDescription,
   PerpsDialogClose,
+  PerpsDialogContent,
+  PerpsDialogDescription,
+  PerpsDialogHeader,
   PerpsDialogInnerContent,
+  PerpsDialogTitle,
+  PerpsDialogTrigger,
 }
 
 const Circle = () => {

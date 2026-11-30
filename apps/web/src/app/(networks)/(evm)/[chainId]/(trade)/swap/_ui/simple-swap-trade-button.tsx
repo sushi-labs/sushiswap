@@ -1,8 +1,6 @@
 'use client'
 
-import { DialogTrigger, Message } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import type React from 'react'
+import { Button, DialogTrigger, Message } from '@sushiswap/ui'
 import { type FC, useEffect, useMemo, useState } from 'react'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
@@ -28,10 +26,10 @@ import { ZERO } from 'sushi'
 import {
   type EvmChainId,
   EvmNative,
-  RED_SNWAPPER_ADDRESS,
   isRedSnwapperChainId,
+  RED_SNWAPPER_ADDRESS,
 } from 'sushi/evm'
-import { type SvmChainId, SvmNative, isSvmChainId } from 'sushi/svm'
+import { isSvmChainId, type SvmChainId, SvmNative } from 'sushi/svm'
 import {
   useDerivedStateSimpleSwap,
   useSimpleSwapTradeQuote,

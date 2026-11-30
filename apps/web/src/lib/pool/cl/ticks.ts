@@ -2,12 +2,12 @@ import { Bound } from 'src/lib/constants'
 import { type Fraction, Price } from 'sushi'
 import {
   type EvmCurrency,
-  TickMath,
   encodeSqrtRatioX96,
   nearestUsableTick,
   sortSushiSwapV4Currencies,
   sushiSwapV4PriceToClosestTick,
   sushiSwapV4TickToPrice,
+  TickMath,
 } from 'sushi/evm'
 
 // V4's tick math orders native as V4 pools do and equals V3's for tokens, so it serves both

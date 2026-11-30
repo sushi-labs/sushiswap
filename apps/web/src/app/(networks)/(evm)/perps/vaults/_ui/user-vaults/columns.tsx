@@ -3,9 +3,9 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { motion } from 'framer-motion'
 import { useMemo } from 'react'
 import {
-  type PerpsVault,
   currencyFormatter,
   getTextColorClass,
+  type PerpsVault,
 } from 'src/lib/perps'
 import { useAccount } from 'src/lib/wallet'
 import { formatPercent, truncateString } from 'sushi'

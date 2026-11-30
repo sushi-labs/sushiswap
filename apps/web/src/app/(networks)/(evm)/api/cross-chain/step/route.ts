@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import {
-  type LifiXSwapSupportedChainId,
   isLifiXSwapSupportedChainId,
+  type LifiXSwapSupportedChainId,
 } from 'src/config'
 import { stringify } from 'viem'
 import * as z from 'zod'

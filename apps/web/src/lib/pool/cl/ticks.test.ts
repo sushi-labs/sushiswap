@@ -3,8 +3,8 @@ import { Price } from 'sushi'
 import {
   EvmNative,
   EvmToken,
-  TickMath,
   priceToClosestTick,
+  TickMath,
   tickToPrice,
 } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { type SupportedNetwork, chains } from '~aptos/_common/config/chains'
+import { chains, type SupportedNetwork } from '~aptos/_common/config/chains'
 import { useNetwork } from '~aptos/_common/lib/common/use-network'
 
 type PoolInfo = {

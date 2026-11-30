@@ -1,4 +1,3 @@
-import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Bound } from 'src/lib/constants'
 import { EvmChainId, EvmToken, sushiSwapV4TickToPrice } from 'sushi/evm'

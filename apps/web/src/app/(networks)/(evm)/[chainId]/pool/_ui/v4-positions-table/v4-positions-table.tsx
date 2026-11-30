@@ -1,7 +1,5 @@
 'use client'
 
-import { formatTickPrice } from 'src/lib/functions'
-
 import { PlusIcon } from '@heroicons/react/20/solid'
 import type { V4Position } from '@sushiswap/graph-client/data-api'
 import {
@@ -27,6 +25,7 @@ import {
   useState,
 } from 'react'
 import { Bound } from 'src/lib/constants'
+import { formatTickPrice } from 'src/lib/functions'
 import { useTokenAmountDollarValues } from 'src/lib/hooks/use-token-amount-dollar-values'
 import { getTickLimits } from 'src/lib/pool/cl'
 import { useV4PoolById, useV4Positions } from 'src/lib/pool/v4'
@@ -34,8 +33,8 @@ import { useCurrencyPair } from 'src/lib/wagmi/hooks/tokens/use-currency-pair'
 import { useWalletConnection } from 'src/lib/wallet'
 import { Amount, formatUSD } from 'sushi'
 import {
-  type SushiSwapV4ChainId,
   getEvmChainById,
+  type SushiSwapV4ChainId,
   sushiSwapV4TickToPrice,
 } from 'sushi/evm'
 import { useConnection } from 'wagmi'

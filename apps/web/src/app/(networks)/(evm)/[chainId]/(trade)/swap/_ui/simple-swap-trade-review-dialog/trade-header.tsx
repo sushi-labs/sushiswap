@@ -1,12 +1,11 @@
 'use client'
 
 import {
+  classNames,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  classNames,
 } from '@sushiswap/ui'
-import React from 'react'
 import type {
   UseEvmTradeReturn,
   UseSvmTradeReturn,

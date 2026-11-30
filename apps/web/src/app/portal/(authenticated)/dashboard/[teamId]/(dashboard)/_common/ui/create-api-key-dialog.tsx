@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import type { ResponseError } from '@sushiswap/styro-client'
 import {
   Button,
+  classNames,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -14,9 +15,8 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  TextField,
-  classNames,
   formClassnames,
+  TextField,
 } from '@sushiswap/ui'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'nextjs-toploader/app'
@@ -44,7 +44,10 @@ type CreateApiKeyFormValues = z.infer<typeof createApiKeyFormSchema>
 export function CreateApiKeyDialog({
   teamId,
   children,
-}: { teamId: string; children: React.ReactNode }) {
+}: {
+  teamId: string
+  children: React.ReactNode
+}) {
   const queryClient = useQueryClient()
   const client = useStyroClient(true)
   const router = useRouter()

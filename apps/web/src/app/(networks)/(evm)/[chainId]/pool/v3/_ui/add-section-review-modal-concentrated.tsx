@@ -22,9 +22,8 @@ import {
   SettingsModule,
   SettingsOverlay,
 } from '@sushiswap/ui'
-import React, { type FC, type ReactNode, useCallback, useMemo } from 'react'
-import { Bound } from 'src/lib/constants'
-import { NativeAddress } from 'src/lib/constants'
+import { type FC, type ReactNode, useCallback, useMemo } from 'react'
+import { Bound, NativeAddress } from 'src/lib/constants'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { useTokenAmountDollarValues } from 'src/lib/hooks/use-token-amount-dollar-values'
 import { logger } from 'src/lib/logger'
@@ -45,12 +44,12 @@ import { Amount, formatPercent, formatUSD } from 'sushi'
 import {
   type EvmChainId,
   type EvmCurrency,
+  getEvmChainById,
+  isSushiSwapV3ChainId,
   NonfungiblePositionManager,
   type Position,
   SUSHISWAP_V3_POSITION_MANAGER,
   type SushiSwapV3FeeAmount,
-  getEvmChainById,
-  isSushiSwapV3ChainId,
 } from 'sushi/evm'
 import type { Hex, SendTransactionReturnType } from 'viem'
 import {
@@ -61,8 +60,8 @@ import {
   useSendTransaction,
   useWaitForTransactionReceipt,
 } from 'wagmi'
-import type { useConcentratedDerivedMintInfo } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
+import type { useConcentratedDerivedMintInfo } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 
 interface AddSectionReviewModalConcentratedProps
   extends Pick<

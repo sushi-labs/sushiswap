@@ -2,12 +2,12 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import {
+  act,
   type ComponentProps,
   type PropsWithChildren,
   type ReactNode,
-  act,
 } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type { ValueTransferTrade as LayerZeroQuote } from 'src/lib/swap/value-transfer/trade'
 import { valueTransferTestTrade } from 'src/lib/swap/value-transfer/trade-test-fixtures'
 import { Amount } from 'sushi'
@@ -110,8 +110,9 @@ vi.mock('src/lib/transaction-dialog', () => ({
   DialogProvider: ({ children }: PropsWithChildren) => children,
   DialogReview: ({
     children,
-  }: { children: (props: { confirm: () => void }) => ReactNode }) =>
-    children({ confirm }),
+  }: {
+    children: (props: { confirm: () => void }) => ReactNode
+  }) => children({ confirm }),
   DialogType: { Confirm: 1 },
   useDialog: () => ({ setOpen }),
 }))

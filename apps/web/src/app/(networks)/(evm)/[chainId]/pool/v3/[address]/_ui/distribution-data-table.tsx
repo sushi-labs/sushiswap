@@ -1,5 +1,5 @@
-import { InformationCircleIcon } from '@heroicons/react-v1/solid'
 import { CheckIcon, ExclamationTriangleIcon } from '@heroicons/react/20/solid'
+import { InformationCircleIcon } from '@heroicons/react-v1/solid'
 import {
   Currency,
   DataTable,

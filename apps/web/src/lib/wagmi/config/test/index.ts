@@ -7,7 +7,7 @@ import {
   privyEvmConnector,
 } from 'src/lib/wallet/privy/privy-evm-connector'
 import type { EvmChainId } from 'sushi/evm'
-import { http, type HttpTransport } from 'viem'
+import { type HttpTransport, http } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
 import { createConfig } from 'wagmi'
 import {

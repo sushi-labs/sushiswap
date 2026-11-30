@@ -5,8 +5,8 @@ import {
   useTrace,
 } from '@sushiswap/telemetry'
 import { nanoid } from 'nanoid'
-import { useCallback, useMemo } from 'react'
 import type { Dispatch, RefObject, SetStateAction } from 'react'
+import { useCallback, useMemo } from 'react'
 import type { LifiXSwapSupportedChainId } from 'src/config'
 import { sendDrilldownLog } from 'src/lib/drilldown-log'
 import type { UseCrossChainTradeStepReturn } from 'src/lib/hooks/react-query'
@@ -20,9 +20,9 @@ import {
 } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, getChainById } from 'sushi'
-import { useDetailsInteractionTracker } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
+import { useDetailsInteractionTracker } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
 import { StepState } from '../../confirmation-dialog'
 import {
   type UseLifiXSwapSelectedTradeRouteReturn,

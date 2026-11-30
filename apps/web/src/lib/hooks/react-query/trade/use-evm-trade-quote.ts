@@ -3,13 +3,13 @@ import { useCallback, useMemo } from 'react'
 import { EVM_UI_FEE_DECIMAL } from 'src/config'
 import { API_BASE_URL } from 'src/lib/swap/api-base-url'
 import { getEvmSwapFee, getFeeString } from 'src/lib/swap/fee'
-import { Amount, Fraction, Percent, Price, ZERO, subtractSlippage } from 'sushi'
+import { Amount, Fraction, Percent, Price, subtractSlippage, ZERO } from 'sushi'
 import {
+  addGasMargin,
   type EvmAddress,
   type EvmCurrency,
   type EvmID,
   EvmNative,
-  addGasMargin,
   isEvmWNativeSupported,
   isRedSnwapperChainId,
 } from 'sushi/evm'

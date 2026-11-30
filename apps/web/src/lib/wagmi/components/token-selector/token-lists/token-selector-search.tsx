@@ -1,6 +1,6 @@
 import type { TokenListChainId } from '@sushiswap/graph-client/data-api'
 import { useCustomTokens } from '@sushiswap/hooks'
-import { List, classNames } from '@sushiswap/ui'
+import { classNames, List } from '@sushiswap/ui'
 import { useMemo } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import { isEvmAddress, isEvmChainId } from 'sushi/evm'

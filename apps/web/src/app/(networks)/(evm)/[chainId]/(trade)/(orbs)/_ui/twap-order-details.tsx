@@ -1,10 +1,10 @@
 import { OrderType, type Token } from '@orbs-network/spot-react'
 import {
   Button,
+  classNames,
   FormattedNumber,
   List,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { format, formatDistanceStrict } from 'date-fns'
 import { formatUSD, shortenAddress } from 'sushi'

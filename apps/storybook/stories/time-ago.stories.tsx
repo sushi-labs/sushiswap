@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { TimeAgo } from '@sushiswap/ui'
 import { withFixedTime } from '../components/fixed-time'
+
 const meta = {
   title: 'Primitives/TimeAgo',
   component: TimeAgo,

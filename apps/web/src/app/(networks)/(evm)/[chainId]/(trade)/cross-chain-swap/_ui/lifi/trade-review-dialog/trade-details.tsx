@@ -2,16 +2,16 @@
 
 import {
   Button,
+  classNames,
   List,
   SelectIcon,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { useState } from 'react'
 import type { LifiXSwapSupportedChainId } from 'src/config'
 import type { UseCrossChainTradeStepReturn } from 'src/lib/hooks/react-query'
 import type { FeesBreakdown } from 'src/lib/swap/cross-chain'
-import { type Percent, ZERO, formatNumber, formatUSD } from 'sushi'
+import { formatNumber, formatUSD, type Percent, ZERO } from 'sushi'
 import { CrossChainSwapRouteView } from '../route-view'
 import { useLifiXSwap } from '../xswap-provider'
 

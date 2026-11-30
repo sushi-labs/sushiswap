@@ -11,8 +11,8 @@ import { useMemo, useState } from 'react'
 import {
   type EvmAddress,
   EvmChainId,
-  type LaunchpadV2ChainId,
   getEvmChainById,
+  type LaunchpadV2ChainId,
 } from 'sushi/evm'
 import { useEnsName } from 'wagmi'
 import { formatUsd, shortenAddress } from '../../../_lib/format'

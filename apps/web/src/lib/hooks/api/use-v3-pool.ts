@@ -2,9 +2,9 @@
 
 import {
   type GetV3Pool,
-  type V3Pool,
   getV3Pool,
   hydrateV3Pool,
+  type V3Pool,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 

@@ -1,6 +1,10 @@
 'use client'
 
 import {
+  isSmartPoolChainId,
+  isSushiSwapV4ChainId,
+} from '@sushiswap/graph-client/data-api'
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -11,29 +15,23 @@ import {
   TabsList,
   TabsTrigger,
 } from '@sushiswap/ui'
-import type React from 'react'
-import { type FC, useMemo, useState } from 'react'
-import { HideClosedSwitch } from '~evm/[chainId]/pool/_ui/hide-closed-switch'
-
-import {
-  isSmartPoolChainId,
-  isSushiSwapV4ChainId,
-} from '@sushiswap/graph-client/data-api'
 import { BladeIcon } from '@sushiswap/ui/icons/blade-icon'
 import { useSearchParams } from 'next/navigation'
+import { type FC, useMemo, useState } from 'react'
 import { SteerSmartPositionsTable } from 'src/lib/steer/components/steer-smart-positions-table'
 import {
   type BladeChainId,
-  type SushiSwapChainId,
-  SushiSwapProtocol,
   getEvmChainById,
   isBladeChainId,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
+  type SushiSwapChainId,
+  SushiSwapProtocol,
 } from 'sushi/evm'
 import { BladeSunsetNotice } from '~evm/[chainId]/_ui/blade-sunset-notice'
 import { V2MigrationNotice } from '~evm/[chainId]/_ui/v2-migration-notice'
 import { ConcentratedPositionsTable } from '~evm/[chainId]/pool/_ui/concentrated-positions-table/concentrated-positions-table'
+import { HideClosedSwitch } from '~evm/[chainId]/pool/_ui/hide-closed-switch'
 import { V4PositionsTable } from '~evm/[chainId]/pool/_ui/v4-positions-table/v4-positions-table'
 import { BladePositionsTable } from './blade-positions-table'
 import { PositionsTable } from './positions-table'

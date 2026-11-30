@@ -8,19 +8,19 @@ import {
   useReducer,
 } from 'react'
 import { Bound, Field } from 'src/lib/constants'
-import { type RangeTick, getTickToPrice } from 'src/lib/pool/cl'
+import { getTickToPrice, type RangeTick } from 'src/lib/pool/cl'
 import { useConcentratedLiquidityPool } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool'
 import type { Price } from 'sushi'
 import {
   type EvmCurrency,
   type EvmToken,
   Position,
+  priceToClosestTick,
   type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
   SushiSwapV3Pool,
   TICK_SPACINGS,
   TickMath,
-  priceToClosestTick,
 } from 'sushi/evm'
 import {
   type Api,
@@ -28,9 +28,9 @@ import {
   ConcentratedLiquidityStateContext,
 } from './context'
 import {
-  type RangePreset,
   concentratedLiquidityReducer,
   initialConcentratedLiquidityState,
+  type RangePreset,
 } from './state'
 import {
   type DerivedConcentratedMint,

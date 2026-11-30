@@ -8,21 +8,20 @@ import {
   useTrace,
 } from '@sushiswap/telemetry'
 import {
+  Button,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Dots,
   IconButton,
   SettingsModule,
   SettingsOverlay,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { Dots } from '@sushiswap/ui'
 import { type FC, type ReactNode, useCallback, useMemo } from 'react'
-import { APPROVE_TAG_ADD_LEGACY } from 'src/lib/constants'
-import { NativeAddress } from 'src/lib/constants'
+import { APPROVE_TAG_ADD_LEGACY, NativeAddress } from 'src/lib/constants'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { logger } from 'src/lib/logger'
 import {
@@ -37,25 +36,25 @@ import {
   useTransactionDeadline,
 } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
-import { type Amount, ZERO, subtractSlippage } from 'sushi'
+import { type Amount, subtractSlippage, ZERO } from 'sushi'
 import {
+  addGasMargin,
   type EvmCurrency,
+  getEvmChainById,
   SUSHISWAP_V2_ROUTER_ADDRESS,
   type SushiSwapV2ChainId,
-  addGasMargin,
-  getEvmChainById,
   sushiSwapV2RouterAbi_addLiquidity,
   sushiSwapV2RouterAbi_addLiquidityETH,
 } from 'sushi/evm'
 import type { Address, SendTransactionReturnType } from 'viem'
 import {
   type UseSimulateContractParameters,
+  useConnection,
   usePublicClient,
+  useSimulateContract,
+  useWaitForTransactionReceipt,
   useWriteContract,
 } from 'wagmi'
-import { useSimulateContract } from 'wagmi'
-import { useConnection } from 'wagmi'
-import { useWaitForTransactionReceipt } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { AddSectionReviewModal } from './add-section-review-modal'
 

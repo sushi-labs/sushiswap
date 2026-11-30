@@ -10,10 +10,10 @@ import {
   FormItem,
   FormLabel,
   FormSection,
+  formClassnames,
   Separator,
   Switch,
   TextField,
-  formClassnames,
   useForm,
 } from '@sushiswap/ui'
 import { useMutation } from '@tanstack/react-query'
@@ -36,7 +36,9 @@ import * as z from 'zod'
 
 function List({
   name,
-}: { name: UseFieldArrayProps<ApiKeyRestrictionsFormValues>['name'] }) {
+}: {
+  name: UseFieldArrayProps<ApiKeyRestrictionsFormValues>['name']
+}) {
   const { control } = useFormContext<ApiKeyRestrictionsFormValues>()
   const { fields, append, remove } = useFieldArray({
     control,

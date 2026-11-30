@@ -7,7 +7,7 @@ import {
 import { ArrowPathIcon } from '@heroicons/react/24/outline'
 import { Button } from '@sushiswap/ui'
 import { area, curveStepAfter, max, scaleLinear } from 'd3'
-import React, {
+import {
   type PointerEvent,
   useCallback,
   useEffect,

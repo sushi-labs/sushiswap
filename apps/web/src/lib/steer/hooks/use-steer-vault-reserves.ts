@@ -1,10 +1,9 @@
-import { useReadContracts } from 'wagmi'
-
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
 import { useWatchByBlock } from 'src/lib/wagmi/hooks/watch/use-watch-by-block'
 import { getChainIdAddressFromId } from 'sushi'
 import type { EvmID } from 'sushi/evm'
+import { useReadContracts } from 'wagmi'
 import {
   getVaultsReservesContracts,
   getVaultsReservesSelect,

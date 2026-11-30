@@ -1,11 +1,10 @@
+import { RadioGroup } from '@headlessui/react'
 import { ArrowLeftIcon } from '@heroicons/react/20/solid'
+import { MoonIcon, SunIcon } from '@heroicons/react/24/outline'
+import { classNames, IconButton, List } from '@sushiswap/ui'
+import { useTheme } from 'next-themes'
 import type React from 'react'
 import { type FC, Fragment } from 'react'
-
-import { RadioGroup } from '@headlessui/react'
-import { MoonIcon, SunIcon } from '@heroicons/react/24/outline'
-import { IconButton, List, classNames } from '@sushiswap/ui'
-import { useTheme } from 'next-themes'
 import { ProfileView } from './user-profile'
 
 interface SettingsViewProps {

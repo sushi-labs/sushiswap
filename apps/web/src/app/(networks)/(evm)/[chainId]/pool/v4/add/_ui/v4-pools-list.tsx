@@ -22,9 +22,9 @@ import InfiniteScroll from 'react-infinite-scroll-component'
 import { usePoolsInfinite } from 'src/lib/hooks/api/use-pools-infinite'
 import {
   type EvmCurrency,
-  SushiSwapProtocol,
   getEvmChainById,
   getEvmCurrencyAddress,
+  SushiSwapProtocol,
 } from 'sushi/evm'
 import {
   APR_WITH_REWARDS_COLUMN,

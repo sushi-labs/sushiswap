@@ -1,8 +1,8 @@
 import { Container } from '@sushiswap/ui'
 import {
+  dehydrate,
   HydrationBoundary,
   QueryClient,
-  dehydrate,
 } from '@tanstack/react-query'
 import { getLoggedInSessionData } from 'src/app/portal/_common/lib/client-config'
 import { getUserStyroClient } from 'src/app/portal/_common/lib/styro/styro-client'
@@ -12,7 +12,10 @@ import { TeamCookieUpdater } from './_common/ui/team-cookie-updater'
 export default async function Layout({
   children,
   params,
-}: { children: React.ReactNode; params: Promise<{ teamId: string }> }) {
+}: {
+  children: React.ReactNode
+  params: Promise<{ teamId: string }>
+}) {
   const teamId = (await params).teamId
 
   const client = await getUserStyroClient()

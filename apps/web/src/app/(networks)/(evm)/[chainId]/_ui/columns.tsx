@@ -1,20 +1,21 @@
 import {
-  type Pool,
   hydratePoolCurrency,
+  type Pool,
 } from '@sushiswap/graph-client/data-api'
 import {
   Badge,
   Currency,
+  classNames,
+  SkeletonCircle,
+  SkeletonText,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
-import { SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type { ColumnDef } from '@tanstack/react-table'
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import { formatNumber, formatPercent, formatUSD } from 'sushi'
 import { APRWithRewardsHoverCard } from './apr-with-rewards-hover-card'
 import { KatanaStakingAPRHoverCard } from './katana-staking-apr-hover-card'

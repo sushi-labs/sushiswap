@@ -1,6 +1,6 @@
 import {
-  type VaultV1,
   hydratePoolCurrency,
+  type VaultV1,
 } from '@sushiswap/graph-client/data-api'
 import formatDistanceStrict from 'date-fns/formatDistanceStrict'
 import formatDistanceToNow from 'date-fns/formatDistanceToNow'

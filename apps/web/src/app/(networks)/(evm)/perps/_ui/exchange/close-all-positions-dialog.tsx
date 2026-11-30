@@ -25,7 +25,9 @@ import { PerpsChecker } from '../perps-checker'
 
 export const CloseAllPositionsDialog = ({
   trigger,
-}: { trigger?: ReactNode }) => {
+}: {
+  trigger?: ReactNode
+}) => {
   const { data: userPositions, isLoading: isUserPositionsLoading } =
     useUserPositions()
   const [open, setOpen] = useState(false)

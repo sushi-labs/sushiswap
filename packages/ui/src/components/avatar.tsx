@@ -1,10 +1,9 @@
 'use client'
 
 import * as AvatarPrimitive from '@radix-ui/react-avatar'
+import classNames from 'classnames'
 import Image from 'next/image'
 import * as React from 'react'
-
-import classNames from 'classnames'
 import {
   cloudinaryLogoFetchLoader,
   cloudinaryLogoImageLoader,

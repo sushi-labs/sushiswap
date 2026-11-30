@@ -7,7 +7,10 @@ import Link from 'next/link'
 export function ViewMoreButton({
   includeFilters,
   className,
-}: { includeFilters?: boolean; className?: string }) {
+}: {
+  includeFilters?: boolean
+  className?: string
+}) {
   const href =
     includeFilters && typeof window !== 'undefined'
       ? `/academy/explore${window.location.search || ''}`

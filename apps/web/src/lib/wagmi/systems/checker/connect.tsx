@@ -1,9 +1,8 @@
 'use client'
 
 import { useIsMounted } from '@sushiswap/hooks'
-import { Button, type ButtonProps } from '@sushiswap/ui'
-import { Dots } from '@sushiswap/ui'
-import { type WalletNamespace, useWalletConnection } from 'src/lib/wallet'
+import { Button, type ButtonProps, Dots } from '@sushiswap/ui'
+import { useWalletConnection, type WalletNamespace } from 'src/lib/wallet'
 import { getNameFromNamespace } from 'src/lib/wallet/config'
 import { ConnectButton } from '../../components/connect-button'
 

@@ -5,9 +5,9 @@ import {
   Card,
   CardDescription,
   CardHeader,
+  classNames,
   FormSection,
   Message,
-  classNames,
 } from '@sushiswap/ui'
 import { type ReactElement, type ReactNode, useCallback } from 'react'
 import { Bound } from 'src/lib/constants'
@@ -21,8 +21,8 @@ import {
   useStartPriceInput,
 } from '~evm/[chainId]/_ui/concentrated-liquidity-provider/use-range-input'
 import {
-  LiquidityChartRangeInputView,
   getZoomLevels,
+  LiquidityChartRangeInputView,
 } from '~evm/[chainId]/_ui/liquidity-chart-range-input'
 import {
   RangePresetToggles,

@@ -17,12 +17,12 @@ import {
   useState,
 } from 'react'
 import {
-  type TokenBalance,
-  type UserPositionsItemType,
   formatSize,
   getClearinghouseStateForDex,
   getCollateralTokenForDex,
   perpsNumberFormatter,
+  type TokenBalance,
+  type UserPositionsItemType,
   useAllPerpMetas,
   useSpotMeta,
   useUpdateIsolatedMargin,

@@ -1,6 +1,6 @@
 import {
-  type LaunchpadProvider,
   getLaunchpadStats,
+  type LaunchpadProvider,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'

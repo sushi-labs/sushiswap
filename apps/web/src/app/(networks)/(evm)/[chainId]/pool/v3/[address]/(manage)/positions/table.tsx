@@ -1,6 +1,6 @@
 'use client'
 
-import { type RawV3Pool, hydrateV3Pool } from '@sushiswap/graph-client/data-api'
+import { hydrateV3Pool, type RawV3Pool } from '@sushiswap/graph-client/data-api'
 import { useMemo, useState } from 'react'
 import { ConcentratedPositionsTable } from '~evm/[chainId]/pool/_ui/concentrated-positions-table/concentrated-positions-table'
 import { HideClosedSwitch } from '~evm/[chainId]/pool/_ui/hide-closed-switch'

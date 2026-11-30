@@ -1,5 +1,5 @@
 import { Card } from '@sushiswap/ui'
-import React, { type FC, type ReactNode, useMemo, useState } from 'react'
+import { type FC, type ReactNode, useMemo, useState } from 'react'
 import { PoolChartGraph } from './pool-chart-graph'
 import { PoolChartPeriod, PoolChartPeriods } from './pool-chart-periods'
 import { PoolChartType, PoolChartTypes } from './pool-chart-types'

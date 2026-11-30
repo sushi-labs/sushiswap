@@ -1,11 +1,11 @@
 'use client'
 
 import {
+  classNames,
   FormSection,
   Label,
   TextField,
   TextFieldDescription,
-  classNames,
 } from '@sushiswap/ui'
 import { type ReactElement, useState } from 'react'
 import { FeeTierCard } from 'src/lib/components/fee-tier-card'

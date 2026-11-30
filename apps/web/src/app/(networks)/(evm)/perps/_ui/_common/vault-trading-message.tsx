@@ -1,5 +1,5 @@
 'use client'
-import { Message, classNames } from '@sushiswap/ui'
+import { classNames, Message } from '@sushiswap/ui'
 import { useActiveAccountState } from '../../active-account-provider'
 
 export const VaultTradingMessage = () => {

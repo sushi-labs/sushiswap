@@ -1,9 +1,6 @@
-import * as React from 'react'
-
-import { GnosisNaked } from '../naked/gnosis-naked'
-
 import classNames from 'classnames'
 import type { IconComponent } from '../../../types'
+import { GnosisNaked } from '../naked/gnosis-naked'
 
 export const GnosisCircle: IconComponent = (props) => (
   <GnosisNaked

@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { ApeNaked } from '../naked/ape-naked'
-
 import type { IconComponent } from '../../../types'
+import { ApeNaked } from '../naked/ape-naked'
 
 export const ApeCircle: IconComponent = (props) => (
   <ApeNaked

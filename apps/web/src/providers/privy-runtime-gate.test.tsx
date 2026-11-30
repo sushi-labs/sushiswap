@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
-import { StrictMode, act, useEffect } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, StrictMode, useEffect } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { privyRuntimeStore } from '../lib/wallet/privy/privy-runtime-store'
 import { PrivyRuntimeGate } from './privy-runtime-gate'

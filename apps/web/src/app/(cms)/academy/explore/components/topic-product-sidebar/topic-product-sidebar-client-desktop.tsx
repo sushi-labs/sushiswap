@@ -13,7 +13,9 @@ export function TopicProductBarClientDesktop({
   const FilterButton = useCallback(
     ({
       category,
-    }: { category: TopicProductBarClientGeneric['categories'][number] }) => {
+    }: {
+      category: TopicProductBarClientGeneric['categories'][number]
+    }) => {
       if (!category.slug) return null
       const slug = category.slug
       const isSelected = selectedValue === slug

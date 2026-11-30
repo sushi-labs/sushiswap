@@ -173,11 +173,7 @@ export function ChordDiagram({
   )
 }
 
-export function TooltipContent({
-  item,
-}: {
-  item: ChordPairData
-}) {
+export function TooltipContent({ item }: { item: ChordPairData }) {
   return (
     <div className="space-y-1">
       <div className="font-semibold">

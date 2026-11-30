@@ -2,6 +2,7 @@
 import { ArrowsUpDownIcon } from '@heroicons/react/24/outline'
 import {
   Button,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
@@ -17,7 +18,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import {

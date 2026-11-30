@@ -2,11 +2,7 @@ import { getReferralCodeAvailable } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import { REFERRAL_REGEX } from '../exchange'
 
-export function useIsSushiReferralAvailable({
-  code,
-}: {
-  code: string
-}) {
+export function useIsSushiReferralAvailable({ code }: { code: string }) {
   return useQuery({
     queryKey: ['sushiReferralCodeAvailable', code],
     queryFn: async () => {

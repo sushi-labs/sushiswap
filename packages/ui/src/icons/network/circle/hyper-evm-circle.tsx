@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { HyperEVMNaked } from '../naked/hyper-evm-naked'
-
 import type { IconComponent } from '../../../types'
+import { HyperEVMNaked } from '../naked/hyper-evm-naked'
 
 export const HyperEVMCircle: IconComponent = (props) => (
   <HyperEVMNaked

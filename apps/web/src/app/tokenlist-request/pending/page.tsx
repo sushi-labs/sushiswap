@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
   Container,
+  classNames,
   DataTable,
   LinkExternal,
   List,
@@ -16,17 +17,16 @@ import {
   PopoverContent,
   PopoverTrigger,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { XIcon } from '@sushiswap/ui/icons/x-icon'
 import type { ColumnDef, SortingState, TableState } from '@tanstack/react-table'
 import differenceInDays from 'date-fns/differenceInDays'
-import React, { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { usePendingTokens } from 'src/lib/hooks/api/use-pending-token-listings'
 import {
-  type TokenSecurity,
   isTokenSecurityIssue,
+  type TokenSecurity,
 } from 'src/lib/hooks/react-query/tokens/use-token-security'
 import { TokenSecurityView } from 'src/lib/wagmi/components/token-security-view'
 import { formatNumber, formatUSD, shortenAddress } from 'sushi'

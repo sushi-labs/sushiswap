@@ -5,7 +5,9 @@ import { UserDetailsCard } from './_common/ui/user-details/user-details-card'
 
 export default async function Page({
   params,
-}: { params: Promise<{ teamId: string }> }) {
+}: {
+  params: Promise<{ teamId: string }>
+}) {
   const teamId = (await params).teamId
 
   return (

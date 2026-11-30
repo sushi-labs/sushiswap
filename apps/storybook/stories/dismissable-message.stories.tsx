@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { DismissableMessage } from '@sushiswap/ui'
 import { expect, userEvent, within } from 'storybook/test'
 import { withFixedTime } from '../components/fixed-time'
+
 const meta = {
   title: 'Primitives/DismissableMessage',
   component: DismissableMessage,

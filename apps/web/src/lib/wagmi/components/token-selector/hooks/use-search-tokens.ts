@@ -1,6 +1,6 @@
 import {
-  type TokenListChainId,
   getTokenList,
+  type TokenListChainId,
 } from '@sushiswap/graph-client/data-api'
 import { useCustomTokens } from '@sushiswap/hooks'
 import { useInfiniteQuery } from '@tanstack/react-query'

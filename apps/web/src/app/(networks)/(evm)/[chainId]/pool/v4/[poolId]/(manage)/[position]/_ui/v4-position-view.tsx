@@ -12,6 +12,7 @@ import {
   CardItem,
   CardLabel,
   CardTitle,
+  classNames,
   FormattedNumber,
   LinkInternal,
   Message,
@@ -23,7 +24,6 @@ import {
   TabsList,
   TabsTrigger,
   Toggle,
-  classNames,
 } from '@sushiswap/ui'
 import { type ReactElement, useMemo, useState } from 'react'
 import { LiquidityDepositDivider } from 'src/lib/components/liquidity-deposit-input'
@@ -37,7 +37,7 @@ import {
 } from 'src/lib/pool/v4'
 import { CurrencyInputSkeleton } from 'src/lib/wagmi/components/web3-input/currency/currency-input-skeleton'
 import { Amount, formatPercent, formatUSD } from 'sushi'
-import { SushiSwapV4Position, getEvmChainById } from 'sushi/evm'
+import { getEvmChainById, SushiSwapV4Position } from 'sushi/evm'
 import { type Hex, isAddressEqual } from 'viem'
 import { useConnection } from 'wagmi'
 import { ConcentratedLiquidityProvider } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'

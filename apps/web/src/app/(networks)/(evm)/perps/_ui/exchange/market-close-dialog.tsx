@@ -2,6 +2,7 @@
 import { userFillsByTime } from '@nktkas/hyperliquid/api/info'
 import {
   Button,
+  classNames,
   PerpsDialog,
   PerpsDialogContent,
   PerpsDialogDescription,
@@ -9,7 +10,6 @@ import {
   PerpsDialogInnerContent,
   PerpsDialogTitle,
   PerpsDialogTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import {
   type ReactNode,
@@ -20,13 +20,13 @@ import {
 } from 'react'
 import {
   BUILDER_FEE_PERPS,
-  type UserPositionsItemType,
   formatPrice,
   formatTradeHistoryItem,
   getSizeAndPercentageFromInput,
   getSizeAndPercentageFromPercentageInput,
   getTextColorClass,
   hlHttpTransport,
+  type UserPositionsItemType,
   useExecuteOrders,
   useMidPrice,
   useSymbolSplit,

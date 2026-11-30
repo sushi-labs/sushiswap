@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline'
-import { TimeAgo, classNames } from '@sushiswap/ui'
+import { classNames, TimeAgo } from '@sushiswap/ui'
 import { type FC, type ReactNode, useState } from 'react'
 import type { NotificationVariant } from '../../types'
 

@@ -1,5 +1,6 @@
 import {
   Button,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
@@ -11,7 +12,6 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuPrimitive,
-  classNames,
   navigationElementShowMap,
   navigationMenuTriggerStyle,
 } from '@sushiswap/ui'

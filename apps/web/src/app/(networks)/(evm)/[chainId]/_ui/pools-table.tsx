@@ -50,9 +50,9 @@ import { POOL_PATH_SEGMENTS } from 'src/lib/pool/pool-path-segment'
 import {
   type EvmAddress,
   EvmNative,
-  SushiSwapProtocol,
   getEvmChainById,
   isMerklChainId,
+  SushiSwapProtocol,
 } from 'sushi/evm'
 import {
   APR_WITH_REWARDS_COLUMN,

@@ -26,21 +26,21 @@ import { useAccount } from 'src/lib/wallet'
 import {
   Amount,
   type Fraction,
-  Percent,
-  ZERO,
   formatNumber,
   formatUSD,
   getChainById,
   getNativeAddress,
+  Percent,
+  ZERO,
 } from 'sushi'
 import {
+  addGasMargin,
   DEFAULT_SLIPPAGE,
   EvmChainId,
   type EvmCurrency,
+  isRedSnwapperChainId,
   RED_SNWAPPER_ADDRESS,
   USDC,
-  addGasMargin,
-  isRedSnwapperChainId,
 } from 'sushi/evm'
 import {
   useEstimateGas,
@@ -56,7 +56,7 @@ import type { Step } from '~evm/api/cross-chain/schemas'
 import { InputWithKeyboard } from '../../_common'
 import { PerpsChecker } from '../../perps-checker'
 import type { AnyTokenDepositOption } from './deposit-dialog'
-import { USDCOptions, getMinDepositAmount, getUSDCArgs } from './usdc-options'
+import { getMinDepositAmount, getUSDCArgs, USDCOptions } from './usdc-options'
 
 type TokenToSwap = {
   currency: EvmCurrency

@@ -11,7 +11,7 @@ import {
 import { type ReactElement, type ReactNode, useMemo } from 'react'
 import { PriceBlock } from 'src/lib/components/price-block'
 import { Bound } from 'src/lib/constants'
-import { type PriceRange, getDisplayedRange } from 'src/lib/pool/cl'
+import { getDisplayedRange, type PriceRange } from 'src/lib/pool/cl'
 import type { Price } from 'sushi'
 import {
   type EvmCurrency,

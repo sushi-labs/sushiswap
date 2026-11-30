@@ -1,18 +1,18 @@
 'use client'
+import { WalletIcon } from '@heroicons/react/24/outline'
 import {
   ClipboardCheckIcon,
   ClipboardCopyIcon,
 } from '@heroicons/react-v1/outline'
 import { ChevronDownIcon } from '@heroicons/react-v1/solid'
-import { WalletIcon } from '@heroicons/react/24/outline'
 import { useCopyClipboard } from '@sushiswap/hooks'
 import {
   Button,
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { SafeIcon } from '@sushiswap/ui/icons/safe-icon'
 import {

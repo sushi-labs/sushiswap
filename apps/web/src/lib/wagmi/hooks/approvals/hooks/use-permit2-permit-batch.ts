@@ -7,10 +7,10 @@ import {
   type EvmChainId,
   type EvmCurrency,
   type EvmToken,
+  getPermit2PermitBatchTypedData,
   PERMIT2_ADDRESS,
   type Permit2PermitBatch,
   type Permit2PermitDetails,
-  getPermit2PermitBatchTypedData,
   permit2Abi_allowance,
 } from 'sushi/evm'
 import type { Hex } from 'viem'

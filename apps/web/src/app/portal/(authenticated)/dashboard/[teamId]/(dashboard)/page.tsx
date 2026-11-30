@@ -3,7 +3,9 @@ import { TeamMonthlyUsageCard } from './_common/ui/team-monthly-usage-card'
 
 export default async function Page({
   params,
-}: { params: Promise<{ teamId: string }> }) {
+}: {
+  params: Promise<{ teamId: string }>
+}) {
   const teamId = (await params).teamId
 
   return (

@@ -1,5 +1,6 @@
 'use client'
 
+import ms from 'ms'
 import {
   createContext,
   useCallback,
@@ -9,8 +10,6 @@ import {
   useReducer,
   useRef,
 } from 'react'
-
-import ms from 'ms'
 import { NativeAddress } from 'src/lib/constants'
 import { LowercaseMap } from 'sushi'
 import {

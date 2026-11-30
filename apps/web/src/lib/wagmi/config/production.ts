@@ -3,7 +3,7 @@ import type { Config } from '@wagmi/core'
 import { getRpcHeaders } from 'src/lib/rpc'
 import { privyEvmConnector } from 'src/lib/wallet/privy/privy-evm-connector'
 import { EvmChainId } from 'sushi/evm'
-import { http, createConfig } from 'wagmi'
+import { createConfig, http } from 'wagmi'
 import type { util } from 'zod'
 import {
   createConnectorRestoringStorage,

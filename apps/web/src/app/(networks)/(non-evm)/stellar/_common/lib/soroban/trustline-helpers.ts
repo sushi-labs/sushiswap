@@ -1,12 +1,12 @@
 import * as StellarSdk from '@stellar/stellar-sdk'
 import { Horizon } from '@stellar/stellar-sdk'
-import { isStellarAccountAddress } from 'sushi/stellar'
 import type {
   StellarAccountAddress,
   StellarContractAddress,
 } from 'sushi/stellar'
+import { isStellarAccountAddress } from 'sushi/stellar'
 import { HORIZON_URL, NETWORK_PASSPHRASE } from '../constants'
-import { SorobanClient, getTokenContractClient } from './client'
+import { getTokenContractClient, SorobanClient } from './client'
 
 const horizonServer = new Horizon.Server(HORIZON_URL)
 

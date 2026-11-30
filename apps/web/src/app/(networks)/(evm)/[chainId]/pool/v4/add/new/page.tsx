@@ -10,9 +10,9 @@ import { type ReactElement, use, useMemo, useState } from 'react'
 import { SelectTokensWidget } from 'src/lib/components/select-tokens-widget'
 import { isV4NativeCurrencyEnabled, useV4PoolByKey } from 'src/lib/pool/v4'
 import {
-  SUSHISWAP_V4_CL_POOL_MANAGER,
   getEvmChainById,
   getSushiSwapV4PoolKey,
+  SUSHISWAP_V4_CL_POOL_MANAGER,
 } from 'sushi/evm'
 import { ConcentratedLiquidityProvider } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import { SelectNetworkWidget } from '../../../_ui/select-network-widget'

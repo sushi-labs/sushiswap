@@ -14,9 +14,9 @@ import {
   serializedStellarTokenSchema,
 } from 'sushi/stellar'
 import {
+  isSvmChainId,
   type SvmChainId,
   SvmToken,
-  isSvmChainId,
   serializedSvmTokenSchema,
 } from 'sushi/svm'
 import { useLocalStorage } from './use-local-storage'

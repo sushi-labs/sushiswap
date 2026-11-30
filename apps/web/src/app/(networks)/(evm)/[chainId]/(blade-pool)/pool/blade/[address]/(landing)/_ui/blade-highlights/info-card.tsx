@@ -1,7 +1,7 @@
 'use client'
 
-import { CheckCircleIcon } from '@heroicons/react-v1/solid'
 import { ArrowRightIcon } from '@heroicons/react/20/solid'
+import { CheckCircleIcon } from '@heroicons/react-v1/solid'
 import {
   Button,
   Card,

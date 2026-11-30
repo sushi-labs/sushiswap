@@ -14,6 +14,7 @@ import {
   CardFooter,
   CardGroup,
   CardLabel,
+  classNames,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -25,7 +26,6 @@ import {
   List,
   SettingsModule,
   SettingsOverlay,
-  classNames,
 } from '@sushiswap/ui'
 import { type ReactElement, useMemo, useState } from 'react'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
@@ -42,9 +42,9 @@ import { Checker } from 'src/lib/wagmi/systems/checker'
 import { type Amount, Percent } from 'sushi'
 import {
   type EvmCurrency,
+  removeSushiSwapV4LiquidityCallParameters,
   type SushiSwapV4ChainId,
   type SushiSwapV4Position,
-  removeSushiSwapV4LiquidityCallParameters,
 } from 'sushi/evm'
 import { useV4PositionTransaction } from './use-v4-position-transaction'
 

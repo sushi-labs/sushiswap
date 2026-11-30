@@ -1,12 +1,12 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
 import { act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import {
   makeExecutionTrade,
   metadata,
@@ -21,11 +21,11 @@ import {
 } from 'src/lib/transaction-dialog/dialog-provider'
 import { Amount } from 'sushi'
 import {
+  encodeFunctionData,
+  erc20Abi,
   type Hex,
   TransactionExecutionError,
   UserRejectedRequestError,
-  encodeFunctionData,
-  erc20Abi,
 } from 'viem'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { StepState } from '../../lifi/confirmation-dialog'

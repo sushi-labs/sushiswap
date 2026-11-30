@@ -1,6 +1,5 @@
 'use client'
 
-import { CheckIcon } from '@heroicons/react-v1/solid'
 import {
   ArrowLeftIcon,
   BeakerIcon,
@@ -9,6 +8,7 @@ import {
   HomeIcon,
   LinkIcon,
 } from '@heroicons/react/24/outline'
+import { CheckIcon } from '@heroicons/react-v1/solid'
 import type {
   LaunchpadToken,
   LaunchpadTokenDefinition,
@@ -17,6 +17,7 @@ import {
   Button,
   ClipboardController,
   Container,
+  classNames,
   LinkExternal,
   Sheet,
   SheetContent,
@@ -29,7 +30,6 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
   useBreakpoint,
 } from '@sushiswap/ui'
 import { DiscordIcon } from '@sushiswap/ui/icons/discord-icon'
@@ -41,8 +41,8 @@ import Link from 'next/link'
 import { useRef } from 'react'
 import {
   type EvmAddress,
-  type LaunchpadV2ChainId,
   getEvmChainById,
+  type LaunchpadV2ChainId,
 } from 'sushi/evm'
 import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import {
@@ -187,11 +187,7 @@ function CopyableExplorerAddress({
   )
 }
 
-function MetadataLinks({
-  links,
-}: {
-  links: MetadataLink[]
-}) {
+function MetadataLinks({ links }: { links: MetadataLink[] }) {
   if (links.length === 0) return null
 
   return (

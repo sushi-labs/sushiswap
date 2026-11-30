@@ -16,10 +16,10 @@ import { useTransactionDeadline } from 'src/lib/wagmi/hooks/utils/hooks/use-tran
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import { type Amount, formatUSD } from 'sushi'
 import {
+  collectSushiSwapV4FeesCallParameters,
   type EvmCurrency,
   type SushiSwapV4ChainId,
   type SushiSwapV4PoolKey,
-  collectSushiSwapV4FeesCallParameters,
 } from 'sushi/evm'
 import { useV4PositionTransaction } from './use-v4-position-transaction'
 

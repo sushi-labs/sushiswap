@@ -34,7 +34,10 @@ export const useSendEvmAsset = () => {
     mutationFn: async ({
       assetToSend,
       amount,
-    }: { assetToSend: SendableAssetType; amount: string }) => {
+    }: {
+      assetToSend: SendableAssetType
+      amount: string
+    }) => {
       if (!walletClient || !assetToSend?.evmAddressData?.address || !amount) {
         return
       }

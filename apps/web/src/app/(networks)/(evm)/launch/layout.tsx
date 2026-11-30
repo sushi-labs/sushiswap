@@ -6,7 +6,9 @@ const params = Promise.resolve({ chainId: ChainId.ROBINHOOD.toString() })
 
 export default function LaunchLayout({
   children,
-}: { children: React.ReactNode }): React.ReactElement {
+}: {
+  children: React.ReactNode
+}): React.ReactElement {
   return (
     <Providers>
       <LaunchpadLayout params={params}>{children}</LaunchpadLayout>

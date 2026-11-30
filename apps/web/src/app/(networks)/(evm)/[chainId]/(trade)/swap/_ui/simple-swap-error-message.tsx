@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
   Collapsible,
+  classNames,
   HoverCard,
   HoverCardContent,
   HoverCardPrimitive,
@@ -15,7 +16,6 @@ import {
   Label,
   LinkExternal,
   TextField,
-  classNames,
 } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { usePersistedSlippageError } from 'src/lib/hooks/use-persisted-slippage-error'

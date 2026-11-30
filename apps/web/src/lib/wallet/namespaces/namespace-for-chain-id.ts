@@ -1,6 +1,6 @@
 import type { EvmChainId } from 'sushi/evm'
-import { type StellarChainId, isStellarChainId } from 'sushi/stellar'
-import { type SvmChainId, isSvmChainId } from 'sushi/svm'
+import { isStellarChainId, type StellarChainId } from 'sushi/stellar'
+import { isSvmChainId, type SvmChainId } from 'sushi/svm'
 import type { WalletNamespaceFor } from '../types'
 
 export function getNamespaceForChainId<

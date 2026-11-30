@@ -1,6 +1,6 @@
 'use client'
 
-import React, { type FC, useMemo } from 'react'
+import { type FC, useMemo } from 'react'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
 import type { SushiSwapV3ChainId } from 'sushi/evm'
 import type { Address } from 'viem'

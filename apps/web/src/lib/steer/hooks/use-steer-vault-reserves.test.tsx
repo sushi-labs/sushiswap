@@ -1,16 +1,16 @@
 /** @vitest-environment jsdom */
 
 import {
+  notifyManager,
   QueryClient,
   QueryClientProvider,
-  notifyManager,
 } from '@tanstack/react-query'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { custom, encodeFunctionResult, multicall3Abi } from 'viem'
 import { mainnet } from 'viem/chains'
 import { expect, it, vi } from 'vitest'
-import { WagmiContext, createConfig } from 'wagmi'
+import { createConfig, WagmiContext } from 'wagmi'
 import { steerPeripheryAbi } from '../abi/steer-periphery'
 import { useSteerVaultReserves } from './use-steer-vault-reserves'
 

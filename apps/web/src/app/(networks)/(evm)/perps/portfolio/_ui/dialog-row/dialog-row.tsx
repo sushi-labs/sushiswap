@@ -12,8 +12,8 @@ import {
   EvmCoreTransferDialog,
   PerpSpotTransferDialog,
   SendDialog,
-  WithdrawDialog,
   useUserSettingsState,
+  WithdrawDialog,
 } from '~evm/perps/_ui/account-management'
 import { SwapStablesDialog } from '~evm/perps/_ui/account-management/swap-stables-dialog'
 import { useActiveAccountState } from '~evm/perps/active-account-provider'

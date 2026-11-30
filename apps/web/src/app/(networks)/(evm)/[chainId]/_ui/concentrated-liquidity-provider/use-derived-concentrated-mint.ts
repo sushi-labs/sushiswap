@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 import { Bound, Field } from 'src/lib/constants'
 import { Amount, type Price } from 'sushi'
-import { type EvmCurrency, TickMath, encodeSqrtRatioX96 } from 'sushi/evm'
+import { type EvmCurrency, encodeSqrtRatioX96, TickMath } from 'sushi/evm'
 import { useConcentratedMintState } from './context'
 import {
   type ConcentratedRange,

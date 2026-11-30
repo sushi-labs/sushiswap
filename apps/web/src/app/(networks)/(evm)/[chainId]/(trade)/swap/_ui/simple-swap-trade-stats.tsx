@@ -10,28 +10,28 @@ import {
 } from '@sushiswap/telemetry'
 import {
   Collapsible,
+  classNames,
   Explainer,
   IconButton,
   SkeletonBox,
   SkeletonCircle,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import { GasIcon } from '@sushiswap/ui/icons/gas-icon'
-import React, { useEffect, useMemo, type FC } from 'react'
+import { type FC, useEffect, useMemo } from 'react'
 import {
   warningSeverity,
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
 import { AddressToEnsResolver } from 'src/lib/wagmi/components/account/address-to-ens-resolver'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
-import { ZERO, formatUSD, getChainById, shortenAddress } from 'sushi'
+import { formatUSD, getChainById, shortenAddress, ZERO } from 'sushi'
 import { type EvmAddress, EvmChainId, EvmNative, isEvmAddress } from 'sushi/evm'
 import {
-  type SvmChainId,
-  SvmNative,
   isSvmAddress,
   isSvmChainId,
+  type SvmChainId,
+  SvmNative,
 } from 'sushi/svm'
 import { useDetailsInteractionTracker } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
 import {
@@ -43,7 +43,10 @@ import { SimpleSwapTokenRate } from './simple-swap-token-rate'
 function Recipient<TChainId extends EvmChainId | SvmChainId>({
   chainId,
   recipient,
-}: { chainId: TChainId; recipient: AddressFor<TChainId> | undefined }) {
+}: {
+  chainId: TChainId
+  recipient: AddressFor<TChainId> | undefined
+}) {
   const address = useAccount(chainId)
   const isMounted = useIsMounted()
   const hasValidRecipient = Boolean(

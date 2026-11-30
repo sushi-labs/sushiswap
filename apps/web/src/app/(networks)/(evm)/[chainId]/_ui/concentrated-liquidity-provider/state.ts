@@ -140,10 +140,10 @@ function emptyRange(pair: string): RangeState {
 }
 
 export {
-  concentratedLiquidityReducer,
-  initialConcentratedLiquidityState,
   type ConcentratedLiquidityAction,
   type ConcentratedLiquidityState,
+  concentratedLiquidityReducer,
+  initialConcentratedLiquidityState,
   type RangePreset,
   type RangeState,
 }

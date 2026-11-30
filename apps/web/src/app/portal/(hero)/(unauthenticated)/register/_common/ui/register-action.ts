@@ -2,11 +2,11 @@
 
 import type { CreateSessionResponse } from '@zitadel/proto/zitadel/session/v2/session_service_pb'
 import type { AddHumanUserResponse } from '@zitadel/proto/zitadel/user/v2/user_service_pb'
-import { createZitadelSession } from 'src/app/portal/(hero)/(unauthenticated)/_common/lib/create-zitadel-session'
 import { createSession } from 'src/app/portal/_common/lib/client-config'
 import { getBaseUrl } from 'src/app/portal/_common/lib/get-base-url'
 import { getAdminStyroClient } from 'src/app/portal/_common/lib/styro/styro-client'
 import { getUserServiceClient } from 'src/app/portal/_common/lib/zitadel-client'
+import { createZitadelSession } from 'src/app/portal/(hero)/(unauthenticated)/_common/lib/create-zitadel-session'
 import type * as z from 'zod'
 import { registerFormSchema } from './register-form-schema'
 

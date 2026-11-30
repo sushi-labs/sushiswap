@@ -1,7 +1,7 @@
 import {
+  getPerpsLeaderboard,
   type PerpsLeaderboardTimeframe,
   type PerpsPointsSeason,
-  getPerpsLeaderboard,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import type { LeaderboardSortType } from '~evm/perps/leaderboard/_ui/leaderboard-provider'

@@ -1,8 +1,8 @@
 'use client'
 
 import type { VaultV1 } from '@sushiswap/graph-client/data-api'
-import { Chip, SkeletonBox, classNames } from '@sushiswap/ui'
-import React, { type FC, useMemo } from 'react'
+import { Chip, classNames, SkeletonBox } from '@sushiswap/ui'
+import { type FC, useMemo } from 'react'
 import { useV4PoolSlot0 } from 'src/lib/pool/v4'
 import { useConcentratedLiquidityPool } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool'
 import {

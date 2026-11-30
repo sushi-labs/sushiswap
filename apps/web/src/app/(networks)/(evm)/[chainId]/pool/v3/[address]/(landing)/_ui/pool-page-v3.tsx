@@ -1,16 +1,16 @@
 'use client'
 
 import {
+  hydrateV3Pool,
   type RawV3Pool,
   type V3Pool,
-  hydrateV3Pool,
 } from '@sushiswap/graph-client/data-api'
 import { Container, Separator } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
 import { useRewardCampaigns } from 'src/lib/hooks/react-query/rewards/use-reward-campaigns'
 import { useConcentratedLiquidityPoolReserves } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool-reserves'
-import { SushiSwapProtocol, isMerklChainId } from 'sushi/evm'
+import { isMerklChainId, SushiSwapProtocol } from 'sushi/evm'
 import { ConcentratedLiquidityProvider } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import { PoolLiquidityCard } from '~evm/[chainId]/pool/_ui/pool-liquidity-card'
 import { PoolStatisticsCharts } from '~evm/[chainId]/pool/_ui/pool-statistics-charts'

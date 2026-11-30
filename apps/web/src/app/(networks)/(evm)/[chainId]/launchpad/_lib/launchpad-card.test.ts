@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  type LaunchpadCardValues,
   getLaunchpadCardVersion,
+  type LaunchpadCardValues,
 } from './launchpad-card'
 
 const values: LaunchpadCardValues = {

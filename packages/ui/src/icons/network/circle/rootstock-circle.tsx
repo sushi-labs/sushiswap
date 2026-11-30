@@ -1,8 +1,5 @@
-import * as React from 'react'
-
-import { RootstockNaked } from '../naked/rootstock-naked'
-
 import type { IconComponent } from '../../../types'
+import { RootstockNaked } from '../naked/rootstock-naked'
 
 export const RootstockCircle: IconComponent = (props) => (
   <RootstockNaked

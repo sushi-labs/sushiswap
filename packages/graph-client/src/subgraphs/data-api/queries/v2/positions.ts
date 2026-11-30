@@ -4,9 +4,9 @@ import {
   type ChefType,
   type EvmChainId,
   type EvmID,
+  isSushiSwapV2ChainId,
   type RewarderType,
   SushiSwapProtocol,
-  isSushiSwapV2ChainId,
 } from 'sushi/evm'
 import { type Address, getAddress } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'

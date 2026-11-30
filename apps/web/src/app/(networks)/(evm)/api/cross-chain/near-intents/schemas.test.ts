@@ -1,8 +1,8 @@
-import { TokenResponse } from '@defuse-protocol/one-click-sdk-typescript'
 import type {
   GetExecutionStatusResponse,
   QuoteResponse,
 } from '@defuse-protocol/one-click-sdk-typescript'
+import { TokenResponse } from '@defuse-protocol/one-click-sdk-typescript'
 import { getNearIntentsFeeRecipient } from 'src/lib/swap/near-intents/placeholders'
 import { createNearIntentsErrorResponse } from 'src/lib/swap/near-intents/sdk'
 import { describe, expect, it } from 'vitest'

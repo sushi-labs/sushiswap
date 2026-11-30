@@ -1,11 +1,9 @@
-import { type VariantProps, cva } from 'class-variance-authority'
+import { cva, type VariantProps } from 'class-variance-authority'
+import classNames from 'classnames'
 import Link from 'next/link'
 import * as React from 'react'
-
-import classNames from 'classnames'
 import { SushiIcon } from '../icons/sushi-icon'
 import { LinkInternal } from './link'
-import { navigationMenuTriggerStyle } from './navigation-menu'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -13,6 +11,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from './navigation-menu'
 
 const COMPANY_NAVIGATION_LINKS: NavigationElementDropdown['items'] = [

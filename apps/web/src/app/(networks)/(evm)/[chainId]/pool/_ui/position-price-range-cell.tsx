@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowSmLeftIcon, ArrowSmRightIcon } from '@heroicons/react-v1/solid'
-import { FormattedNumber, SkeletonText, classNames } from '@sushiswap/ui'
+import { classNames, FormattedNumber, SkeletonText } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
 
 interface PositionPriceRangeCellProps {

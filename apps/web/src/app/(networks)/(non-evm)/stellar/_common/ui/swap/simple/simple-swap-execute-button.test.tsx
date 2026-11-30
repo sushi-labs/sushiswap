@@ -1,8 +1,8 @@
 /** @vitest-environment jsdom */
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { type ReactNode, act } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import { Amount } from 'sushi'
 import { STELLAR_USDC, STELLAR_XLM, StellarChainId } from 'sushi/stellar'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'

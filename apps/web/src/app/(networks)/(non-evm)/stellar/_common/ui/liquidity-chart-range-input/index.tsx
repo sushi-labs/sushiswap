@@ -3,13 +3,7 @@
 import { ChartBarIcon, InboxIcon, StopIcon } from '@heroicons/react-v1/solid'
 import { SkeletonBox } from '@sushiswap/ui'
 import { format } from 'd3'
-import React, {
-  type FC,
-  type ReactNode,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react'
+import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
 import colors from 'tailwindcss/colors'
 
 // Import shared chart components from EVM (they are network-agnostic)

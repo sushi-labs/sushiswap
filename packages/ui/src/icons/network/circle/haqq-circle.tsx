@@ -1,8 +1,5 @@
-import React from 'react'
-
-import { HaqqNaked } from '../naked/haqq-naked'
-
 import type { IconComponent } from '../../../types'
+import { HaqqNaked } from '../naked/haqq-naked'
 
 export const HaqqCircle: IconComponent = (props) => {
   return (

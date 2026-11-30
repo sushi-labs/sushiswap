@@ -19,7 +19,9 @@ import type { PendingMigration } from '../types'
 
 export const LegacyPositionMigrateCell = ({
   data,
-}: { data: IPositionRowData }) => {
+}: {
+  data: IPositionRowData
+}) => {
   const { connectedAddress, signTransaction, signAuthEntry } =
     useStellarWallet()
   const decreaseLiquidityMutation = useRemoveLiquidity({ isLegacy: true })

@@ -1,6 +1,5 @@
 'use client'
 
-import { ArrowLeftIcon } from '@heroicons/react-v1/solid'
 import {
   ArrowLeftOnRectangleIcon,
   CheckIcon,
@@ -12,6 +11,7 @@ import {
   PlusIcon,
 } from '@heroicons/react/24/outline'
 import { PlusCircleIcon, UserCircleIcon } from '@heroicons/react/24/solid'
+import { ArrowLeftIcon } from '@heroicons/react-v1/solid'
 import { createErrorToast } from '@sushiswap/notifications'
 import {
   Badge,
@@ -74,7 +74,9 @@ export const PortfolioHeader = () => {
 
 const ConnectedWalletInfo = ({
   wallet,
-}: { wallet: WalletConnection | undefined }) => {
+}: {
+  wallet: WalletConnection | undefined
+}) => {
   const { setView, close } = useSidebar()
 
   const { data: ensName, isLoading: isENSNameLoading } = useEnsName({
@@ -297,7 +299,10 @@ function ExportPrivateKeyButton({
 const ConnectMoreWallets = ({
   namespacesToConnectTo,
   children,
-}: { namespacesToConnectTo: WalletNamespace[]; children?: ReactNode }) => {
+}: {
+  namespacesToConnectTo: WalletNamespace[]
+  children?: ReactNode
+}) => {
   const { isSm } = useBreakpoint('sm')
   const { setView } = useSidebar()
 

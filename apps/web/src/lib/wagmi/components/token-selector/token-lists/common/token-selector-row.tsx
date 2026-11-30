@@ -11,6 +11,9 @@ import {
   TraceEvent,
 } from '@sushiswap/telemetry'
 import {
+  Badge,
+  Currency,
+  classNames,
   IconButton,
   SkeletonCircle,
   SkeletonText,
@@ -18,13 +21,10 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  classNames,
 } from '@sushiswap/ui'
-import { Badge } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
 import type React from 'react'
 import { type CSSProperties, memo, useCallback } from 'react'
-import { type Amount, type Fraction, ZERO, getChainById } from 'sushi'
+import { type Amount, type Fraction, getChainById, ZERO } from 'sushi'
 import { zeroAddress } from 'viem'
 import { NativeAddress } from '../../../../../constants'
 import type { TokenSelectorChainId } from '../../config'

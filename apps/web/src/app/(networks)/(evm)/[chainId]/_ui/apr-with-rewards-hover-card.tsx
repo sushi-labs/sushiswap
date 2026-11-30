@@ -9,7 +9,6 @@ import {
   PopoverTrigger,
 } from '@sushiswap/ui'
 import type { FC, ReactNode } from 'react'
-import React from 'react'
 import { formatPercent } from 'sushi'
 
 interface APRWithRewardsHoverCardProps {

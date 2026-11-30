@@ -3,13 +3,13 @@
 import { useCallback, useMemo } from 'react'
 import { Bound } from 'src/lib/constants'
 import {
-  PRICE_RANGE_MULTIPLIERS,
-  PriceRange,
-  type RangeTick,
   formatStartPrice,
   getMultiplierRangeTicks,
   getSingleSidedRangeTick,
+  PRICE_RANGE_MULTIPLIERS,
+  PriceRange,
   parsePriceTick,
+  type RangeTick,
   stepRangeTick,
 } from 'src/lib/pool/cl'
 import type { Price } from 'sushi'

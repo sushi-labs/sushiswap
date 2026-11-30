@@ -1,6 +1,6 @@
 'use client'
 import { useBreakpoint } from '@sushiswap/hooks'
-import { Currency, TextField, classNames } from '@sushiswap/ui'
+import { Currency, classNames, TextField } from '@sushiswap/ui'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { currencyFormatter } from 'src/lib/perps'
 import { Amount } from 'sushi'

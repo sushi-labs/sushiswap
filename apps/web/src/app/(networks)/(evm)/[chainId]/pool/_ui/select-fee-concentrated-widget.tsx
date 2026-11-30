@@ -13,14 +13,14 @@ import {
   CardHeader,
   CardTitle,
   Chip,
+  Dots,
   FormSection,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
   LinkInternal,
 } from '@sushiswap/ui'
-import { Dots } from '@sushiswap/ui'
-import React, { type FC, memo, useCallback, useMemo } from 'react'
+import { type FC, memo, useCallback, useMemo } from 'react'
 import { FeeTierCard } from 'src/lib/components/fee-tier-card'
 import { usePoolsByTokenPair } from 'src/lib/hooks/use-pools-by-token-pair'
 import {

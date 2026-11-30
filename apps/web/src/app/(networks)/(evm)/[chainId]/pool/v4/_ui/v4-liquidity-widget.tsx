@@ -4,12 +4,12 @@ import { Cog6ToothIcon } from '@heroicons/react/24/outline'
 import { SlippageToleranceStorageKey, TTLStorageKey } from '@sushiswap/hooks'
 import {
   Button,
+  classNames,
   DialogTrigger,
   FormSection,
   Message,
   SettingsModule,
   SettingsOverlay,
-  classNames,
 } from '@sushiswap/ui'
 import { type ReactElement, useCallback, useMemo } from 'react'
 import {

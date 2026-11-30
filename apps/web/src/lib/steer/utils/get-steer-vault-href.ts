@@ -2,10 +2,10 @@ import type { VaultV1 } from '@sushiswap/graph-client/data-api'
 import { POOL_PATH_SEGMENTS } from 'src/lib/pool/pool-path-segment'
 import {
   type EvmChainId,
+  getEvmChainById,
   SushiSwapProtocol,
   type SushiSwapV3Protocol,
   type SushiSwapV4Protocol,
-  getEvmChainById,
 } from 'sushi/evm'
 import { isAddress, isHash } from 'viem'
 

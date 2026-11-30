@@ -1,8 +1,8 @@
 'use client'
 
 import {
-  SlippageToleranceStorageKey,
   getSlippageToleranceBasisPoints,
+  SlippageToleranceStorageKey,
   useSlippageTolerance as useStoredSlippageTolerance,
 } from '@sushiswap/hooks'
 import { useMemo } from 'react'

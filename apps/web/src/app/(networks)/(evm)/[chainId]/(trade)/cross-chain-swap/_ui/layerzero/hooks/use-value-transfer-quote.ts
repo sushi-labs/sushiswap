@@ -11,8 +11,8 @@ import {
   valueTransferQuoteResponseSchema,
 } from 'src/lib/swap/value-transfer/schemas'
 import {
-  type ValueTransferTrade,
   normalizeValueTransferTrade,
+  type ValueTransferTrade,
 } from 'src/lib/swap/value-transfer/trade'
 import type { ValueTransferChainId } from 'src/lib/swap/value-transfer/types'
 import { isAddressEqual } from 'sushi'

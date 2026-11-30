@@ -8,7 +8,7 @@ import type {
   SortingState,
   TableState,
 } from '@tanstack/react-table'
-import React, { type ReactNode, act } from 'react'
+import { act, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Bound } from 'src/lib/constants'

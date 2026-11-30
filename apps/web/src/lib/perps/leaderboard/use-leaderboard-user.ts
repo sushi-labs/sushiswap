@@ -1,7 +1,7 @@
 import {
+  getPerpsLeaderboardUser,
   type PerpsLeaderboardTimeframe,
   type PerpsPointsSeason,
-  getPerpsLeaderboardUser,
 } from '@sushiswap/graph-client/data-api'
 import { useQuery } from '@tanstack/react-query'
 import type { EvmAddress } from 'sushi/evm'

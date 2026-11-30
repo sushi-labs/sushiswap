@@ -14,13 +14,12 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  classNames,
   SkeletonBox,
   SkeletonText,
-  classNames,
 } from '@sushiswap/ui'
 import format from 'date-fns/format'
 import type { EChartOption } from 'echarts'
-import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { BarChart, LineChart } from 'echarts/charts'
 import {
   GridComponent,
@@ -29,13 +28,14 @@ import {
 } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
+import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { type FC, useCallback, useMemo } from 'react'
 import { usePoolGraphData } from 'src/lib/hooks/api/use-pool-graph-data'
 import { formatUSD } from 'sushi'
 import type { PoolBase, PoolId, SushiSwapProtocol } from 'sushi/evm'
 import tailwindConfig from 'tailwind.config.js'
 import resolveConfig from 'tailwindcss/resolveConfig'
-import { PoolChartPeriod, chartPeriods } from './pool-chart-periods'
+import { chartPeriods, PoolChartPeriod } from './pool-chart-periods'
 import { PoolChartType } from './pool-chart-types'
 
 interface PoolChartProps {

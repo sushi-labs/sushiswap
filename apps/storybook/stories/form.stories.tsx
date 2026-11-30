@@ -11,7 +11,6 @@ import {
   TextField,
   useForm,
 } from '@sushiswap/ui'
-import * as React from 'react'
 
 const meta = {
   title: 'Primitives/Form',

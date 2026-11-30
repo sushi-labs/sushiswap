@@ -1,5 +1,5 @@
 import type { BladePool } from '@sushiswap/graph-client/data-api'
-import { Currency, List, classNames } from '@sushiswap/ui'
+import { Currency, classNames, List } from '@sushiswap/ui'
 import { type FC, useCallback, useEffect, useMemo, useRef } from 'react'
 import { getOnchainPriceFromPool } from 'src/lib/pool/blade/utils'
 import { Amount, formatUSD } from 'sushi'

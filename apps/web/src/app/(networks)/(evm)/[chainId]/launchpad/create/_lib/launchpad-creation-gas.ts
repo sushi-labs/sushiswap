@@ -1,4 +1,4 @@
-import { EvmChainId, type LaunchpadV2ChainId, addGasMargin } from 'sushi/evm'
+import { addGasMargin, EvmChainId, type LaunchpadV2ChainId } from 'sushi/evm'
 
 // Arc enables the EIP-7825 transaction gas cap through its Osaka fork.
 const ARC_TRANSACTION_GAS_LIMIT = 16_777_216n

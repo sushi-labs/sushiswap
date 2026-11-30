@@ -5,13 +5,13 @@ import {
 import { Button } from '@sushiswap/ui'
 import {
   type ScaleLinear,
+  select,
   type ZoomBehavior,
   type ZoomTransform,
-  select,
   zoom,
   zoomIdentity,
 } from 'd3'
-import React, { type FC, useEffect, useMemo, useRef } from 'react'
+import { type FC, useEffect, useMemo, useRef } from 'react'
 
 import type { ZoomLevels } from './types'
 

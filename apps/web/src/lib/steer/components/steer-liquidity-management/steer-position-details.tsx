@@ -10,7 +10,7 @@ import {
   CardLabel,
   CardTitle,
 } from '@sushiswap/ui'
-import React, { type FC, useMemo } from 'react'
+import { type FC, useMemo } from 'react'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Amount, formatUSD } from 'sushi'
 import { EvmToken } from 'sushi/evm'

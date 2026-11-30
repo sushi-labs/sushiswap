@@ -1,7 +1,7 @@
 import {
-  type TokenList,
   getTokenList,
   isTokenListChainId,
+  type TokenList,
 } from '@sushiswap/graph-client/data-api'
 import { useCustomTokens } from '@sushiswap/hooks'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
@@ -16,10 +16,10 @@ import {
   isEvmChainId,
 } from 'sushi/evm'
 import {
-  type SvmChainId,
-  SvmToken,
   isSvmAddress,
   isSvmChainId,
+  type SvmChainId,
+  SvmToken,
 } from 'sushi/svm'
 import { useConfig } from 'wagmi'
 import { getToken } from '../../actions/get-token'

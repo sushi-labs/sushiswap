@@ -5,8 +5,8 @@ import type { Bound } from 'src/lib/constants'
 import type { RangeTick } from 'src/lib/pool/cl'
 import {
   type ConcentratedLiquidityState,
-  type RangePreset,
   initialConcentratedLiquidityState,
+  type RangePreset,
 } from './state'
 
 export type Api = {

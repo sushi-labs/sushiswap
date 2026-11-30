@@ -3,6 +3,7 @@ import { isSushiSwapV4ChainId } from '@sushiswap/graph-client/data-api'
 import {
   Button,
   Chip,
+  classNames,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -10,7 +11,6 @@ import {
   DropdownMenuTrigger,
   LinkInternal,
   SelectIcon,
-  classNames,
 } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import {

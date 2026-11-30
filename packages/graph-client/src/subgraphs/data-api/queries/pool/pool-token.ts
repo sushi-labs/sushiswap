@@ -3,8 +3,8 @@ import {
   type EvmCurrency,
   EvmNative,
   EvmToken,
-  type SerializedEvmToken,
   evmNativeAddress,
+  type SerializedEvmToken,
 } from 'sushi/evm'
 import type { Address } from 'viem'
 

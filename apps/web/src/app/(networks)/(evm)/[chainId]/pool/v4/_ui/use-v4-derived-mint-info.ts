@@ -5,11 +5,11 @@ import type { Price } from 'sushi'
 import {
   type EvmAddress,
   type EvmCurrency,
+  encodeSqrtRatioX96,
   SushiSwapV4Pool,
   SushiSwapV4Position,
-  TickMath,
-  encodeSqrtRatioX96,
   sortSushiSwapV4Currencies,
+  TickMath,
 } from 'sushi/evm'
 import {
   type DerivedConcentratedMint,

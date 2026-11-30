@@ -17,7 +17,7 @@ import {
 } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import {
   useSession,
   useStyroClient,

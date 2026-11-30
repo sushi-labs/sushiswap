@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { TTLStorageKey } from '@sushiswap/hooks'
 import { Button, SettingsModule, SettingsOverlay } from '@sushiswap/ui'
 import { userEvent, within } from 'storybook/test'
+
 const meta = {
   title: 'Primitives/SettingsOverlay',
   component: SettingsOverlay,

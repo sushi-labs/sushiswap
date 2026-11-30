@@ -4,13 +4,13 @@ import { type UseQueryResult, useQuery } from '@tanstack/react-query'
 import { readContracts } from '@wagmi/core'
 import ms from 'ms'
 import {
+  decodeSushiSwapV4CLPoolParameters,
   type EvmAddress,
+  evmNativeAddress,
   SUSHISWAP_V4_CL_POOL_MANAGER,
   SUSHISWAP_V4_CL_TICK_LENS,
   type SushiSwapV4ChainId,
   type SushiSwapV4PoolKey,
-  decodeSushiSwapV4CLPoolParameters,
-  evmNativeAddress,
   sushiSwapV4CLPoolManagerAbi_getLiquidity,
   sushiSwapV4CLPoolManagerAbi_getPoolBitmapInfo,
   sushiSwapV4CLPoolManagerAbi_getSlot0,
@@ -19,7 +19,7 @@ import {
 } from 'sushi/evm'
 import { type Hex, zeroAddress } from 'viem'
 import { useConfig } from 'wagmi'
-import { type V4PopulatedTick, getV4TickBitmapWords } from './v4-pool-math'
+import { getV4TickBitmapWords, type V4PopulatedTick } from './v4-pool-math'
 
 // Calldata bytes per multicall; the bitmap scan reads up to ~7k words for tick spacing 1
 const TICK_SCAN_BATCH_SIZE = 2 ** 15

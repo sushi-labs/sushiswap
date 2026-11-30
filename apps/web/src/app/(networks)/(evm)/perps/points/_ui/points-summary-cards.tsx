@@ -1,7 +1,7 @@
 'use client'
-import { useState } from 'react'
 
 import type { PerpsPointsSeason } from '@sushiswap/graph-client/data-api'
+import { useState } from 'react'
 import { getCurrentSeason } from '~evm/perps/leaderboard/season-constants'
 import { Epochs } from './epochs'
 import { Multiplier } from './multiplier'

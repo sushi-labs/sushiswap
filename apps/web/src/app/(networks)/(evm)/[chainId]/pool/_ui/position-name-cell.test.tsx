@@ -1,4 +1,3 @@
-import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { EvmChainId, EvmNative, EvmToken, evmNativeAddress } from 'sushi/evm'
 import { expect, it, vi } from 'vitest'

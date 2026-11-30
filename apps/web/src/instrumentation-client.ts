@@ -2,10 +2,10 @@
 
 import {
   FetchTransport,
-  ReactIntegration,
   faro,
   getWebInstrumentations,
   initializeFaro,
+  ReactIntegration,
 } from '@grafana/faro-react'
 import {
   type LogEvent,

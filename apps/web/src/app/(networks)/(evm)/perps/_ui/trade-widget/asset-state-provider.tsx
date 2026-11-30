@@ -2,8 +2,8 @@
 import { useLocalStorage } from '@sushiswap/hooks'
 import { usePathname, useRouter } from 'next/navigation'
 import {
-  type FC,
   createContext,
+  type FC,
   useCallback,
   useContext,
   useEffect,

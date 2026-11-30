@@ -1,10 +1,9 @@
 'use client'
 
-import { Button, DialogTrigger, classNames } from '@sushiswap/ui'
-import React, { type FC, useMemo } from 'react'
-
 import type { VaultV1 } from '@sushiswap/graph-client/data-api'
 import { useIsMounted } from '@sushiswap/hooks'
+import { Button, classNames, DialogTrigger } from '@sushiswap/ui'
+import { type FC, useMemo } from 'react'
 import {
   LiquidityDepositDivider,
   LiquidityDepositInput,

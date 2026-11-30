@@ -1,11 +1,10 @@
-import React, { useEffect, useMemo } from 'react'
-import { useBestRoute } from '~stellar/swap/lib/hooks'
-
+import { useEffect, useMemo } from 'react'
 import { CurrencyInput } from 'src/lib/wagmi/components/web3-input/currency'
 import {
   useSimpleSwapActions,
   useSimpleSwapState,
 } from '~stellar/_common/ui/swap/simple/simple-swap-provider/simple-swap-provider'
+import { useBestRoute } from '~stellar/swap/lib/hooks'
 
 export const SimpleSwapToken0Input = () => {
   const { amount, token0, token1 } = useSimpleSwapState()

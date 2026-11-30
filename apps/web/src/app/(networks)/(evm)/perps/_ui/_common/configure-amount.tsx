@@ -1,6 +1,6 @@
 'use client'
 
-import { Slider, TextField, classNames } from '@sushiswap/ui'
+import { classNames, Slider, TextField } from '@sushiswap/ui'
 import { useCallback, useEffect, useState } from 'react'
 
 export const ConfigureAmount = ({

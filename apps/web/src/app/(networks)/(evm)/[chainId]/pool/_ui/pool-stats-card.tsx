@@ -4,8 +4,8 @@ import {
   CardHeader,
   CardLabel,
   CardTitle,
-  SkeletonText,
   classNames,
+  SkeletonText,
 } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { formatUSD } from 'sushi'

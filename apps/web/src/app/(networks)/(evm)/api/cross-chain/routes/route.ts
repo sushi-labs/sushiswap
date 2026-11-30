@@ -8,10 +8,10 @@ import {
 import { isLifiNoRouteResponse } from 'src/lib/swap/cross-chain/route-availability'
 import * as z from 'zod'
 import {
-  type LifiChainId,
   getAddressSchema,
   isStableToStable,
   isSushiToSushi,
+  type LifiChainId,
   lifiChainIdSchema,
   lifiToSushiChainId,
   stepSchema,

@@ -1,7 +1,7 @@
 import {
-  type TokenScannerChainId,
   isTokenScannerChainId,
   scanToken,
+  type TokenScannerChainId,
 } from '@sushiswap/graph-client/de.fi'
 import type { NextRequest } from 'next/server'
 import type { EvmChainId } from 'sushi/evm'

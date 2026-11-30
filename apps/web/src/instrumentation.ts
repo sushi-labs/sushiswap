@@ -1,4 +1,5 @@
 import { installBigintSerializer } from './instrumentation/bigint-json'
+
 installBigintSerializer()
 
 export async function register() {

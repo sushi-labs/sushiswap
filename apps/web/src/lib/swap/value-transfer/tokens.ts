@@ -2,14 +2,14 @@ import { nativeFromChainId } from 'src/lib/currency-from-chain-id'
 import { isAddressEqual } from 'sushi'
 import { EvmToken, isEvmAddress, isEvmChainId } from 'sushi/evm'
 import {
+  isStellarContractAddress,
   STELLAR_USDT0,
   StellarChainId,
   StellarToken,
-  isStellarContractAddress,
 } from 'sushi/stellar'
-import { SvmChainId, SvmToken, isSvmAddress } from 'sushi/svm'
+import { isSvmAddress, SvmChainId, SvmToken } from 'sushi/svm'
 import type { ValueTransferChain, ValueTransferToken } from './schemas'
-import { type ValueTransferChainId, isValueTransferChainId } from './types'
+import { isValueTransferChainId, type ValueTransferChainId } from './types'
 
 export interface ValueTransferCurrencyEntry {
   currency: CurrencyFor<ValueTransferChainId>

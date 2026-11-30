@@ -3,10 +3,10 @@
 import { useCallback, useMemo } from 'react'
 import { type EvmCurrency, type EvmID, isEvmAddress } from 'sushi/evm'
 import {
+  isSvmAddress,
   type SvmAddress,
   type SvmChainId,
   type SvmCurrency,
-  isSvmAddress,
 } from 'sushi/svm'
 import { getAddress as _getAddress } from 'viem/utils'
 import { useLocalStorage } from './use-local-storage'

@@ -2,6 +2,8 @@
 
 import { createErrorToast, createToast } from '@sushiswap/notifications'
 import {
+  Button,
+  Currency,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -10,8 +12,6 @@ import {
   Dots,
   Switch,
 } from '@sushiswap/ui'
-import { Button } from '@sushiswap/ui'
-import { Currency } from '@sushiswap/ui'
 import type React from 'react'
 import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
 import { useTokenAmountDollarValues } from 'src/lib/hooks/use-token-amount-dollar-values'
@@ -30,20 +30,20 @@ import {
   type EvmChainId,
   type EvmCurrency,
   EvmNative,
-  NonfungiblePositionManager,
-  SUSHISWAP_V3_POSITION_MANAGER,
   getEvmChainById,
   isSushiSwapV3ChainId,
+  NonfungiblePositionManager,
+  SUSHISWAP_V3_POSITION_MANAGER,
   unwrapEvmToken,
 } from 'sushi/evm'
 import type { Hex, SendTransactionReturnType } from 'viem'
 import {
   useCall,
+  useConnection,
+  usePublicClient,
   useSendTransaction,
   useWaitForTransactionReceipt,
 } from 'wagmi'
-import { useConnection } from 'wagmi'
-import { usePublicClient } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 
 interface ConcentratedLiquidityCollectAllDialog {

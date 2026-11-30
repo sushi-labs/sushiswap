@@ -1,8 +1,8 @@
 import {
-  type SmartPoolChainId,
-  type VaultV1,
   getVault,
   getVaults,
+  type SmartPoolChainId,
+  type VaultV1,
 } from '@sushiswap/graph-client/data-api'
 import { unstable_cache } from 'next/cache'
 import type { Address, Hex } from 'viem'

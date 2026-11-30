@@ -1,6 +1,7 @@
 'use client'
 import {
   Button,
+  classNames,
   PerpsDialog,
   PerpsDialogContent,
   PerpsDialogDescription,
@@ -8,17 +9,16 @@ import {
   PerpsDialogInnerContent,
   PerpsDialogTitle,
   PerpsDialogTrigger,
-  classNames,
 } from '@sushiswap/ui'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import {
   BUILDER_FEE_PERPS,
-  type UserPositionsItemType,
   estimateLiquidationPrice,
   formatPrice,
   formatSize,
   getTextColorClass,
   perpsNumberFormatter,
+  type UserPositionsItemType,
   useExecuteOrders,
   useMidPrice,
   useSymbolSplit,

@@ -2,7 +2,7 @@
 
 import { useIsMounted } from '@sushiswap/hooks'
 import type { StyroResults } from '@sushiswap/styro-client'
-import { Button, DataTable, classNames } from '@sushiswap/ui'
+import { Button, classNames, DataTable } from '@sushiswap/ui'
 import type {
   ColumnDef,
   PaginationState,

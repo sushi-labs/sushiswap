@@ -1,6 +1,6 @@
 'use client'
 
-import { type RawV4Pool, hydrateV4Pool } from '@sushiswap/graph-client/data-api'
+import { hydrateV4Pool, type RawV4Pool } from '@sushiswap/graph-client/data-api'
 import { Container, Separator } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import { useV4PoolReserves } from 'src/lib/pool/v4'
