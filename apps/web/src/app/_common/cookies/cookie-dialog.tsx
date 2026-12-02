@@ -13,6 +13,7 @@ import { useSelectedLayoutSegments } from 'next/navigation'
 import {
   type ReactElement,
   type ReactNode,
+  Suspense,
   useCallback,
   useEffect,
   useState,
@@ -31,6 +32,21 @@ const ManageCookieDialog = dynamic(() =>
 )
 
 type BaseAction = 'accept' | 'reject' | 'manage'
+
+function ThemedCookieContent({
+  children,
+}: {
+  children: (variant: CookieDialogVariant) => ReactElement
+}): ReactElement {
+  const segments = useSelectedLayoutSegments()
+  const variant: CookieDialogVariant = segments.some(
+    (segment) => segment === 'perps' || segment === 'launchpad',
+  )
+    ? 'perps'
+    : 'default'
+
+  return children(variant)
+}
 
 function BaseCookieBanner({
   variant,
@@ -129,12 +145,6 @@ export function CookieDialog({
   renderTrigger?: (trigger: ReactElement) => ReactNode
   onCloseAutoFocus?: (event: Event) => void
 }): ReactElement {
-  const segments = useSelectedLayoutSegments()
-  const variant: CookieDialogVariant = segments.some(
-    (segment) => segment === 'perps' || segment === 'launchpad',
-  )
-    ? 'perps'
-    : 'default'
   const [open, setOpen] = useState(defaultOpen)
   const [page, setPage] = useState<'base' | 'manage'>('base')
 
@@ -211,19 +221,31 @@ export function CookieDialog({
   return (
     <>
       {open && page === 'base' ? (
-        <BaseCookieBanner variant={variant} onAction={onBaseAction} />
+        <Suspense fallback={null}>
+          <ThemedCookieContent>
+            {(variant) => (
+              <BaseCookieBanner variant={variant} onAction={onBaseAction} />
+            )}
+          </ThemedCookieContent>
+        </Suspense>
       ) : null}
 
       <Dialog open={open && page === 'manage'} onOpenChange={setOpen}>
         {renderTrigger ? renderTrigger(trigger) : trigger}
 
         {page === 'manage' ? (
-          <ManageCookieDialog
-            cookieSet={enabledCookieSet}
-            variant={variant}
-            onAction={onManageAction}
-            onCloseAutoFocus={onCloseAutoFocus}
-          />
+          <Suspense fallback={null}>
+            <ThemedCookieContent>
+              {(variant) => (
+                <ManageCookieDialog
+                  cookieSet={enabledCookieSet}
+                  variant={variant}
+                  onAction={onManageAction}
+                  onCloseAutoFocus={onCloseAutoFocus}
+                />
+              )}
+            </ThemedCookieContent>
+          </Suspense>
         ) : null}
       </Dialog>
     </>

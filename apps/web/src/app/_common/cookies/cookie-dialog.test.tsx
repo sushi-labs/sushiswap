@@ -33,10 +33,26 @@ describe('CookieDialog', () => {
     expect(html).toContain('Manage cookies')
   })
 
+  it('renders the trigger when route segments suspend', () => {
+    const pendingSegments = new Promise<string[]>(() => {})
+    segmentsMock.mockImplementationOnce(() => {
+      throw pendingSegments
+    })
+
+    const html = renderToStaticMarkup(
+      <CookieDialog defaultOpen>
+        <button type="button">Manage cookies</button>
+      </CookieDialog>,
+    )
+
+    expect(html).toContain('Manage cookies')
+    expect(html).not.toContain('id="cookie-policy-title"')
+  })
+
   it.each([{ segments: ['perps'] }, { segments: ['42161', 'launchpad'] }])(
     'uses perps styling for segments $segments',
     ({ segments }) => {
-      segmentsMock.mockReturnValue(segments)
+      segmentsMock.mockReturnValueOnce(segments)
 
       const html = renderToStaticMarkup(
         <CookieDialog defaultOpen>
