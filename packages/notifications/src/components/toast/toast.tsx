@@ -1,5 +1,6 @@
 import { nanoid } from 'nanoid'
-import { type ToastOptions, toast } from 'react-toastify'
+import { type Id, type ToastOptions, toast } from 'react-toastify'
+import { getChainById } from 'sushi'
 
 import { addNotification } from '../../functions/add-notification'
 import type {
@@ -7,147 +8,119 @@ import type {
   PromiseNotification,
   ResolvedNotification,
 } from '../../types'
-import { ToastButtons } from './toast-buttons'
-import { ToastCompleted } from './toast-completed'
-import { ToastContent } from './toast-content'
-import { ToastFailed } from './toast-failed'
-import { ToastInfo } from './toast-info'
-import { ToastPending } from './toast-pending'
+import { ToastContent, type ToastStatus } from './toast-content'
 
 export const TOAST_OPTIONS: ToastOptions = {
   position: 'top-right',
-  autoClose: 3000,
+  autoClose: 1500,
   hideProgressBar: true,
   closeOnClick: false,
   pauseOnHover: true,
   draggable: false,
-  closeButton: false,
   icon: false,
 }
 
-export const createToast = (props: PromiseNotification) => {
-  const onDismiss = () => toast.dismiss(props.txHash)
-  const _autoClose = props.autoClose
+function showTransactionToast(
+  props: ResolvedNotification,
+  status: ToastStatus,
+  toastId?: Id,
+): Id {
+  const { autoClose, chainId, href, summary, txHash, variant } = props
+  const transactionUrl =
+    href ||
+    (txHash
+      ? getChainById(chainId).getTransactionUrl(txHash as `0x${string}`)
+      : undefined)
 
-  // Spawn new toasts based on promise result
-  props.promise
-    .then(() => {
-      setTimeout(onDismiss, _autoClose || 3000)
-
-      // Spawn success notification
-      const toastId = `completed:${props.txHash}`
-      toast(
-        <ToastCompleted
-          {...props}
-          summary={props.summary.completed}
-          onDismiss={() => toast.dismiss(toastId)}
-        />,
-        {
-          ...TOAST_OPTIONS,
-          toastId,
-          autoClose: _autoClose || TOAST_OPTIONS.autoClose,
-        },
-      )
-    })
-    .catch((e) => {
-      console.error(e)
-
-      setTimeout(onDismiss, _autoClose || 3000)
-
-      // Spawn error notification
-      const toastId = `failed:${props.txHash}`
-      toast(
-        <ToastFailed
-          {...props}
-          summary={props.summary.failed}
-          onDismiss={() => toast.dismiss(toastId)}
-        />,
-        {
-          ...TOAST_OPTIONS,
-          toastId,
-          autoClose: _autoClose || TOAST_OPTIONS.autoClose,
-        },
-      )
-    })
-
-  toast(
-    <ToastPending
-      {...props}
-      summary={props.summary.pending}
-      onDismiss={onDismiss}
+  return toast(
+    <ToastContent
+      href={transactionUrl}
+      summary={summary}
+      status={status}
+      variant={variant}
     />,
     {
       ...TOAST_OPTIONS,
-      autoClose: _autoClose || TOAST_OPTIONS.autoClose,
-      toastId: props.txHash,
+      autoClose: autoClose ?? TOAST_OPTIONS.autoClose,
+      toastId,
+    },
+  )
+}
+
+export function createToast(props: PromiseNotification) {
+  const pendingToastId = showTransactionToast(
+    { ...props, summary: props.summary.pending },
+    'pending',
+    props.txHash,
+  )
+
+  void props.promise.then(
+    () => {
+      toast.dismiss(pendingToastId)
+      showTransactionToast(
+        { ...props, summary: props.summary.completed },
+        'success',
+        `completed:${pendingToastId}`,
+      )
+    },
+    (error: unknown) => {
+      console.error(error)
+      toast.dismiss(pendingToastId)
+      showTransactionToast(
+        { ...props, summary: props.summary.failed },
+        'error',
+        `failed:${pendingToastId}`,
+      )
     },
   )
 
   return addNotification(props)
 }
 
-export const createErrorToast = (
+export function createErrorToast(
   message: string | undefined,
   code: boolean,
   variant?: NotificationVariant,
-) => {
+) {
   if (!message) return
 
-  const toastId = `failed:${nanoid()}`
   toast(
-    () => (
-      <>
-        <ToastContent
-          summary={message}
-          code={code}
-          variant={variant || 'default'}
-        />
-        <ToastButtons
-          variant={variant || 'default'}
-          onDismiss={() => toast.dismiss(toastId)}
-        />
-      </>
-    ),
-    {
-      ...TOAST_OPTIONS,
-      toastId,
-      autoClose: 8000,
-    },
+    <ToastContent
+      summary={message}
+      code={code}
+      status="error"
+      variant={variant}
+    />,
+    { ...TOAST_OPTIONS, toastId: `failed:${nanoid()}` },
   )
 }
 
-export const createSuccessToast = (props: ResolvedNotification) => {
-  const toastId = `completed:${props.txHash}`
-  toast(
-    <ToastCompleted {...props} onDismiss={() => toast.dismiss(toastId)} />,
-    {
-      ...TOAST_OPTIONS,
-      toastId,
-      autoClose: props?.autoClose ?? 8000,
-    },
+export function createSuccessToast(props: ResolvedNotification) {
+  showTransactionToast(
+    props,
+    'success',
+    props.txHash ? `completed:${props.txHash}` : undefined,
   )
 
   return addNotification(props)
 }
 
-export const createFailedToast = (props: ResolvedNotification) => {
-  const toastId = `failed:${props.txHash}`
-  toast(<ToastFailed {...props} onDismiss={() => toast.dismiss(toastId)} />, {
-    ...TOAST_OPTIONS,
-    toastId,
-    autoClose: props?.autoClose ?? 8000,
-  })
+export function createFailedToast(props: ResolvedNotification) {
+  showTransactionToast(
+    props,
+    'error',
+    props.txHash ? `failed:${props.txHash}` : undefined,
+  )
 
   return addNotification(props)
 }
 
-export const createInfoToast = (props: ResolvedNotification) => {
-  const toastId = `info:${props.txHash}`
-  toast(<ToastInfo {...props} onDismiss={() => toast.dismiss(toastId)} />, {
-    ...TOAST_OPTIONS,
-    toastId,
-    autoClose: props?.autoClose ?? 8000,
-  })
+export function createInfoToast(props: ResolvedNotification) {
+  showTransactionToast(
+    props,
+    'info',
+    props.txHash ? `info:${props.txHash}` : undefined,
+  )
 
   return addNotification(props)
 }

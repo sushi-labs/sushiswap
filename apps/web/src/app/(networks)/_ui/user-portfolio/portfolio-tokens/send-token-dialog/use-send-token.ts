@@ -100,7 +100,6 @@ export function useSendToken<
         summary: `Sending ${formattedAmount} ${symbol}`,
         timestamp,
         groupTimestamp: timestamp,
-        autoClose: 2_000,
       })
 
       try {
@@ -153,7 +152,6 @@ export function useSendToken<
           summary: `Sent ${formattedAmount} ${symbol}`,
           timestamp,
           groupTimestamp: timestamp,
-          autoClose: 2_000,
         })
 
         return true
@@ -167,7 +165,6 @@ export function useSendToken<
               error instanceof Error ? error.message : 'Token transfer failed',
             timestamp,
             groupTimestamp: timestamp,
-            autoClose: 2_000,
           })
         }
 

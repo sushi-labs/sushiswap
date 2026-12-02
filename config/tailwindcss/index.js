@@ -114,6 +114,9 @@ module.exports = {
         dash: 'dash 1.5s 2s ease-out infinite',
         grow: 'grow 1s cubic-bezier(0.25, 0.25, 0.25, 1) forwards',
         'dash-check': 'dash-check 1.5s 2s ease-out infinite',
+        // Let the toast's 200ms slide finish before drawing the icon.
+        'toast-icon-draw': 'draw 320ms ease-out 240ms forwards',
+        'toast-icon-spin': 'spin 1s linear 560ms infinite',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         walk: 'walk 0.5s linear infinite',

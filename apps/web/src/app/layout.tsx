@@ -72,7 +72,7 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/favicon.ico?v=1" />
       </head>
       <body className="min-h-screen flex flex-col">
-        <ToastContainer />
+        <ToastContainer stacked />
         <UtilityButtons />
         {children}
         <Trackers />

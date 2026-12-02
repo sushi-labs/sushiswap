@@ -15,12 +15,12 @@ export const ToastButtons: FC<ToastButtons> = ({
   return (
     <div
       className={classNames(
-        href ? 'grid-cols-2' : 'grid-cols-auto',
-        'grid gap-4 p-4 pt-0',
-        variant === 'perps' ? 'bg-perps-background' : '',
+        href ? 'grid-cols-2' : 'grid-cols-1',
+        'grid gap-2 px-3 pb-3',
       )}
     >
       <Button
+        type="button"
         size="sm"
         onClick={onDismiss}
         variant={variant === 'default' ? 'secondary' : 'perps-secondary'}

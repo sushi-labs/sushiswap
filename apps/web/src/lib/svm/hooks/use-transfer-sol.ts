@@ -108,7 +108,6 @@ export const useTransferSol = (params?: {
         type: 'send',
         timestamp: ts,
         groupTimestamp: ts,
-        autoClose: 1000,
         variant: params?.variant ?? 'perps',
       })
 
@@ -126,7 +125,6 @@ export const useTransferSol = (params?: {
         type: 'send',
         timestamp: ctx.ts,
         groupTimestamp: ctx.ts,
-        autoClose: 1000,
         variant: params?.variant ?? 'perps',
       })
     },
@@ -146,7 +144,6 @@ export const useTransferSol = (params?: {
         type: 'send',
         timestamp,
         groupTimestamp: timestamp,
-        autoClose: 1000,
         variant: params?.variant ?? 'perps',
       })
     },
