@@ -1,12 +1,23 @@
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { getViewAllRoute } from './view-all-hrefs'
 import { ViewAllPage } from './view-all-page'
 
-export default async function PerpsViewAllPage({
-  params,
-}: {
+interface PerpsViewAllPageProps {
   params: Promise<{ viewAll: string[] }>
-}) {
+}
+
+export default function PerpsViewAllPage(
+  props: PerpsViewAllPageProps,
+): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <PerpsViewAllPageContent {...props} />
+    </Suspense>
+  )
+}
+
+async function PerpsViewAllPageContent({ params }: PerpsViewAllPageProps) {
   const route = getViewAllRoute((await params).viewAll)
 
   if (!route) {

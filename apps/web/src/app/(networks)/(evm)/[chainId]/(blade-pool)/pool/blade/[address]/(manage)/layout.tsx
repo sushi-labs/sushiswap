@@ -1,15 +1,28 @@
 import { Container } from '@sushiswap/ui'
 import { notFound } from 'next/navigation'
-import type React from 'react'
+import { type ReactElement, type ReactNode, Suspense } from 'react'
 import { getCachedBladePool } from 'src/lib/pool/blade'
 import { getEvmChainById, isBladeChainId, isEvmAddress } from 'sushi/evm'
 import { BladeSunsetNotice } from '~evm/[chainId]/_ui/blade-sunset-notice'
+import Loading from '../loading'
 import { BladePoolLiquidityHeader } from './_ui/blade-pool-liquidity-header'
 
-export default async function Layout(props: {
-  children: React.ReactNode
+interface ManageBladePoolLayoutProps {
+  children: ReactNode
   params: Promise<{ chainId: string; address: string }>
-}) {
+}
+
+export default function ManageBladePoolLayout(
+  props: ManageBladePoolLayoutProps,
+): ReactElement {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ManageBladePoolLayoutContent {...props} />
+    </Suspense>
+  )
+}
+
+async function ManageBladePoolLayoutContent(props: ManageBladePoolLayoutProps) {
   const params = await props.params
 
   const { children } = props

@@ -1,11 +1,12 @@
+import { Suspense } from 'react'
 import { TeamApiKeyCard } from './_common/ui/team-api-key-card'
 import { TeamMonthlyUsageCard } from './_common/ui/team-monthly-usage-card'
 
-export default async function Page({
-  params,
-}: {
+type PageProps = {
   params: Promise<{ teamId: string }>
-}) {
+}
+
+async function DashboardContent({ params }: PageProps) {
   const teamId = (await params).teamId
 
   return (
@@ -13,5 +14,13 @@ export default async function Page({
       <TeamMonthlyUsageCard teamId={teamId} />
       <TeamApiKeyCard teamId={teamId} />
     </div>
+  )
+}
+
+export default function Page({ params }: PageProps): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <DashboardContent params={params} />
+    </Suspense>
   )
 }

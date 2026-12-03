@@ -6,13 +6,25 @@ import {
 import { Container } from '@sushiswap/ui'
 import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
+import { type ReactElement, type ReactNode, Suspense } from 'react'
 import { type EvmChainId, isSushiSwapV3ChainId } from 'sushi/evm'
 import { isAddress } from 'viem'
+import Loading from './loading'
 
-export default async function Layout(props: {
-  children: React.ReactNode
+interface LayoutProps {
+  children: ReactNode
   params: Promise<{ chainId: string; vault: string; address: string }>
-}) {
+}
+
+export default function Layout(props: LayoutProps): ReactElement {
+  return (
+    <Suspense fallback={<Loading />}>
+      <LayoutContent {...props} />
+    </Suspense>
+  )
+}
+
+async function LayoutContent(props: LayoutProps): Promise<ReactElement> {
   const params = await props.params
 
   const { children } = props

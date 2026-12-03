@@ -1,6 +1,7 @@
 import { getBladePools } from '@sushiswap/graph-client/data-api'
 import { Container } from '@sushiswap/ui'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { type BladeChainId, EvmChainId, isBladeChainId } from 'sushi/evm'
 import { BladeSunsetNotice } from '~evm/[chainId]/_ui/blade-sunset-notice'
 import { BladeFeaturedPoolBanner } from '../_ui/blade-featured-pool-banner'
@@ -13,9 +14,21 @@ const EXCLUDED_POOLS: Partial<Record<BladeChainId, string[]>> = {
   [EvmChainId.KATANA]: ['0x2e32c76b4f50698f96fdd8ff4af0bd5d45f9399d'],
 }
 
-export default async function BladePoolsPage(props: {
+interface BladePoolsPageProps {
   params: Promise<{ chainId: string }>
-}) {
+}
+
+export default function BladePoolsPage(
+  props: BladePoolsPageProps,
+): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <BladePoolsPageContent {...props} />
+    </Suspense>
+  )
+}
+
+async function BladePoolsPageContent(props: BladePoolsPageProps) {
   const params = await props.params
   const chainId = +params.chainId
 

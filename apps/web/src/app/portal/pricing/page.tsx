@@ -13,6 +13,7 @@ import {
 import { cacheLife } from 'next/cache'
 import Link from 'next/link'
 import { connection } from 'next/server'
+import { Suspense } from 'react'
 import { getUnauthenticatedStyroClient } from '../_common/lib/styro/styro-client'
 import { PlanCard } from '../_common/ui/plans/plan-card'
 
@@ -64,10 +65,16 @@ function EnterpriseCard() {
   )
 }
 
-export default async function Page() {
+async function PricingPlans() {
   await connection()
   const response = await getCachedPlans()
 
+  return response.data.plans.map((plan) => (
+    <PlanCard key={plan.id} plan={plan} />
+  ))
+}
+
+export default function Page(): React.JSX.Element {
   return (
     <div className="flex flex-col items-center w-full space-y-16 lg:space-y-20">
       <span
@@ -80,9 +87,9 @@ export default async function Page() {
       </span>
       <div className="flex flex-col items-center space-y-12">
         <div className="gap-6 flex flex-row flex-wrap justify-center">
-          {response.data.plans.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} />
-          ))}
+          <Suspense fallback={null}>
+            <PricingPlans />
+          </Suspense>
         </div>
         <EnterpriseCard />
       </div>

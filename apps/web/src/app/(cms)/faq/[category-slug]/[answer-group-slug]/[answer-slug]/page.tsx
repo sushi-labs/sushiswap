@@ -1,7 +1,9 @@
 import { getFaqAnswer } from '@sushiswap/graph-client/strapi'
 import { cacheLife } from 'next/cache'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { getGhostBody } from 'src/app/(cms)/lib/ghost/ghost'
+import AnswerLoading from './loading'
 
 async function getCachedAnswer(slug: string) {
   'use cache'
@@ -13,14 +15,16 @@ async function getCachedAnswer(slug: string) {
   return html
 }
 
-export default async function AnswerPage(props: {
+type AnswerPageProps = {
   params: Promise<{ 'answer-slug': string }>
-}) {
-  const params = await props.params
+}
+
+async function AnswerContent({ params }: AnswerPageProps) {
+  const { 'answer-slug': slug } = await params
   let body
 
   try {
-    body = await getCachedAnswer(params['answer-slug'])
+    body = await getCachedAnswer(slug)
   } catch {
     return notFound()
   }
@@ -32,5 +36,15 @@ export default async function AnswerPage(props: {
         __html: body || '',
       }}
     />
+  )
+}
+
+export default function AnswerPage({
+  params,
+}: AnswerPageProps): React.JSX.Element {
+  return (
+    <Suspense fallback={<AnswerLoading />}>
+      <AnswerContent params={params} />
+    </Suspense>
   )
 }

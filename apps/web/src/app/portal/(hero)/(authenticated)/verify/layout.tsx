@@ -1,13 +1,14 @@
 import { Container } from '@sushiswap/ui'
 import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 import { getSession } from 'src/app/portal/_common/lib/client-config'
 import { getUserServiceClient } from '../../../_common/lib/zitadel-client'
 
-export default async function Layout({
-  children,
-}: {
+type LayoutProps = {
   children: React.ReactNode
-}) {
+}
+
+async function EmailVerificationContent({ children }: LayoutProps) {
   const authSession = await getSession()
 
   if (!authSession.isLoggedIn || authSession.user.email.isVerified) {
@@ -33,4 +34,12 @@ export default async function Layout({
   }
 
   return <Container maxWidth="md">{children}</Container>
+}
+
+export default function Layout({ children }: LayoutProps): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <EmailVerificationContent>{children}</EmailVerificationContent>
+    </Suspense>
+  )
 }

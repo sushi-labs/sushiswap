@@ -1,5 +1,6 @@
 import { Separator } from '@sushiswap/ui'
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { OAuthButton } from '../../../_common/ui/oauth/oauth-button'
 import { OAuthProvider } from '../../../_common/ui/oauth/oauth-config'
 import { LoginForm } from './_common/ui/login-form'
@@ -10,7 +11,9 @@ export default function Page() {
       <h1 className="text-3xl font-bold">Sign In</h1>
       <span className="flex flex-col space-y-8">
         <div className="flex w-full flex-col space-y-6">
-          <LoginForm />
+          <Suspense fallback={null}>
+            <LoginForm />
+          </Suspense>
           <div className="flex flex-col space-y-1 items-center text-sm">
             <Link
               href="/portal/forgot-password"

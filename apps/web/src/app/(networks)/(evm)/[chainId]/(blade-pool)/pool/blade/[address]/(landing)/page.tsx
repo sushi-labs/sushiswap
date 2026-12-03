@@ -1,8 +1,10 @@
-import { Container, Message } from '@sushiswap/ui'
+import { Container } from '@sushiswap/ui'
 import { notFound } from 'next/navigation'
+import { type ReactElement, Suspense } from 'react'
 import { getCachedBladePool } from 'src/lib/pool/blade'
 import { isBladeChainId, isEvmAddress } from 'sushi/evm'
 import { BladeSunsetNotice } from '~evm/[chainId]/_ui/blade-sunset-notice'
+import Loading from '../loading'
 import { BladeAssetsTable } from './_ui/blade-assets-table'
 import { BladeHighlights } from './_ui/blade-highlights'
 import { BladePoolPairsChart } from './_ui/blade-pair-chart'
@@ -10,9 +12,19 @@ import { BladePoolChart } from './_ui/blade-pool-chart'
 import { BladePoolHero } from './_ui/blade-pool-hero'
 import { BladePoolSourcesChart } from './_ui/blade-pool-sources-chart'
 
-export default async function PoolPage(props: {
+interface PoolPageProps {
   params: Promise<{ chainId: string; address: string }>
-}) {
+}
+
+export default function PoolPage(props: PoolPageProps): ReactElement {
+  return (
+    <Suspense fallback={<Loading />}>
+      <PoolPageContent {...props} />
+    </Suspense>
+  )
+}
+
+async function PoolPageContent(props: PoolPageProps) {
   const params = await props.params
   const { chainId: _chainId, address } = params
   const chainId = +_chainId

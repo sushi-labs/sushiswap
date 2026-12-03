@@ -1,17 +1,28 @@
 import { vaultDetails } from '@nktkas/hyperliquid/api/info'
 import { Container } from '@sushiswap/ui'
 import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 import { hlHttpTransport } from 'src/lib/perps'
 import { type EvmAddress, isEvmAddress } from 'sushi/evm'
 import { GeoBlockedMessage } from '~evm/perps/_ui/_common'
 import { VaultPage } from './_ui/vault-page'
 import { VaultTablesProvider } from './_ui/vault-tables'
 
-export default async function PerpVaultViewPage({
-  params,
-}: {
+interface PerpVaultViewPageProps {
   params: Promise<{ address: EvmAddress }>
-}) {
+}
+
+export default function PerpVaultViewPage(
+  props: PerpVaultViewPageProps,
+): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <PerpVaultViewPageContent {...props} />
+    </Suspense>
+  )
+}
+
+async function PerpVaultViewPageContent({ params }: PerpVaultViewPageProps) {
   const { address } = await params
 
   if (!isEvmAddress(address)) {

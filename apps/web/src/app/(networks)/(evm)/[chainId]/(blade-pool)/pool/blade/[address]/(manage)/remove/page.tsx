@@ -1,13 +1,27 @@
 import { notFound } from 'next/navigation'
+import { type ReactElement, Suspense } from 'react'
 import { getCachedBladePool } from 'src/lib/pool/blade'
 import { isBladeChainId, isEvmAddress } from 'sushi/evm'
 import { BladePoolPosition } from '~evm/[chainId]/(blade-pool)/pool/blade/[address]/(manage)/_ui/blade-pool-position'
 import { BladePoolPositionProvider } from '~evm/[chainId]/(blade-pool)/pool/blade/[address]/(manage)/_ui/blade-pool-position-provider'
+import Loading from '../../loading'
 import { ManageBladeLiquidityCard } from '../_ui/manage-blade-liquidity-card'
 
-export default async function ManageBladePoolPage(props: {
+interface ManageBladePoolPageProps {
   params: Promise<{ chainId: string; address: string }>
-}) {
+}
+
+export default function ManageBladePoolPage(
+  props: ManageBladePoolPageProps,
+): ReactElement {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ManageBladePoolPageContent {...props} />
+    </Suspense>
+  )
+}
+
+async function ManageBladePoolPageContent(props: ManageBladePoolPageProps) {
   const params = await props.params
   const { chainId: _chainId, address } = params
   const chainId = +_chainId

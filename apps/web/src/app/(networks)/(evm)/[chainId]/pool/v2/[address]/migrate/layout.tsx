@@ -1,21 +1,41 @@
 import { Container } from '@sushiswap/ui'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
-import type React from 'react'
-import { getEvmChainById, isSushiSwapV2ChainId } from 'sushi/evm'
+import { type ReactElement, type ReactNode, Suspense } from 'react'
+import { isSushiSwapV2ChainId } from 'sushi/evm'
 import { isAddress } from 'viem'
 import { PoolHeader } from '~evm/[chainId]/pool/_ui/pool-header'
 import { getCachedV2Pool } from '../_lib/get-cached-v2-pool'
 
-export default async function Layout(props: {
-  children: React.ReactNode
+interface PoolLayoutProps {
+  children: ReactNode
   params: Promise<{ chainId: string; address: string }>
-}) {
-  const params = await props.params
+}
 
-  const { children } = props
+export default function Layout({
+  children,
+  params,
+}: PoolLayoutProps): ReactElement {
+  return (
+    <>
+      <Container maxWidth="5xl" className="pt-10 px-4">
+        <Suspense fallback={null}>
+          <PoolLayoutHeader params={params} />
+        </Suspense>
+      </Container>
+      <section className="flex flex-col flex-1 mt-4 py-10">
+        <Container maxWidth="5xl" className="px-4">
+          {children}
+        </Container>
+      </section>
+    </>
+  )
+}
 
-  const { chainId: _chainId, address } = params
+async function PoolLayoutHeader({
+  params,
+}: Pick<PoolLayoutProps, 'params'>): Promise<ReactElement> {
+  const { chainId: _chainId, address } = await params
   const chainId = +_chainId
 
   if (
@@ -31,24 +51,15 @@ export default async function Layout(props: {
   const referer = headersList.get('referer')
 
   return (
-    <>
-      <Container maxWidth="5xl" className="pt-10 px-4">
-        <PoolHeader
-          backUrl={referer?.includes('/pool') ? referer?.toString() : undefined}
-          address={address}
-          pool={pool}
-          apy={{ rewards: pool.incentiveApr, fees: pool.feeApr1d }}
-          title={{
-            main: 'Migrate Pool',
-            sub: 'Move your liquidity to a V3 position',
-          }}
-        />
-      </Container>
-      <section className="flex flex-col flex-1 mt-4 py-10">
-        <Container maxWidth="5xl" className="px-4">
-          {children}
-        </Container>
-      </section>
-    </>
+    <PoolHeader
+      backUrl={referer?.includes('/pool') ? referer?.toString() : undefined}
+      address={address}
+      pool={pool}
+      apy={{ rewards: pool.incentiveApr, fees: pool.feeApr1d }}
+      title={{
+        main: 'Migrate Pool',
+        sub: 'Move your liquidity to a V3 position',
+      }}
+    />
   )
 }

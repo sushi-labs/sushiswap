@@ -1,6 +1,7 @@
 import { Container } from '@sushiswap/ui'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { BackButton } from 'src/app/(networks)/_ui/back-button'
 import { isMerklChainId } from 'sushi/evm'
 
@@ -10,10 +11,20 @@ export const metadata: Metadata = {
     'Add rewards to a pool to incentivize liquidity providers joining in.',
 }
 
-export default async function Layout(props: {
+interface LayoutProps {
   children: React.ReactNode
   params: Promise<{ chainId: string }>
-}) {
+}
+
+export default function Layout(props: LayoutProps): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <IncentivizeLayoutContent {...props} />
+    </Suspense>
+  )
+}
+
+async function IncentivizeLayoutContent(props: LayoutProps) {
   const params = await props.params
 
   const { children } = props

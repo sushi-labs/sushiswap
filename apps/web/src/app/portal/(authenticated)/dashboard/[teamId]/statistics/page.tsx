@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { ActiveKeyCountCard } from './_common/ui/active-key-count-card'
 import { UsagePerChainChart } from './_common/ui/chart/usage-per-chain-chart'
 import { UsagePerKeyChart } from './_common/ui/chart/usage-per-key-chart'
@@ -6,11 +7,11 @@ import { TotalRequestsCard } from './_common/ui/total-requests-card'
 import { UsagePerIpTable } from './_common/ui/usage-per-ip-table'
 import { UsagePerOriginTable } from './_common/ui/usage-per-origin-table'
 
-export default async function Page({
-  params,
-}: {
+type PageProps = {
   params: Promise<{ teamId: string }>
-}) {
+}
+
+async function StatisticsContent({ params }: PageProps) {
   const teamId = (await params).teamId
 
   return (
@@ -27,5 +28,13 @@ export default async function Page({
       <UsagePerOriginTable teamId={teamId} />
       {/* </div> */}
     </div>
+  )
+}
+
+export default function Page({ params }: PageProps): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <StatisticsContent params={params} />
+    </Suspense>
   )
 }

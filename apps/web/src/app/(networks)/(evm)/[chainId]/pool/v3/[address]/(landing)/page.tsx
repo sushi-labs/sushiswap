@@ -1,12 +1,24 @@
 import { notFound } from 'next/navigation'
+import { type ReactElement, Suspense } from 'react'
 
 import { isEvmAddress, isSushiSwapV3ChainId } from 'sushi/evm'
 import { getCachedV3Pool } from '../_lib/get-cached-v3-pool'
+import Loading from '../loading'
 import { PoolPageV3 } from './_ui/pool-page-v3'
 
-export default async function PoolPage(props: {
+interface PageProps {
   params: Promise<{ chainId: string; address: string }>
-}) {
+}
+
+export default function PoolPage(props: PageProps): ReactElement {
+  return (
+    <Suspense fallback={<Loading />}>
+      <PoolPageContent {...props} />
+    </Suspense>
+  )
+}
+
+async function PoolPageContent(props: PageProps): Promise<ReactElement> {
   const params = await props.params
   const { chainId: _chainId, address } = params
   const chainId = +_chainId

@@ -9,6 +9,7 @@ import {
 import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next/types'
+import { Suspense } from 'react'
 import { type EvmChainId, EvmToken } from 'sushi/evm'
 import { type Address, isAddress } from 'viem'
 import { TokenPage as _TokenPage } from './_ui/token-page'
@@ -59,9 +60,19 @@ export async function generateMetadata(props: {
   }
 }
 
-export default async function TokenPage(props: {
+interface TokenPageProps {
   params: Promise<{ chainId: string; address: string }>
-}) {
+}
+
+export default function TokenPage(props: TokenPageProps): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <TokenPageContent {...props} />
+    </Suspense>
+  )
+}
+
+async function TokenPageContent(props: TokenPageProps) {
   const params = await props.params
   const { chainId: _chainId, address } = params
   const chainId = +_chainId as EvmChainId

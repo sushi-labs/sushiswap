@@ -1,13 +1,14 @@
+import { Suspense } from 'react'
 import { DeleteAccountCard } from './_common/ui/delete-account/delete-account-card'
 import { IdentityProvidersCard } from './_common/ui/identity-providers/identity-providers-card'
 import { PasswordCard } from './_common/ui/password/password-card'
 import { UserDetailsCard } from './_common/ui/user-details/user-details-card'
 
-export default async function Page({
-  params,
-}: {
+type PageProps = {
   params: Promise<{ teamId: string }>
-}) {
+}
+
+async function AccountSettings({ params }: PageProps) {
   const teamId = (await params).teamId
 
   return (
@@ -21,5 +22,13 @@ export default async function Page({
         <DeleteAccountCard />
       </div>
     </div>
+  )
+}
+
+export default function Page({ params }: PageProps): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <AccountSettings params={params} />
+    </Suspense>
   )
 }

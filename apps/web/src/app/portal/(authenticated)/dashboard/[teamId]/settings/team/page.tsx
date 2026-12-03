@@ -1,14 +1,15 @@
+import { Suspense } from 'react'
 import { DeleteTeamCard } from './_common/ui/delete-team/delete-team-card'
 import { ManageTeamCard } from './_common/ui/manage-team/manage-team-card'
 import { TeamDetailsCard } from './_common/ui/team-details/team-details-card'
 import { TeamInvitesCard } from './_common/ui/team-invites/team-invites-card'
 import { TeamMembersCard } from './_common/ui/team-members/team-members-card'
 
-export default async function Page({
-  params,
-}: {
+type PageProps = {
   params: Promise<{ teamId: string }>
-}) {
+}
+
+async function TeamSettings({ params }: PageProps) {
   const teamId = (await params).teamId
 
   return (
@@ -23,5 +24,13 @@ export default async function Page({
       <TeamMembersCard teamId={teamId} />
       <TeamInvitesCard teamId={teamId} />
     </div>
+  )
+}
+
+export default function Page({ params }: PageProps): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <TeamSettings params={params} />
+    </Suspense>
   )
 }

@@ -7,6 +7,7 @@ import formatDistanceStrict from 'date-fns/formatDistanceStrict'
 import formatDistanceToNow from 'date-fns/formatDistanceToNow'
 import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
+import { type ReactElement, Suspense } from 'react'
 import {
   SteerBaseStrategy,
   type SteerStrategyGeneric,
@@ -24,6 +25,7 @@ import {
 import { type Address, isAddress, type PublicClient } from 'viem'
 import { getPublicClient } from 'wagmi/actions'
 import { getCachedV3Pool } from '../../_lib/get-cached-v3-pool'
+import Loading from './loading'
 
 function getPriceExtremes(
   vault: VaultV1,
@@ -90,9 +92,19 @@ async function getGenerics(vault: VaultV1): Promise<SteerStrategyGeneric> {
   return { priceExtremes, tokenRatios, adjustment, positions }
 }
 
-export default async function SteerVaultPage(props: {
+interface PageProps {
   params: Promise<{ chainId: string; vault: string; address: string }>
-}) {
+}
+
+export default function SteerVaultPage(props: PageProps): ReactElement {
+  return (
+    <Suspense fallback={<Loading />}>
+      <SteerVaultPageContent {...props} />
+    </Suspense>
+  )
+}
+
+async function SteerVaultPageContent(props: PageProps): Promise<ReactElement> {
   const params = await props.params
   const chainId = Number(params.chainId) as EvmChainId
   const vaultAddress = params.vault

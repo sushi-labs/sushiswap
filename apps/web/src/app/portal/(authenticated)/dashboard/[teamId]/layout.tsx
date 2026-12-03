@@ -4,18 +4,18 @@ import {
   HydrationBoundary,
   QueryClient,
 } from '@tanstack/react-query'
+import { Suspense } from 'react'
 import { getLoggedInSessionData } from 'src/app/portal/_common/lib/client-config'
 import { getUserStyroClient } from 'src/app/portal/_common/lib/styro/styro-client'
 import { DashboardSidebar } from './_common/ui/dashboard-sidebar'
 import { TeamCookieUpdater } from './_common/ui/team-cookie-updater'
 
-export default async function Layout({
-  children,
-  params,
-}: {
+type LayoutProps = {
   children: React.ReactNode
   params: Promise<{ teamId: string }>
-}) {
+}
+
+async function TeamDashboard({ children, params }: LayoutProps) {
   const teamId = (await params).teamId
 
   const client = await getUserStyroClient()
@@ -53,5 +53,16 @@ export default async function Layout({
         </div>
       </HydrationBoundary>
     </>
+  )
+}
+
+export default function Layout({
+  children,
+  params,
+}: LayoutProps): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <TeamDashboard params={params}>{children}</TeamDashboard>
+    </Suspense>
   )
 }

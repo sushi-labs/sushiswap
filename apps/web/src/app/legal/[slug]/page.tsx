@@ -1,6 +1,7 @@
 import { Container, Separator } from '@sushiswap/ui'
 import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { getGhostBody } from 'src/app/(cms)/lib/ghost/ghost'
 import { legalPages } from '../config'
 
@@ -35,7 +36,7 @@ export async function generateMetadata(props: Props) {
   }
 }
 
-export default async function Page(props: Props) {
+async function LegalPageContent(props: Props) {
   const params = await props.params
   const page = getLegalPage(params.slug)
 
@@ -79,5 +80,13 @@ export default async function Page(props: Props) {
         }}
       />
     </Container>
+  )
+}
+
+export default function Page({ params }: Props): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <LegalPageContent params={params} />
+    </Suspense>
   )
 }

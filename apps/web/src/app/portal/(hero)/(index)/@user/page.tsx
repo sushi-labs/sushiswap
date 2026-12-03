@@ -1,8 +1,9 @@
 import { Button } from '@sushiswap/ui'
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { getSessionData } from 'src/app/portal/_common/lib/client-config'
 
-export default async function Page() {
+async function UserContent() {
   const session = await getSessionData()
 
   if (!session.isLoggedIn) {
@@ -21,5 +22,13 @@ export default async function Page() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function Page(): React.JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <UserContent />
+    </Suspense>
   )
 }
