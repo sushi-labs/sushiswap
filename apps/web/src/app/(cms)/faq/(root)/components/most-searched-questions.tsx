@@ -11,11 +11,8 @@ function Question({ question, url }: FaqMostSearched[number]) {
       <Link
         href={url}
         className="flex flex-row items-center justify-between space-x-4"
-        prefetch={true}
       >
-        <div className="dark:hover:text-slate-300 hover:text-neutral-600">
-          {question}
-        </div>
+        <div className="text-muted-foreground">{question}</div>
         <div>
           <ChevronRightIcon width={28} height={28} />
         </div>

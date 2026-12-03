@@ -23,6 +23,15 @@ type SushiDayBuckets {
 }
 
 type Query {
+  """
+  Search the public token and pool catalogs, or browse trending tokens with a blank query.
+  """
+  globalSearch(
+    query: String! = ""
+    chainIds: [ChainId!]
+    type: GlobalSearchType! = ALL
+    first: Int! = 6
+  ): GlobalSearchResult!
   sushiDayBuckets(chainId: SushiSwapChainId!): SushiDayBuckets!
   bladePools(chainId: BladeChainId!): [BladePool!]!
   bladePool(address: Bytes!, chainId: BladeChainId!): BladePool!
@@ -2937,4 +2946,44 @@ enum DataSource {
   STALE_CACHE
   WEB3
   COINGECKO
+}
+
+enum GlobalSearchType {
+  ALL
+  TOKENS
+  POOLS
+}
+
+type GlobalSearchResult {
+  tokens: [GlobalSearchToken!]!
+  pools: [GlobalSearchPool!]!
+}
+
+type GlobalSearchToken {
+  id: ID!
+  chainId: ChainId!
+  address: ContractAddress!
+  name: String!
+  symbol: String!
+  decimals: Int!
+  approvalStatus: TokenApprovalStatus!
+  logoUrl: String
+}
+
+type GlobalSearchPool {
+  id: ID!
+  chainId: ChainId!
+  identifier: String!
+  name: String!
+  protocol: Protocol!
+  token0: GlobalSearchPoolAsset!
+  token1: GlobalSearchPoolAsset!
+}
+
+type GlobalSearchPoolAsset {
+  chainId: ChainId!
+  address: String!
+  name: String!
+  symbol: String!
+  decimals: Int!
 }

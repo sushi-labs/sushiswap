@@ -31,8 +31,7 @@ export function SearchBox() {
           onFocus={() => setOpen(true)}
           className={classNames(
             'rounded-xl w-full border',
-            'border-black border-opacity-30 bg-neutral-100',
-            'dark:bg-[#1F2535] dark:border-opacity-20 dark:border-slate-500',
+            'border-accent bg-secondary',
           )}
         >
           <div className="flex items-center gap-2 pl-4 pr-3 h-14">
@@ -41,7 +40,7 @@ export function SearchBox() {
                 <SearchIcon
                   width={24}
                   height={24}
-                  className="dark:text-slate-500 text-neutral-950"
+                  className="text-muted-foreground"
                 />
               </div>
               <input
@@ -49,7 +48,7 @@ export function SearchBox() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions, keyword, articles..."
                 className={classNames(
-                  'w-full dark:placeholder:text-slate-500 placeholder:text-neutral-950',
+                  'w-full placeholder:text-muted-foreground',
                   'p-0 bg-transparent border-none focus:outline-none focus:ring-0 w-full truncate font-medium text-left text-base md:text-sm placeholder:font-normal',
                 )}
               />
@@ -57,7 +56,7 @@ export function SearchBox() {
             {query && (
               <XIcon
                 onClick={() => setQuery('')}
-                className="w-6 h-6 cursor-pointer dark:text-slate-500 text-neutral-950"
+                className="w-6 h-6 cursor-pointer text-muted-foreground"
               />
             )}
           </div>
@@ -66,9 +65,8 @@ export function SearchBox() {
               open
                 ? 'max-h-[335px] py-2 border-b border-l border-r -ml-px scroll'
                 : 'max-h-[0px]',
-              'z-[100]  rounded-b-xl flex flex-col gap-2 overflow-hidden transition-all absolute w-full -mt-4 ',
-              'dark:bg-[#1F2535] dark:border-opacity-20 dark:border-slate-500',
-              'border-black border-opacity-30 bg-neutral-100',
+              'z-[100] rounded-b-xl flex flex-col gap-2 overflow-hidden transition-all absolute w-full -mt-4 ',
+              'border-accent bg-secondary',
             )}
           >
             {isError ? (
@@ -77,11 +75,11 @@ export function SearchBox() {
               </div>
             ) : (
               <>
-                <p className="text-sm font-semibold mt-4 px-4 text-slate-400">
+                <p className="text-sm font-semibold mt-4 px-4 text-muted-foreground">
                   Questions
                 </p>
                 <RowGroup entries={data?.answers || []} isLoading={isLoading} />
-                <p className="text-sm font-semibold mt-4 px-4 text-slate-400">
+                <p className="text-sm font-semibold mt-4 px-4 text-muted-foreground">
                   Question Groups
                 </p>
                 <RowGroup
@@ -134,7 +132,7 @@ function RowGroup({
 function Row({ name, slug }: { name: string; slug: string }) {
   const content = (
     <div
-      className="flex items-center gap-2 px-4 py-2 cursor-pointer dark:hover:bg-slate-700 hover:bg-neutral-200"
+      className="flex items-center gap-2 px-4 py-2 cursor-pointer hover:bg-muted"
       key={slug}
     >
       <p className="font-medium">{name}</p>

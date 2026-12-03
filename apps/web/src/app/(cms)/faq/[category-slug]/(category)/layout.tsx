@@ -1,8 +1,13 @@
 import { getFaqCategory } from '@sushiswap/graph-client/strapi'
-import { Breadcrumb, Container, typographyVariants } from '@sushiswap/ui'
+import {
+  Breadcrumb,
+  Container,
+  SkeletonText,
+  typographyVariants,
+} from '@sushiswap/ui'
 import { cacheLife } from 'next/cache'
 import { notFound } from 'next/navigation'
-import type React from 'react'
+import { type ReactNode, Suspense } from 'react'
 import { CategoryLayout } from './components/category-layout'
 
 async function getCachedFaqCategory(slug: string) {
@@ -12,30 +17,44 @@ async function getCachedFaqCategory(slug: string) {
   return getFaqCategory({ slug })
 }
 
-export default async function Layout(props: {
-  children: React.ReactNode
+async function CategoryHeading({
+  params,
+}: {
   params: Promise<{ 'category-slug': string }>
 }) {
-  const params = await props.params
-
-  const { children } = props
-
+  const { 'category-slug': slug } = await params
   let category
 
   try {
-    category = await getCachedFaqCategory(params['category-slug'])
+    category = await getCachedFaqCategory(slug)
   } catch {
     return notFound()
   }
 
   return (
+    <h1 className={typographyVariants({ variant: 'h1' })}>{category.name}</h1>
+  )
+}
+
+export default function Layout({
+  children,
+  params,
+}: {
+  children: ReactNode
+  params: Promise<{ 'category-slug': string }>
+}) {
+  return (
     <div className="h-full flex flex-col animate-slide">
-      <div className="dark:bg-[#19202F] bg-[#414a6c05]">
-        <Container maxWidth="4xl" className="px-5 md:px-8 pb-14 space-y-6">
+      <div className="bg-secondary">
+        <Container maxWidth="4xl" className="px-5 md:px-8 pb-14 pt-4 space-y-6">
           <Breadcrumb replace={{ '-': ' ' }} truncate={false} />
-          <h1 className={typographyVariants({ variant: 'h1' })}>
-            {category.name}
-          </h1>
+          <Suspense
+            fallback={
+              <SkeletonText aria-hidden fontSize="3xl" className="max-w-64" />
+            }
+          >
+            <CategoryHeading params={params} />
+          </Suspense>
         </Container>
       </div>
       <div className="h-[0.5px] bg-accent w-full" />

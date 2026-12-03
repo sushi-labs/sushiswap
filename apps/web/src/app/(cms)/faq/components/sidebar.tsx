@@ -23,13 +23,11 @@ function SidebarEntry({ entry, isActive }: SidebarEntry) {
       className={classNames(
         'font-medium max-w-fit',
         isActive
-          ? 'dark:text-gray-100'
-          : 'dark:text-gray-400 text-[#7F7F7F] dark:hover:text-gray-300',
+          ? 'text-primary'
+          : 'text-muted-foreground hover:text-accent-foreground',
       )}
     >
-      <Link href={entry.url} prefetch={true}>
-        {entry.name}
-      </Link>
+      <Link href={entry.url}>{entry.name}</Link>
     </div>
   )
 }
@@ -49,8 +47,7 @@ export function SidebarMobile({ entries, param }: Sidebar) {
     <div
       className={classNames(
         'font-semibold text-sm transition-[height] border py-4 px-[18px] rounded-lg',
-        'border-[#BFBFBF] bg-[#F2F2F2]',
-        'dark:border-[#4D5562] dark:bg-[#252B3A]',
+        'border-accent bg-secondary',
       )}
     >
       <div
@@ -62,7 +59,7 @@ export function SidebarMobile({ entries, param }: Sidebar) {
         <div
           className={classNames(
             open && 'rotate-180',
-            'transition-all text-[#4D5562] h-6 w-6',
+            'transition-all text-muted-foreground h-6 w-6',
           )}
         >
           <ChevronDownIcon />

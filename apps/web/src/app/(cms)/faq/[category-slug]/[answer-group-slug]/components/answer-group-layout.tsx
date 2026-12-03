@@ -1,6 +1,5 @@
-import { getFaqAnswerGroup } from '@sushiswap/graph-client/strapi'
+import type { FaqAnswerGroup } from '@sushiswap/graph-client/strapi'
 import { Container } from '@sushiswap/ui'
-import { cacheLife } from 'next/cache'
 import {
   type Sidebar,
   SidebarDesktop,
@@ -9,7 +8,7 @@ import {
 
 interface AnswerGroupLayoutProps {
   children: React.ReactNode
-  params: { 'answer-group-slug': string }
+  answerGroup: FaqAnswerGroup
 }
 
 function AnswerGroupLayoutDesktop({
@@ -27,7 +26,7 @@ function AnswerGroupLayoutDesktop({
       <div className="col-span-2">
         <SidebarDesktop {...sidebar} />
       </div>
-      <div className="min-h-full flex dark:bg-slate-600 bg-[#BFBFBF] w-[2px]" />
+      <div className="h-full bg-accent w-[2px]" />
       <div className="col-span-7">{children}</div>
     </Container>
   )
@@ -50,17 +49,10 @@ function AnswerGroupLayoutMobile({
   )
 }
 
-export async function AnswerGroupLayout({
+export function AnswerGroupLayout({
   children,
-  params,
+  answerGroup,
 }: AnswerGroupLayoutProps) {
-  'use cache'
-  cacheLife({ revalidate: 900 })
-
-  const answerGroup = await getFaqAnswerGroup({
-    slug: params['answer-group-slug'],
-  })
-
   const sidebarEntries = answerGroup.answers.map((answer) => {
     return {
       name: answer.name,

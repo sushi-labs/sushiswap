@@ -23,9 +23,9 @@ function Block({ title, button, icon: Icon }: Block) {
         </a>
       </div>
       <div className="relative w-[55px] aspect-1">
-        <div className="absolute opacity-20 rounded-full bg-blue-500 w-[55px] aspect-1 bottom-0 right-0" />
-        <div className="absolute opacity-20 rounded-full bg-[#F338C3] w-[52px] aspect-1 bottom-0 right-0" />
-        <div className="absolute w-[55px] aspect-1 bottom-0 right-0 flex justify-center items-center pl-px text-white">
+        {/* <div className="absolute opacity-20 rounded-full bg-blue-500 w-[55px] aspect-1 bottom-0 right-0" /> */}
+        {/* <div className="absolute opacity-20 rounded-full bg-[#F338C3] w-[52px] aspect-1 bottom-0 right-0" /> */}
+        <div className="absolute w-[55px] aspect-1 bottom-0 right-0 flex justify-center items-center pl-px text-primary border-accent border-2 rounded-full">
           <Icon width={26} height={26} className="w-[26px] h-[26px]" />
         </div>
       </div>

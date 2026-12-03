@@ -26,7 +26,7 @@ function CategoryLayoutDesktop({
       <div className="col-span-2">
         <SidebarDesktop {...sidebar} />
       </div>
-      <div className="h-full dark:bg-slate-600 bg-[#BFBFBF] w-[2px]" />
+      <div className="h-full bg-accent w-[2px]" />
       <div className="col-span-7">{children}</div>
     </Container>
   )
