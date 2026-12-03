@@ -45,10 +45,10 @@ export const LegacyPositionPrincipalCell = ({
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex items-center whitespace-nowrap text-sm text-gray-900 dark:text-slate-50">{`${originalPrincipal0.toString()} ${token0.symbol}`}</div>
-      <div className="flex items-center whitespace-nowrap text-sm text-gray-900 dark:text-slate-50">{`${originalPrincipal1.toString()} ${token1.symbol}`}</div>
+      <div className="whitespace-nowrap text-sm tabular-nums text-primary">{`${originalPrincipal0.toString()} ${token0.symbol}`}</div>
+      <div className="whitespace-nowrap text-sm tabular-nums text-primary">{`${originalPrincipal1.toString()} ${token1.symbol}`}</div>
       {statusText && (
-        <span className="text-xs flex items-center gap-1 text-gray-900 dark:text-slate-500">
+        <span className="text-xs text-muted-foreground">
           Status: {statusText}
         </span>
       )}

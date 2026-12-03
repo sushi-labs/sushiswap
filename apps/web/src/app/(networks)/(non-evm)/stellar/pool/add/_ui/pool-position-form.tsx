@@ -2,6 +2,7 @@
 
 import {
   Button,
+  Card,
   FormSection,
   Label,
   Message,
@@ -47,6 +48,7 @@ import {
 } from '~stellar/_common/lib/utils/ticks'
 import { LiquidityChartRangeInput } from '~stellar/_common/ui/liquidity-chart-range-input'
 import { TickRangeSelector } from '~stellar/_common/ui/tick-range-selector/tick-range-selector'
+import { PoolRangeSkeleton } from './pool-range-skeleton'
 import { PoolSubmit } from './pool-submit'
 
 interface PoolPositionFormProps {
@@ -103,6 +105,7 @@ export function PoolPositionForm({
     (!createdPool && pool.isPending) ||
     (Boolean(address) && initialized.isPending) ||
     (initialized.data === true && info.isPending)
+  const showPoolSkeleton = loading && !priceError
   const range = useTickRangeSelector(fee, sqrtPrice)
   const { tickLower, tickUpper, isTickRangeValid } = range
   const limits = clampTickRange(
@@ -170,6 +173,7 @@ export function PoolPositionForm({
         type="button"
         size="sm"
         variant="outline"
+        className="bg-secondary data-[state=on]:!border-pink data-[state=on]:!bg-background"
         pressed={!inverted}
         aria-label={`${token1.symbol} per ${token0.symbol}`}
         onPressedChange={() => setInverted(false)}
@@ -180,6 +184,7 @@ export function PoolPositionForm({
         type="button"
         size="sm"
         variant="outline"
+        className="bg-secondary data-[state=on]:!border-pink data-[state=on]:!bg-background"
         pressed={inverted}
         aria-label={`${token0.symbol} per ${token1.symbol}`}
         onPressedChange={() => setInverted(true)}
@@ -218,187 +223,195 @@ export function PoolPositionForm({
   }
 
   return (
-    <>
-      <FormSection
-        title="Range"
-        description="Select a price range to provide liquidity. You will not earn fees when the price moves outside this range."
-      >
-        <div className="flex flex-col gap-6">
-          {tokenToggle}
-          {priceError ? (
-            <Message variant="destructive" size="sm">
-              Unable to load this pool.{' '}
-              <Button
-                type="button"
-                variant="link"
-                onClick={() => {
-                  void pool.refetch()
-                  if (address) void initialized.refetch()
-                  if (initialized.data) void info.refetch()
-                }}
-              >
-                Retry
-              </Button>
-            </Message>
-          ) : loading ? (
-            <p role="status">Checking pool…</p>
-          ) : needsInitialization ? (
-            <div className="space-y-3">
-              <Message variant="muted" size="sm" className="text-center">
-                Set a starting price to initialize this pool. Initialization
-                requires a separate transaction before adding liquidity.
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <Card className="min-w-0 px-4 py-3 sm:px-6">
+        <FormSection
+          title="Set price range"
+          description="Select a price range to provide liquidity. You will not earn fees when the price moves outside this range."
+        >
+          <div className="flex flex-col gap-6">
+            {tokenToggle}
+            {priceError ? (
+              <Message variant="destructive" size="sm">
+                Unable to load this pool.{' '}
+                <Button
+                  type="button"
+                  variant="link"
+                  onClick={() => {
+                    void pool.refetch()
+                    if (address) void initialized.refetch()
+                    if (initialized.data) void info.refetch()
+                  }}
+                >
+                  Retry
+                </Button>
               </Message>
-              <Label htmlFor="stellar-start-price">Start price</Label>
-              <TextField
-                id="stellar-start-price"
-                aria-label="Starting price"
-                type="number"
-                variant="outline"
-                unit={`${inverted ? token0.symbol : token1.symbol} per ${inverted ? token1.symbol : token0.symbol}`}
-                value={displayedStartPrice}
-                onValueChange={(value) => setPriceInput({ value, inverted })}
-                placeholder="0.0"
+            ) : showPoolSkeleton ? (
+              <PoolRangeSkeleton
+                showChart={initialized.data === true}
+                priceUnit={`${inverted ? token0.symbol : token1.symbol} per ${inverted ? token1.symbol : token0.symbol}`}
               />
-              <TextFieldDescription>
-                Enter the price of one{' '}
-                {inverted ? token1.symbol : token0.symbol} in{' '}
-                {inverted ? token0.symbol : token1.symbol}.
-              </TextFieldDescription>
-            </div>
-          ) : sqrtPrice !== undefined ? (
-            <div className="flex flex-col gap-3">
-              <p className="text-sm text-muted-foreground">
-                Current price:{' '}
-                {poolPrice(token0, token1, sqrtPrice, inverted).toSignificant(
-                  8,
-                )}{' '}
-                {inverted ? token0.symbol : token1.symbol} per{' '}
-                {inverted ? token1.symbol : token0.symbol}
-              </p>
-              {info.data && (
-                <LiquidityChartRangeInput
-                  pool={info.data}
-                  inverted={inverted}
-                  ticksAtLimit={{
-                    [Bound.LOWER]: tickLower === limits.lower,
-                    [Bound.UPPER]: tickUpper === limits.upper,
-                  }}
-                  priceRange={{
-                    [Bound.LOWER]: poolPrice(
-                      token0,
-                      token1,
-                      getSqrtRatioAtTick(tickLower),
-                    ).toNumber(),
-                    [Bound.UPPER]: poolPrice(
-                      token0,
-                      token1,
-                      getSqrtRatioAtTick(tickUpper),
-                    ).toNumber(),
-                  }}
-                  onLeftRangeInput={(value) =>
-                    setChartPrice(value, Bound.LOWER)
-                  }
-                  onRightRangeInput={(value) =>
-                    setChartPrice(value, Bound.UPPER)
-                  }
-                  interactive={!busy}
-                  hideBrushes={false}
+            ) : needsInitialization ? (
+              <div className="flex flex-col gap-2">
+                <Message variant="muted" size="sm" className="text-center">
+                  Set a starting price to initialize this pool. Initialization
+                  requires a separate transaction before adding liquidity.
+                </Message>
+                <Label htmlFor="stellar-start-price">Start price</Label>
+                <TextField
+                  id="stellar-start-price"
+                  aria-label="Starting price"
+                  type="number"
+                  variant="outline"
+                  unit={`${inverted ? token0.symbol : token1.symbol} per ${inverted ? token1.symbol : token0.symbol}`}
+                  value={displayedStartPrice}
+                  onValueChange={(value) => setPriceInput({ value, inverted })}
+                  placeholder="0.0"
                 />
-              )}
-            </div>
-          ) : null}
-          <fieldset
-            disabled={loading || priceError || sqrtPrice === undefined}
-            className="min-w-0"
-          >
-            <TickRangeSelector
-              params={range}
+                <TextFieldDescription>
+                  Enter the price of one{' '}
+                  {inverted ? token1.symbol : token0.symbol} in{' '}
+                  {inverted ? token0.symbol : token1.symbol}.
+                </TextFieldDescription>
+              </div>
+            ) : sqrtPrice !== undefined ? (
+              <div className="flex flex-col gap-3">
+                <p className="text-xs font-medium text-muted-foreground">
+                  Current price:{' '}
+                  {poolPrice(token0, token1, sqrtPrice, inverted).toSignificant(
+                    8,
+                  )}{' '}
+                  {inverted ? token0.symbol : token1.symbol} per{' '}
+                  {inverted ? token1.symbol : token0.symbol}
+                </p>
+                {info.data && (
+                  <LiquidityChartRangeInput
+                    pool={info.data}
+                    inverted={inverted}
+                    ticksAtLimit={{
+                      [Bound.LOWER]: tickLower === limits.lower,
+                      [Bound.UPPER]: tickUpper === limits.upper,
+                    }}
+                    priceRange={{
+                      [Bound.LOWER]: poolPrice(
+                        token0,
+                        token1,
+                        getSqrtRatioAtTick(tickLower),
+                      ).toNumber(),
+                      [Bound.UPPER]: poolPrice(
+                        token0,
+                        token1,
+                        getSqrtRatioAtTick(tickUpper),
+                      ).toNumber(),
+                    }}
+                    onLeftRangeInput={(value) =>
+                      setChartPrice(value, Bound.LOWER)
+                    }
+                    onRightRangeInput={(value) =>
+                      setChartPrice(value, Bound.UPPER)
+                    }
+                    interactive={!busy}
+                    hideBrushes={false}
+                  />
+                )}
+              </div>
+            ) : null}
+            <fieldset
+              disabled={loading || priceError || sqrtPrice === undefined}
+              hidden={showPoolSkeleton}
+              className="min-w-0"
+            >
+              <TickRangeSelector
+                params={range}
+                token0={token0}
+                token1={token1}
+                inverted={inverted}
+                sqrtPriceX96={sqrtPrice}
+                variant="cards"
+              />
+            </fieldset>
+          </div>
+        </FormSection>
+      </Card>
+      <Card className="min-w-0 px-4 py-3 sm:px-6">
+        <FormSection
+          title="Liquidity"
+          description="Depending on your range, the supplied tokens for this position will not always be a 50:50 ratio. Enter either amount to calculate the other."
+        >
+          <div className="flex flex-col gap-4">
+            {(below || above) && (
+              <Message variant="warning" size="sm">
+                Only {below ? token0.symbol : token1.symbol} is needed. This
+                position will not earn fees until the price enters your range.
+              </Message>
+            )}
+            {(
+              [
+                {
+                  field: 'token0',
+                  token: token0,
+                  value: amount0,
+                  disabled: above,
+                },
+                {
+                  field: 'token1',
+                  token: token1,
+                  value: amount1,
+                  disabled: below,
+                },
+              ] as const
+            ).map(({ field, token, value, disabled }, index) => (
+              <Fragment key={field}>
+                {index === 1 && <LiquidityDepositDivider />}
+                <LiquidityDepositInput
+                  locked={disabled}
+                  chainId={StellarChainId.STELLAR}
+                  id={`stellar-add-liquidity-${field}`}
+                  label={`${token.symbol} deposit`}
+                  currency={token}
+                  value={value}
+                  onChange={(value) => setInput({ field, value })}
+                  disabled={
+                    disabled || sqrtPrice === undefined || loading || priceError
+                  }
+                  onMax={() => setMaximum(field)}
+                  disableMaxButton={
+                    disabled ||
+                    !balance0 ||
+                    !balance1 ||
+                    sqrtPrice === undefined ||
+                    !isTickRangeValid ||
+                    loading ||
+                    priceError
+                  }
+                />
+              </Fragment>
+            ))}
+            {quote?.error && (
+              <p role="alert" className="text-sm text-red">
+                {quote.error}
+              </p>
+            )}
+            <PoolSubmit
               token0={token0}
               token1={token1}
-              inverted={inverted}
+              fee={fee}
+              poolAddress={address ?? undefined}
+              needsInitialization={needsInitialization}
               sqrtPriceX96={sqrtPrice}
-              variant="cards"
+              tickLower={tickLower}
+              tickUpper={tickUpper}
+              amount0={amount0}
+              amount1={amount1}
+              amounts={amounts}
+              disabledReason={reason}
+              onCreated={setCreatedPool}
+              onBusyChange={onBusyChange}
+              onSuccess={() => setInput({ field: input.field, value: '' })}
             />
-          </fieldset>
-        </div>
-      </FormSection>
-      <FormSection
-        title="Liquidity"
-        description="Depending on your range, the supplied tokens for this position will not always be a 50:50 ratio. Enter either amount to calculate the other."
-      >
-        <div className="flex flex-col gap-4">
-          {(below || above) && (
-            <Message variant="warning" size="sm">
-              Only {below ? token0.symbol : token1.symbol} is needed. This
-              position will not earn fees until the price enters your range.
-            </Message>
-          )}
-          {(
-            [
-              {
-                field: 'token0',
-                token: token0,
-                value: amount0,
-                disabled: above,
-              },
-              {
-                field: 'token1',
-                token: token1,
-                value: amount1,
-                disabled: below,
-              },
-            ] as const
-          ).map(({ field, token, value, disabled }, index) => (
-            <Fragment key={field}>
-              {index === 1 && <LiquidityDepositDivider />}
-              <LiquidityDepositInput
-                locked={disabled}
-                chainId={StellarChainId.STELLAR}
-                id={`stellar-add-liquidity-${field}`}
-                label={`${token.symbol} deposit`}
-                currency={token}
-                value={value}
-                onChange={(value) => setInput({ field, value })}
-                disabled={
-                  disabled || sqrtPrice === undefined || loading || priceError
-                }
-                onMax={() => setMaximum(field)}
-                disableMaxButton={
-                  disabled ||
-                  !balance0 ||
-                  !balance1 ||
-                  sqrtPrice === undefined ||
-                  !isTickRangeValid ||
-                  loading ||
-                  priceError
-                }
-              />
-            </Fragment>
-          ))}
-          {quote?.error && (
-            <p role="alert" className="text-sm text-red">
-              {quote.error}
-            </p>
-          )}
-          <PoolSubmit
-            token0={token0}
-            token1={token1}
-            fee={fee}
-            poolAddress={address ?? undefined}
-            needsInitialization={needsInitialization}
-            sqrtPriceX96={sqrtPrice}
-            tickLower={tickLower}
-            tickUpper={tickUpper}
-            amount0={amount0}
-            amount1={amount1}
-            amounts={amounts}
-            disabledReason={reason}
-            onCreated={setCreatedPool}
-            onBusyChange={onBusyChange}
-            onSuccess={() => setInput({ field: input.field, value: '' })}
-          />
-        </div>
-      </FormSection>
-    </>
+          </div>
+        </FormSection>
+      </Card>
+    </div>
   )
 }

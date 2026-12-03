@@ -30,10 +30,10 @@ export default function RootLayout({
           <SidebarProvider>
             <BalanceProvider>
               <div className="flex flex-col h-full w-full">
-                <div className="flex flex-col sticky top-0 h-full w-full z-50">
-                  <MigrateBanner />
+                <div className="sticky top-0 z-20 w-full">
                   <Header networks={POOL_SUPPORTED_NETWORKS} />
                 </div>
+                <MigrateBanner />
                 {children}
               </div>
             </BalanceProvider>

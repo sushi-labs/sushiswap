@@ -2,8 +2,8 @@
 
 import { hydrateV2Pool, type RawV2Pool } from '@sushiswap/graph-client/data-api'
 import { type ReactElement, useMemo } from 'react'
+import { LiquidityAllocationCard } from 'src/lib/components/liquidity-allocation-card'
 import { Amount } from 'sushi'
-import { LiquidityAllocationCard } from '~evm/[chainId]/pool/_ui/liquidity-allocation-card'
 
 interface PoolCompositionProps {
   pool: RawV2Pool

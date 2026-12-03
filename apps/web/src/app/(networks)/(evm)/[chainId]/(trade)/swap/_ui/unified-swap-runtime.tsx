@@ -30,6 +30,7 @@ import { isSvmChainId } from 'sushi/svm'
 import { UnifiedSwapExecutionProvider } from '../../cross-chain-swap/_ui/unified-swap-execution-provider'
 import type { SwapEdgeConfig } from '../swap-edge-config'
 import { SimpleSwapWidgetFrame } from './simple-swap-widget-frame'
+import { SimpleSwapWidgetSkeleton } from './simple-swap-widget-skeleton'
 import { UnifiedSwapTokenSelector } from './unified-swap-token-selector'
 
 const EvmRuntime = dynamic(() =>
@@ -44,10 +45,16 @@ const SvmRuntime = dynamic(() =>
   ),
 )
 
-const StellarRuntime = dynamic(() =>
-  import('./stellar-unified-swap-runtime').then(
-    (module) => module.StellarUnifiedSwapRuntime,
-  ),
+const StellarRuntime = dynamic(
+  () =>
+    import('./stellar-unified-swap-runtime').then(
+      (module) => module.StellarUnifiedSwapRuntime,
+    ),
+  {
+    loading: () => (
+      <SimpleSwapWidgetSkeleton chainId={StellarChainId.STELLAR} />
+    ),
+  },
 )
 
 const CrossChainRuntime = dynamic(() =>

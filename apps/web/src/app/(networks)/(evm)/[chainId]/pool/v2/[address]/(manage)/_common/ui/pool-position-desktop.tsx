@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { LiquidityAllocationCard } from '~evm/[chainId]/pool/_ui/liquidity-allocation-card'
+import { LiquidityAllocationCard } from 'src/lib/components/liquidity-allocation-card'
 import { usePoolPosition } from '../../../_common/ui/pool-position-provider'
 
 export function PoolPositionDesktop(): ReactElement {

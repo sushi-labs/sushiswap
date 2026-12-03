@@ -1,18 +1,10 @@
 'use client'
 
 import { PlusIcon } from '@heroicons/react/20/solid'
-import {
-  Button,
-  Card,
-  CardHeader,
-  CardTitle,
-  DataTable,
-  LinkInternal,
-} from '@sushiswap/ui'
+import { Button, DataTable, LinkInternal } from '@sushiswap/ui'
 import type { PaginationState } from '@tanstack/react-table'
-import { useMemo, useState } from 'react'
+import { type ReactElement, useMemo, useState } from 'react'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
-import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import {
   type PositionSummary,
@@ -28,6 +20,23 @@ import {
   SIZE_COLUMN,
   VALUE_COLUMN,
 } from './position-columns'
+import {
+  PositionsTableCard,
+  PositionsTableSkeleton,
+  PositionsWalletPrompt,
+} from './positions-table-card'
+
+const title = 'My Positions'
+const walletMessage = 'Connect your wallet to view positions.'
+const columns = [
+  POSITION_NAME_COLUMN,
+  PRICE_RANGE_COLUMN,
+  VALUE_COLUMN,
+  SIZE_COLUMN,
+  APR_COLUMN,
+  COLLECTABLE_FEES_COLUMN,
+  COLLECT_FEES_COLUMN,
+]
 
 type PositionsTableProps = {
   hideNewPositionButton?: boolean
@@ -35,9 +44,9 @@ type PositionsTableProps = {
 
 export type IPositionRowData = PositionSummary
 
-export const PositionsTable = ({
+export function PositionsTable({
   hideNewPositionButton,
-}: PositionsTableProps) => {
+}: PositionsTableProps): ReactElement {
   const account = useAccount('stellar')
   const { isLoading: isWalletLoading } = useStellarWallet()
   const [paginationState, setPaginationState] = useState<PaginationState>({
@@ -77,55 +86,49 @@ export const PositionsTable = ({
   }, [positions, tokenSymbols])
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <span>
-              My Positions{' '}
-              {isLoading ? null : (
-                <span className="text-gray-400 dark:text-slate-500">
-                  ({filteredData?.length})
-                </span>
-              )}
-            </span>
-            <div className="flex gap-2">
-              {!hideNewPositionButton && account ? (
-                <LinkInternal shallow={true} href={`/stellar/pool/add`}>
-                  <Button icon={PlusIcon} asChild size="sm">
-                    Create position
-                  </Button>
-                </LinkInternal>
-              ) : null}
-              {!account ? (
-                <ConnectButton namespace="stellar" size="sm" />
-              ) : null}
-            </div>
-          </div>
-        </CardTitle>
-      </CardHeader>
-      <DataTable
-        loading={isLoading}
-        data={filteredData}
-        columns={[
-          POSITION_NAME_COLUMN,
-          PRICE_RANGE_COLUMN,
-          VALUE_COLUMN,
-          SIZE_COLUMN,
-          APR_COLUMN,
-          COLLECTABLE_FEES_COLUMN,
-          COLLECT_FEES_COLUMN,
-        ]}
-        linkFormatter={(data: IPositionRowData) => {
-          return `/stellar/pool/${data.pool}`
-        }}
-        externalLink={false}
-        pagination={true}
-        state={{
-          pagination: paginationState,
-        }}
-        onPaginationChange={setPaginationState}
-      />
-    </Card>
+    <PositionsTableCard
+      title={title}
+      count={filteredData.length}
+      isLoading={isLoading}
+      actions={
+        !hideNewPositionButton && account ? (
+          <Button icon={PlusIcon} asChild size="sm">
+            <LinkInternal shallow={true} href="/stellar/pool/add">
+              Create position
+            </LinkInternal>
+          </Button>
+        ) : null
+      }
+    >
+      {!account ? (
+        <PositionsWalletPrompt message={walletMessage} isLoading={isLoading} />
+      ) : (
+        <DataTable
+          loading={isLoading}
+          data={filteredData}
+          columns={columns}
+          linkFormatter={(data: IPositionRowData) => {
+            return `/stellar/pool/${data.pool}`
+          }}
+          externalLink={false}
+          pagination={true}
+          state={{
+            pagination: paginationState,
+          }}
+          onPaginationChange={setPaginationState}
+          thClassName="whitespace-nowrap"
+        />
+      )}
+    </PositionsTableCard>
+  )
+}
+
+export function MyPositionsTableSkeleton(): ReactElement {
+  return (
+    <PositionsTableSkeleton
+      title={title}
+      columns={columns}
+      walletMessage={walletMessage}
+    />
   )
 }

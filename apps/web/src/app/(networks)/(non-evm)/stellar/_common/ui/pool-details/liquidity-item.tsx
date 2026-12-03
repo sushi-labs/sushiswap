@@ -1,4 +1,5 @@
-import { CardItem, Currency } from '@sushiswap/ui'
+import { Currency, SkeletonText } from '@sushiswap/ui'
+import type { ReactElement } from 'react'
 import { formatUSD } from 'sushi'
 import type { StellarToken } from 'sushi/stellar'
 
@@ -9,33 +10,38 @@ interface LiquidityItemProps {
   usdAmount?: string
 }
 
-export const LiquidityItem = ({
+export function LiquidityItem({
   isLoading,
   token,
   amount,
   usdAmount,
-}: LiquidityItemProps) => {
-  if (isLoading) {
-    return <CardItem skeleton={true} />
-  }
-
+}: LiquidityItemProps): ReactElement {
   return (
-    <CardItem
-      title={
-        <div className="font-medium flex items-center gap-2 text-muted-foreground">
-          <Currency.Icon disableLink currency={token} width={18} height={18} />
+    <div className="flex items-center gap-3">
+      <Currency.Icon disableLink currency={token} width={36} height={36} />
+      <div className="min-w-0 flex-1">
+        <div className="truncate font-semibold" title={token.symbol}>
           {token.symbol}
         </div>
-      }
-    >
-      <span className="flex gap-1 font-semibold">
-        {amount}{' '}
-        {usdAmount && (
-          <span className="font-normal text-gray-400 dark:text-slate-600">
+        {isLoading ? (
+          <SkeletonText className="max-w-24" />
+        ) : (
+          <div
+            className="truncate text-sm text-muted-foreground"
+            title={amount}
+          >
+            {amount}
+          </div>
+        )}
+      </div>
+      {usdAmount !== undefined &&
+        (isLoading ? (
+          <SkeletonText className="w-16 shrink-0" />
+        ) : (
+          <span className="shrink-0 text-right text-sm font-medium">
             {formatUSD(Number(usdAmount))}
           </span>
-        )}
-      </span>
-    </CardItem>
+        ))}
+    </div>
   )
 }

@@ -1,11 +1,11 @@
 import { Container } from '@sushiswap/ui'
 import type { Metadata } from 'next'
-import { ChainId } from 'sushi'
-import { ExploreHero } from '../../_ui/explore-hero'
+import { LiquidityHero } from '~stellar/_common/ui/pools/liquidity-hero'
 import { Providers } from './providers'
 
 export const metadata: Metadata = {
-  title: 'Pools 💦',
+  title: 'Pools',
+  description: 'Explore SushiSwap pools on Stellar.',
 }
 
 export default function ExplorePoolsLayout({
@@ -14,17 +14,13 @@ export default function ExplorePoolsLayout({
   children: React.ReactNode
 }) {
   return (
-    <>
-      <main className="flex flex-col h-full flex-1 animate-slide">
-        <Container maxWidth="7xl" className="px-4 py-10 md:py-16">
-          <ExploreHero chainId={ChainId.STELLAR} />
-        </Container>
-        <section className="flex flex-col min-h-screen">
-          <div className="flex-1 bg-gray-50 dark:bg-white/[0.02] border-t border-accent pt-4 pb-10">
-            <Providers>{children}</Providers>
-          </div>
-        </section>
-      </main>
-    </>
+    <main className="flex h-full flex-1 flex-col">
+      <Container maxWidth="7xl" className="px-4 pt-7 md:pt-10 mb-6">
+        <LiquidityHero activePage="explore" />
+      </Container>
+      <section className="flex flex-1 flex-col">
+        <Providers>{children}</Providers>
+      </section>
+    </main>
   )
 }

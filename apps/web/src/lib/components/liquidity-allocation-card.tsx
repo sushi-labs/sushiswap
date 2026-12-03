@@ -9,9 +9,11 @@ import {
   SkeletonText,
 } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
-import { useAllocationAsset } from 'src/lib/hooks/use-allocation-asset'
+import {
+  type AllocationCurrency,
+  useAllocationAsset,
+} from 'src/lib/hooks/use-allocation-asset'
 import { type Amount, formatUSD } from 'sushi'
-import type { EvmCurrency } from 'sushi/evm'
 
 const totalFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -27,8 +29,8 @@ const shareFormatter = new Intl.NumberFormat('en-US', {
 
 interface LiquidityAllocationCardProps {
   title: string
-  amount0?: Amount<EvmCurrency>
-  amount1?: Amount<EvmCurrency>
+  amount0?: Amount<AllocationCurrency>
+  amount1?: Amount<AllocationCurrency>
   isLoading?: boolean
 }
 
@@ -124,7 +126,10 @@ function AllocationRow({
       ) : null}
       <div className="min-w-0 flex-1">
         {isLoading ? (
-          <SkeletonText className="max-w-24" />
+          <>
+            <SkeletonText className="max-w-12" />
+            <SkeletonText fontSize="sm" className="max-w-28" />
+          </>
         ) : (
           <>
             <div className="truncate font-semibold" title={symbol}>
@@ -144,7 +149,10 @@ function AllocationRow({
       </div>
       <div className="shrink-0 text-right">
         {isLoading || isPriceLoading ? (
-          <SkeletonText className="w-16" />
+          <div className="w-16">
+            <SkeletonText align="right" />
+            <SkeletonText fontSize="sm" align="right" className="max-w-8" />
+          </div>
         ) : (
           <>
             <div className="font-medium">

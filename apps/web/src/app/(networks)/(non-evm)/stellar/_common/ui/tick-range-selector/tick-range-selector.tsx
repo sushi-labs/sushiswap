@@ -105,13 +105,18 @@ export function TickRangeSelector({
   }
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2" aria-label="Price range presets">
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Price range presets"
+      >
         {presets.map((preset) => (
           <Toggle
             key={preset.label}
             type="button"
             size="sm"
             variant="outline"
+            className="whitespace-nowrap bg-secondary data-[state=on]:!border-pink data-[state=on]:!bg-background"
             pressed={tickLower === preset.lower && tickUpper === preset.upper}
             disabled={preset.lower >= preset.upper}
             onClick={() => {
@@ -125,7 +130,7 @@ export function TickRangeSelector({
       </div>
       <div
         className={
-          variant === 'cards' ? 'grid gap-3 sm:grid-cols-2' : 'grid gap-3'
+          variant === 'cards' ? 'grid gap-4 sm:grid-cols-2' : 'grid gap-4'
         }
       >
         {(['min', 'max'] as const).map((bound) => {

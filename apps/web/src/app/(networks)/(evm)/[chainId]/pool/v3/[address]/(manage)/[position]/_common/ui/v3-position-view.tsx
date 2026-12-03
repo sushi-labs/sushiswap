@@ -20,6 +20,7 @@ import {
   TabsTrigger,
 } from '@sushiswap/ui'
 import { type FC, useMemo, useState } from 'react'
+import { LiquidityAllocationCard } from 'src/lib/components/liquidity-allocation-card'
 import { Bound } from 'src/lib/constants'
 import {
   formatTickPrice,
@@ -46,7 +47,6 @@ import {
   ConcentratedLiquidityProvider,
   useConcentratedDerivedMintInfo,
 } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
-import { LiquidityAllocationCard } from '~evm/[chainId]/pool/_ui/liquidity-allocation-card'
 import { DistributionDataTable } from '../../../../_ui/distribution-data-table'
 import { KatanaStakingMessage } from '../../../../_ui/katana-staking-message'
 import { PositionFeesCard, PositionRewardsCard } from './position-claim-cards'

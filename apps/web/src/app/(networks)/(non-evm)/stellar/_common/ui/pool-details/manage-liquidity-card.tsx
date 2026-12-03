@@ -7,7 +7,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  Separator,
   Tabs,
   TabsContent,
   TabsList,
@@ -350,16 +349,13 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
   }
 
   return (
-    <Card className="border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/50">
+    <Card className="min-w-0">
       <CardHeader>
-        <div>
-          <CardTitle>Manage</CardTitle>
-          <CardDescription>Manage your position</CardDescription>
-        </div>
+        <CardTitle>Manage Liquidity</CardTitle>
       </CardHeader>
 
       <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <CardContent>
+        <div className="px-6">
           <TabsList className="!flex">
             <TabsTrigger value="add" className="flex-1">
               Add
@@ -368,24 +364,16 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
               Remove
             </TabsTrigger>
           </TabsList>
-        </CardContent>
-
-        <div className="px-6 pb-4">
-          <Separator />
         </div>
 
         <TabsContent value="add">
           <CardHeader>
-            <div className="flex justify-between items-center">
-              <div>
-                <CardTitle>Add Liquidity</CardTitle>
-                <CardDescription>
-                  {isZapModeEnabled
-                    ? 'Deposit with any token of your choice. Zap mode will handle the swap and token ratio split.'
-                    : `Enter ${pool.token0.symbol} amount - ${pool.token1.symbol} amount will be calculated automatically.`}
-                </CardDescription>
-              </div>
-            </div>
+            <CardTitle>Add Liquidity</CardTitle>
+            <CardDescription>
+              {isZapModeEnabled
+                ? 'Choose a token and enter the amount to deposit.'
+                : 'Enter a token amount to calculate the paired amount.'}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -443,7 +431,7 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                             chainId={zapTokenIn.chainId}
                             id="zap-amount-input"
                             type="INPUT"
-                            className="p-3 bg-white border border-accent dark:bg-slate-800 rounded-xl"
+                            className="rounded-2xl border border-accent bg-muted p-4"
                             currency={zapTokenIn}
                             value={zapAmountIn}
                             onChange={setZapAmountIn}
@@ -570,7 +558,7 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                           type={
                             independentField === 'token0' ? 'INPUT' : 'OUTPUT'
                           }
-                          className="p-3 bg-white border border-accent dark:bg-slate-800 rounded-xl"
+                          className="rounded-2xl border border-accent bg-muted p-4"
                           currency={pool.token0}
                           value={amount0}
                           onChange={(value) => {
@@ -581,10 +569,10 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                       </div>
 
                       {/* Plus Icon */}
-                      <div className="flex justify-center">
-                        <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                          <span className="text-lg font-bold">+</span>
-                        </div>
+                      <div className="flex justify-center" aria-hidden="true">
+                        <span className="grid size-8 place-items-center rounded-full border border-accent bg-muted text-lg">
+                          +
+                        </span>
                       </div>
 
                       {/* Token 1 Input (Auto-calculated) */}
@@ -595,7 +583,7 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                           type={
                             independentField === 'token1' ? 'INPUT' : 'OUTPUT'
                           }
-                          className="p-3 bg-white border border-accent dark:bg-slate-800 rounded-xl"
+                          className="rounded-2xl border border-accent bg-muted p-4"
                           currency={pool.token1}
                           value={amount1}
                           onChange={(value) => {
@@ -605,7 +593,7 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                         />
                         {dependentAmountData?.error &&
                           ((dependentAmountData?.status === 'error' && (
-                            <p className="text-xs text-red-600 dark:text-red-400">
+                            <p className="text-xs text-red">
                               {dependentAmountData.error}
                             </p>
                           )) || (
@@ -664,6 +652,9 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
         </TabsContent>
 
         <TabsContent value="remove">
+          <CardHeader>
+            <CardTitle>Remove Liquidity</CardTitle>
+          </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <Connect namespace="stellar" fullWidth size="lg">
@@ -692,18 +683,19 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                           <button
                             key={position.tokenId}
                             type="button"
+                            aria-pressed={isSelected}
                             onClick={() =>
                               setSelectedPositionId(position.tokenId)
                             }
-                            className={`w-full rounded-lg border p-4 text-left transition-colors ${
+                            className={`w-full rounded-2xl border p-4 text-left transition-colors ${
                               isSelected
-                                ? 'border-blue-500 bg-blue-500/10 dark:bg-blue-500/10'
-                                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-slate-800/60'
+                                ? 'border-pink bg-pink/10'
+                                : 'border-accent bg-secondary hover:bg-muted'
                             }`}
                           >
-                            <div className="flex items-start justify-between gap-4">
-                              <div className="space-y-2">
-                                <div className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                            <div className="flex flex-wrap items-start justify-between gap-4">
+                              <div className="min-w-0 space-y-2">
+                                <div className="text-sm font-medium text-primary">
                                   Range #{position.tokenId}
                                 </div>
                                 <div className="text-xs text-muted-foreground">
@@ -724,26 +716,26 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                                   {pool.token1.symbol}/{pool.token0.symbol}
                                 </div>
                               </div>
-                              <div className="text-right text-xs text-muted-foreground space-y-2">
+                              <div className="min-w-0 space-y-2 break-words text-xs text-muted-foreground sm:text-right">
                                 <div>
                                   Principal:{' '}
-                                  <span className="text-slate-900 dark:text-slate-100">
+                                  <span className="text-primary">
                                     {principal0} {pool.token0.symbol}
                                   </span>
                                 </div>
                                 <div>
                                   Principal:{' '}
-                                  <span className="text-slate-900 dark:text-slate-100">
+                                  <span className="text-primary">
                                     {principal1} {pool.token1.symbol}
                                   </span>
                                 </div>
                                 <div className="text-[11px]">
                                   Fees:{' '}
-                                  <span className="text-slate-900 dark:text-slate-100">
+                                  <span className="text-primary">
                                     {fees0} {pool.token0.symbol}
                                   </span>{' '}
                                   /{' '}
-                                  <span className="text-slate-900 dark:text-slate-100">
+                                  <span className="text-primary">
                                     {fees1} {pool.token1.symbol}
                                   </span>
                                 </div>
@@ -756,13 +748,17 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
 
                     {selectedPosition ? (
                       <div className="space-y-4">
-                        <div className="space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
-                          <div className="flex items-center justify-between gap-4">
-                            <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                        <div className="space-y-4 rounded-2xl border border-accent bg-muted p-4">
+                          <div className="flex flex-wrap items-center justify-between gap-4">
+                            <label
+                              htmlFor="stellar-remove-percent"
+                              className="text-sm font-medium text-primary"
+                            >
                               Remove percentage
-                            </span>
-                            <div className="flex flex-row gap-4 items-center">
+                            </label>
+                            <div className="flex items-center gap-2">
                               <input
+                                id="stellar-remove-percent"
                                 type="number"
                                 min={0}
                                 max={100}
@@ -783,14 +779,13 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                                   )
                                   setRemovePercent(clamped)
                                 }}
-                                className="w-16 rounded-md border border-slate-300 bg-white px-2 py-1 text-right text-sm font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-100"
+                                className="w-16 rounded-lg border border-accent bg-secondary px-2 py-1 text-right text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
                               />
                               <Button
                                 disabled={removePercent === 100}
                                 onClick={() => setRemovePercent(100)}
                                 size="xs"
-                                variant="ghost"
-                                className="border border-slate-300"
+                                variant="secondary"
                               >
                                 Max
                               </Button>
@@ -798,6 +793,7 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                           </div>
                           <input
                             type="range"
+                            aria-label="Remove percentage slider"
                             min={0}
                             max={100}
                             step={1}
@@ -814,18 +810,18 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                               )
                               setRemovePercent(clamped)
                             }}
-                            className="w-full accent-blue-500"
+                            className="w-full cursor-pointer accent-pink"
                           />
                           <div className="grid grid-cols-2 gap-3 text-xs text-muted-foreground">
                             <div>
-                              <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                              <div className="break-words text-sm font-semibold text-primary">
                                 {estimatedToken0?.toString() ?? '0'}{' '}
                                 {pool.token0.symbol}
                               </div>
                               <p>Est. {pool.token0.symbol} principal</p>
                             </div>
                             <div>
-                              <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                              <div className="break-words text-sm font-semibold text-primary">
                                 {estimatedToken1?.toString() ?? '0'}{' '}
                                 {pool.token1.symbol}
                               </div>
@@ -865,22 +861,6 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                   </>
                 )}
               </Connect>
-            </div>
-          </CardContent>
-        </TabsContent>
-
-        <TabsContent value="stake">
-          <CardContent>
-            <div className="text-center py-8">
-              <p className="text-muted-foreground">Staking not available</p>
-            </div>
-          </CardContent>
-        </TabsContent>
-
-        <TabsContent value="unstake">
-          <CardContent>
-            <div className="text-center py-8">
-              <p className="text-muted-foreground">Unstaking not available</p>
             </div>
           </CardContent>
         </TabsContent>

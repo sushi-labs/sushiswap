@@ -1,5 +1,5 @@
 import { createErrorToast, createSuccessToast } from '@sushiswap/notifications'
-import { Button, Card, CardContent, CardHeader, CardTitle } from '@sushiswap/ui'
+import { Button, Card, Separator } from '@sushiswap/ui'
 import type React from 'react'
 import { useState } from 'react'
 import { Amount, ChainId, MAX_UINT128 } from 'sushi'
@@ -168,48 +168,41 @@ export const CollectFeesBox: React.FC<CollectFeesBoxProps> = ({ pool }) => {
   }
 
   return (
-    <Card className="border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/50">
-      <CardHeader>
-        <div className="flex justify-between items-center">
-          <div>
-            <CardTitle>Collect Fees</CardTitle>
-            <div className="text-sm text-slate-400">
-              Uncollected fees from your positions
-            </div>
-          </div>
-          <Button
-            size="sm"
-            onClick={handleCollectFees}
-            disabled={collectFeesMutation.isPending || isCollecting || !hasFees}
-          >
-            {collectFeesMutation.isPending || isCollecting
-              ? 'Collecting...'
-              : hasFees
-                ? 'Collect All Fees'
-                : 'No Fees to Collect'}
-          </Button>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-          <LiquidityItem
-            isLoading={isLoading}
-            token={pool.token0}
-            amount={totalFees.token0.toString()}
-            usdAmount={(
-              Number(totalFees.token0.toString()) * Number(priceToken0 ?? 0)
-            ).toFixed(2)}
-          />
-          <LiquidityItem
-            isLoading={isLoading}
-            token={pool.token1}
-            amount={totalFees.token1.toString()}
-            usdAmount={(
-              Number(totalFees.token1.toString()) * Number(priceToken1 ?? 0)
-            ).toFixed(2)}
-          />
-        </div>
-      </CardContent>
+    <Card className="min-w-0 space-y-4 p-5 text-primary" aria-busy={isLoading}>
+      <div className="space-y-1">
+        <h3 className="font-semibold">Collect Fees</h3>
+        <p className="text-sm text-muted-foreground">
+          Uncollected fees from your positions
+        </p>
+      </div>
+      <LiquidityItem
+        isLoading={isLoading}
+        token={pool.token0}
+        amount={totalFees.token0.toString()}
+        usdAmount={(
+          Number(totalFees.token0.toString()) * Number(priceToken0 ?? 0)
+        ).toFixed(2)}
+      />
+      <Separator />
+      <LiquidityItem
+        isLoading={isLoading}
+        token={pool.token1}
+        amount={totalFees.token1.toString()}
+        usdAmount={(
+          Number(totalFees.token1.toString()) * Number(priceToken1 ?? 0)
+        ).toFixed(2)}
+      />
+      <Button
+        fullWidth
+        onClick={handleCollectFees}
+        disabled={collectFeesMutation.isPending || isCollecting || !hasFees}
+      >
+        {collectFeesMutation.isPending || isCollecting
+          ? 'Collecting...'
+          : hasFees
+            ? 'Collect All Fees'
+            : 'No Fees to Collect'}
+      </Button>
     </Card>
   )
 }

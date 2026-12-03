@@ -4,7 +4,15 @@ import { ChartBarIcon, InboxIcon, StopIcon } from '@heroicons/react-v1/solid'
 import { SkeletonBox } from '@sushiswap/ui'
 import { format } from 'd3'
 import { useTheme } from 'next-themes'
-import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
+import {
+  type FC,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import colors from 'tailwindcss/colors'
 
 // Import shared chart components from EVM (they are network-agnostic)
@@ -60,7 +68,7 @@ interface InfoBoxProps {
 
 const InfoBox: FC<InfoBoxProps> = ({ message, icon }) => {
   return (
-    <div className="w-full items-center flex flex-col justify-center h-full bg-muted rounded-lg">
+    <div className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-muted text-muted-foreground">
       {icon}
       {message && (
         <span className="font-medium text-sm mt-5 text-center p-2.5 text-muted-foreground">
@@ -97,6 +105,21 @@ export function LiquidityChartRangeInput({
 }: LiquidityChartRangeInputProps) {
   const { resolvedTheme } = useTheme()
   const isDarkMode = resolvedTheme === 'dark'
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [chartWidth, setChartWidth] = useState(400)
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container || typeof ResizeObserver === 'undefined') return
+
+    const observer = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect
+      if (width > 0) setChartWidth(width)
+    })
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [])
+
   const { isLoading, error, data } = useDensityChartData({
     pool,
     enabled: Boolean(pool),
@@ -195,7 +218,7 @@ export function LiquidityChartRangeInput({
       : DEFAULT_ZOOM_LEVEL
 
   return (
-    <div className="grid auto-rows-auto gap-3 min-h-[300px] overflow-hidden">
+    <div ref={containerRef} className="grid min-h-56 min-w-0 overflow-hidden">
       {isUninitialized ? (
         <div className="flex flex-col gap-2">
           {tokenToggle}
@@ -224,7 +247,7 @@ export function LiquidityChartRangeInput({
               <StopIcon
                 width={16}
                 stroke="currentColor"
-                className="dark:text-slate-400 text-slate-600"
+                className="text-muted-foreground"
               />
             }
           />
@@ -238,16 +261,16 @@ export function LiquidityChartRangeInput({
               <ChartBarIcon
                 width={16}
                 stroke="currentColor"
-                className="dark:text-slate-400 text-slate-600"
+                className="text-muted-foreground"
               />
             }
           />
         </div>
       ) : (
-        <div className="relative items-center justify-center">
+        <div className="min-w-0">
           <Chart
             data={{ series: chartData, current: price }}
-            dimensions={{ width: 400, height: 300 }}
+            dimensions={{ width: chartWidth, height: 180 }}
             margins={{ top: 10, right: 2, bottom: 20, left: 0 }}
             styles={{
               area: {

@@ -21,7 +21,7 @@ export default async function PoolLayout(props: {
 
   return (
     <>
-      <Container maxWidth="5xl" className="pt-6 px-4">
+      <Container maxWidth="7xl" className="px-4 pt-6 md:pt-10">
         <PoolHeader
           address={address}
           backUrl={
@@ -31,10 +31,10 @@ export default async function PoolLayout(props: {
           }
         />
       </Container>
-      <section className="flex flex-col flex-1 mt-2">
-        <div className="bg-gray-50 dark:bg-white/[0.02] border-t border-accent py-6 h-full">
-          {children}
-        </div>
+      <section className="flex flex-1 flex-col">
+        <Container maxWidth="7xl" className="px-4 py-10">
+          <div className="md:border-t md:border-accent md:pt-8">{children}</div>
+        </Container>
       </section>
     </>
   )

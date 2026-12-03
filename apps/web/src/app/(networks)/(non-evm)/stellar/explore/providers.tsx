@@ -1,34 +1,12 @@
 'use client'
 
-import { Card, CardHeader, SkeletonText } from '@sushiswap/ui'
-import { Suspense } from 'react'
+import { type ReactElement, type ReactNode, Suspense } from 'react'
 import { PoolsFiltersProvider } from 'src/app/(networks)/_ui/pools-filters-provider'
+import { ExplorePoolsSkeleton } from './pools/_ui/explore-pools-content'
 
-function PoolsTableSkeleton() {
+export function Providers({ children }: { children: ReactNode }): ReactElement {
   return (
-    <Card>
-      <CardHeader>
-        <div className="!w-28 !h-[18px]">
-          <SkeletonText />
-        </div>
-      </CardHeader>
-      <div className="p-4 space-y-3">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="flex gap-4">
-            <SkeletonText />
-            <SkeletonText />
-            <SkeletonText />
-            <SkeletonText />
-          </div>
-        ))}
-      </div>
-    </Card>
-  )
-}
-
-export function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <Suspense fallback={<PoolsTableSkeleton />}>
+    <Suspense fallback={<ExplorePoolsSkeleton />}>
       <PoolsFiltersProvider>{children}</PoolsFiltersProvider>
     </Suspense>
   )

@@ -9,8 +9,8 @@ export const PositionCollectableFeesCell = ({
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex items-center whitespace-nowrap text-sm text-gray-900 dark:text-slate-50">{`${feesToken0.toString()} ${token0.symbol}`}</div>
-      <div className="flex items-center whitespace-nowrap text-sm text-gray-900 dark:text-slate-50">{`${feesToken1.toString()} ${token1.symbol}`}</div>
+      <div className="whitespace-nowrap text-sm tabular-nums text-primary">{`${feesToken0.toString()} ${token0.symbol}`}</div>
+      <div className="whitespace-nowrap text-sm tabular-nums text-primary">{`${feesToken1.toString()} ${token1.symbol}`}</div>
     </div>
   )
 }

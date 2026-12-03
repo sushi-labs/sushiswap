@@ -1,6 +1,5 @@
 'use client'
 
-import { FormSection } from '@sushiswap/ui'
 import { type ReactElement, useState } from 'react'
 import { FeeTierCard } from 'src/lib/components/fee-tier-card'
 import { SelectTokensWidget } from 'src/lib/components/select-tokens-widget'
@@ -8,6 +7,7 @@ import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { StellarChainId, type StellarToken } from 'sushi/stellar'
 import { isAddressLower } from '~stellar/_common/lib/soroban/constants'
 import { DEFAULT_FEE_TIER, FEE_TIERS } from '~stellar/_common/lib/utils/ticks'
+import { PoolPairCard } from './_ui/pool-pair-card'
 import { PoolPositionForm } from './_ui/pool-position-form'
 
 export default function AddPoolPage(): ReactElement {
@@ -22,42 +22,36 @@ export default function AddPoolPage(): ReactElement {
       ? [token0, token1]
       : [token1, token0]
   return (
-    <fieldset disabled={busy} className="min-w-0">
-      <SelectTokensWidget
-        chainId={StellarChainId.STELLAR}
-        token0={token0}
-        token1={token1}
-        setToken0={setToken0}
-        setToken1={setToken1}
-      >
-        {token0 && token1 && !distinct && (
-          <p role="alert" className="text-sm text-red">
-            Select two different tokens.
-          </p>
-        )}
-      </SelectTokensWidget>
-      <FormSection
-        title="Fee tier"
-        description="Choose a fee tier for your pair. Lower fees suit stable pairs; higher fees suit more volatile pairs."
-      >
-        <div
-          className="grid grid-cols-2 gap-4"
-          role="group"
-          aria-label="Fee tier"
-        >
-          {FEE_TIERS.map((tier) => (
-            <FeeTierCard
-              key={tier.value}
-              fee={tier.value}
-              description={tier.description}
-              selected={fee === tier.value}
-              disabled={!distinct}
-              onSelect={() => setFee(tier.value)}
-            />
-          ))}
-        </div>
-      </FormSection>
-      {distinct && ordered[0] && ordered[1] ? (
+    <fieldset disabled={busy} className="min-w-0 space-y-4">
+      <PoolPairCard
+        showPairHint={!distinct}
+        tokenSelection={
+          <SelectTokensWidget
+            chainId={StellarChainId.STELLAR}
+            token0={token0}
+            token1={token1}
+            setToken0={setToken0}
+            setToken1={setToken1}
+          >
+            {token0 && token1 && !distinct && (
+              <p role="alert" className="text-sm text-red">
+                Select two different tokens.
+              </p>
+            )}
+          </SelectTokensWidget>
+        }
+        feeSelection={FEE_TIERS.map((tier) => (
+          <FeeTierCard
+            key={tier.value}
+            fee={tier.value}
+            description={tier.description}
+            selected={fee === tier.value}
+            disabled={!distinct}
+            onSelect={() => setFee(tier.value)}
+          />
+        ))}
+      />
+      {distinct && ordered[0] && ordered[1] && (
         <PoolPositionForm
           key={`${token0.id}:${token1.id}:${fee}:${account ?? ''}`}
           token0={ordered[0]}
@@ -66,11 +60,6 @@ export default function AddPoolPage(): ReactElement {
           busy={busy}
           onBusyChange={setBusy}
         />
-      ) : (
-        <p className="text-sm text-muted-foreground">
-          Select two different tokens to set the price range and deposit
-          amounts.
-        </p>
       )}
     </fieldset>
   )

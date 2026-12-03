@@ -9,6 +9,7 @@ export const SimpleSwapSwitchTokensButton = () => {
       <button
         onClick={swapTokens}
         type="button"
+        aria-label="Switch tokens"
         className="hover:shadow-sm transition-border shadow-md z-10 group bg-background dark:bg-muted py-3 px-7 border border-accent transition-all rounded-full cursor-pointer"
       >
         <div className="transition-transform rotate-0 group-hover:rotate-180">

@@ -1,8 +1,9 @@
-import { Transition } from '@headlessui/react'
 import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
 import { SkeletonBox } from '@sushiswap/ui'
+import { useId } from 'react'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { TradeStatRow } from '~evm/[chainId]/(trade)/_ui/trade-stat-row'
+import { TradeStats } from '~evm/[chainId]/(trade)/_ui/trade-stats'
 import { parseSlippageTolerance } from '~stellar/_common/lib/utils/error-helpers'
 import {
   warningSeverity,
@@ -11,6 +12,7 @@ import {
 import { useSimpleSwapState } from './simple-swap-provider/simple-swap-provider'
 
 export const SimpleSwapTradeStats = () => {
+  const detailsId = useId()
   const {
     token1,
     amount,
@@ -45,53 +47,43 @@ export const SimpleSwapTradeStats = () => {
       : null
 
   return (
-    <Transition
-      show={Number(amount) > 0}
-      enter="transition duration-300 ease-out"
-      enterFrom="transform translate-y-[16px] opacity-0"
-      enterTo="transform translate-y-0 opacity-100"
-      leave="transition duration-300 ease-out"
-      leaveFrom="transform translate-y-0 opacity-100"
-      leaveTo="transform translate-y-[16px] opacity-0"
-    >
-      <div className="w-full px-2 pt-4 flex flex-col gap-1">
-        <TradeStatRow
-          title="Price impact"
-          fontWeight="normal"
-          valueClassName={warningSeverityClassName(
-            warningSeverity(priceImpact || undefined),
-          )}
-        >
-          {loading ? (
-            <SkeletonBox className="h-4 py-0.5 w-[120px] rounded-md" />
-          ) : (
-            <>
-              {priceImpact !== null
-                ? `${priceImpact > 0 ? '-' : '+'}${Math.abs(priceImpact).toFixed(2)}`
-                : '0.00'}
-              %
-            </>
-          )}
-        </TradeStatRow>
-        <TradeStatRow title="Est. received" fontWeight="normal">
-          {loading ? (
-            <SkeletonBox className="h-4 py-0.5 w-[120px] rounded-md" />
-          ) : outputSwapTokenAmount ? (
-            `${outputSwapTokenAmount} ${token1.symbol}`
-          ) : (
-            '0.00'
-          )}
-        </TradeStatRow>
-        <TradeStatRow title="Min. received after slippage" fontWeight="normal">
-          {loading ? (
-            <SkeletonBox className="h-4 py-0.5 w-[120px] rounded-md" />
-          ) : minReceivedAmount ? (
-            `${minReceivedAmount} ${token1.symbol}`
-          ) : (
-            '0.00'
-          )}
-        </TradeStatRow>
-      </div>
-    </Transition>
+    <TradeStats open={Number(amount) > 0} detailsId={detailsId} summary={null}>
+      <TradeStatRow
+        title="Price impact"
+        fontWeight="normal"
+        valueClassName={warningSeverityClassName(
+          warningSeverity(priceImpact || undefined),
+        )}
+      >
+        {loading ? (
+          <SkeletonBox className="h-4 py-0.5 w-[120px] rounded-md" />
+        ) : (
+          <>
+            {priceImpact !== null
+              ? `${priceImpact > 0 ? '-' : '+'}${Math.abs(priceImpact).toFixed(2)}`
+              : '0.00'}
+            %
+          </>
+        )}
+      </TradeStatRow>
+      <TradeStatRow title="Est. received" fontWeight="normal">
+        {loading ? (
+          <SkeletonBox className="h-4 py-0.5 w-[120px] rounded-md" />
+        ) : outputSwapTokenAmount ? (
+          `${outputSwapTokenAmount} ${token1.symbol}`
+        ) : (
+          '0.00'
+        )}
+      </TradeStatRow>
+      <TradeStatRow title="Min. received after slippage" fontWeight="normal">
+        {loading ? (
+          <SkeletonBox className="h-4 py-0.5 w-[120px] rounded-md" />
+        ) : minReceivedAmount ? (
+          `${minReceivedAmount} ${token1.symbol}`
+        ) : (
+          '0.00'
+        )}
+      </TradeStatRow>
+    </TradeStats>
   )
 }

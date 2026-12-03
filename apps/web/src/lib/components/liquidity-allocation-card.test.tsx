@@ -1,13 +1,17 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Amount } from 'sushi'
 import { EvmChainId, EvmNative, EvmToken } from 'sushi/evm'
+import { STELLAR_USDC, STELLAR_XLM, StellarChainId } from 'sushi/stellar'
 import { describe, expect, it, vi } from 'vitest'
 import { LiquidityAllocationCard } from './liquidity-allocation-card'
 
-const { useAmountUsd } = vi.hoisted(() => ({ useAmountUsd: vi.fn() }))
+const { useAmountUsd, useCurrencyIconColor } = vi.hoisted(() => ({
+  useAmountUsd: vi.fn(),
+  useCurrencyIconColor: vi.fn(),
+}))
 vi.mock('src/lib/hooks/use-amount-usd', () => ({ useAmountUsd }))
 vi.mock('src/lib/hooks/use-currency-icon-color', () => ({
-  useCurrencyIconColor: () => undefined,
+  useCurrencyIconColor,
 }))
 
 const token = new EvmToken({
@@ -59,5 +63,33 @@ describe('liquidity allocation', () => {
     expect(html).toContain('width:100%')
     expect(html).toContain('>0%<')
     expect(html).toContain('$0.00')
+  })
+
+  it('uses Stellar token icon colors for the corresponding USD-weighted segments', () => {
+    const xlm = STELLAR_XLM[StellarChainId.STELLAR]
+    const usdc = STELLAR_USDC[StellarChainId.STELLAR]
+
+    useAmountUsd
+      .mockReturnValueOnce({ data: 300 })
+      .mockReturnValueOnce({ data: 100 })
+    useCurrencyIconColor
+      .mockReturnValueOnce('#fafafa')
+      .mockReturnValueOnce('#2775ca')
+
+    const html = renderToStaticMarkup(
+      <LiquidityAllocationCard
+        title="Pool Liquidity"
+        amount0={new Amount(xlm, 1_000n * 10n ** 7n)}
+        amount1={new Amount(usdc, 100n * 10n ** 7n)}
+      />,
+    )
+
+    expect(useCurrencyIconColor).toHaveBeenCalledWith(xlm)
+    expect(useCurrencyIconColor).toHaveBeenCalledWith(usdc)
+    expect(html).toContain('$400.00')
+    expect(html).toContain('1,000 XLM')
+    expect(html).toContain('100 USDC')
+    expect(html).toContain('width:75%;background-color:#fafafa')
+    expect(html).toContain('width:25%;background-color:#2775ca')
   })
 })

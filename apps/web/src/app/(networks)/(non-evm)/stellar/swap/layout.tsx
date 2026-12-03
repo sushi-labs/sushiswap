@@ -11,5 +11,5 @@ export default function SwapLayout({
 }: {
   children: React.ReactNode
 }) {
-  return <main className="lg:p-4 mt-16 mb-[86px]">{children}</main>
+  return <main className="lg:p-4 mt-8 lg:mt-16 mb-[86px]">{children}</main>
 }

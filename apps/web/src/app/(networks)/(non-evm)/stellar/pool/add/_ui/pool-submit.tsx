@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   LinkInternal,
+  Message,
 } from '@sushiswap/ui'
 import { type ReactElement, useEffect, useRef, useState } from 'react'
 import { Amounts } from 'src/lib/wagmi/systems/checker/amounts'
@@ -161,9 +162,9 @@ export function PoolSubmit({
   return (
     <>
       {error && (
-        <p role="alert" className="text-sm text-red">
+        <Message role="alert" variant="destructive" size="sm">
           {error}
-        </p>
+        </Message>
       )}
       <Connect namespace="stellar" fullWidth size="xl">
         {pending || disabledReason ? (
@@ -213,7 +214,7 @@ export function PoolSubmit({
               href={getStellarTxnLink(success.hash)}
               target="_blank"
               rel="noreferrer"
-              className="text-blue hover:underline"
+              className="text-sm text-pink hover:underline"
             >
               View transaction
             </a>

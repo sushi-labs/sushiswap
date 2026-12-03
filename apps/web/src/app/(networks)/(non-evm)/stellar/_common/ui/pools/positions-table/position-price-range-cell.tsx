@@ -1,4 +1,4 @@
-import { ArrowSmLeftIcon, ArrowSmRightIcon } from '@heroicons/react-v1/solid'
+import { ArrowsRightLeftIcon } from '@heroicons/react/20/solid'
 import { classNames, FormattedNumber, SkeletonText } from '@sushiswap/ui'
 import { usePoolInfo } from '~stellar/_common/lib/hooks'
 import { calculatePriceFromTick } from '~stellar/_common/lib/soroban'
@@ -26,32 +26,21 @@ export const PositionPriceRangeCell = ({
             invalidRange || inRange === false
               ? 'bg-red'
               : closed
-                ? 'bg-slate-700'
+                ? 'bg-muted-foreground'
                 : 'bg-green',
-            'w-2 h-2 rounded-full',
+            'size-2 shrink-0 rounded-full',
           )}
         />
-        <span className="whitespace-nowrap text-sm flex items-center gap-1 text-gray-900 dark:text-slate-50">
+        <span className="flex items-center gap-1 whitespace-nowrap text-sm tabular-nums text-primary">
           <FormattedNumber number={calculatePriceFromTick(tickLower)} />
           {token1.symbol}
-          <div className="flex items-center">
-            <ArrowSmLeftIcon
-              width={16}
-              height={16}
-              className="text-gray-500 dark:text-slate-500"
-            />
-            <ArrowSmRightIcon
-              width={16}
-              height={16}
-              className="text-gray-500 dark:text-slate-500 ml-[-7px]"
-            />
-          </div>
+          <ArrowsRightLeftIcon className="size-4 text-muted-foreground" />
           <FormattedNumber number={calculatePriceFromTick(tickUpper)} />
 
           {token1.symbol}
         </span>
       </div>
-      <span className="text-xs flex items-center gap-1 text-gray-900 dark:text-slate-500">
+      <span className="flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground">
         Current:
         {isPendingPoolInfo || !poolInfo ? (
           <SkeletonText />

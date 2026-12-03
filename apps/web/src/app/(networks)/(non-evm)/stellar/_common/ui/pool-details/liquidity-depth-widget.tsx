@@ -58,15 +58,13 @@ export const LiquidityDepthWidget: FC<LiquidityDepthWidgetProps> = ({
   }
 
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <span>Liquidity Distribution</span>
-        </CardTitle>
+        <CardTitle>Liquidity Distribution</CardTitle>
       </CardHeader>
       <CardContent>
         {!pool ? (
-          <SkeletonBox className="w-full h-[300px]" />
+          <SkeletonBox className="h-56 w-full" />
         ) : (
           <LiquidityChartRangeInput
             pool={pool}
