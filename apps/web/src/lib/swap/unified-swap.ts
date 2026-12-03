@@ -5,7 +5,6 @@ import {
   SUPPORTED_NETWORKS,
 } from 'src/config'
 import { isEvmChainId } from 'sushi/evm'
-import { MvmChainId } from 'sushi/mvm'
 import { STELLAR_USDT0, STELLAR_XLM, StellarChainId } from 'sushi/stellar'
 import {
   getDefaultCurrency,
@@ -14,7 +13,7 @@ import {
 import { NEAR_INTENTS_SUPPORTED_CHAIN_IDS } from './near-intents'
 
 export const UNIFIED_SWAP_CHAIN_IDS = getSortedChainIds([
-  ...SUPPORTED_NETWORKS.filter((chainId) => chainId !== MvmChainId.APTOS),
+  ...SUPPORTED_NETWORKS,
   ...LIFI_XSWAP_SUPPORTED_CHAIN_IDS,
   ...NEAR_INTENTS_SUPPORTED_CHAIN_IDS,
 ])

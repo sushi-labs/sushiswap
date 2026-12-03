@@ -100,7 +100,7 @@ async function _proxy(req: NextRequest) {
       }
     }
 
-    if (!chain) return NextResponse.next()
+    if (!chain || chain.type === 'mvm') return NextResponse.next()
 
     const url = req.nextUrl.clone()
 
@@ -137,13 +137,11 @@ async function _proxy(req: NextRequest) {
         const destination = Number(searchParams.get('chainId1'))
         const chainId1 =
           unified && isUnifiedSwapChainId(destination) ? destination : chainId0
-        const sameToken =
-          isEvmChainId(chainId0) || chain.type === 'mvm'
-            ? token0?.toLowerCase() === token1?.toLowerCase()
-            : token0 === token1
+        const sameToken = isEvmChainId(chainId0)
+          ? token0?.toLowerCase() === token1?.toLowerCase()
+          : token0 === token1
 
         // Identical addresses on different networks are different tokens.
-        // Aptos keeps its existing same-chain validation outside unified swap.
         if (chainId0 === chainId1 && sameToken) {
           searchParams.delete('token0')
           searchParams.delete('token1')

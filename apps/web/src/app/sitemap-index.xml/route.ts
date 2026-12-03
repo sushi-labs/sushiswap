@@ -6,7 +6,6 @@ const sitemapFiles = [
   '/blog/sitemap.xml',
   '/faq/sitemap.xml',
   ...CHAIN_IDS.map(getNetworkKey).map((key) => `/sitemap/${key}.xml`),
-  '/aptos/sitemap.xml',
   '/legal/sitemap.xml',
 ]
 

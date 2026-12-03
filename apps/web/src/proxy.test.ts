@@ -1,6 +1,9 @@
+import { unstable_getResponseFromNextConfig } from 'next/experimental/testing/server'
 import { NextRequest } from 'next/server'
+import { MvmChainId } from 'sushi/mvm'
 import { SVM_USDC, SvmChainId } from 'sushi/svm'
 import { describe, expect, it } from 'vitest'
+import nextConfig from '../next.config.mjs'
 import { proxy } from './proxy'
 
 async function request(path: string): Promise<Response> {
@@ -35,6 +38,48 @@ describe('vaults URL rewrites', () => {
   })
 })
 
+describe('retired Aptos routes', () => {
+  it.each([
+    'https://sushi.com/aptos',
+    'https://sushi.com/aptos/swap',
+    'https://sushi.com/aptos/pool/add',
+    `https://sushi.com/${MvmChainId.APTOS}/swap`,
+    'https://aptos.sushi.com/',
+    'https://aptos.sushi.com/explore/pools',
+  ])('redirects %s to the main swap page', async (url) => {
+    const response = await unstable_getResponseFromNextConfig({
+      url,
+      headers: { host: new URL(url).host },
+      nextConfig,
+    })
+
+    expect(response.status).toBe(308)
+    expect(response.headers.get('location')).toBe('https://sushi.com/swap')
+  })
+
+  it('keeps the main swap URL out of the Aptos redirect', async () => {
+    const response = await unstable_getResponseFromNextConfig({
+      url: 'https://sushi.com/swap',
+      headers: { host: 'sushi.com' },
+      nextConfig,
+    })
+
+    expect(response.headers.has('location')).toBe(false)
+  })
+
+  it('redirects the unqualified swap route to Ethereum with a stale Aptos cookie', async () => {
+    const req = new NextRequest('http://localhost:3000/swap')
+    req.cookies.set(
+      'wagmi.store',
+      JSON.stringify({ state: { chainId: MvmChainId.APTOS } }),
+    )
+    const response = await proxy(req)
+    expect(response.headers.get('location')).toBe(
+      'http://localhost:3000/ethereum/swap',
+    )
+  })
+})
+
 describe('swap URL validation', () => {
   it.each([
     'token0=NATIVE&token1=NATIVE&chainId1=42161',
@@ -61,6 +106,7 @@ describe('swap URL validation', () => {
     'token0=NATIVE&token1=NATIVE&chainId0=8453',
     'token0=NATIVE&token1=NATIVE&chainId0=invalid&chainId1=invalid',
     'token0=NATIVE&token1=NATIVE&chainId0=8453&chainId1=invalid',
+    `token0=NATIVE&token1=NATIVE&chainId0=${MvmChainId.APTOS}&chainId1=${MvmChainId.APTOS}`,
   ])(
     'still removes duplicate tokens on the effective same chain: %s',
     async (search) => {
@@ -96,16 +142,6 @@ describe('swap URL validation', () => {
       `/solana/swap?token0=${token}&token1=${token}`,
     )
     expect(response.status).toBe(307)
-  })
-
-  it('keeps the Aptos duplicate-token behavior independent of unified parameters', async () => {
-    const response = await request(
-      '/aptos/swap?chainId0=1&chainId1=8453&token0=0x1::aptos_coin::AptosCoin&token1=0x1::aptos_coin::aptoscoin',
-    )
-    expect(response.status).toBe(307)
-    const redirect = new URL(response.headers.get('location') ?? '')
-    expect(redirect.searchParams.has('token0')).toBe(false)
-    expect(redirect.searchParams.has('token1')).toBe(false)
   })
 
   it('preserves legacy cross-chain-route duplicate-network redirects', async () => {

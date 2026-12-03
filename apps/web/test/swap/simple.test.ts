@@ -1,6 +1,7 @@
 import { NativeAddress } from 'src/lib/constants'
 import { Amount, getChainById } from 'sushi'
 import { EvmChainId, EvmNative, USDC, USDT, WBTC } from 'sushi/evm'
+import { MvmChainId } from 'sushi/mvm'
 import { chainId, nativeAmount } from '../constants'
 import { expect, test } from '../fixtures'
 import { SwapPage } from '../helpers/swap'
@@ -10,6 +11,77 @@ const wnative = native.wrap()
 const usdc = USDC[chainId]
 const usdt = USDT[chainId]
 const wbtc = WBTC[chainId]
+
+test('retired Aptos links land on the main swap page', async ({ page }) => {
+  await test.step('Redirect the legacy Aptos host to Sushi Swap', async () => {
+    const response = await page.request.get('/explore/pools', {
+      headers: { host: 'aptos.sushi.com' },
+      maxRedirects: 0,
+    })
+
+    expect(response.status()).toBe(308)
+    expect(response.headers().location).toBe('https://sushi.com/swap')
+  })
+
+  for (const path of [
+    '/aptos',
+    '/aptos/swap',
+    '/aptos/pool/add',
+    '/aptos/explore/pools',
+    `/${MvmChainId.APTOS}/swap`,
+  ]) {
+    await test.step(`Follow ${path}`, async () => {
+      const response = await page.goto(path)
+
+      expect(response?.status()).toBe(200)
+      expect(response?.request().redirectedFrom()?.url()).toBe(
+        new URL('/swap', page.url()).href,
+      )
+      await expect(page).toHaveURL(/\/ethereum\/swap$/)
+      await expect(page.locator('#swap-from')).toBeVisible()
+    })
+  }
+})
+
+test('retired Aptos is absent from the header and swap network selectors', async ({
+  page,
+}) => {
+  await page.goto('/ethereum/swap')
+
+  await test.step('Search the header network menu', async () => {
+    await page.locator('[testdata-id=network-selector-button]').click()
+    const search = page.getByPlaceholder('Search network', { exact: true })
+    await search.fill('Base')
+    await expect(
+      page.locator(`[testdata-id=network-selector-${EvmChainId.BASE}]`),
+    ).toBeVisible()
+
+    await search.fill('Aptos')
+    await expect(
+      page.getByText('No network found.', { exact: true }),
+    ).toBeVisible()
+    await search.press('Escape')
+    await expect(search).toBeHidden()
+  })
+
+  await test.step('Search the swap token network menu', async () => {
+    await page.locator('#swap-to').click()
+    await expect(
+      page.getByRole('button', { name: 'Aptos', exact: true }),
+    ).toHaveCount(0)
+    await page.getByRole('button', { name: 'More networks' }).click()
+    const search = page.getByPlaceholder('Search network', { exact: true })
+    await search.fill('Base')
+    await expect(
+      page.locator(`[testdata-id=network-selector-more-${EvmChainId.BASE}]`),
+    ).toBeVisible()
+
+    await search.fill('Aptos')
+    await expect(
+      page.getByText('No network found.', { exact: true }),
+    ).toBeVisible()
+  })
+})
 
 test('selecting a network and token switches swap modes on the same page', async ({
   page,

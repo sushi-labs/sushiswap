@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { withBotId } from 'botid/next/config'
+import { MvmChainId } from 'sushi/mvm'
 import { createContentSecurityPolicy } from './content-security-policy.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -144,19 +145,14 @@ const nextConfig = {
       },
       {
         source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'aptos.sushi.com',
-          },
-        ],
-        destination: 'https://sushi.com/aptos/:path*',
+        has: [{ type: 'host', value: 'aptos\\.sushi\\.com' }],
+        destination: 'https://sushi.com/swap',
         permanent: true,
       },
       {
-        source: '/aptos',
+        source: `/:network(aptos|${MvmChainId.APTOS})/:path*`,
+        destination: '/swap',
         permanent: true,
-        destination: '/aptos/swap',
       },
       {
         source: '/stellar',

@@ -4,7 +4,7 @@ Graph-based swap routing system for finding optimal paths between tokens on Stel
 
 ## Overview
 
-This routing system uses a **graph search algorithm** (DFS with backtracking) to find the best swap route between two tokens. It's similar to the Aptos implementation but adapted for Stellar's concentrated liquidity (Uniswap V3 style) pools.
+This routing system uses a **graph search algorithm** (DFS with backtracking) to find the best swap route between two tokens in Stellar's concentrated liquidity (Uniswap V3 style) pools.
 
 ## How It Works
 
@@ -222,6 +222,5 @@ swap-get-route/
 ## References
 
 - [Uniswap V3 Whitepaper](https://uniswap.org/whitepaper-v3.pdf)
-- [Aptos Routing Implementation](https://github.com/sushi-labs/sushiswap/blob/master/apps/web/src/app/(networks)/(non-evm)/aptos/swap/lib/swap-get-route/)
 - [Graph Algorithms: DFS](https://en.wikipedia.org/wiki/Depth-first_search)
 

@@ -9,7 +9,6 @@ import {
   SUSHISWAP_SUPPORTED_CHAIN_IDS,
   SWAP_API_SUPPORTED_CHAIN_IDS,
 } from 'sushi/evm'
-import { MvmChainId } from 'sushi/mvm'
 import { StellarChainId } from 'sushi/stellar'
 import {
   isSvmChainId,
@@ -114,7 +113,6 @@ export const PREFERRED_CHAINID_ORDER = [
   ChainId.CELO,
   ChainId.SONIC,
   ChainId.SKALE_EUROPA,
-  ChainId.APTOS,
   ChainId.CORE,
   ChainId.ZETACHAIN,
   ChainId.BOBA,
@@ -191,7 +189,6 @@ export const isSupportedChainId = (
 
 const UNSORTED_SUPPORTED_NETWORKS = [
   ...SUPPORTED_CHAIN_IDS,
-  MvmChainId.APTOS,
   StellarChainId.STELLAR,
   SvmChainId.SOLANA,
 ].filter(
@@ -211,7 +208,6 @@ export const SUPPORTED_NETWORKS = Array.from(
 
 const UNSORTED_POOL_SUPPORTED_NETWORKS = [
   ...PoolChainIds,
-  MvmChainId.APTOS,
   StellarChainId.STELLAR,
 ].filter(
   (c) => !DISABLED_CHAIN_IDS.includes(c as (typeof DISABLED_CHAIN_IDS)[number]),
