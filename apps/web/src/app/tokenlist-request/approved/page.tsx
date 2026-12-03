@@ -8,24 +8,38 @@ import {
   CardHeader,
   CardTitle,
   Container,
-  DataTable,
+  DataTableSortMenu,
   LinkExternal,
+  ResponsiveDataTable,
+  SkeletonBox,
   SkeletonCircle,
   SkeletonText,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
-import type { ColumnDef, SortingState, TableState } from '@tanstack/react-table'
-import { useMemo, useState } from 'react'
+import type { ColumnDef, SortingState } from '@tanstack/react-table'
+import { Suspense, useState } from 'react'
 import { useApprovedCommunityTokens } from 'src/lib/hooks/api/use-approved-community-tokens'
 import { getChainById, shortenAddress } from 'sushi'
 import { NavigationItems } from '../navigation-items'
+
+const EMPTY_TOKENS: ApprovedCommunityTokens = []
+
+const SORT_OPTIONS = [
+  { id: 'chain', label: 'Network' },
+  { id: 'name', label: 'Name' },
+  { id: 'symbol', label: 'Symbol' },
+]
 
 const COLUMNS: ColumnDef<ApprovedCommunityTokens[number], unknown>[] = [
   {
     id: 'chain',
     header: 'Network',
     accessorFn: (row) => row.chainId,
-    cell: (props) => getChainById(props.row.original.chainId).name,
+    cell: (props) => (
+      <span className="break-words">
+        {getChainById(props.row.original.chainId).name}
+      </span>
+    ),
     meta: { body: { skeleton: <SkeletonText fontSize="lg" /> } },
   },
   {
@@ -34,7 +48,7 @@ const COLUMNS: ColumnDef<ApprovedCommunityTokens[number], unknown>[] = [
     cell: (props) => (
       <div className="flex">
         <Badge
-          className="border-2 border-slate-900 rounded-full z-[11]"
+          className="border-2 border-background rounded-full z-[11]"
           position="bottom-right"
           badgeContent={
             <NetworkIcon
@@ -44,7 +58,7 @@ const COLUMNS: ColumnDef<ApprovedCommunityTokens[number], unknown>[] = [
             />
           }
         >
-          <div className="h-8 w-8 rounded-full overflow-hidden border-2 ring-gray-50 dark:ring-slate-950">
+          <div className="h-8 w-8 rounded-full overflow-hidden border-2 ring-accent">
             <img
               src={props.row.original.logoUrl ?? undefined}
               width={32}
@@ -65,7 +79,9 @@ const COLUMNS: ColumnDef<ApprovedCommunityTokens[number], unknown>[] = [
     id: 'name',
     header: 'Name',
     accessorFn: (row) => row.name,
-    cell: (props) => props.row.original.name,
+    cell: (props) => (
+      <span className="break-words">{props.row.original.name}</span>
+    ),
     meta: {
       body: {
         skeleton: <SkeletonText fontSize="lg" />,
@@ -76,7 +92,9 @@ const COLUMNS: ColumnDef<ApprovedCommunityTokens[number], unknown>[] = [
     id: 'symbol',
     header: 'Symbol',
     accessorFn: (row) => row.symbol,
-    cell: (props) => props.row.original.symbol,
+    cell: (props) => (
+      <span className="break-words">{props.row.original.symbol}</span>
+    ),
     meta: {
       body: {
         skeleton: <SkeletonText fontSize="lg" />,
@@ -88,11 +106,12 @@ const COLUMNS: ColumnDef<ApprovedCommunityTokens[number], unknown>[] = [
     header: 'Address',
     cell: (props) => (
       <div className="flex flex-nowrap gap-1">
-        <span className="block sm:hidden">
+        <span className="break-all lg:hidden">
           {shortenAddress(props.row.original.address)}
         </span>
-        <span className="hidden sm:block">{props.row.original.address}</span>
+        <span className="hidden lg:block">{props.row.original.address}</span>
         <LinkExternal
+          aria-label={`View ${props.row.original.symbol} on the block explorer`}
           target="_blank"
           href={getChainById(props.row.original.chainId)?.getTokenUrl(
             props.row.original.address,
@@ -111,19 +130,9 @@ const COLUMNS: ColumnDef<ApprovedCommunityTokens[number], unknown>[] = [
 ]
 
 export default function ApprovedTokensPage() {
-  const { data, isLoading } = useApprovedCommunityTokens()
+  const { data = EMPTY_TOKENS, isLoading } = useApprovedCommunityTokens()
 
   const [sorting, setSorting] = useState<SortingState>([])
-
-  const state: Partial<TableState> = useMemo(() => {
-    return {
-      sorting,
-      pagination: {
-        pageIndex: 0,
-        pageSize: data?.length ?? 0,
-      },
-    }
-  }, [data?.length, sorting])
 
   return (
     <>
@@ -137,19 +146,30 @@ export default function ApprovedTokensPage() {
         </p>
       </Container>
       <NavigationItems />
-      <div className="bg-gray-50 dark:bg-white/[0.02] border-t border-accent h-full">
+      <div className="bg-background border-t border-accent h-full">
         <Container maxWidth="7xl" className="px-4 py-10">
-          <Card>
-            <CardHeader>
+          <Card className="!border-transparent !bg-transparent lg:!border-accent lg:!bg-secondary">
+            <CardHeader className="!flex-row flex-wrap items-center justify-between gap-3 !space-y-0 !px-0 lg:!px-6">
               <CardTitle>Last 25 Approved Tokens</CardTitle>
+              <DataTableSortMenu
+                label="approved tokens"
+                options={SORT_OPTIONS}
+                sorting={sorting}
+                onSortingChange={setSorting}
+                className="lg:hidden"
+              />
             </CardHeader>
-            <DataTable
-              state={state}
-              onSortingChange={setSorting}
-              loading={isLoading}
-              columns={COLUMNS}
-              data={data ?? []}
-            />
+            <Suspense fallback={<SkeletonBox className="h-40 lg:m-4" />}>
+              <ResponsiveDataTable
+                sorting={sorting}
+                onSortingChange={setSorting}
+                loading={isLoading}
+                columns={COLUMNS}
+                data={data}
+                desktop={{ estimateSize: 64 }}
+                mobile={{ isExpandedOverride: true, hideExpand: true }}
+              />
+            </Suspense>
           </Card>
         </Container>
       </div>

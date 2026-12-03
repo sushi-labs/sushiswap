@@ -57,7 +57,7 @@ const Metrics = ({
 }) => {
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold dark:text-slate-200 peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+      <h2 className="text-lg font-semibold text-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
         Metrics
       </h2>
 
@@ -319,7 +319,7 @@ export default function TokenListing() {
         </p>
       </Container>
       <NavigationItems />
-      <div className="bg-gray-50 dark:bg-white/[0.02] border-t border-accent">
+      <div className="bg-background border-t border-accent">
         <Container maxWidth="7xl" className="px-4 py-10">
           <Form {...methods}>
             <form
@@ -380,6 +380,7 @@ export default function TokenListing() {
                             testdata-id="address"
                             unit={analysis?.token.symbol}
                             required
+                            className="placeholder:text-muted-foreground"
                           />
                         </FormControl>
                         <FormMessage>
@@ -415,6 +416,7 @@ export default function TokenListing() {
                             onBlur={onBlur}
                             testdata-id="tweetUrl"
                             required={false}
+                            className="placeholder:text-muted-foreground"
                           />
                         </FormControl>
                         <FormMessage>
@@ -446,6 +448,7 @@ export default function TokenListing() {
                             onBlur={onBlur}
                             testdata-id="logoUrl"
                             required
+                            className="placeholder:text-muted-foreground"
                           />
                         </FormControl>
                         <FormMessage>Logo URL of your token.</FormMessage>

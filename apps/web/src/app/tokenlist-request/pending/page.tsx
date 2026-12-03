@@ -10,19 +10,26 @@ import {
   CardTitle,
   Container,
   classNames,
-  DataTable,
+  DataTableSortMenu,
   LinkExternal,
   List,
   Popover,
   PopoverContent,
   PopoverTrigger,
+  ResponsiveDataTable,
+  SkeletonBox,
   SkeletonText,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { XIcon } from '@sushiswap/ui/icons/x-icon'
-import type { ColumnDef, SortingState, TableState } from '@tanstack/react-table'
+import {
+  type ColumnDef,
+  flexRender,
+  type Row,
+  type SortingState,
+} from '@tanstack/react-table'
 import differenceInDays from 'date-fns/differenceInDays'
-import React, { useMemo, useState } from 'react'
+import { type ReactElement, Suspense, useMemo, useState } from 'react'
 import { usePendingTokens } from 'src/lib/hooks/api/use-pending-token-listings'
 import { TokenSecurityView } from 'src/lib/wagmi/components/token-security-view'
 import { formatNumber, formatUSD, shortenAddress } from 'sushi'
@@ -35,13 +42,24 @@ import {
 import { NavigationItems } from '../navigation-items'
 import { getPendingTokenSecurity } from './token-security'
 
+const EMPTY_TOKENS: PendingTokens = []
+
+const SORT_OPTIONS = [
+  { id: 'token', label: 'Token' },
+  { id: 'tweet', label: 'Tweet' },
+  { id: 'marketcapUSD', label: 'Market Cap' },
+  { id: 'volumeUSD24h', label: 'Daily Volume' },
+  { id: 'inQueue', label: 'Submission Date' },
+  { id: 'holders', label: 'Holders' },
+]
+
 const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
   {
     id: 'token',
     header: 'Token',
     accessorFn: (row) => row.token.name,
     cell: (props) => (
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-3 lg:gap-5">
         <Badge
           className="border-2 border-slate-900 rounded-full z-[11]"
           position="bottom-right"
@@ -53,7 +71,7 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
             />
           }
         >
-          <div className="h-8 w-8 rounded-full overflow-hidden border-2 ring-gray-50 dark:ring-slate-950">
+          <div className="h-8 w-8 rounded-full overflow-hidden border-2 ring-accent">
             <img
               src={props.row.original.logoUrl}
               width={32}
@@ -62,7 +80,7 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
             />
           </div>
         </Badge>
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1 break-words">
           <span>
             {props.row.original.token.name}{' '}
             <span className="text-muted-foreground">
@@ -95,7 +113,12 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
     accessorFn: (row) => Boolean(row.tweetUrl),
     cell: (props) =>
       props.row.original.tweetUrl ? (
-        <a target="_blank" rel="noreferrer" href={props.row.original.tweetUrl}>
+        <a
+          target="_blank"
+          rel="noreferrer"
+          href={props.row.original.tweetUrl}
+          aria-label="View tweet"
+        >
           <XIcon width="20" height="20" />
         </a>
       ) : (
@@ -165,8 +188,9 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
     cell: (props) => {
       const [trigger, content] = useMemo(
         () => [
-          <span
-            key="span"
+          <button
+            key="trigger"
+            type="button"
             className={classNames(
               'whitespace-nowrap',
               props.row.original.reasoning.length > 0
@@ -176,7 +200,7 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
           >
             {props.row.original.reasoning.length} detail
             {props.row.original.reasoning.length !== 1 ? 's' : ''}
-          </span>,
+          </button>,
           <Card key="card">
             <CardHeader>
               <CardTitle>Details</CardTitle>
@@ -220,7 +244,10 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
           >
             {trigger}
           </PopoverTrigger>
-          <PopoverContent side="right" className="!p-0 max-w-[100vw] w-fit">
+          <PopoverContent
+            side="right"
+            className="!p-0 max-w-[calc(100vw-2rem)] w-fit"
+          >
             {content}
           </PopoverContent>
         </Popover>
@@ -234,27 +261,36 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
   },
 ]
 
-export default function PendingTokenListingPage() {
-  const { data: pendingTokens, isLoading } = usePendingTokens()
+function renderMobileToken(row: Row<PendingTokens[number]>): ReactElement {
+  const [token, ...details] = row.getVisibleCells()
 
-  const [sorting, setSorting] = useState<SortingState>([
-    { id: 'createdAt', desc: true },
-  ])
+  return (
+    <Card className="p-4">
+      {flexRender(token.column.columnDef.cell, token.getContext())}
+      <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+        {details.map((cell) => {
+          const { header } = cell.column.columnDef
 
-  const [data, count] = useMemo(
-    () => [pendingTokens ?? [], pendingTokens?.length ?? 0],
-    [pendingTokens],
+          return (
+            <div key={cell.id} className="min-w-0">
+              <dt className="text-xs text-muted-foreground">
+                {typeof header === 'string' ? header : cell.column.id}
+              </dt>
+              <dd>
+                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
+    </Card>
   )
+}
 
-  const state: Partial<TableState> = useMemo(() => {
-    return {
-      sorting,
-      pagination: {
-        pageIndex: 0,
-        pageSize: data?.length,
-      },
-    }
-  }, [data?.length, sorting])
+export default function PendingTokenListingPage() {
+  const { data = EMPTY_TOKENS, isLoading } = usePendingTokens()
+
+  const [sorting, setSorting] = useState<SortingState>([])
 
   return (
     <>
@@ -269,10 +305,10 @@ export default function PendingTokenListingPage() {
         </p>
       </Container>
       <NavigationItems />
-      <div className="bg-gray-50 dark:bg-white/[0.02] border-t border-accent h-full">
+      <div className="bg-background border-t border-accent h-full">
         <Container maxWidth="7xl" className="px-4 py-10">
-          <Card>
-            <CardHeader>
+          <Card className="!border-transparent !bg-transparent lg:!border-accent lg:!bg-secondary">
+            <CardHeader className="!flex-row flex-wrap items-center justify-between gap-3 !space-y-0 !px-0 lg:!px-6">
               <CardTitle>
                 {isLoading ? (
                   <div className="!w-28 !h-[18px]">
@@ -281,20 +317,31 @@ export default function PendingTokenListingPage() {
                 ) : (
                   <span>
                     Pending Tokens{' '}
-                    <span className="text-gray-400 dark:text-slate-500">
-                      ({count ?? 0})
+                    <span className="text-muted-foreground">
+                      ({data.length})
                     </span>
                   </span>
                 )}
               </CardTitle>
+              <DataTableSortMenu
+                label="pending tokens"
+                options={SORT_OPTIONS}
+                sorting={sorting}
+                onSortingChange={setSorting}
+                className="lg:hidden"
+              />
             </CardHeader>
-            <DataTable
-              state={state}
-              onSortingChange={setSorting}
-              loading={isLoading}
-              columns={COLUMNS}
-              data={data}
-            />
+            <Suspense fallback={<SkeletonBox className="h-40 lg:m-4" />}>
+              <ResponsiveDataTable
+                sorting={sorting}
+                onSortingChange={setSorting}
+                loading={isLoading}
+                columns={COLUMNS}
+                data={data}
+                desktop={{ estimateSize: 72 }}
+                mobile={{ rowRenderer: renderMobileToken }}
+              />
+            </Suspense>
           </Card>
         </Container>
       </div>
