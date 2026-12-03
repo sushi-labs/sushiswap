@@ -41,7 +41,8 @@ export function DifficultyFilterDropdownClient({
         <SelectTrigger>
           <span
             className={classNames(
-              !selectedOption && 'text-slate-400 font-normal',
+              'ml-2',
+              !selectedOption && 'text-muted-foreground font-normal',
             )}
           >
             {selectedOption?.name ?? 'Select difficulty'}

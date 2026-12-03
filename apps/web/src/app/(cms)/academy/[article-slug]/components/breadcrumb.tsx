@@ -30,7 +30,7 @@ export const Breadcrumb: FC<Breadcrumb> = ({ article }) => {
   return (
     <Container
       maxWidth="6xl"
-      className="px-4 mx-auto sm:pt-6 bg-slate-900 h-10 flex justify-between items-center"
+      className="px-4 mx-auto pt-8 bg-background h-10 flex justify-between items-center"
     >
       <div
         onClick={router.back}
@@ -39,9 +39,9 @@ export const Breadcrumb: FC<Breadcrumb> = ({ article }) => {
       >
         <ArrowLeftIcon
           width={12}
-          className="text-slate-400 group-hover:text-slate-50"
+          className="text-muted-foreground group-hover:text-primary"
         />
-        <p className="text-sm font-medium cursor-pointer group-hover:text-slate-50 text-slate-400">
+        <p className="text-sm font-medium cursor-pointer group-hover:text-primary text-muted-foreground">
           Back
         </p>
       </div>

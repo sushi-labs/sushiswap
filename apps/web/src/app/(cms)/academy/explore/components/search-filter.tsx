@@ -40,6 +40,7 @@ export function SearchFilter() {
       onValueChange={handleInput}
       value={value}
       placeholder="Search articles"
+      className="placeholder:!text-muted-foreground"
     />
   )
 }

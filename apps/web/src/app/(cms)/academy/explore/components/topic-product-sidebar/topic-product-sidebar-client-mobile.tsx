@@ -33,7 +33,7 @@ export function TopicProductBarClientMobile({
         <span
           className={classNames(
             open && 'rotate-180',
-            'transition-all text-[#4D5562] h-6 w-6',
+            'transition-all text-muted-foreground h-6 w-6',
           )}
         >
           <ChevronDownIcon />
@@ -60,8 +60,8 @@ export function TopicProductBarClientMobile({
               className={classNames(
                 'block text-left font-medium w-[160px] max-w-fit',
                 slug === selectedValue
-                  ? 'dark:text-gray-100'
-                  : 'dark:text-gray-400 text-[#7F7F7F] dark:hover:text-gray-300',
+                  ? 'text-primary'
+                  : 'text-muted-foreground hover:text-accent-foreground',
               )}
             >
               {name}

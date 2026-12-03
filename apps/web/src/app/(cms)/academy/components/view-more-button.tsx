@@ -20,7 +20,7 @@ export function ViewMoreButton({
     <Link href={href}>
       <Button
         icon={PlusCircleIcon}
-        iconProps={{ fill: '#3B7EF6' }}
+        iconProps={{ className: 'fill-pink' }}
         variant="secondary"
         className={className}
       >

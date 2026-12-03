@@ -16,7 +16,7 @@ function DifficultyCard({ difficulty }: { difficulty: StyledDifficulty }) {
       href={isTechnicalCard ? DOCS_URL : `/academy/explore?difficulty=${slug}`}
       target={isTechnicalCard ? '_blank' : '_self'}
       rel="noreferrer"
-      className="md:h-[405px] py-8 md:py-[50px] px-[30px] bg-slate-800 rounded-[30px] flex flex-col justify-between border border-transparent hover:border-slate-600 group space-y-4"
+      className="md:h-[405px] py-8 md:py-[50px] px-[30px] !bg-secondary rounded-[30px] flex flex-col justify-between border border-transparent hover:border-accent group space-y-4"
     >
       <AcademyIcon Icon={Icon} color={color} />
 
@@ -34,7 +34,7 @@ function DifficultyCard({ difficulty }: { difficulty: StyledDifficulty }) {
               '!duration-300 transition-all translate-x-[20px] opacity-0 group-hover:translate-x-0 group-hover:opacity-100',
             )}
           >
-            <div className="bg-[#3B7EF6] rounded-full p-3">
+            <div className="bg-pink rounded-full p-3">
               <ArrowRightIcon className="w-4 h-4 " />
             </div>
           </div>

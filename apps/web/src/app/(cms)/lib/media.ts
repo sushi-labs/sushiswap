@@ -28,11 +28,13 @@ export function getOptimizedMedia({
   width,
   height,
   asImage = false,
+  imageQuality,
 }: {
   metadata: Metadata
   width?: number | null
   height?: number | null
   asImage?: boolean
+  imageQuality?: number
 }) {
   if (!metadata?.public_id) return ''
 
@@ -61,42 +63,22 @@ export function getOptimizedMedia({
       .delivery(quality(auto()))
       .toURL()
   }
+
+  const image = cld.image(metadata.public_id).format('webp')
   if (height && width) {
-    return cld
-      .image(metadata.public_id)
-      .format('webp')
-      .resize(fill().width(width).height(height))
-      .delivery(quality(auto()))
-      .toURL()
-  }
-
-  if (height) {
-    return cld
-      .image(metadata.public_id)
-      .format('webp')
-      .resize(fill().height(height))
-      .delivery(quality(auto()))
-      .toURL()
-  }
-
-  if (width) {
-    return cld
-      .image(metadata.public_id)
-      .format('webp')
-      .resize(fill().width(width))
-      .delivery(quality(auto()))
-      .toURL()
-  }
-
-  return cld
-    .image(metadata.public_id)
-    .format('webp')
-    .conditional(
+    image.resize(fill().width(width).height(height))
+  } else if (height) {
+    image.resize(fill().height(height))
+  } else if (width) {
+    image.resize(fill().width(width))
+  } else {
+    image.conditional(
       ifCondition(
         'height > 1280',
         new Transformation().resize(fill().height('1280')),
       ),
     )
-    .delivery(quality(auto()))
-    .toURL()
+  }
+
+  return image.delivery(quality(imageQuality ?? auto())).toURL()
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, classNames } from '@sushiswap/ui'
+import { Button } from '@sushiswap/ui'
 import type { FilterOption } from '../../filter-options'
 import {
   useAcademySearch,
@@ -30,7 +30,7 @@ export function TopicProductBarClient({ categories }: TopicProductBarClient) {
                 category: isSelected ? undefined : slug,
               }))
             }
-            className={classNames('text-sm', !isSelected && 'bg-opacity-75')}
+            variant={isSelected ? 'default' : 'secondary'}
           >
             {name}
           </Button>

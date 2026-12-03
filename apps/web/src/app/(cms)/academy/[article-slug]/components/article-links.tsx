@@ -27,7 +27,7 @@ export const ArticleLinks: FC<ArticleLinks> = ({ article }) => {
           <TwitterIcon
             width={20}
             height={20}
-            className="cursor-pointer text-blue hover:text-blue-400"
+            className="cursor-pointer text-pink hover:text-pink-400"
           />
         </a>
         <a
@@ -39,7 +39,7 @@ export const ArticleLinks: FC<ArticleLinks> = ({ article }) => {
           <EnvelopeIcon
             width={20}
             height={20}
-            className="cursor-pointer text-blue hover:text-blue-400"
+            className="cursor-pointer text-pink hover:text-pink-400"
           />
         </a>
         <ClipboardController>
@@ -47,7 +47,7 @@ export const ArticleLinks: FC<ArticleLinks> = ({ article }) => {
             <LinkIcon
               width={20}
               height={20}
-              className="cursor-pointer text-blue hover:text-blue-400"
+              className="cursor-pointer text-pink hover:text-pink-400"
               onClick={() => setCopied(url)}
             />
           )}

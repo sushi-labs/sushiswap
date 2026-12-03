@@ -23,7 +23,7 @@ function Input({
       className={classNames(
         className,
         'w-full truncate bg-transparent md:text-lg border-none focus:ring-0',
-        'placeholder:text-slate-400 placeholder:font-normal font-medium',
+        'placeholder:text-muted-foreground placeholder:font-normal font-medium',
       )}
       type="text"
       placeholder={placeholder}
@@ -50,7 +50,7 @@ export function SearchBox() {
   return (
     <div
       className={classNames(
-        'bg-slate-800',
+        'bg-background border border-accent',
         'z-10 flex w-full h-[56px] sm:h-16 px-4 sticky sm:relative top-[54px] sm:top-[unset]',
         'rounded-full flex items-center',
       )}
@@ -73,7 +73,7 @@ export function SearchBox() {
       </>
       <IconButton
         type="submit"
-        className="bg-[#3B7EF6] rounded-full order-2 ml-2 p-2.5"
+        className="!bg-pink rounded-full order-2 ml-2 p-2.5"
         icon={MagnifyingGlassIcon}
         iconProps={{
           className: 'fill-white',

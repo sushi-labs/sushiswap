@@ -18,8 +18,8 @@ export function TopicProductBarClientDesktop({
           aria-pressed={selectedValue === slug}
           onClick={() => setValue(slug)}
           className={classNames(
-            'text-sm text-left w-full cursor-pointer rounded-xl hover:bg-blue hover:bg-opacity-70 px-4 py-2',
-            selectedValue === slug && 'bg-blue bg-opacity-80',
+            'text-sm text-left w-full cursor-pointer rounded-xl hover:bg-pink hover:bg-opacity-70 px-4 py-2',
+            selectedValue === slug && 'bg-pink bg-opacity-80',
           )}
         >
           {name}

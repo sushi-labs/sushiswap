@@ -81,7 +81,7 @@ export default async function Page(props: Props) {
         <div className="sm:grid grid-cols-[min-content,1fr] justify-items-center gap-16 sm:pt-[50px]">
           <aside className="flex-col hidden w-full gap-8 min-w-[180px] max-w-[280px] sm:flex sticky h-fit top-28">
             <ArticleLinks article={article} />
-            <hr className="border border-slate-200/5" />
+            <hr className="border border-accent" />
           </aside>
           <article className="!prose-invert prose prose-slate">
             <div

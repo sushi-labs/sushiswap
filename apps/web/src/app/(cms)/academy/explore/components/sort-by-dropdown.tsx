@@ -30,7 +30,7 @@ export function SortByDropdown() {
 
   return (
     <Select value={sortByIndex} onValueChange={onSelect}>
-      <SelectTrigger>
+      <SelectTrigger className="ml-2">
         {sorting ? SORTING_OPTIONS[+sortByIndex].name : 'Sort By'}
       </SelectTrigger>
       <SelectContent>

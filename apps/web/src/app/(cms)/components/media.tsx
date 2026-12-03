@@ -1,6 +1,6 @@
 import type { Image } from '@sushiswap/graph-client/strapi'
 import { classNames } from '@sushiswap/ui'
-import NextImage from 'next/legacy/image'
+import NextImage from 'next/image'
 import type { FC } from 'react'
 import { getOptimizedMedia, isMediaVideo } from '../lib/media'
 
@@ -47,19 +47,23 @@ export const Media: FC<MediaProps> = ({
   }
 
   const { width: _width, height: _height, alternativeText } = image
+  const fill = layout === 'fill'
 
   return (
     <NextImage
-      quality={quality}
+      unoptimized
       className={className}
-      layout={layout}
-      height={layout !== 'fill' ? height || _height || 400 : undefined}
-      width={layout !== 'fill' ? width || _width || 640 : undefined}
-      objectFit={objectFit}
+      fill={fill}
+      height={fill ? undefined : height || _height || 400}
+      width={fill ? undefined : width || _width || 640}
+      style={
+        fill ? { objectFit } : { objectFit, width: '100%', height: 'auto' }
+      }
       src={getOptimizedMedia({
         metadata: image.provider_metadata,
         width,
         height,
+        imageQuality: quality,
       })}
       alt={alternativeText || ''}
     />

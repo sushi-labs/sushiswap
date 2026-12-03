@@ -1,8 +1,9 @@
 import { getAcademyArticles } from '@sushiswap/graph-client/strapi'
 import { Container, classNames } from '@sushiswap/ui'
 import { cacheLife } from 'next/cache'
-import NextImage from 'next/legacy/image'
+import Image from 'next/image'
 import { connection } from 'next/server'
+import { Suspense } from 'react'
 import { DEFAULT_SIDE_PADDING } from '../constants'
 import background from './assets/background.png'
 import { ArticleList } from './components/article-list/article-list'
@@ -25,8 +26,8 @@ async function AcademyPage() {
   return (
     <div className="relative animate-slide">
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-        <NextImage
-          className="-z-[1]"
+        <Image
+          className="-z-[1] opacity-35"
           layout="responsive"
           src={background}
           alt="Academy Background"
@@ -64,7 +65,7 @@ async function AcademyPage() {
         </div>
         <div className="flex w-full flex-col justify-center space-y-8 items-center">
           <div className="space-y-10 w-full">
-            <span className="text-xl font-bold sm:text-2xl">
+            <span className="text-xl font-bold sm:text-2xl !text-primary">
               Latest Releases
             </span>
             <ArticleList
@@ -83,8 +84,16 @@ async function AcademyPage() {
   )
 }
 
-export default async function Page() {
+async function AcademyPageContent() {
   await connection()
 
   return <AcademyPage />
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={null}>
+      <AcademyPageContent />
+    </Suspense>
+  )
 }
