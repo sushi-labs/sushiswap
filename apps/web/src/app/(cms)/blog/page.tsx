@@ -7,34 +7,40 @@ import { CategoryFilter } from './components/category-filter/category-filter'
 import { Hero } from './components/hero'
 import { SearchFilter } from './components/search-filter'
 
-export default async function Page() {
+async function BlogPageContent() {
   await connection()
 
   return (
-    <Suspense>
-      <BlogSearchProvider>
-        <div className="animate-slide">
-          <Hero />
-          <div className="h-[0.5px] bg-accent w-full" />
-          <Container
-            className="z-10 px-4 md:pb-20 py-4 mx-auto space-y-12"
-            maxWidth="5xl"
-          >
-            <div className="flex justify-between gap-4 items-start md:flex-row flex-col-reverse">
-              <div className="w-full">
-                <CategoryFilter />
-              </div>
-              <div className="md:w-[400px] md:max-w-[1/4] w-full">
-                <SearchFilter />
-              </div>
+    <BlogSearchProvider>
+      <div className="animate-slide">
+        <Hero />
+        <div className="h-[0.5px] bg-accent w-full" />
+        <Container
+          className="z-10 px-4 md:pb-20 py-4 mx-auto space-y-12"
+          maxWidth="5xl"
+        >
+          <div className="flex justify-between gap-4 items-start md:flex-row flex-col-reverse">
+            <div className="w-full">
+              <CategoryFilter />
             </div>
-            <ArticleList />
-          </Container>
-          <a href="/blog/article-list" className="hidden">
-            Article List
-          </a>
-        </div>
-      </BlogSearchProvider>
+            <div className="md:w-[400px] md:max-w-[1/4] w-full">
+              <SearchFilter />
+            </div>
+          </div>
+          <ArticleList />
+        </Container>
+        <a href="/blog/article-list" className="hidden">
+          Article List
+        </a>
+      </div>
+    </BlogSearchProvider>
+  )
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={null}>
+      <BlogPageContent />
     </Suspense>
   )
 }

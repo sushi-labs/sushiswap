@@ -3,6 +3,7 @@ import { Container, classNames } from '@sushiswap/ui'
 import type { Metadata } from 'next'
 import { cacheLife } from 'next/cache'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { DEFAULT_SIDE_PADDING } from '../../constants'
 import {
   getArticleJsonLd,
@@ -41,8 +42,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return article ? getArticleMetadata(article) : {}
 }
 
-export default async function Page(props: Props) {
-  const slug = (await props.params)['article-slug']
+async function AcademyArticlePage({ params }: Props) {
+  const slug = (await params)['article-slug']
   const page = await loadArticlePage(
     getCachedAcademyArticles({
       filters: { slug: { eq: slug } },
@@ -106,5 +107,19 @@ export default async function Page(props: Props) {
         </div>
       </Container>
     </section>
+  )
+}
+
+export default function Page({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center" role="status">
+          Loading article…
+        </p>
+      }
+    >
+      <AcademyArticlePage params={params} />
+    </Suspense>
   )
 }

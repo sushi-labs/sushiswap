@@ -100,14 +100,14 @@ export default async function PartnerPage() {
           </div>
         </div>
         <div className="mt-10 relative sm:ml-[calc(2rem+1px)] md:ml-[calc(3.5rem+1px)] lg:ml-[max(calc(14.5rem+1px),calc(100%-48rem))]">
-          <div className="hidden absolute top-3 bottom-0 right-full mr-7 md:mr-[3.25rem] w-px bg-slate-200 dark:bg-slate-900 sm:block" />
+          <div className="hidden absolute top-3 bottom-0 right-full mr-7 md:mr-[3.25rem] w-px bg-accent sm:block" />
           <div className="space-y-16">
             {STEPS.map((step) => (
               <article key={step.label} className="relative group">
                 <div className="absolute -inset-y-2.5 -inset-x-4 md:-inset-y-4 md:-inset-x-6 sm:rounded-xl" />
                 <svg
                   viewBox="0 0 9 9"
-                  className="hidden absolute right-full mr-6 top-2 text-blue md:mr-12 w-[calc(0.5rem+1px)] h-[calc(0.5rem+1px)] overflow-visible sm:block"
+                  className="hidden absolute right-full mr-6 top-2 text-pink md:mr-12 w-[calc(0.5rem+1px)] h-[calc(0.5rem+1px)] overflow-visible sm:block"
                 >
                   <title>{step.title}</title>
                   <circle
@@ -115,19 +115,19 @@ export default async function PartnerPage() {
                     cy="4.5"
                     r="4.5"
                     stroke="currentColor"
-                    className="fill-blue"
+                    className="fill-pink"
                     strokeWidth="2"
                   />
                 </svg>
                 <div className="relative">
-                  <h3 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-200 pt-8 lg:pt-0">
+                  <h3 className="text-base font-semibold tracking-tight text-primary pt-8 lg:pt-0">
                     {step.title}
                   </h3>
-                  <div className="mt-2 mb-4 prose prose-slate prose-a:relative prose-a:z-10 dark:prose-invert">
+                  <div className="mt-2 mb-4 prose prose-a:relative prose-a:z-10 dark:prose-invert">
                     <p>{step.description}</p>
                   </div>
                   <span className="absolute left-0 top-0 lg:left-auto lg:right-full lg:mr-[calc(6.5rem+1px)]">
-                    <span className="whitespace-nowrap text-sm leading-6 dark:text-slate-400">
+                    <span className="whitespace-nowrap text-sm leading-6 text-muted-foreground">
                       {step.label}
                     </span>
                   </span>

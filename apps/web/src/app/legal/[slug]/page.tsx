@@ -67,13 +67,13 @@ export default async function Page(props: Props) {
     <Container className="px-6 mt-20 pb-40 space-y-10 animate-slide">
       <div className="flex flex-col gap-3">
         <h1 className="text-4xl font-semibold">{title}</h1>
-        <p className="text-sm text-neutral-800 dark:text-neutral-400">
+        <p className="text-sm text-muted-foreground">
           Last modified: {lastModified}
         </p>
       </div>
       <Separator />
       <div
-        className="prose dark:prose-invert prose-slate text-justify"
+        className="prose dark:prose-invert text-justify"
         dangerouslySetInnerHTML={{
           __html: body,
         }}

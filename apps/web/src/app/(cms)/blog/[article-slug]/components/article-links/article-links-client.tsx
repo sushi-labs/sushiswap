@@ -10,7 +10,7 @@ interface ArticleLinks {
 export function ArticleLinksClient({ article }: ArticleLinks) {
   return (
     <LinkIcon
-      className="cursor-pointer text-blue hover:text-blue-400"
+      className="cursor-pointer text-pink hover:text-pink-400"
       height={20}
       onClick={() =>
         navigator.clipboard.writeText(

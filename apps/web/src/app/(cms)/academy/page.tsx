@@ -27,7 +27,7 @@ async function AcademyPage() {
     <div className="relative animate-slide">
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
         <Image
-          className="-z-[1] opacity-35"
+          className="-z-[1] opacity-15"
           layout="responsive"
           src={background}
           alt="Academy Background"

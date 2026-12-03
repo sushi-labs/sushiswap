@@ -11,8 +11,8 @@ interface ArticleLinks {
 export const ArticleLinks: FC<ArticleLinks> = ({ article }) => {
   return (
     <section>
-      <hr className="my-12 border border-slate-200/5" />
-      <h2 className="mb-6 text-base font-semibold text-slate-200">
+      <hr className="my-12 border border-accent" />
+      <h2 className="mb-6 text-base font-semibold text-primary">
         Share article
       </h2>
       <div className="flex gap-5">
@@ -23,7 +23,7 @@ export const ArticleLinks: FC<ArticleLinks> = ({ article }) => {
           title="Share on Twitter"
         >
           <TwitterIcon
-            className="cursor-pointer text-blue hover:text-blue-400"
+            className="cursor-pointer text-pink hover:text-pink-400"
             height={20}
             width={20}
           />
@@ -37,7 +37,7 @@ export const ArticleLinks: FC<ArticleLinks> = ({ article }) => {
           title="Share by Email"
         >
           <MailIcon
-            className="cursor-pointer text-blue hover:text-blue-400"
+            className="cursor-pointer text-pink hover:text-pink-400"
             height={20}
             width={20}
           />

@@ -4,6 +4,7 @@ import { Container, LinkInternal } from '@sushiswap/ui'
 import type { Metadata } from 'next'
 import { cacheLife } from 'next/cache'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import {
   getArticleJsonLd,
   getArticleMetadata,
@@ -40,8 +41,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return article ? getArticleMetadata(article) : {}
 }
 
-export default async function Page(props: Props) {
-  const slug = (await props.params)['article-slug']
+async function BlogArticlePage({ params }: Props) {
+  const slug = (await params)['article-slug']
   const page = await loadArticlePage(
     getCachedBlogArticles({
       filters: { slug: { eq: slug } },
@@ -73,10 +74,10 @@ export default async function Page(props: Props) {
       >
         <LinkInternal className="flex items-center gap-2 group" href="/blog">
           <ChevronLeftIcon
-            className="text-slate-400 group-hover:text-slate-50"
+            className="text-muted-foreground group-hover:text-primary"
             width={24}
           />
-          <span className="text-sm font-medium cursor-pointer group-hover:text-slate-50 text-slate-400">
+          <span className="text-sm font-medium cursor-pointer group-hover:text-primary text-muted-foreground">
             Go Back
           </span>
         </LinkInternal>
@@ -96,5 +97,19 @@ export default async function Page(props: Props) {
         </div>
       </Container>
     </section>
+  )
+}
+
+export default function Page({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center" role="status">
+          Loading article…
+        </p>
+      }
+    >
+      <BlogArticlePage params={params} />
+    </Suspense>
   )
 }

@@ -13,7 +13,7 @@ interface ArticleCard {
 export function ArticleCard({ article }: ArticleCard) {
   return (
     <Link href={`/blog/${article.slug}`}>
-      <div className="transition relative [animation-duration:400ms] min-h-[400px] h-full w-full rounded-xl shadow-md bg-slate-800 overflow-hidden hover:ring-2 ring-slate-700 ring-offset-2 ring-offset-slate-900 border border-accent z-10">
+      <div className="transition relative [animation-duration:400ms] min-h-[400px] h-full w-full rounded-xl shadow-md bg-secondary overflow-hidden hover:ring-2 ring-accent ring-offset-2 ring-offset-bakground border border-accent z-10">
         <div className="relative">
           {article.cover ? (
             <Media
@@ -40,11 +40,11 @@ export function ArticleCard({ article }: ArticleCard) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-medium text-slate-200 line-clamp-1">
+            <p className="text-sm font-medium text-primary line-clamp-1">
               {article.title}
             </p>
 
-            <p className="text-sm text-slate-400 line-clamp-4">
+            <p className="text-sm text-muted-foreground line-clamp-4">
               {article.description}
             </p>
           </div>
@@ -52,12 +52,12 @@ export function ArticleCard({ article }: ArticleCard) {
 
         <div className="absolute bottom-4 left-4 right-4">
           <div className="flex w-full items-center justify-between">
-            <p className="text-xs font-medium text-slate-400 line-clamp-2">
+            <p className="text-xs font-medium text-muted-foreground line-clamp-2">
               {article.publishedAt
                 ? format(new Date(article.publishedAt), 'dd MMM, yyyy')
                 : null}
             </p>
-            <div className="flex items-center text-sm font-medium text-blue hover:underline">
+            <div className="flex items-center text-sm font-medium text-pink hover:underline">
               Read more <ChevronRightIcon height={16} width={16} />
             </div>
           </div>

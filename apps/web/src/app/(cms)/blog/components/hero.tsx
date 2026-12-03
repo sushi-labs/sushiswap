@@ -15,7 +15,7 @@ export async function Hero() {
   const article = articles[0]
 
   return (
-    <section className="bg-gradient-to-b from-slate-900 via-slate-800/15 to-blue/5">
+    <section className="bg-gradient-to-b from-background via-secondary/15 to-pink/5">
       <Container className="z-10 px-4 py-10 md:py-20 mx-auto" maxWidth="5xl">
         <div className="relative md:pt-10">
           <ArticleHeader article={article} />

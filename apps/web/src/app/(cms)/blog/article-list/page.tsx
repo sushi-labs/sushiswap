@@ -1,6 +1,7 @@
 import { getBlogArticles } from '@sushiswap/graph-client/strapi'
 import { cacheLife } from 'next/cache'
 import { connection } from 'next/server'
+import { Suspense } from 'react'
 
 // For Mava's scraper
 async function ArticleListPage() {
@@ -24,8 +25,16 @@ async function ArticleListPage() {
   )
 }
 
-export default async function Page() {
+async function ArticleListPageContent() {
   await connection()
 
   return <ArticleListPage />
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={null}>
+      <ArticleListPageContent />
+    </Suspense>
+  )
 }
