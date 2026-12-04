@@ -17,10 +17,10 @@ import type { LaunchpadTokenSortField } from '../../types'
 import { DEFAULT_LAUNCHPAD_TOKEN_SORT } from './token-sort-controls'
 
 const CONTROL_CLASS =
-  'flex h-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-perps-blue disabled:cursor-not-allowed'
-const SELECTED_CLASS = 'border-perps-blue bg-[#1E2F50] text-white'
+  'flex h-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink disabled:cursor-not-allowed'
+const SELECTED_CLASS = 'border-pink bg-pink/10 text-primary'
 const SCROLL_CONTROL_CLASS =
-  'absolute inset-y-1 z-10 flex w-8 items-center text-perps-muted hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-perps-blue'
+  'absolute inset-y-1 z-10 flex w-8 items-center text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink'
 const SCROLL_HINT_WIDTH = 32
 
 function revealSortOption(
@@ -146,10 +146,10 @@ export function LaunchpadExploreControls({
     <div className="flex min-w-0 flex-col gap-2">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
-          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-perps-muted">
+          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-primary">
             Explore
           </h2>
-          <p className="text-sm leading-6 text-[#6B7280] sm:text-base">
+          <p className="text-sm leading-6 text-muted-foreground sm:text-base">
             Tokens currently launching on Sushi Launch &amp; pools.fun
           </p>
         </div>
@@ -158,7 +158,7 @@ export function LaunchpadExploreControls({
           <div
             role="group"
             aria-label="Volume period"
-            className="flex flex-1 items-center justify-between gap-1 sm:flex-none border-white/[0.12] border p-1 rounded-xl"
+            className="flex flex-1 items-center justify-between gap-1 sm:flex-none border-accent border p-1 rounded-xl"
           >
             {PERIOD_OPTIONS.map((period) => (
               <button
@@ -172,7 +172,7 @@ export function LaunchpadExploreControls({
                   '!px-2 sm:!px-4',
                   volumePeriod === period.value
                     ? SELECTED_CLASS
-                    : 'border-transparent text-[#6B7280] hover:text-white',
+                    : 'border-transparent text-muted-foreground hover:text-primary',
                 )}
               >
                 {period.label}
@@ -182,7 +182,7 @@ export function LaunchpadExploreControls({
           <div
             role="group"
             aria-label="Token view"
-            className="ml-auto flex items-center gap-1.5 border-white/[0.12] border p-1 rounded-xl"
+            className="ml-auto flex items-center gap-1.5 border-accent border p-1 rounded-xl"
           >
             {(['grid', 'table'] as const).map((option) => (
               <button
@@ -195,7 +195,7 @@ export function LaunchpadExploreControls({
                   CONTROL_CLASS,
                   view === option
                     ? SELECTED_CLASS
-                    : ' text-white hover:bg-white/[0.04] border-transparent',
+                    : ' text-primary hover:bg-muted border-transparent',
                 )}
               >
                 {option === 'grid' ? 'Grid' : 'Table'}
@@ -211,13 +211,13 @@ export function LaunchpadExploreControls({
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
           icon={MagnifyingGlassIcon}
-          iconProps={{ className: 'text-[#6B7280]' }}
+          iconProps={{ className: 'text-muted-foreground' }}
           placeholder="Search tokens, symbols, or addresses"
           aria-label="Search launches"
-          className="!h-11 !rounded-xl !border !border-white/[0.07] !bg-[#101116] !font-normal !text-perps-muted placeholder:!text-[#6B7280]"
+          className="!h-11 !rounded-xl !border !border-accent !bg-background !font-normal !text-primary placeholder:!text-muted-foreground"
           wrapperClassName="order-1 w-full min-w-0 md:w-auto md:flex-[1_1_14rem] md:mr-auto lg:max-w-[400px]"
         />
-        <div className="relative order-2 flex w-full min-w-0 max-w-full items-center rounded-xl border border-white/[0.07] bg-white/[0.015] p-1 md:order-3 xl:order-2 lg:w-fit xl:shrink-0">
+        <div className="relative order-2 flex w-full min-w-0 max-w-full items-center rounded-xl border border-accent bg-background p-1 md:order-3 xl:order-2 lg:w-fit xl:shrink-0">
           <div
             ref={sortOptionsRef}
             role="group"
@@ -253,7 +253,7 @@ export function LaunchpadExploreControls({
                     'grow',
                     selected
                       ? SELECTED_CLASS
-                      : ' text-white hover:bg-white/[0.04] border-transparent',
+                      : ' text-primary hover:bg-muted border-transparent',
                   )}
                 >
                   {option.label}
@@ -279,7 +279,7 @@ export function LaunchpadExploreControls({
               onClick={() => scrollSortOptions(-1)}
               className={classNames(
                 SCROLL_CONTROL_CLASS,
-                'left-0 top-1/2 -translate-y-1/2 justify-start h-10 rounded-l-xl bg-gradient-to-r from-[#141519] via-[#141519]/95 to-transparent',
+                'left-0 top-1/2 -translate-y-1/2 justify-start h-10 rounded-l-xl bg-gradient-to-r from-background via-background to-transparent',
               )}
             >
               <ChevronLeftIcon className="h-4 w-4" />
@@ -292,7 +292,7 @@ export function LaunchpadExploreControls({
               onClick={() => scrollSortOptions(1)}
               className={classNames(
                 SCROLL_CONTROL_CLASS,
-                'right-0 top-1/2 -translate-y-1/2 justify-end h-10 rounded-r-xl bg-gradient-to-l from-[#141519] via-[#141519]/95 to-transparent',
+                'right-0 top-1/2 -translate-y-1/2 justify-end h-10 rounded-r-xl bg-gradient-to-l from-background via-background to-transparent',
               )}
             >
               <ChevronRightIcon className="h-4 w-4" />

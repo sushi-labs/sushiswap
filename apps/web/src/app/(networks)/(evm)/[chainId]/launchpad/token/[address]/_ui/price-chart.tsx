@@ -21,7 +21,7 @@ import {
 } from 'react'
 import type { EvmAddress, LaunchpadV2ChainId } from 'sushi/evm'
 import { formatUnits } from 'viem'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 import {
   createLaunchpadDatafeed,
   DEFAULT_LAUNCHPAD_CHART_MODE,
@@ -147,11 +147,16 @@ export const PriceChart = memo(function PriceChart({
     if (!isMounted || !resolvedTheme || !chartContainerRef.current) return
     if (tvWidgetRef.current) return
 
+    const theme = resolvedTheme === 'light' ? 'light' : 'dark'
+    const styles = getComputedStyle(chartContainerRef.current)
+    const chartBorder = styles.getPropertyValue('--accent').trim()
+    const chartText = styles.getPropertyValue('--muted-foreground').trim()
+
     localStorage.setItem(
       'tradingview.IntervalWidget.quicks',
       JSON.stringify(['1', '5', '15', '60']),
     )
-    localStorage.setItem('tradingview.current_theme.name', resolvedTheme)
+    localStorage.setItem('tradingview.current_theme.name', theme)
 
     const options: ChartingLibraryWidgetOptions = {
       symbol: getLaunchpadChartSymbol(tokenAddress, symbol, defaultChartMode),
@@ -179,17 +184,13 @@ export const PriceChart = memo(function PriceChart({
       ],
       fullscreen: false,
       autosize: true,
-      custom_css_url: '/trading-view-chart.css',
-      theme: resolvedTheme === 'dark' ? 'dark' : 'light',
+      custom_css_url: '/launchpad-trading-view-chart.css',
+      theme,
       overrides: {
-        'paneProperties.vertGridProperties.color':
-          resolvedTheme === 'dark' ? '#2C2C2E' : '#E5E7EB',
-        'paneProperties.horzGridProperties.color':
-          resolvedTheme === 'dark' ? '#2C2C2E' : '#E5E7EB',
-        'scalesProperties.textColor':
-          resolvedTheme === 'dark' ? '#9CA3AF' : '#374151',
-        'scalesProperties.lineColor':
-          resolvedTheme === 'dark' ? '#3F3F46' : '#D1D5DB',
+        'paneProperties.vertGridProperties.color': chartBorder,
+        'paneProperties.horzGridProperties.color': chartBorder,
+        'scalesProperties.textColor': chartText,
+        'scalesProperties.lineColor': chartBorder,
         'paneProperties.background': 'rgba(0,0,0,0)',
         'paneProperties.backgroundType': 'solid',
         'mainSeriesProperties.candleStyle.upColor': POSITIVE_COLOR,
@@ -539,7 +540,15 @@ export const PriceChart = memo(function PriceChart({
     }
 
     tvWidgetRef.current = tvWidget
-    tvWidget.onChartReady(() => setChartReady(true))
+    tvWidget.onChartReady(() => {
+      if (isDisposed) return
+
+      tvWidget.setCSSCustomProperty(
+        '--background-color',
+        styles.getPropertyValue('--secondary').trim(),
+      )
+      setChartReady(true)
+    })
 
     return () => {
       isDisposed = true
@@ -558,7 +567,10 @@ export const PriceChart = memo(function PriceChart({
   ])
 
   return (
-    <PerpsCard className="h-[385px] lg:h-[540px] overflow-hidden p-2" fullWidth>
+    <LaunchpadCard
+      className="h-[385px] lg:h-[540px] overflow-hidden p-2"
+      fullWidth
+    >
       <div className="relative h-full">
         <div
           ref={chartContainerRef}
@@ -576,6 +588,6 @@ export const PriceChart = memo(function PriceChart({
           </div>
         ) : null}
       </div>
-    </PerpsCard>
+    </LaunchpadCard>
   )
 })

@@ -23,8 +23,8 @@ import type {
   LaunchpadV2ChainId,
 } from 'sushi/evm'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { formatRawAmount } from '../../_lib/format'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 import { LAUNCH_TOKEN_TOTAL_SUPPLY_RAW } from '../_lib/initial-buy-quote'
 import type { CreateLaunchForm, WethPaymentMode } from './create-launch-types'
 
@@ -56,14 +56,14 @@ export function CreateLaunchBuyButton({
       namespace="evm"
       fullWidth
       size="default"
-      variant="perps-default"
+      variant="default"
       type="button"
     >
       <Checker.Network
         chainId={chainId}
         fullWidth
         size="default"
-        variant="perps-default"
+        variant="default"
         type="button"
       >
         <Checker.Amounts
@@ -71,14 +71,14 @@ export function CreateLaunchBuyButton({
           amounts={checkerAmounts}
           fullWidth
           size="default"
-          variant="perps-default"
+          variant="default"
           type="button"
         >
           <Button
             type="button"
             fullWidth
             size="default"
-            variant="perps-default"
+            variant="default"
             icon={ArrowRightIcon}
             iconPosition="end"
             disabled={!canNavigateToReview}
@@ -150,13 +150,11 @@ export function CreateLaunchBuyStep({
     : initialBuyBalance
 
   return (
-    <PerpsCard className="p-5 sm:p-7" fullWidth>
+    <LaunchpadCard className="p-5 sm:p-7" fullWidth>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="text-xl font-semibold text-perps-muted">
-            Quote asset
-          </div>
-          <p className="mt-1 text-sm text-perps-muted-50">
+          <div className="text-xl font-semibold text-primary">Quote asset</div>
+          <p className="mt-1 text-sm text-muted-foreground">
             Choose the asset paired with your token in its launch pool.
           </p>
         </div>
@@ -165,12 +163,11 @@ export function CreateLaunchBuyStep({
           selected={selectedQuoteToken}
           currencies={quoteTokenMap}
           includeNative={false}
-          theme="perps"
           onSelect={(currency) => onQuoteTokenSelect(currency.wrap().address)}
         >
           <Button
             type="button"
-            variant="perps-secondary"
+            variant="secondary"
             className="min-w-36"
             disabled={isQuoteTokenListPending || quoteTokenCount === 0}
           >
@@ -207,9 +204,9 @@ export function CreateLaunchBuyStep({
       ) : null}
 
       {isWethQuoteToken ? (
-        <div className="mb-6 border-t border-white/[0.06] pt-6">
-          <div className="text-sm font-medium text-perps-muted">Pay with</div>
-          <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-white/[0.03] p-1.5 sm:max-w-sm">
+        <div className="mb-6 border-t border-accent pt-6">
+          <div className="text-sm font-medium text-primary">Pay with</div>
+          <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-muted p-1.5 sm:max-w-sm">
             {(
               [
                 ['native', nativeCurrencySymbol],
@@ -223,15 +220,15 @@ export function CreateLaunchBuyStep({
                 className={classNames(
                   'rounded-lg px-4 py-2.5 text-sm font-medium transition',
                   wethPaymentMode === mode
-                    ? 'bg-perps-blue text-white'
-                    : 'text-perps-muted-50 hover:text-perps-muted',
+                    ? 'bg-pink text-white'
+                    : 'text-muted-foreground hover:text-primary',
                 )}
               >
                 {label}
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs leading-5 text-perps-muted-50">
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">
             Paying with {nativeCurrencySymbol} wraps it inside the launch
             transaction. Paying with {selectedQuoteToken?.symbol ?? 'WETH'}
             requires an ERC-20 approval before launch.
@@ -243,13 +240,13 @@ export function CreateLaunchBuyStep({
         control={methods.control}
         name="initialBuyAmount"
         render={({ field }) => (
-          <FormItem className="border-t border-white/[0.06] pt-6">
+          <FormItem className="border-t border-accent pt-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <h2 className="text-xl font-semibold text-perps-muted">
+                <h2 className="text-xl font-semibold text-primary">
                   Buy your token at launch
                 </h2>
-                <p className="mt-1 max-w-xl text-sm leading-6 text-perps-muted-50">
+                <p className="mt-1 max-w-xl text-sm leading-6 text-muted-foreground">
                   Optionally make the first purchase atomically with the token
                   launch. Enter the amount you want to spend in the quote asset.
                 </p>
@@ -263,8 +260,8 @@ export function CreateLaunchBuyStep({
                 maxDecimals={initialBuyCurrency?.decimals}
                 aria-label={`Initial token purchase in ${initialBuyCurrency?.symbol ?? 'the quote asset'}`}
                 variant="naked"
-                className="!h-14 !p-0 !text-xl !text-perps-muted"
-                wrapperClassName="mt-6 rounded-xl bg-white/[0.04] px-4"
+                className="!h-14 !p-0 !text-xl !text-primary"
+                wrapperClassName="mt-6 rounded-xl bg-muted px-4"
                 unit={initialBuyCurrency?.symbol ?? '—'}
                 value={field.value}
                 disabled={!selectedQuoteToken}
@@ -275,7 +272,7 @@ export function CreateLaunchBuyStep({
               />
             </FormControl>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs tabular-nums text-perps-muted-50">
+              <div className="text-xs tabular-nums text-muted-foreground">
                 {isInitialBuyBalanceLoading ? (
                   <Dots>Balance</Dots>
                 ) : initialBuyBalance ? (
@@ -288,7 +285,7 @@ export function CreateLaunchBuyStep({
                 <Button
                   type="button"
                   size="sm"
-                  variant="perps-secondary"
+                  variant="secondary"
                   onClick={() => field.onChange('0')}
                 >
                   No buy
@@ -296,7 +293,7 @@ export function CreateLaunchBuyStep({
                 <Button
                   type="button"
                   size="sm"
-                  variant="perps-secondary"
+                  variant="secondary"
                   disabled={!maximumInitialBuy}
                   onClick={() => {
                     if (maximumInitialBuy) {
@@ -310,11 +307,11 @@ export function CreateLaunchBuyStep({
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-white/[0.04] p-4">
-                <div className="text-xs text-perps-muted-50">
+              <div className="rounded-xl bg-muted p-4">
+                <div className="text-xs text-muted-foreground">
                   Estimated tokens received
                 </div>
-                <div className="mt-1 text-lg font-semibold tabular-nums text-perps-muted">
+                <div className="mt-1 text-lg font-semibold tabular-nums text-primary">
                   {isInitialBuyQuoteLoading ? (
                     <Dots>Calculating</Dots>
                   ) : estimatedInitialBuyOutputRaw !== undefined ? (
@@ -324,11 +321,11 @@ export function CreateLaunchBuyStep({
                   )}
                 </div>
               </div>
-              <div className="rounded-xl bg-white/[0.04] p-4">
-                <div className="text-xs text-perps-muted-50">
+              <div className="rounded-xl bg-muted p-4">
+                <div className="text-xs text-muted-foreground">
                   Estimated supply share
                 </div>
-                <div className="mt-1 text-lg font-semibold tabular-nums text-perps-muted">
+                <div className="mt-1 text-lg font-semibold tabular-nums text-primary">
                   {isInitialBuyQuoteLoading ? (
                     <Dots>Calculating</Dots>
                   ) : estimatedInitialBuyOutputRaw !== undefined ? (
@@ -348,8 +345,8 @@ export function CreateLaunchBuyStep({
 
             {isQuotePriceLoading || selectedQuoteToken ? (
               <>
-                <div className="!mt-5 border-t border-white/[0.06]" />
-                <div className="!mt-0 pt-4 text-sm text-perps-muted-50">
+                <div className="!mt-5 border-t border-accent" />
+                <div className="!mt-0 pt-4 text-sm text-muted-foreground">
                   {isQuotePriceLoading ? (
                     'Loading USD value…'
                   ) : initialBuyUsd !== undefined ? (
@@ -373,6 +370,6 @@ export function CreateLaunchBuyStep({
           </FormItem>
         )}
       />
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }

@@ -7,9 +7,9 @@ export function StatusPill({ status }: { status: LaunchpadIndexingStatus }) {
       className={classNames(
         'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold',
         status === 'CONFIRMED' &&
-          'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+          'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 black:text-emerald-300',
         status === 'PROVISIONAL' &&
-          'bg-amber-500/10 text-amber-700 dark:text-amber-300',
+          'bg-amber-500/10 text-amber-700 dark:text-amber-300 black:text-amber-300',
         status === 'ORPHANED' && 'bg-red/10 text-red',
       )}
     >

@@ -42,7 +42,6 @@ import {
   useWriteContract,
 } from 'wagmi'
 import * as z from 'zod'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { formatRawAmount, shortenAddress } from '../../../_lib/format'
 import type { PreparedLaunchpadLogoFile } from '../../../_lib/launchpad-logo'
 import {
@@ -65,6 +64,7 @@ import {
 } from '../../../_providers/sushi-v2/contract'
 import { useSushiV2LaunchInfo } from '../../../_providers/sushi-v2/use-launch-info'
 import { DetailList } from '../../../_ui/_common/detail-list'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 import { LaunchpadLogoInput } from '../../../_ui/_common/launchpad-logo-input'
 import { PageState } from '../../../_ui/_common/state-card'
 import { TokenAvatar } from '../../../_ui/_common/token-avatar'
@@ -388,7 +388,7 @@ export function ManageTokenPage({
         title="Could not load launch"
         description="The launchpad API did not return a usable response."
         action={
-          <Button variant="perps-secondary" onClick={() => refetch()}>
+          <Button variant="secondary" onClick={() => refetch()}>
             Try again
           </Button>
         }
@@ -403,7 +403,7 @@ export function ManageTokenPage({
         description="This token is not present in the launchpad catalog."
         action={
           <LinkInternal href={`/${chainKey}/launchpad/manage`}>
-            <Button asChild variant="perps-secondary" icon={ArrowLeftIcon}>
+            <Button asChild variant="secondary" icon={ArrowLeftIcon}>
               Back to dashboard
             </Button>
           </LinkInternal>
@@ -420,7 +420,7 @@ export function ManageTokenPage({
         description="Trading and market data are available here, but creator tools stay with the launch provider."
         action={
           provider.websiteUrl ? (
-            <Button asChild variant="perps-secondary">
+            <Button asChild variant="secondary">
               <a href={provider.websiteUrl} target="_blank" rel="noreferrer">
                 Open {provider.label}
               </a>
@@ -432,10 +432,10 @@ export function ManageTokenPage({
   }
   return (
     <Container maxWidth="6xl" className="w-full px-4 py-10 sm:py-14">
-      <div className="flex items-center gap-2 text-sm text-perps-muted-50">
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <LinkInternal
           href={`/${chainKey}/launchpad/manage`}
-          className="flex items-center gap-1.5 transition hover:text-perps-blue"
+          className="flex items-center gap-1.5 transition hover:text-pink"
         >
           <ArrowLeftIcon className="h-4 w-4" />
           My Launches
@@ -449,11 +449,11 @@ export function ManageTokenPage({
           <TokenAvatar token={token} size="lg" />
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-3xl font-semibold tracking-tight text-perps-muted">
+              <h1 className="text-3xl font-semibold tracking-tight text-primary">
                 Manage {token.name}
               </h1>
             </div>
-            <div className="mt-1.5 text-sm text-perps-muted-50">
+            <div className="mt-1.5 text-sm text-muted-foreground">
               {shortenAddress(token.address, 7)}
             </div>
           </div>
@@ -462,7 +462,7 @@ export function ManageTokenPage({
           href={`/${chainKey}/launchpad/token/${token.address}`}
           className="flex items-center gap-2 flex-row"
         >
-          <Button asChild variant="perps-secondary">
+          <Button asChild variant="secondary">
             View token page
             <ArrowTopRightOnSquareIcon className="h-4 w-4" />
           </Button>
@@ -472,12 +472,12 @@ export function ManageTokenPage({
       <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         <Form {...methods}>
           <form onSubmit={methods.handleSubmit(onSubmit)}>
-            <PerpsCard className="p-5 sm:p-7" fullWidth>
+            <LaunchpadCard className="p-5 sm:p-7" fullWidth>
               <div>
-                <h2 className="text-lg font-semibold text-perps-muted">
+                <h2 className="text-lg font-semibold text-primary">
                   Public profile
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-perps-muted-50">
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   Metadata updates replace the complete editable document and
                   are signed against revision {token.metadata.revision}.
                 </p>
@@ -504,7 +504,7 @@ export function ManageTokenPage({
                         <textarea
                           {...field}
                           rows={5}
-                          className="w-full resize-none rounded-lg border border-white/[0.06] bg-white/[0.04] px-3 py-2 text-sm text-perps-muted outline-none transition focus:border-perps-blue"
+                          className="w-full resize-none rounded-lg border border-accent bg-muted px-3 py-2 text-sm text-primary outline-none transition focus:border-pink"
                         />
                       </FormControl>
                       <FormMessage />
@@ -521,7 +521,7 @@ export function ManageTokenPage({
                         <FormControl>
                           <TextField
                             type="text"
-                            className="!bg-white/[0.04] !text-perps-muted"
+                            className="!bg-muted !text-primary"
                             {...field}
                           />
                         </FormControl>
@@ -538,7 +538,7 @@ export function ManageTokenPage({
                         <FormControl>
                           <TextField
                             type="text"
-                            className="!bg-white/[0.04] !text-perps-muted"
+                            className="!bg-muted !text-primary"
                             {...field}
                           />
                         </FormControl>
@@ -556,7 +556,7 @@ export function ManageTokenPage({
                           <TextField
                             type="text"
                             placeholder="https://t.me/project"
-                            className="!bg-white/[0.04] !text-perps-muted"
+                            className="!bg-muted !text-primary"
                             {...field}
                           />
                         </FormControl>
@@ -580,7 +580,7 @@ export function ManageTokenPage({
                 {saved ? (
                   <span
                     role="status"
-                    className="flex items-center gap-1.5 text-sm font-medium text-emerald-500"
+                    className="flex items-center gap-1.5 text-sm font-medium text-green"
                   >
                     <CheckCircleIcon className="h-4 w-4" />
                     Saved
@@ -592,7 +592,7 @@ export function ManageTokenPage({
                   size="lg"
                   type="button"
                   className="w-52"
-                  variant="perps-default"
+                  variant="default"
                 >
                   <Checker.Network
                     chainId={chainId}
@@ -600,7 +600,7 @@ export function ManageTokenPage({
                     size="lg"
                     type="button"
                     className="w-52"
-                    variant="perps-default"
+                    variant="default"
                     hideChainName
                   >
                     <Checker.Guard
@@ -610,13 +610,13 @@ export function ManageTokenPage({
                       size="lg"
                       type="button"
                       className="w-52"
-                      variant="perps-default"
+                      variant="default"
                     >
                       <Button
                         className="w-52"
                         type="submit"
                         size="lg"
-                        variant="perps-default"
+                        variant="default"
                         disabled={
                           methods.formState.isSubmitting || isLogoProcessing
                         }
@@ -627,17 +627,15 @@ export function ManageTokenPage({
                   </Checker.Network>
                 </Checker.Connect>
               </div>
-            </PerpsCard>
+            </LaunchpadCard>
           </form>
         </Form>
 
         <div className="space-y-5">
-          <PerpsCard className="p-5" fullWidth>
+          <LaunchpadCard className="p-5" fullWidth>
             <div className="flex items-center gap-2">
-              <LockClosedIcon className="h-5 w-5 text-perps-blue" />
-              <h2 className="font-semibold text-perps-muted">
-                Immutable facts
-              </h2>
+              <LockClosedIcon className="h-5 w-5 text-pink" />
+              <h2 className="font-semibold text-primary">Immutable facts</h2>
             </div>
             <DetailList
               className="mt-5"
@@ -652,26 +650,24 @@ export function ManageTokenPage({
                 ['Pool tier', `${token.pool.feeTier / 10_000}%`],
               ].map(([label, value]) => ({ label, value }))}
             />
-          </PerpsCard>
+          </LaunchpadCard>
 
-          <PerpsCard className="p-5" fullWidth>
+          <LaunchpadCard className="p-5" fullWidth>
             <div className="flex items-center gap-2">
-              <UserCircleIcon className="h-5 w-5 text-perps-blue" />
-              <h2 className="font-semibold text-perps-muted">
-                Creator authority
-              </h2>
+              <UserCircleIcon className="h-5 w-5 text-pink" />
+              <h2 className="font-semibold text-primary">Creator authority</h2>
             </div>
-            <p className="mt-3 break-all font-mono text-xs leading-5 text-perps-muted-50">
+            <p className="mt-3 break-all font-mono text-xs leading-5 text-muted-foreground">
               {token.creator}
             </p>
-            <p className="mt-3 text-xs leading-5 text-perps-muted-50">
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">
               The backend verifies this {isSushiV2 ? 'current' : 'immutable'}{' '}
               address independently for every metadata and logo signature
               {isContractCreator
                 ? ', including EIP-1271 signatures if this contract supports them.'
                 : '.'}
             </p>
-          </PerpsCard>
+          </LaunchpadCard>
         </div>
       </div>
 
@@ -683,7 +679,7 @@ export function ManageTokenPage({
               : 'Loading fee configuration…'}
             {isLaunchInfoError ? (
               <Button
-                variant="perps-secondary"
+                variant="secondary"
                 size="sm"
                 onClick={() => void refetchLaunchInfo()}
               >

@@ -1,5 +1,5 @@
 import { Container, SkeletonBox, SkeletonCircle } from '@sushiswap/ui'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 
 export function ManageTokenPageSkeleton() {
   return (
@@ -23,7 +23,7 @@ export function ManageTokenPageSkeleton() {
       </div>
 
       <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-        <PerpsCard className="p-5 sm:p-7" fullWidth>
+        <LaunchpadCard className="p-5 sm:p-7" fullWidth>
           <SkeletonBox className="h-6 w-32 rounded-md" />
           <SkeletonBox className="mt-3 h-4 w-full max-w-lg rounded-sm" />
           <SkeletonBox className="mt-2 h-4 w-4/5 max-w-md rounded-sm" />
@@ -37,10 +37,10 @@ export function ManageTokenPageSkeleton() {
           <div className="mt-7 flex justify-end">
             <SkeletonBox className="h-10 w-52 rounded-xl" />
           </div>
-        </PerpsCard>
+        </LaunchpadCard>
 
         <div className="space-y-5">
-          <PerpsCard className="p-5" fullWidth>
+          <LaunchpadCard className="p-5" fullWidth>
             <SkeletonBox className="h-6 w-28 rounded-md" />
             <div className="mt-5 space-y-4">
               {['creator', 'factory', 'pool', 'fees'].map((item) => (
@@ -50,12 +50,12 @@ export function ManageTokenPageSkeleton() {
                 </div>
               ))}
             </div>
-          </PerpsCard>
-          <PerpsCard className="p-5" fullWidth>
+          </LaunchpadCard>
+          <LaunchpadCard className="p-5" fullWidth>
             <SkeletonBox className="h-6 w-36 rounded-md" />
             <SkeletonBox className="mt-3 h-4 w-full rounded-sm" />
             <SkeletonBox className="mt-5 h-10 w-full rounded-xl" />
-          </PerpsCard>
+          </LaunchpadCard>
         </div>
       </div>
     </Container>

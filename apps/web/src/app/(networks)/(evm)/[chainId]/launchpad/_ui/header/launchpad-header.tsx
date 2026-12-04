@@ -1,6 +1,6 @@
 'use client'
 
-import { classNames, LinkInternal, Navigation } from '@sushiswap/ui'
+import { LinkInternal, Navigation } from '@sushiswap/ui'
 import { SushiWithTextIcon } from '@sushiswap/ui/icons/sushi-with-text-icon'
 import type { FC } from 'react'
 import { WagmiHeaderComponents } from 'src/lib/wagmi/components/wagmi-header-components'
@@ -21,12 +21,7 @@ export const LaunchpadHeader: FC<LaunchpadHeaderProps> = ({
   return (
     <div className="z-20 h-[56px] w-full">
       <div className="fixed z-20 flex w-full">
-        <div
-          className={classNames(
-            'hidden h-14 shrink-0 items-center justify-between px-1 lg:flex',
-            '!bg-perps-background',
-          )}
-        >
+        <div className="hidden h-14 shrink-0 items-center justify-between bg-background px-1 lg:flex">
           <LinkInternal
             className="!px-2"
             href={`/${chainKey}/swap`}
@@ -36,14 +31,13 @@ export const LaunchpadHeader: FC<LaunchpadHeaderProps> = ({
           </LinkInternal>
         </div>
         <Navigation
-          className="!z-[unset] !border-0 !bg-perps-background !pl-0 lg:!pl-0"
+          className="!z-[unset] !border-0 !pl-0 lg:!pl-0"
           hideSushiDropdown
           leftElements={launchpadHeaderElements(chainKey)}
           rightElement={
             <WagmiHeaderComponents
               networks={networks}
               selectedNetwork={chainId}
-              isPerps
             />
           }
         />

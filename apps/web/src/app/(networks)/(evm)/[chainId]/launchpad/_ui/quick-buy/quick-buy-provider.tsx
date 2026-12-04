@@ -68,7 +68,7 @@ export function QuickBuyProvider({
   const { open } = useSidebar()
   const { mutateAsync: switchChainAsync } = useSwitchChain({
     mutation: {
-      onError: (error) => createErrorToast(error.message, false, 'perps'),
+      onError: (error) => createErrorToast(error.message, false),
     },
   })
 
@@ -90,7 +90,6 @@ export function QuickBuyProvider({
           createErrorToast(
             'This token is not available on the selected network.',
             false,
-            'perps',
           )
           return
         }
@@ -109,7 +108,6 @@ export function QuickBuyProvider({
             createErrorToast(
               'Unable to load the current gas price for this quick buy.',
               false,
-              'perps',
             )
             return
           }
@@ -126,7 +124,6 @@ export function QuickBuyProvider({
           createErrorToast(
             `Unable to load the current ${nativeCurrency.symbol} price for this quick buy.`,
             false,
-            'perps',
           )
           return
         }
@@ -135,7 +132,6 @@ export function QuickBuyProvider({
           createErrorToast(
             `Unable to verify your ${nativeCurrency.symbol} balance. Please try again.`,
             false,
-            'perps',
           )
           return
         }
@@ -144,7 +140,6 @@ export function QuickBuyProvider({
           createErrorToast(
             `You do not have enough ${nativeCurrency.symbol} for this $${usdAmount} quick buy.`,
             false,
-            'perps',
           )
           return
         }

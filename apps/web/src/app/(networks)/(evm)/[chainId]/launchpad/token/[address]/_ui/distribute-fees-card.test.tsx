@@ -50,8 +50,8 @@ vi.mock('@sushiswap/ui', () => ({
   ),
   SkeletonBox: () => <span />,
 }))
-vi.mock('~evm/perps/_ui/_common/perps-card', () => ({
-  PerpsCard: ({ children }: { children: ReactNode }) => (
+vi.mock('../../../_ui/_common/launchpad-card', () => ({
+  LaunchpadCard: ({ children }: { children: ReactNode }) => (
     <section>{children}</section>
   ),
 }))

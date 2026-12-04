@@ -3,7 +3,6 @@ import { Button, classNames, Dots, Message } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import type { LaunchpadV2ChainId } from 'sushi/evm'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { formatRawAmount, shortenAddress } from '../../../_lib/format'
 import type { DistributionPreview } from '../../../_providers/sushi-v2/contract'
 import {
@@ -11,6 +10,7 @@ import {
   SUSHI_V2_FEE_DISPOSITION_LABELS,
   type SushiV2FeeDestination,
 } from '../../../_providers/sushi-v2/contract'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 import type { LaunchpadToken } from '../../../types'
 
 const DESTINATION_LABELS = {
@@ -87,17 +87,15 @@ export function FeeDistributionCard({
   )
 
   return (
-    <PerpsCard className="p-5 sm:p-7" fullWidth>
+    <LaunchpadCard className="p-5 sm:p-7" fullWidth>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-500">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-green/10 text-green">
             <BanknotesIcon className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="font-semibold text-perps-muted">
-              Claim trading fees
-            </h2>
-            <p className="mt-0.5 text-xs leading-5 text-perps-muted-50">
+            <h2 className="font-semibold text-primary">Claim trading fees</h2>
+            <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
               Collects every registered position in one transaction and routes
               the fees the way this launch is configured. Anyone can trigger it.
             </p>
@@ -108,7 +106,7 @@ export function FeeDistributionCard({
             namespace="evm"
             fullWidth
             size="lg"
-            variant="perps-default"
+            variant="default"
             type="button"
           >
             <Checker.Network
@@ -116,13 +114,13 @@ export function FeeDistributionCard({
               fullWidth
               size="lg"
               type="button"
-              variant="perps-default"
+              variant="default"
               hideChainName
             >
               <Button
                 fullWidth
                 size="lg"
-                variant="perps-default"
+                variant="default"
                 disabled={isDistributing || distributed}
                 onClick={onDistribute}
               >
@@ -196,7 +194,7 @@ export function FeeDistributionCard({
           {error}
         </Message>
       ) : null}
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }
 
@@ -216,12 +214,12 @@ function FeeSideTile({
   symbol: string
 }) {
   return (
-    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-4">
-      <div className="text-xs text-perps-muted-50">{label}</div>
+    <div className="rounded-2xl border border-accent bg-muted p-4">
+      <div className="text-xs text-muted-foreground">{label}</div>
       <div
         className={classNames(
           'mt-1 text-lg font-semibold',
-          amount ? 'text-perps-muted' : 'text-perps-muted-50',
+          amount ? 'text-primary' : 'text-muted-foreground',
         )}
       >
         {amount ??
@@ -235,20 +233,20 @@ function FeeSideTile({
           ))}
       </div>
       {routes ? (
-        <div className="mt-3 space-y-2 border-t border-white/[0.06] pt-3">
+        <div className="mt-3 space-y-2 border-t border-accent pt-3">
           {routes.map((route) => (
             <div key={route.destination}>
               <div className="flex items-center justify-between gap-3 text-xs">
-                <span className="flex items-center gap-1.5 text-perps-muted-50">
+                <span className="flex items-center gap-1.5 text-muted-foreground">
                   <ArrowRightIcon className="h-3 w-3" />
                   {DESTINATION_LABELS[route.destination]}
                 </span>
-                <span className="font-medium text-perps-muted">
+                <span className="font-medium text-primary">
                   {formatRawAmount(route.amount, decimals, 6)} {symbol}
                 </span>
               </div>
               {route.note ? (
-                <div className="mt-0.5 pl-[18px] text-[11px] text-perps-muted-50">
+                <div className="mt-0.5 pl-[18px] text-[11px] text-muted-foreground">
                   {route.note}
                 </div>
               ) : null}
@@ -262,9 +260,9 @@ function FeeSideTile({
 
 function Chip({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <span className="flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.03] px-3 py-1 text-xs">
-      <span className="text-perps-muted-50">{label}</span>
-      <span className="font-medium text-perps-muted">{value}</span>
+    <span className="flex items-center gap-1.5 rounded-full border border-accent bg-muted px-3 py-1 text-xs">
+      <span className="text-muted-foreground">{label}</span>
+      <span className="font-medium text-primary">{value}</span>
     </span>
   )
 }

@@ -134,7 +134,7 @@ export function TrendingTokenCarousel({
       {slideCount > 1 && (
         <button
           type="button"
-          className="sr-only focus:not-sr-only focus:mb-2 focus:rounded focus:p-2 focus:ring-2 focus:ring-white"
+          className="sr-only focus:not-sr-only focus:mb-2 focus:rounded focus:p-2 focus:ring-2 focus:ring-pink"
           onClick={() => setIsPaused((paused) => !paused)}
         >
           {isPaused ? 'Resume' : 'Pause'} automatic rotation
@@ -184,7 +184,7 @@ export function TrendingTokenCarousel({
             onClick={() =>
               selectSlide((activeIndex - 1 + slideCount) % slideCount)
             }
-            className="flex h-9 w-9 items-center justify-center rounded-full text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
           >
             <ArrowLeftIcon className="h-6 w-6" />
           </button>
@@ -195,13 +195,13 @@ export function TrendingTokenCarousel({
               aria-label={`Show ${slide.name}`}
               aria-current={index === activeIndex ? 'true' : undefined}
               onClick={() => selectSlide(index)}
-              className="group flex h-9 w-5 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group flex h-9 w-5 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
             >
               <span
                 className={`h-3 w-3 rounded-full transition-colors motion-reduce:transition-none ${
                   index === activeIndex
-                    ? 'bg-white/80'
-                    : 'bg-white/25 group-hover:bg-white/50'
+                    ? 'bg-pink'
+                    : 'bg-accent group-hover:bg-muted-foreground'
                 }`}
               />
             </button>
@@ -210,7 +210,7 @@ export function TrendingTokenCarousel({
             type="button"
             aria-label="Next trending token"
             onClick={() => selectSlide((activeIndex + 1) % slideCount)}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
           >
             <ArrowRightIcon className="h-6 w-6" />
           </button>

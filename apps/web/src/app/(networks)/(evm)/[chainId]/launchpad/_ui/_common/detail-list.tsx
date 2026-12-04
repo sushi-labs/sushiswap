@@ -21,9 +21,9 @@ export function DetailList({
     <dl
       className={classNames(
         variant === 'bordered'
-          ? 'divide-y divide-white/[0.06] rounded-xl border border-white/[0.06]'
+          ? 'divide-y divide-accent rounded-xl border border-accent'
           : variant === 'compact'
-            ? 'divide-y divide-white/[0.06]'
+            ? 'divide-y divide-accent'
             : 'space-y-4',
         className,
       )}
@@ -40,10 +40,10 @@ export function DetailList({
                 : 'items-start gap-4',
           )}
         >
-          <dt className="text-perps-muted-50">{label}</dt>
+          <dt className="text-muted-foreground">{label}</dt>
           <dd
             className={classNames(
-              'text-right font-medium text-perps-muted',
+              'text-right font-medium text-primary',
               valueClassName,
             )}
           >

@@ -59,7 +59,7 @@ export function PortfolioPage({ chainId }: { chainId: LaunchpadV2ChainId }) {
           <CollectionStateCard
             size="large"
             icon={
-              <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-perps-blue/10 text-perps-blue">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-pink/10 text-pink">
                 <WalletIcon className="h-5 w-5" />
               </span>
             }
@@ -67,7 +67,7 @@ export function PortfolioPage({ chainId }: { chainId: LaunchpadV2ChainId }) {
             titleClassName="text-lg"
             description="Connect an EVM wallet to view its launchpad holdings and PnL."
             descriptionClassName="mx-auto max-w-md"
-            action={<ConnectButton namespace="evm" variant="perps-default" />}
+            action={<ConnectButton namespace="evm" variant="default" />}
           />
         ) : (
           <div className="mt-7">
@@ -79,7 +79,7 @@ export function PortfolioPage({ chainId }: { chainId: LaunchpadV2ChainId }) {
                 description="Portfolio stats could not be loaded."
                 action={
                   <Button
-                    variant="perps-secondary"
+                    variant="secondary"
                     size="sm"
                     onClick={() => refetchStats()}
                   >
@@ -120,19 +120,19 @@ export function PortfolioPage({ chainId }: { chainId: LaunchpadV2ChainId }) {
       </Container>
 
       {address ? (
-        <section className="border-t border-white/[0.04] py-10">
+        <section className="border-t border-accent py-10">
           <Container maxWidth="7xl" className="w-full px-4">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-semibold tracking-tight text-perps-muted">
+                <h2 className="text-2xl font-semibold tracking-tight text-primary">
                   Holdings
                 </h2>
-                <p className="mt-2 text-sm text-perps-muted-50">
+                <p className="mt-2 text-sm text-muted-foreground">
                   Active launchpad tokens held.
                 </p>
               </div>
               {!isHoldingsPending && !isHoldingsError ? (
-                <div className="text-sm text-perps-muted-50">
+                <div className="text-sm text-muted-foreground">
                   {holdings.totalCount.toLocaleString()}{' '}
                   {holdings.totalCount === 1 ? 'token' : 'tokens'}
                 </div>
@@ -147,7 +147,7 @@ export function PortfolioPage({ chainId }: { chainId: LaunchpadV2ChainId }) {
                   description="Your holdings could not be loaded."
                   action={
                     <Button
-                      variant="perps-secondary"
+                      variant="secondary"
                       onClick={() => refetchHoldings()}
                     >
                       Try again
@@ -157,7 +157,7 @@ export function PortfolioPage({ chainId }: { chainId: LaunchpadV2ChainId }) {
               ) : rows.length === 0 ? (
                 <CollectionStateCard
                   icon={
-                    <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white/[0.05] text-perps-muted-50">
+                    <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-muted text-muted-foreground">
                       <ChartPieIcon className="h-5 w-5" />
                     </span>
                   }
@@ -167,7 +167,7 @@ export function PortfolioPage({ chainId }: { chainId: LaunchpadV2ChainId }) {
                     <LinkInternal href={`/${chainKey}/launchpad`}>
                       <Button
                         asChild
-                        variant="perps-secondary"
+                        variant="secondary"
                         icon={ArrowRightIcon}
                         iconPosition="end"
                       >

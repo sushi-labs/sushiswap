@@ -1,5 +1,5 @@
 import { Container, SkeletonBox } from '@sushiswap/ui'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 import { MetricStrip, MetricStripItem } from '../../_ui/metrics/metric-strip'
 
 export function PortfolioStatsSkeleton() {
@@ -21,7 +21,7 @@ export function PortfolioStatsSkeleton() {
 export function HoldingsTableSkeleton() {
   // Keep this fallback static: TanStack Table reads Date.now() during render.
   return (
-    <PerpsCard className="overflow-hidden" fullWidth>
+    <LaunchpadCard className="overflow-hidden" fullWidth>
       <div className="overflow-x-auto">
         <table
           className="w-full min-w-[860px] table-fixed text-sm"
@@ -29,7 +29,7 @@ export function HoldingsTableSkeleton() {
           aria-busy="true"
         >
           <thead>
-            <tr className="border-b border-white/[0.06] text-perps-muted-50">
+            <tr className="border-b border-accent text-muted-foreground">
               <th className="h-11 w-[280px] px-4 text-left font-medium">
                 Token
               </th>
@@ -46,7 +46,7 @@ export function HoldingsTableSkeleton() {
             {Array.from({ length: 5 }, (_, index) => (
               <tr
                 key={index}
-                className="border-b border-white/[0.06] last:border-b-0"
+                className="border-b border-accent last:border-b-0"
               >
                 <td className="h-[84px] px-4">
                   <div className="flex items-center gap-3">
@@ -64,7 +64,7 @@ export function HoldingsTableSkeleton() {
           </tbody>
         </table>
       </div>
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }
 
@@ -80,7 +80,7 @@ export function PortfolioSkeleton() {
         </div>
       </Container>
 
-      <section className="border-t border-white/[0.04] py-10">
+      <section className="border-t border-accent py-10">
         <Container maxWidth="7xl" className="w-full px-4">
           <SkeletonBox className="h-7 w-28 rounded-md" />
           <SkeletonBox className="mt-2 h-4 w-52 rounded-sm" />

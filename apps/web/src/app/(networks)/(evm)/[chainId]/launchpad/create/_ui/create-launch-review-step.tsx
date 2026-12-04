@@ -12,9 +12,9 @@ import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
 import { shortenAddress } from 'sushi'
 import type { EvmAddress, LaunchpadV2ChainId } from 'sushi/evm'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { getSushiV2LaunchpadAddress } from '../../_providers/sushi-v2/contract'
 import { DetailList, type DetailListItem } from '../../_ui/_common/detail-list'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 import type { CreateLaunchForm } from './create-launch-types'
 
 export function CreateLaunchReviewStep({
@@ -56,10 +56,10 @@ export function CreateLaunchReviewStep({
 }) {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <PerpsCard className="p-5 sm:p-7" fullWidth>
+      <LaunchpadCard className="p-5 sm:p-7" fullWidth>
         <div className="flex items-start gap-4">
           {previewImageUrl ? (
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/[0.08] bg-black/20">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-accent bg-muted">
               <img
                 src={previewImageUrl}
                 alt=""
@@ -67,23 +67,23 @@ export function CreateLaunchReviewStep({
               />
             </span>
           ) : (
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-perps-blue/10 text-perps-blue">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-pink/10 text-pink">
               <SparklesIcon className="h-6 w-6" />
             </span>
           )}
 
           <div>
-            <div className="text-xl font-semibold text-perps-muted">
+            <div className="text-xl font-semibold text-primary">
               {values.name || 'Untitled token'}
             </div>
-            <div className="mt-1 text-sm text-perps-muted-50">
+            <div className="mt-1 text-sm text-muted-foreground">
               {values.symbol || 'TOKEN'} · 1,000,000,000 supply
             </div>
           </div>
         </div>
         <DetailList className="mt-7" variant="bordered" items={details} />
-        <div className="mt-6 flex items-start gap-3 rounded-xl bg-white/[0.04] p-4 text-sm text-perps-muted-50">
-          <LockClosedIcon className="mt-0.5 h-5 w-5 shrink-0 text-perps-blue" />
+        <div className="mt-6 flex items-start gap-3 rounded-xl bg-muted p-4 text-sm text-muted-foreground">
+          <LockClosedIcon className="mt-0.5 h-5 w-5 shrink-0 text-pink" />
           <p className="leading-6">
             Token name, symbol, supply, starting valuation, quote asset, and
             liquidity mode are fixed. The creator may be transferred, and the
@@ -112,11 +112,11 @@ export function CreateLaunchReviewStep({
             </span>
           </Message>
         ) : null}
-      </PerpsCard>
+      </LaunchpadCard>
 
       <div className="space-y-4">
-        <PerpsCard className="space-y-4 p-5" fullWidth>
-          <div className="text-sm font-semibold text-perps-muted">
+        <LaunchpadCard className="space-y-4 p-5" fullWidth>
+          <div className="text-sm font-semibold text-primary">
             Ready to launch
           </div>
           {isWaitingForIndexing ? (
@@ -129,7 +129,7 @@ export function CreateLaunchReviewStep({
               asChild
               fullWidth
               size="xl"
-              variant="perps-default"
+              variant="default"
               className="mt-5"
               icon={ArrowTopRightOnSquareIcon}
               iconPosition="end"
@@ -141,7 +141,7 @@ export function CreateLaunchReviewStep({
               namespace="evm"
               fullWidth
               size="xl"
-              variant="perps-default"
+              variant="default"
               className="mt-5"
               type="button"
             >
@@ -149,7 +149,7 @@ export function CreateLaunchReviewStep({
                 chainId={chainId}
                 fullWidth
                 size="xl"
-                variant="perps-default"
+                variant="default"
                 type="button"
               >
                 <ApproveERC20
@@ -165,13 +165,13 @@ export function CreateLaunchReviewStep({
                     initialBuyAmountRaw !== undefined &&
                     initialBuyAmountRaw > 0n
                   }
-                  variant="perps-default"
+                  variant="default"
                 >
                   <Button
                     type="button"
                     fullWidth
                     size="xl"
-                    variant="perps-default"
+                    variant="default"
                     disabled={
                       isLaunching ||
                       isLogoProcessing ||
@@ -188,14 +188,14 @@ export function CreateLaunchReviewStep({
               </Network>
             </Connect>
           )}
-          <div className="mt-3 text-center text-xs text-perps-muted-50">
+          <div className="mt-3 text-center text-xs text-muted-foreground">
             Estimated network cost appears after simulation
           </div>
-        </PerpsCard>
+        </LaunchpadCard>
         <Button
           type="button"
           fullWidth
-          variant="perps-secondary"
+          variant="secondary"
           icon={ArrowLeftIcon}
           onClick={onBack}
         >

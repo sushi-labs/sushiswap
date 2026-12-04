@@ -20,10 +20,10 @@ export const PercentChange = ({
       className={classNames(
         `text-sm font-bold flex items-center gap-0.5 ${
           value === null || value === undefined
-            ? 'text-perps-muted-50'
+            ? 'text-muted-foreground'
             : value >= 0
-              ? 'text-perps-green'
-              : 'text-perps-red'
+              ? 'text-green'
+              : 'text-red'
         }`,
         className,
       )}

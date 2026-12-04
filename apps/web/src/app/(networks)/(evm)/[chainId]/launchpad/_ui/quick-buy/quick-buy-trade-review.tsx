@@ -69,7 +69,6 @@ export function QuickBuyTradeReview({
               <SimpleSwapTradeReviewDialog
                 TradeReviewDialog={EvmSimpleSwapTradeReviewDialog}
                 autoConfirm
-                variant="perps"
               >
                 {() => (
                   <QuickBuyTradeReviewTrigger

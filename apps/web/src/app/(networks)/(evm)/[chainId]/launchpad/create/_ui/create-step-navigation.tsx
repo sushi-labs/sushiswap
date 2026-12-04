@@ -1,6 +1,6 @@
 import { CheckIcon } from '@heroicons/react/24/outline'
 import { classNames } from '@sushiswap/ui'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 import type { CreateStep } from './create-launch-types'
 
 const STEPS: Array<{ id: CreateStep; label: string }> = [
@@ -24,7 +24,7 @@ export function CreateStepNavigation({
 
   return (
     <div className="mt-7">
-      <PerpsCard className="grid grid-cols-3 gap-2 p-2" fullWidth>
+      <LaunchpadCard className="grid grid-cols-3 gap-2 p-2" fullWidth>
         {STEPS.map((item, index) => {
           const isAvailable =
             item.id === 'details' ||
@@ -41,20 +41,20 @@ export function CreateStepNavigation({
               className={classNames(
                 'flex min-h-11 items-center justify-center gap-2 rounded-xl px-2 text-xs font-medium transition sm:text-sm',
                 isNavigable
-                  ? 'cursor-pointer hover:bg-white/[0.04] hover:text-perps-muted'
+                  ? 'cursor-pointer hover:bg-muted hover:text-primary'
                   : 'cursor-default',
                 step === item.id
-                  ? 'bg-white/[0.07] text-perps-muted shadow-sm'
+                  ? 'bg-accent text-primary shadow-sm'
                   : index < stepIndex
-                    ? 'text-perps-blue'
-                    : 'text-perps-muted-50',
+                    ? 'text-pink'
+                    : 'text-muted-foreground',
               )}
             >
               <span
                 className={classNames(
                   'grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[10px] leading-none',
                   index < stepIndex
-                    ? 'border-perps-blue bg-perps-blue text-white'
+                    ? 'border-pink bg-pink text-white'
                     : 'border-current',
                 )}
               >
@@ -68,7 +68,7 @@ export function CreateStepNavigation({
             </button>
           )
         })}
-      </PerpsCard>
+      </LaunchpadCard>
     </div>
   )
 }

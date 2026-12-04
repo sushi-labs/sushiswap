@@ -1,0 +1,31 @@
+@import "./trading-view-chart.css";
+
+:root {
+  --launchpad-chart-accent: #b5145b;
+  --tv-color-popup-element-background-active: var(--launchpad-chart-accent);
+  --themed-color-background-selected: var(--launchpad-chart-accent);
+  --themed-color-background-special-secondary: var(--launchpad-chart-accent);
+  --tv-color-toolbar-button-text-active: var(--launchpad-chart-accent);
+  --tv-color-toolbar-button-text-active-hover: var(--launchpad-chart-accent);
+  --tv-color-toolbar-button-text: #686868;
+  --tv-color-popup-background: #fafafa;
+  --tv-color-popup-element-background-hover: #f2f2f2;
+}
+
+.theme-dark:root {
+  --launchpad-chart-accent: #fa52a0;
+  --tv-color-popup-element-background-active: var(--launchpad-chart-accent);
+  --themed-color-background-selected: var(--launchpad-chart-accent);
+  --themed-color-background-special-secondary: var(--launchpad-chart-accent);
+  --tv-color-toolbar-button-text: #acacac;
+  --tv-color-popup-background: #202020;
+  --tv-color-popup-element-background-hover: #292929;
+}
+
+[data-name="custom-tradingview-styled-button"][data-tooltip="Toggle price and market cap"]
+  .js-button-text::after,
+html:has([aria-label*=":PRICE,"])
+  [data-name="custom-tradingview-styled-button"][data-tooltip="Toggle price and market cap"]
+  .js-button-text::before {
+  color: var(--launchpad-chart-accent);
+}

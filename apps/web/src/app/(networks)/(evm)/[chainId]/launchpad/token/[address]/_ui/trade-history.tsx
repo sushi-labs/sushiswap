@@ -7,12 +7,12 @@ import { differenceInMinutes, differenceInSeconds, format } from 'date-fns'
 import ms from 'ms'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getEvmChainById } from 'sushi/evm'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import {
   formatRawAmount,
   formatUsd,
   shortenAddress,
 } from '../../../_lib/format'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 import type { LaunchpadToken, LaunchpadTrade } from '../../../types'
 import { useLaunchpadLiveTrades } from '../_lib/use-launchpad-live-trades'
 
@@ -81,23 +81,23 @@ function TradeRow({
     <div
       className={classNames(
         TRADE_GRID_CLASS_NAME,
-        'items-center px-4 py-3 text-xs transition-[background-color] hover:bg-white/[0.025]',
-        isLatest && 'bg-white/[0.03]',
+        'items-center px-4 py-3 text-xs transition-[background-color] hover:bg-muted',
+        isLatest && 'bg-muted',
       )}
     >
       <span
         className={classNames(
           'font-semibold',
-          trade.direction === 'BUY' ? 'text-emerald-400' : 'text-red',
+          trade.direction === 'BUY' ? 'text-green' : 'text-red',
         )}
       >
         {trade.direction === 'BUY' ? 'Buy' : 'Sell'}
       </span>
       <div className="min-w-0">
-        <div className="truncate font-medium text-perps-muted">
+        <div className="truncate font-medium text-primary">
           {formatRawAmount(trade.tokenAmount, token.decimals)} {token.symbol}
         </div>
-        <div className="mt-1 flex items-center gap-1.5 truncate text-[11px] text-perps-muted-50">
+        <div className="mt-1 flex items-center gap-1.5 truncate text-[11px] text-muted-foreground">
           {trade.trader ? (
             <a
               href={getEvmChainById(trade.chainId).getAccountUrl(trade.trader)}
@@ -115,25 +115,25 @@ function TradeRow({
           <span>{trade.isLaunchPool ? 'Launch Pool' : 'V3'}</span>
         </div>
       </div>
-      <div className="justify-self-end whitespace-nowrap text-right font-medium tabular-nums text-perps-muted">
+      <div className="justify-self-end whitespace-nowrap text-right font-medium tabular-nums text-primary">
         {formatTradePrice(trade.priceUsd)}
       </div>
       <div className="min-w-0 justify-self-end text-right tabular-nums">
-        <div className="font-medium text-perps-muted">
+        <div className="font-medium text-primary">
           {formatUsd(trade.amountUsd)}
         </div>
-        <div className="mt-1 truncate text-[11px] text-perps-muted-50">
+        <div className="mt-1 truncate text-[11px] text-muted-foreground">
           {formatRawAmount(trade.quoteAmount, trade.quoteToken.decimals, 6)}{' '}
           {trade.quoteToken.symbol}
         </div>
       </div>
       <div className="grid grid-cols-[1fr_28px] items-center gap-2 justify-self-end text-right">
-        <span className="whitespace-nowrap tabular-nums text-perps-muted-50">
+        <span className="whitespace-nowrap tabular-nums text-muted-foreground">
           {formatRelativeTime(trade.timestamp, now)}
         </span>
         <Button
           asChild
-          variant="perps-secondary"
+          variant="secondary"
           size="xs"
           className="h-7 w-7 !p-0 opacity-50 transition-opacity hover:opacity-100"
         >
@@ -206,22 +206,20 @@ export function TradeHistory({ token }: { token: TradeHistoryToken }) {
 
   return (
     <div className="h-[560px]">
-      <PerpsCard
+      <LaunchpadCard
         className="flex min-h-0 flex-col overflow-hidden"
         fullHeight
         fullWidth
       >
-        <div className="border-b border-white/[0.06] p-4">
+        <div className="border-b border-accent p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="font-semibold text-perps-muted">
-                  Recent trades
-                </h2>
-                <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-400">
+                <h2 className="font-semibold text-primary">Recent trades</h2>
+                <span className="flex items-center gap-1.5 rounded-full bg-green/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-green">
                   <span
                     className={classNames(
-                      'h-1.5 w-1.5 rounded-full bg-emerald-400',
+                      'h-1.5 w-1.5 rounded-full bg-green',
                       streamStatus !== 'live' && 'animate-pulse',
                     )}
                   />
@@ -234,19 +232,19 @@ export function TradeHistory({ token }: { token: TradeHistoryToken }) {
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-3">
-              <span className="text-[11px] text-perps-muted-50">
+              <span className="text-[11px] text-muted-foreground">
                 {data.totalCount} trades
               </span>
-              <div aria-hidden="true" className="h-4 w-px bg-white/[0.06]" />
+              <div aria-hidden="true" className="h-4 w-px bg-accent" />
               <label
                 htmlFor="launchpad-small-trades"
-                className="flex items-center gap-2 text-[11px] text-perps-muted-50"
+                className="flex items-center gap-2 text-[11px] text-muted-foreground"
               >
                 <Switch
                   id="launchpad-small-trades"
                   checked={includeSmallTrades}
                   onCheckedChange={setIncludeSmallTrades}
-                  thumbClassName="dark:data-[state=unchecked]:!bg-perps-muted/[0.5]"
+                  thumbClassName="dark:data-[state=unchecked]:!bg-muted-foreground"
                 />
                 <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                   Include &lt;$1
@@ -267,8 +265,8 @@ export function TradeHistory({ token }: { token: TradeHistoryToken }) {
             <div
               className={classNames(
                 TRADE_GRID_CLASS_NAME,
-                'sticky top-0 z-10 border-b border-white/[0.06] px-4 py-2 text-[10px] uppercase tracking-wide text-perps-muted-50',
-                isTableScrolled && 'bg-[#161b1f]/95 backdrop-blur-xl',
+                'sticky top-0 z-10 border-b border-accent px-4 py-2 text-[10px] uppercase tracking-wide text-muted-foreground',
+                isTableScrolled && 'bg-secondary backdrop-blur-xl',
               )}
             >
               <span>Side</span>
@@ -281,13 +279,13 @@ export function TradeHistory({ token }: { token: TradeHistoryToken }) {
             </div>
 
             {isPending ? (
-              <div className="min-h-0 flex-1 divide-y divide-white/[0.06]">
+              <div className="min-h-0 flex-1 divide-y divide-accent">
                 {Array.from({ length: 7 }, (_, index) => (
                   <TradeRowSkeleton key={index} />
                 ))}
               </div>
             ) : data.edges.length > 0 ? (
-              <div className="min-h-0 flex-1 divide-y divide-white/[0.06]">
+              <div className="min-h-0 flex-1 divide-y divide-accent">
                 {data.edges.map(({ node: trade }, index) => (
                   <TradeRow
                     key={trade.id}
@@ -300,7 +298,7 @@ export function TradeHistory({ token }: { token: TradeHistoryToken }) {
                 {(hasNextPage || isFetchingNextPage) && (
                   <div
                     ref={setLoadMoreTarget}
-                    className="flex min-h-8 items-center justify-center text-[11px] text-perps-muted-50"
+                    className="flex min-h-8 items-center justify-center text-[11px] text-muted-foreground"
                   >
                     {isFetchingNextPage ? (
                       <>
@@ -312,7 +310,7 @@ export function TradeHistory({ token }: { token: TradeHistoryToken }) {
                 )}
               </div>
             ) : (
-              <div className="grid flex-1 place-items-center p-6 text-center text-sm text-perps-muted-50">
+              <div className="grid flex-1 place-items-center p-6 text-center text-sm text-muted-foreground">
                 <div>
                   <SignalIcon className="mx-auto mb-3 h-6 w-6" />
                   The first swap will appear here live.
@@ -321,7 +319,7 @@ export function TradeHistory({ token }: { token: TradeHistoryToken }) {
             )}
           </div>
         </div>
-      </PerpsCard>
+      </LaunchpadCard>
     </div>
   )
 }

@@ -5,7 +5,6 @@ import { classNames, DataTableVirtual, SkeletonBox } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { type EvmAddress, getEvmChainById } from 'sushi/evm'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import {
   formatPercent,
   formatRawAmount,
@@ -13,6 +12,7 @@ import {
   formatUsdChange,
   shortenAddress,
 } from '../../_lib/format'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 import { TokenAvatar } from '../../_ui/_common/token-avatar'
 import { HolderRewardsCell } from './holder-rewards-cell'
 
@@ -31,7 +31,7 @@ export function PnlValue({
     return (
       <span
         className={classNames(
-          'font-semibold tracking-tight text-perps-muted',
+          'font-semibold tracking-tight text-primary',
           large ? 'text-lg' : 'text-sm',
         )}
       >
@@ -44,9 +44,9 @@ export function PnlValue({
     <div
       className={classNames(
         'flex items-baseline gap-1',
-        pnlUsd > 0 && 'text-emerald-400',
+        pnlUsd > 0 && 'text-green',
         pnlUsd < 0 && 'text-red',
-        pnlUsd === 0 && 'text-perps-muted',
+        pnlUsd === 0 && 'text-primary',
       )}
     >
       <span
@@ -84,16 +84,16 @@ function getHoldingsColumns(
           <TokenAvatar token={holding.token} size="md" />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-semibold text-perps-muted">
+              <span className="truncate font-semibold text-primary">
                 {holding.token.name}
               </span>
               {holding.isCreator ? (
-                <span className="shrink-0 rounded-full bg-perps-blue/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-perps-blue">
+                <span className="shrink-0 rounded-full bg-pink/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-pink">
                   Creator
                 </span>
               ) : null}
             </div>
-            <div className="mt-1 flex items-center gap-1.5 text-xs text-perps-muted-50">
+            <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
               <span>{holding.token.symbol}</span>
               <span>·</span>
               <span>{shortenAddress(holding.token.address)}</span>
@@ -120,10 +120,10 @@ function getHoldingsColumns(
       size: 170,
       cell: ({ row: { original: holding } }) => (
         <div>
-          <div className="font-semibold text-perps-muted">
+          <div className="font-semibold text-primary">
             {formatUsd(holding.amountUsd)}
           </div>
-          <div className="mt-1 text-xs text-perps-muted-50">
+          <div className="mt-1 text-xs text-muted-foreground">
             {formatRawAmount(holding.tokenAmount, holding.token.decimals, 4)}
           </div>
         </div>
@@ -174,7 +174,7 @@ export function HoldingsTable({
 }): React.ReactElement {
   const columns = useMemo(() => getHoldingsColumns(holder), [holder])
   return (
-    <PerpsCard className="overflow-hidden" fullWidth>
+    <LaunchpadCard className="overflow-hidden" fullWidth>
       <DataTableVirtual
         scrollMode="window"
         columns={columns}
@@ -186,23 +186,23 @@ export function HoldingsTable({
         estimateSize={84}
         overscan={5}
         skeletonRowCount={5}
-        scrollClassName="!border-white/[0.06] [&_table]:min-w-[860px] [&_table]:table-fixed [&_thead_tr]:!border-white/[0.06]"
-        thClassName="!h-11 !font-medium !text-perps-muted-50"
-        trClassName="!border-white/[0.06] hover:!bg-white/[0.035]"
+        scrollClassName="!border-accent [&_table]:min-w-[860px] [&_table]:table-fixed [&_thead_tr]:!border-accent"
+        thClassName="!h-11 !font-medium !text-muted-foreground"
+        trClassName="!border-accent hover:!bg-muted"
         state={{
           pagination: { pageIndex: 0, pageSize: Math.max(holdings.length, 1) },
         }}
         testId={({ token }) => `launchpad-holding-${token.address}`}
         footer={
           <>
-            <p className="border-t border-white/[0.06] px-5 py-3 text-xs text-perps-muted-50">
+            <p className="border-t border-accent px-5 py-3 text-xs text-muted-foreground">
               Reward rates are estimates at the current distribution rate and
               can change with fee funding, token transfers, and eligible
               holdings. Rewards are paid in the quote token.
             </p>
             {isFetchingNextPage ? (
               <div
-                className="border-t border-white/[0.06] px-5 py-4 text-center text-xs text-perps-muted-50"
+                className="border-t border-accent px-5 py-4 text-center text-xs text-muted-foreground"
                 role="status"
               >
                 Loading more holdings…
@@ -211,6 +211,6 @@ export function HoldingsTable({
           </>
         }
       />
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }

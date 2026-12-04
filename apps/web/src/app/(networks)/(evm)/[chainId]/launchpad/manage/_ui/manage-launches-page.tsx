@@ -9,9 +9,9 @@ import { Button, Container, LinkInternal, Message } from '@sushiswap/ui'
 import { useMemo } from 'react'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { getEvmChainById, type LaunchpadV2ChainId } from 'sushi/evm'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { formatUsd, shortenAddress } from '../../_lib/format'
 import { useLaunchpadCreator } from '../../_lib/use-launchpad-creator'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 import { PageHeading } from '../../_ui/_common/page-heading'
 import { CollectionStateCard } from '../../_ui/_common/state-card'
 import { MetricCard } from '../../_ui/metrics/metric-card'
@@ -59,7 +59,7 @@ export function ManageLaunchesPage({
           description="Manage editable metadata, replace logos, and distribute accrued V3 fees for your launches."
           action={
             <LinkInternal href={`/${chainKey}/launchpad/create`}>
-              <Button asChild size="lg" variant="perps-default" icon={PlusIcon}>
+              <Button asChild size="lg" variant="default" icon={PlusIcon}>
                 Create token
               </Button>
             </LinkInternal>
@@ -74,19 +74,19 @@ export function ManageLaunchesPage({
 
         {address ? (
           <div className="mt-5">
-            <PerpsCard
+            <LaunchpadCard
               className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
               fullWidth
             >
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-perps-blue/10 text-perps-blue">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-pink/10 text-pink">
                   <WalletIcon className="h-5 w-5" />
                 </span>
                 <div>
-                  <div className="text-xs text-perps-muted-50">
+                  <div className="text-xs text-muted-foreground">
                     Creator wallet
                   </div>
-                  <div className="mt-0.5 text-sm font-medium text-perps-muted">
+                  <div className="mt-0.5 text-sm font-medium text-primary">
                     {shortenAddress(address, 7)}
                   </div>
                 </div>
@@ -94,7 +94,7 @@ export function ManageLaunchesPage({
               <LinkInternal href={`/${chainKey}/launchpad/creator/${address}`}>
                 <Button
                   asChild
-                  variant="perps-secondary"
+                  variant="secondary"
                   size="sm"
                   icon={ArrowRightIcon}
                   iconPosition="end"
@@ -102,7 +102,7 @@ export function ManageLaunchesPage({
                   Public profile
                 </Button>
               </LinkInternal>
-            </PerpsCard>
+            </LaunchpadCard>
           </div>
         ) : null}
 
@@ -112,28 +112,28 @@ export function ManageLaunchesPage({
         </div>
       </Container>
 
-      <section className="border-t border-white/[0.04] py-10">
+      <section className="border-t border-accent py-10">
         <Container maxWidth="7xl" className="w-full px-4">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-perps-muted">
+              <h2 className="text-2xl font-semibold tracking-tight text-primary">
                 Your tokens
               </h2>
-              <p className="mt-2 text-sm text-perps-muted-50">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Select a launch to update its public profile or claim fees.
               </p>
             </div>
           </div>
           <div className="mt-6">
             {address && isPending ? (
-              <CollectionStateCard className="text-sm text-perps-muted-50">
+              <CollectionStateCard className="text-sm text-muted-foreground">
                 Loading your launches…
               </CollectionStateCard>
             ) : address && isError ? (
               <CollectionStateCard
                 description="Your launches could not be loaded."
                 action={
-                  <Button variant="perps-secondary" onClick={() => refetch()}>
+                  <Button variant="secondary" onClick={() => refetch()}>
                     Try again
                   </Button>
                 }

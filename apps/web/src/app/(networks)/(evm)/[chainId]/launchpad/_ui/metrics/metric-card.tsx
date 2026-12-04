@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from '../_common/launchpad-card'
 
 export function MetricCard({
   label,
@@ -11,14 +11,14 @@ export function MetricCard({
   detail?: ReactNode
 }) {
   return (
-    <PerpsCard className="p-4" fullWidth>
-      <div className="text-xs font-medium text-perps-muted-50">{label}</div>
-      <div className="mt-1 text-xl font-semibold tracking-tight text-perps-muted">
+    <LaunchpadCard className="p-4" fullWidth>
+      <div className="text-xs font-medium text-muted-foreground">{label}</div>
+      <div className="mt-1 text-xl font-semibold tracking-tight text-primary">
         {value}
       </div>
       {detail ? (
-        <div className="mt-1 text-xs text-perps-muted-50">{detail}</div>
+        <div className="mt-1 text-xs text-muted-foreground">{detail}</div>
       ) : null}
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }

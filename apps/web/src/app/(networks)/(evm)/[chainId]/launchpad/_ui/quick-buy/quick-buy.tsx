@@ -17,7 +17,7 @@ export function QuickBuy({ token }: { token: LaunchpadToken }) {
               key={usdAmount}
               type="button"
               size="xs"
-              variant="perps-secondary"
+              variant="secondary"
               loading={
                 (pending?.token.id === token.id &&
                   pending.usdAmount === usdAmount) ||
@@ -34,7 +34,7 @@ export function QuickBuy({ token }: { token: LaunchpadToken }) {
                 })
               }}
               aria-label={`Quick buy $${usdAmount} of ${token.symbol} with ETH`}
-              className="rounded-lg bg-white/[0.04] py-1.5 text-xs font-medium text-perps-muted-50 transition hover:bg-white/[0.08] hover:text-perps-muted disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-background py-1.5 text-xs font-medium text-muted-foreground transition hover:bg-muted hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               ${usdAmount}
             </Button>

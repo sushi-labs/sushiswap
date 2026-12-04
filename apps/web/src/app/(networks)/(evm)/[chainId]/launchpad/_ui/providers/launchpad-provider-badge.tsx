@@ -20,7 +20,7 @@ export function LaunchpadProviderBadge({
       <span
         title={`Launched on ${config.label}`}
         className={classNames(
-          'grid h-6 w-6 place-items-center rounded-full bg-perps-background ring-1 ring-inset ring-white/[0.14]',
+          'grid h-6 w-6 place-items-center rounded-full bg-background ring-1 ring-inset ring-accent',
           className,
         )}
       >
@@ -31,7 +31,7 @@ export function LaunchpadProviderBadge({
   }
 
   const classes = classNames(
-    'inline-flex h-7 items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.05] pl-1.5 pr-2.5 text-xs font-medium text-perps-muted',
+    'inline-flex h-7 items-center gap-1.5 rounded-full border border-accent bg-muted pl-1.5 pr-2.5 text-xs font-medium text-primary',
     className,
   )
 

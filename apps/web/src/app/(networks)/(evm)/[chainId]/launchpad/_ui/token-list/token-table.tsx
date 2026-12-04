@@ -52,9 +52,9 @@ export function TokenTable({
           estimateSize={80}
           overscan={5}
           skeletonRowCount={8}
-          scrollClassName="!border-white/[0.06] [&_thead_tr]:!border-white/[0.06]"
-          thClassName="!h-11 !font-medium !text-perps-muted-50"
-          trClassName="!border-white/[0.06] hover:!bg-white/[0.03]"
+          scrollClassName="!border-accent [&_thead_tr]:!border-accent"
+          thClassName="!h-11 !font-medium !text-muted-foreground"
+          trClassName="!border-accent hover:!bg-muted"
           state={{
             pagination: { pageIndex: 0, pageSize: Math.max(tokens.length, 1) },
           }}
@@ -95,13 +95,13 @@ function TokenMobileRow({
     <Link
       href={getLaunchpadTokenHref(row.original)}
       aria-label={`View ${row.original.name}`}
-      className="block min-w-0 border-b border-white/[0.06] py-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-perps-blue"
+      className="block min-w-0 border-b border-accent py-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pink"
     >
       <div className="flex min-w-0 items-center justify-between gap-3">
         <div className="min-w-0 flex-1">{renderCell('token')}</div>
         <div className="shrink-0 text-xs">{renderCell('age')}</div>
       </div>
-      <div className="mt-3 flex items-center gap-2 text-xs text-perps-muted-50">
+      <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
         <span>Paired with</span>
         {renderCell('pair')}
       </div>
@@ -112,7 +112,7 @@ function TokenMobileRow({
             .find((cell) => cell.column.id === id)?.column.columnDef.header
           return (
             <div key={id} className="min-w-0">
-              <dt className="mb-1 text-[11px] text-perps-muted-50">
+              <dt className="mb-1 text-[11px] text-muted-foreground">
                 {typeof header === 'string' ? header : null}
               </dt>
               <dd className="truncate tabular-nums">{renderCell(id)}</dd>
@@ -131,7 +131,7 @@ function TokenMobileSkeleton(): React.ReactElement {
         <div
           key={key}
           aria-hidden="true"
-          className="border-b border-white/[0.06] py-4"
+          className="border-b border-accent py-4"
         >
           <div className="flex items-center gap-3">
             <SkeletonCircle radius={44} />

@@ -78,7 +78,7 @@ export function TrendingTokens({
       {topTokens.length > 0 ? (
         <TrendingTokenCarousel slides={slides} />
       ) : (
-        <div className="flex min-h-[130px] items-center justify-center rounded-2xl bg-white/[0.03] p-4 text-sm text-perps-muted-50 lg:min-h-[224px]">
+        <div className="flex min-h-[130px] items-center justify-center rounded-2xl bg-background p-4 text-sm text-muted-foreground lg:min-h-[224px]">
           {isError
             ? 'Trending tokens are temporarily unavailable.'
             : 'No trending tokens yet.'}

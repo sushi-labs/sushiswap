@@ -9,7 +9,7 @@ export const MoonModeBadge = ({
   return (
     <div
       className={classNames(
-        'bg-pink/80 ',
+        'bg-pink/80 text-white',
         size === 'default' ? 'p-1 rounded-md' : 'p-0.5 rounded',
       )}
       title="Moon Mode"

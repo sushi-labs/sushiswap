@@ -44,7 +44,6 @@ import {
   getEvmChainById,
   type LaunchpadV2ChainId,
 } from 'sushi/evm'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import {
   formatLaunchpadPriceUsd,
   formatRawAmount,
@@ -57,6 +56,7 @@ import { useLaunchpadToken } from '../../../_lib/use-launchpad-token'
 import { getLaunchCreator } from '../../../_providers/provider-types'
 import { TokenLaunchDetails } from '../../../_providers/token-launch-details'
 import { DetailList } from '../../../_ui/_common/detail-list'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 import {
   LaunchpadCreatorButton,
   LaunchpadCreatorLink,
@@ -147,7 +147,7 @@ function CopyableExplorerAddress({
   address,
   href,
   visibleCharacters,
-  linkClassName = 'font-medium text-perps-blue hover:underline',
+  linkClassName = 'font-medium text-pink hover:underline',
 }: {
   label: string
   address: EvmAddress
@@ -164,9 +164,9 @@ function CopyableExplorerAddress({
             <Tooltip>
               <TooltipTrigger asChild onClick={() => setCopied(address)}>
                 {isCopied ? (
-                  <CheckIcon className="mb-[1px] h-3.5 w-3.5 cursor-pointer text-emerald-400" />
+                  <CheckIcon className="mb-[1px] h-3.5 w-3.5 cursor-pointer text-green" />
                 ) : (
-                  <DocumentDuplicateIcon className="mb-[1px] h-3.5 w-3.5 cursor-pointer text-perps-blue" />
+                  <DocumentDuplicateIcon className="mb-[1px] h-3.5 w-3.5 cursor-pointer text-pink" />
                 )}
               </TooltipTrigger>
               <TooltipContent side="bottom">
@@ -206,7 +206,7 @@ function MetadataLinks({ links }: { links: MetadataLink[] }) {
           >
             <Button
               asChild
-              variant="perps-secondary"
+              variant="secondary"
               size="sm"
               className="!w-9 !min-w-9 !px-0 [&>div]:items-center [&>div]:justify-center"
             >
@@ -239,15 +239,15 @@ function TokenHeader({
 }) {
   return (
     <>
-      <div className="mb-5 flex items-center gap-2 text-xs text-perps-muted-50">
+      <div className="mb-5 flex items-center gap-2 text-xs text-muted-foreground">
         <Link
           href={`/${chainKey}/launchpad`}
-          className="transition hover:text-perps-blue"
+          className="transition hover:text-pink"
         >
           Launches
         </Link>
         <span>/</span>
-        <span className="font-medium text-perps-muted">{token.symbol}</span>
+        <span className="font-medium text-primary">{token.symbol}</span>
       </div>
 
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -255,10 +255,10 @@ function TokenHeader({
           <TokenAvatar token={token} size="lg" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="truncate text-2xl font-semibold tracking-tight text-perps-muted sm:text-3xl">
+              <h1 className="truncate text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
                 {token.name}
               </h1>
-              <span className="text-lg font-medium text-perps-muted-50 mt-0.5">
+              <span className="text-lg font-medium text-muted-foreground mt-0.5">
                 ${token.symbol}
               </span>
               {indexingStatus ? (
@@ -269,13 +269,13 @@ function TokenHeader({
               <LaunchpadProviderBadge provider={token.provider} />
               {isMoonMode ? <MoonModeBadge /> : null}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-perps-muted-50">
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
               <CopyableExplorerAddress
                 label="Launched by"
                 address={token.originalCreator}
                 href={creatorUrl}
                 visibleCharacters={5}
-                linkClassName="text-perps-muted-50 transition hover:text-perps-blue"
+                linkClassName="text-muted-foreground transition hover:text-pink"
               />
               <span>·</span>
               <CopyableExplorerAddress
@@ -345,7 +345,7 @@ export function TokenDetailPage({
         title="Could not load this launch"
         description="The launchpad API did not return a usable response."
         action={
-          <Button variant="perps-secondary" onClick={() => refetchToken()}>
+          <Button variant="secondary" onClick={() => refetchToken()}>
             Try again
           </Button>
         }
@@ -356,11 +356,13 @@ export function TokenDetailPage({
   if (!token) {
     return (
       <PageState
-        icon={<BeakerIcon className="mx-auto h-10 w-10 text-perps-muted-50" />}
+        icon={
+          <BeakerIcon className="mx-auto h-10 w-10 text-muted-foreground" />
+        }
         title="Launch not found"
         description="This token is not present in the launchpad catalog."
         action={
-          <Button asChild variant="perps-secondary" icon={ArrowLeftIcon}>
+          <Button asChild variant="secondary" icon={ArrowLeftIcon}>
             <Link href={`/${chainKey}/launchpad`}>Back to launchpad</Link>
           </Button>
         }
@@ -457,7 +459,7 @@ export function TokenDetailPage({
                         stat.changeValue !== undefined &&
                           stat.changeValue !== null &&
                           stat.changeValue > 0 &&
-                          '!text-emerald-400',
+                          '!text-green',
                         stat.changeValue !== undefined &&
                           stat.changeValue !== null &&
                           stat.changeValue < 0 &&
@@ -465,7 +467,7 @@ export function TokenDetailPage({
                       )}
                     >
                       {stat.changeDetail}{' '}
-                      <span className="text-perps-muted-50 font-normal">
+                      <span className="text-muted-foreground font-normal">
                         ({stat.changeLabel})
                       </span>
                     </span>
@@ -492,18 +494,18 @@ export function TokenDetailPage({
             <SwapPanel token={token} />
           ) : (
             <Sheet>
-              <SheetTrigger asChild className="bg-perps-background">
+              <SheetTrigger asChild>
                 <Button
                   type="button"
                   className="fixed inset-x-4 bottom-6 z-40 h-14 rounded-full text-base font-semibold"
-                  variant="perps-long"
+                  variant="default"
                 >
                   Trade {token.symbol}
                 </Button>
               </SheetTrigger>
               <SheetContent
                 side="bottom"
-                className="max-h-[100svh] overflow-y-auto rounded-t-2xl border-border p-0 pb-6 !bg-perps-background"
+                className="max-h-[100svh] overflow-y-auto rounded-t-2xl border-border p-0 pb-6 !bg-background"
               >
                 <SheetHeader className="pr-8 !text-left !space-y-0">
                   <SheetTitle>Buy/Sell {token.symbol}</SheetTitle>
@@ -518,35 +520,35 @@ export function TokenDetailPage({
 
           <TradeActivity chainId={chainId} tokenAddress={address} />
 
-          {/* <PerpsCard className="p-4" fullWidth>
-            <h2 className="font-semibold text-perps-muted">
+          {/* <LaunchpadCard className="p-4" fullWidth>
+            <h2 className="font-semibold text-primary">
               About {token.name}
             </h2>
-            <p className="mt-2 text-sm leading-5 text-perps-muted-50">
+            <p className="mt-2 text-sm leading-5 text-muted-foreground">
               {token.metadata.description ??
                 'This creator has not added a description yet.'}
             </p>
-          </PerpsCard> */}
+          </LaunchpadCard> */}
 
           {token.__typename !== 'SushiV2LaunchpadToken' ? (
-            <PerpsCard className="p-4" fullWidth>
-              <h2 className="font-semibold text-perps-muted">Creator</h2>
+            <LaunchpadCard className="p-4" fullWidth>
+              <h2 className="font-semibold text-primary">Creator</h2>
               <div className="mt-3 flex items-center gap-3">
                 <TokenAvatar token={token} size="sm" />
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs text-perps-muted-50">
+                  <div className="text-xs text-muted-foreground">
                     Creator wallet
                   </div>
                   <LaunchpadCreatorLink
                     token={token}
-                    className="mt-0.5 block truncate text-sm font-medium text-perps-blue hover:underline"
+                    className="mt-0.5 block truncate text-sm font-medium text-pink hover:underline"
                   >
                     {shortenAddress(token.creator, 6)}
                   </LaunchpadCreatorLink>
                 </div>
                 <LaunchpadCreatorButton token={token} />
               </div>
-            </PerpsCard>
+            </LaunchpadCard>
           ) : null}
 
           <TokenLaunchDetails token={token} />

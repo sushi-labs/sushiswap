@@ -144,7 +144,7 @@ export function LaunchpadHomePage({
           <CollectionStateCard
             description="Launches could not be loaded."
             action={
-              <Button variant="perps-secondary" onClick={() => refetch()}>
+              <Button variant="secondary" onClick={() => refetch()}>
                 Try again
               </Button>
             }
@@ -183,7 +183,7 @@ export function LaunchpadHomePage({
       {showScrollToTop ? (
         <Button
           type="button"
-          variant="perps-secondary"
+          variant="secondary"
           className="fixed bottom-6 right-6 z-50 h-11 w-11 rounded-full !p-0 shadow-lg"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"

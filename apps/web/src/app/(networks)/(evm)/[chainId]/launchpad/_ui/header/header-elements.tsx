@@ -60,7 +60,7 @@ function launchpadHeaderElements(chainKey: string): NavigationElement[] {
 
   return [
     {
-      show: 'perps-mobile',
+      show: 'mobile',
       type: NavigationElementType.Custom,
       item: (
         <NavigationMenuItem className={NavigationElementType.Custom}>
@@ -70,7 +70,7 @@ function launchpadHeaderElements(chainKey: string): NavigationElement[] {
               <DownTriangleIcon width={6} height={6} />
             </Button>
           </NavigationMenuPrimitive.Trigger>
-          <NavigationMenuContent className="!bg-perps-background">
+          <NavigationMenuContent>
             <ul className="w-[260px] gap-3 p-4">
               {getLaunchpadNavigationLinks(chainKey).map((item) => (
                 <NavigationListItem
@@ -87,12 +87,12 @@ function launchpadHeaderElements(chainKey: string): NavigationElement[] {
       ),
     },
     ...desktopItems.map<NavigationElement>((item) => ({
-      show: 'perps-desktop',
+      show: 'desktop',
       type: NavigationElementType.Custom,
       item: (
         <NavigationMenuItem
           key={item.title}
-          className={navigationElementShowMap['perps-desktop']}
+          className={navigationElementShowMap.desktop}
         >
           <NavigationMenuLink
             href={item.href}

@@ -106,11 +106,11 @@ export function TokenSortControls({
       >
         <SelectTrigger
           aria-label={ariaLabel}
-          className="w-full !border !border-white/[0.06] !bg-white/[0.04] !text-perps-muted focus:!border-perps-blue md:w-[150px]"
+          className="w-full !border !border-accent !bg-background !text-primary focus:!border-pink md:w-[150px]"
         >
           <SelectValue>{sortMetricLabel}</SelectValue>
         </SelectTrigger>
-        <SelectContent className="!bg-black/10 backdrop-blur-2xl">
+        <SelectContent className="!bg-background backdrop-blur-2xl">
           {SORT_METRICS.map((option) => (
             <SelectItem key={option.value} value={option.value}>
               {option.label}
@@ -123,7 +123,7 @@ export function TokenSortControls({
         aria-label="Volume period"
         aria-disabled={disabled || sortMetric !== 'VOLUME'}
         className={classNames(
-          'flex h-10 shrink-0 items-center rounded-lg border border-white/[0.06] bg-white/[0.04] p-1 transition-opacity justify-between md:justify-start',
+          'flex h-10 shrink-0 items-center rounded-lg border border-accent bg-background p-1 transition-opacity justify-between md:justify-start',
           sortMetric !== 'VOLUME' && 'opacity-40',
         )}
       >
@@ -138,10 +138,10 @@ export function TokenSortControls({
               disabled={disabled || sortMetric !== 'VOLUME'}
               onClick={() => onSortByChange(VOLUME_SORT_FIELDS[period])}
               className={classNames(
-                'h-8 min-w-10 w-full rounded-md px-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-perps-blue/50 disabled:cursor-not-allowed',
+                'h-8 min-w-10 w-full rounded-md px-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink/50 disabled:cursor-not-allowed',
                 selected
-                  ? 'bg-white/[0.09] text-perps-muted shadow-sm'
-                  : 'text-perps-muted-50 hover:text-perps-muted disabled:hover:text-perps-muted-50',
+                  ? 'bg-muted text-primary shadow-sm'
+                  : 'text-muted-foreground hover:text-primary disabled:hover:text-muted-foreground',
               )}
             >
               {period}

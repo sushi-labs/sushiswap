@@ -3,8 +3,8 @@
 import { classNames, SkeletonBox } from '@sushiswap/ui'
 import { useEffect, useRef, useState } from 'react'
 import type { EvmAddress, LaunchpadV2ChainId } from 'sushi/evm'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { formatPercent, formatUsd } from '../../../_lib/format'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 import {
   SEGMENTED_GROUP,
   SEGMENTED_ITEM,
@@ -22,8 +22,8 @@ import { useLaunchpadMarketStats } from '../_lib/use-launchpad-market-stats'
 const SEGMENTED_ITEM_COMPACT = 'flex-1 !h-7 !px-2 !text-[11px]'
 
 function changeClassName(value: number | null): string {
-  if (value === null || value === 0) return 'text-perps-muted'
-  return value > 0 ? 'text-emerald-400' : 'text-red'
+  if (value === null || value === 0) return 'text-primary'
+  return value > 0 ? 'text-green' : 'text-red'
 }
 
 function TradeActivitySide({
@@ -78,7 +78,7 @@ function TradeActivitySide({
           <span
             className={classNames(
               'text-[11px] font-medium',
-              isBuy ? 'text-emerald-400/80' : 'text-red/80',
+              isBuy ? 'text-green/80' : 'text-red/80',
             )}
           >
             {label}
@@ -88,7 +88,7 @@ function TradeActivitySide({
           key={`count-${flashKey}`}
           className={classNames(
             'text-base font-semibold tabular-nums',
-            isBuy ? 'text-emerald-400' : 'text-red',
+            isBuy ? 'text-green' : 'text-red',
             flashClassName,
           )}
         >
@@ -98,7 +98,7 @@ function TradeActivitySide({
           <span
             className={classNames(
               'text-[11px] font-medium',
-              isBuy ? 'text-emerald-400/80' : 'text-red/80',
+              isBuy ? 'text-green/80' : 'text-red/80',
             )}
           >
             {label}
@@ -108,7 +108,7 @@ function TradeActivitySide({
       <div
         key={`volume-${flashKey}`}
         className={classNames(
-          'mt-0.5 truncate text-xs tabular-nums text-perps-muted-50',
+          'mt-0.5 truncate text-xs tabular-nums text-muted-foreground',
           flashClassName,
         )}
       >
@@ -120,7 +120,7 @@ function TradeActivitySide({
 
 export function TradeActivitySkeleton() {
   return (
-    <PerpsCard className="p-4" fullWidth>
+    <LaunchpadCard className="p-4" fullWidth>
       <div aria-hidden="true">
         <div className="flex items-center justify-between gap-3">
           <SkeletonBox className="h-5 w-32 rounded-md" />
@@ -147,12 +147,12 @@ export function TradeActivitySkeleton() {
             <SkeletonBox className="ml-auto h-3 w-14 rounded-sm" />
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-between gap-4 border-t border-white/[0.06] pt-3">
+        <div className="mt-3 flex items-center justify-between gap-4 border-t border-accent pt-3">
           <SkeletonBox className="h-3 w-16 rounded-sm" />
           <SkeletonBox className="h-3 w-20 rounded-sm" />
         </div>
       </div>
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }
 
@@ -181,12 +181,12 @@ export function TradeActivity({
 
   if (!data) {
     return (
-      <PerpsCard className="p-4" fullWidth>
-        <h2 className="font-semibold text-perps-muted">Market activity</h2>
-        <p className="mt-2 text-sm leading-5 text-perps-muted-50">
+      <LaunchpadCard className="p-4" fullWidth>
+        <h2 className="font-semibold text-primary">Market activity</h2>
+        <p className="mt-2 text-sm leading-5 text-muted-foreground">
           Market activity is unavailable right now.
         </p>
-      </PerpsCard>
+      </LaunchpadCard>
     )
   }
 
@@ -198,9 +198,9 @@ export function TradeActivity({
   const hasActivity = activity.totalTradeCount > 0
 
   return (
-    <PerpsCard className="p-4" fullWidth>
+    <LaunchpadCard className="p-4" fullWidth>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-semibold text-perps-muted">Market activity</h2>
+        <h2 className="font-semibold text-primary">Market activity</h2>
         <div
           role="radiogroup"
           aria-label="Market activity window"
@@ -231,10 +231,10 @@ export function TradeActivity({
 
       <div className="mt-4 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <div className="truncate text-xl font-semibold tabular-nums text-perps-muted">
+          <div className="truncate text-xl font-semibold tabular-nums text-primary">
             {formatUsd(activity.totalVolumeUsd)}
           </div>
-          <div className="mt-0.5 text-[11px] text-perps-muted-50">
+          <div className="mt-0.5 text-[11px] text-muted-foreground">
             {selected.label} volume
           </div>
         </div>
@@ -247,14 +247,14 @@ export function TradeActivity({
           >
             {formatPercent(activity.priceChangePercent)}
           </div>
-          <div className="mt-0.5 text-[11px] text-perps-muted-50">
+          <div className="mt-0.5 text-[11px] text-muted-foreground">
             {selected.label} price
           </div>
         </div>
       </div>
 
       <div
-        className="mt-3 flex h-2 overflow-hidden rounded-full bg-white/[0.06]"
+        className="mt-3 flex h-2 overflow-hidden rounded-full bg-accent"
         role="img"
         aria-label={
           hasActivity
@@ -265,7 +265,7 @@ export function TradeActivity({
         {hasActivity ? (
           <>
             <div
-              className="bg-emerald-400 transition-[width] duration-500"
+              className="bg-green transition-[width] duration-500"
               style={{ width: `${activity.buySharePercent}%` }}
             />
             <div
@@ -311,6 +311,6 @@ export function TradeActivity({
           volumeUsd={activity.sellVolumeUsd}
         />
       </div>
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }

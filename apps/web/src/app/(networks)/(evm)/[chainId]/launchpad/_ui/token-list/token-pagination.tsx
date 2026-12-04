@@ -36,7 +36,7 @@ export function TokenPagination({
   return (
     <div
       ref={sentinel}
-      className="flex min-h-16 items-center justify-center gap-3 py-4 text-sm text-perps-muted-50"
+      className="flex min-h-16 items-center justify-center gap-3 py-4 text-sm text-muted-foreground"
     >
       {isFetchingNextPage ? (
         <span role="status" className="flex items-center gap-2">
@@ -48,7 +48,7 @@ export function TokenPagination({
             <span>More launches could not be loaded.</span>
           )}
           <Button
-            variant="perps-secondary"
+            variant="secondary"
             size="sm"
             disabled={isFetching}
             onClick={onLoadMore}

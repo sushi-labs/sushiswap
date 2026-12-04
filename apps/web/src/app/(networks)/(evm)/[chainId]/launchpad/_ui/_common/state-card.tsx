@@ -1,6 +1,6 @@
 import { Container, classNames } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from './launchpad-card'
 
 interface StateContentProps {
   icon?: ReactNode
@@ -30,7 +30,7 @@ function StateContent({
         <h2
           className={classNames(
             Boolean(icon) && 'mt-4',
-            'font-semibold text-perps-muted',
+            'font-semibold text-primary',
             titleClassName,
           )}
         >
@@ -41,7 +41,7 @@ function StateContent({
         <p
           className={classNames(
             Boolean(title) && 'mt-1',
-            'text-sm leading-6 text-perps-muted-50',
+            'text-sm leading-6 text-muted-foreground',
             descriptionClassName,
           )}
         >
@@ -62,7 +62,7 @@ export function CollectionStateCard({
   size?: 'compact' | 'default' | 'large'
 }) {
   return (
-    <PerpsCard
+    <LaunchpadCard
       className={classNames(
         'grid place-items-center text-center',
         size === 'compact' ? 'p-6' : 'p-8',
@@ -73,7 +73,7 @@ export function CollectionStateCard({
       fullWidth
     >
       <StateContent {...contentProps} />
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }
 
@@ -83,9 +83,12 @@ export function PageState({
 }: StateContentProps & { className?: string }) {
   return (
     <Container maxWidth="lg" className="w-full px-4 py-20">
-      <PerpsCard className={classNames('p-8 text-center', className)} fullWidth>
+      <LaunchpadCard
+        className={classNames('p-8 text-center', className)}
+        fullWidth
+      >
         <StateContent titleClassName="text-2xl" {...contentProps} />
-      </PerpsCard>
+      </LaunchpadCard>
     </Container>
   )
 }

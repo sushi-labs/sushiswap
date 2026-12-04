@@ -1,5 +1,5 @@
 import { Container, SkeletonBox } from '@sushiswap/ui'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 import { TokenGridSkeleton } from '../../_ui/token-list/token-grid'
 
 export function ManageLaunchesSkeleton() {
@@ -15,7 +15,7 @@ export function ManageLaunchesSkeleton() {
           <SkeletonBox className="h-11 w-36 shrink-0 rounded-xl" />
         </div>
 
-        <PerpsCard
+        <LaunchpadCard
           className="mt-5 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
           fullWidth
         >
@@ -27,19 +27,19 @@ export function ManageLaunchesSkeleton() {
             </div>
           </div>
           <SkeletonBox className="h-8 w-28 rounded-lg" />
-        </PerpsCard>
+        </LaunchpadCard>
 
         <div className="mt-5 grid grid-cols-2 gap-3">
           {['launches', 'tvl'].map((metric) => (
-            <PerpsCard key={metric} className="p-4" fullWidth>
+            <LaunchpadCard key={metric} className="p-4" fullWidth>
               <SkeletonBox className="h-3 w-20 rounded-sm" />
               <SkeletonBox className="mt-2 h-6 w-24 rounded-md" />
-            </PerpsCard>
+            </LaunchpadCard>
           ))}
         </div>
       </Container>
 
-      <section className="border-t border-white/[0.04] py-10">
+      <section className="border-t border-accent py-10">
         <Container maxWidth="7xl" className="w-full px-4">
           <SkeletonBox className="h-7 w-32 rounded-md" />
           <SkeletonBox className="mt-2 h-4 w-full max-w-md rounded-sm" />

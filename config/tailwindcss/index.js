@@ -140,8 +140,8 @@ module.exports = {
         },
         'launchpad-trade-flash': {
           '0%': {
-            backgroundColor: 'rgb(52 155 254 / 0.26)',
-            boxShadow: '0 0 0 2px rgb(52 155 254 / 0.13)',
+            backgroundColor: 'rgb(250 82 160 / 0.26)',
+            boxShadow: '0 0 0 2px rgb(250 82 160 / 0.13)',
           },
           '100%': {
             backgroundColor: 'transparent',

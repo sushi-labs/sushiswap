@@ -49,7 +49,7 @@ export function LaunchpadCreatorButton({ token }: { token: CreatorLinkToken }) {
   if (hasCreatorProfile) {
     const chainKey = getEvmChainById(token.chainId).key
     return (
-      <Button asChild variant="perps-secondary" size="xs">
+      <Button asChild variant="secondary" size="xs">
         <Link href={`/${chainKey}/launchpad/creator/${token.creator}`}>
           Profile
         </Link>
@@ -58,7 +58,7 @@ export function LaunchpadCreatorButton({ token }: { token: CreatorLinkToken }) {
   }
 
   return (
-    <Button asChild variant="perps-secondary" size="xs">
+    <Button asChild variant="secondary" size="xs">
       <a
         href={getEvmChainById(token.chainId).getAccountUrl(token.creator)}
         target="_blank"

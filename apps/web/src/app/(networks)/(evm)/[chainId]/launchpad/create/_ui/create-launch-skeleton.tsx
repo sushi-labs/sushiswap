@@ -1,6 +1,6 @@
 import { Container, SkeletonBox } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 
 const STEP_SKELETONS = ['details', 'pool', 'review'] as const
 
@@ -99,7 +99,7 @@ export function CreateLaunchSkeleton() {
       </div>
 
       <div className="mt-7">
-        <PerpsCard className="grid grid-cols-3 gap-2 p-2" fullWidth>
+        <LaunchpadCard className="grid grid-cols-3 gap-2 p-2" fullWidth>
           {STEP_SKELETONS.map((step) => (
             <div
               key={step}
@@ -109,18 +109,18 @@ export function CreateLaunchSkeleton() {
               <SkeletonBox className="hidden h-4 w-20 rounded-sm sm:block" />
             </div>
           ))}
-        </PerpsCard>
+        </LaunchpadCard>
       </div>
 
       <div className="mt-6">
-        <PerpsCard className="p-5 sm:p-7" fullWidth>
+        <LaunchpadCard className="p-5 sm:p-7" fullWidth>
           <FormSectionSkeleton variant="identity">
             <div className="grid gap-5 sm:grid-cols-2">
               <FieldSkeleton />
               <FieldSkeleton />
             </div>
 
-            <div className="grid h-[76px] grid-cols-2 gap-3 rounded-xl bg-white/[0.04] p-4">
+            <div className="grid h-[76px] grid-cols-2 gap-3 rounded-xl bg-muted p-4">
               <div>
                 <SkeletonBox className="h-4 w-20 rounded-sm" />
                 <SkeletonBox className="mt-1 h-6 w-10 rounded-sm" />
@@ -132,7 +132,7 @@ export function CreateLaunchSkeleton() {
             </div>
           </FormSectionSkeleton>
 
-          <div className="my-3 border-t border-white/[0.06]" />
+          <div className="my-3 border-t border-accent" />
 
           <FormSectionSkeleton variant="project">
             <SkeletonBox className="h-[130px] w-full rounded-xl lg:h-[114px]" />
@@ -152,7 +152,7 @@ export function CreateLaunchSkeleton() {
           <div className="mt-7 flex justify-end">
             <SkeletonBox className="h-11 w-[209px] rounded-xl" />
           </div>
-        </PerpsCard>
+        </LaunchpadCard>
       </div>
     </Container>
   )

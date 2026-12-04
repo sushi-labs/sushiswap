@@ -130,7 +130,6 @@ export function useFeeDistribution({
         },
         timestamp,
         groupTimestamp: timestamp,
-        variant: 'perps',
       })
       const receipt = await receiptPromise
       if (receipt.status !== 'success')

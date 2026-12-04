@@ -18,12 +18,12 @@ import { PercentChange } from '../_common/percent-change'
 import { TokenAvatar } from '../_common/token-avatar'
 
 const CARD_CLASS_NAME =
-  'group relative flex h-full rounded-2xl cursor-pointer flex-col overflow-hidden bg-[#58585C]/[0.12] transition border border-white/[0.31] duration-200 hover:bg-white/[0.035] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none'
+  'group relative flex h-full rounded-2xl cursor-pointer flex-col overflow-hidden bg-background transition border border-accent duration-200 hover:bg-muted motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none'
 
 export function TokenCardSkeleton(): React.ReactElement {
   return (
     <div className={CARD_CLASS_NAME}>
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-perps-blue/20 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue/20 to-transparent" />
       <div className="relative aspect-[1/1] w-full shrink-0 overflow-hidden rounded-xl">
         <SkeletonBox className="absolute inset-0 !rounded-none" />
       </div>
@@ -84,7 +84,7 @@ export function TokenCard({
     if (sushi && isAddressEqual(token.pool.quoteToken.address, sushi.address)) {
       return ['via-pink/80', 'hover:border-pink/80 ']
     }
-    return ['via-perps-blue/80', 'hover:border-perps-blue/80 ']
+    return ['via-blue/80', 'hover:border-blue/80 ']
   }, [token, isStockPair])
   const pricePctChange = token.metrics?.priceChangePercent24h
   const cardRef = useRef<HTMLDivElement>(null)
@@ -157,7 +157,7 @@ export function TokenCard({
             prefetch={manage ? 'auto' : true}
             aria-label={`${manage ? 'Manage' : 'View'} ${token.name}`}
             title={token.name}
-            className="block truncate text-lg font-bold text-white transition after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-perps-blue/50"
+            className="block truncate text-lg font-bold text-primary transition after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-pink/50"
           >
             {token.name}
           </Link>
@@ -165,7 +165,7 @@ export function TokenCard({
         </div>
         <div
           title={token.symbol}
-          className="truncate text-xs leading-5 text-perps-muted-50"
+          className="truncate text-xs leading-5 text-muted-foreground"
         >
           {token.symbol}
         </div>
@@ -174,23 +174,23 @@ export function TokenCard({
             title="Market capitalization"
             className="flex items-baseline gap-1 whitespace-nowrap"
           >
-            <span className="font-semibold tabular-nums text-white text-sm">
+            <span className="font-semibold tabular-nums text-primary text-sm">
               {formatUsd(token.metrics?.marketCapitalizationUsd)}
             </span>
-            <span className="text-xs text-perps-muted-50">MC</span>
+            <span className="text-xs text-muted-foreground">MC</span>
           </div>
           <div
             title={volumeMetric.label}
             className="flex items-baseline gap-1 whitespace-nowrap"
           >
-            <span className="font-semibold tabular-nums text-white text-sm">
+            <span className="font-semibold tabular-nums text-primary text-sm">
               {volumeMetric.value}
             </span>
-            <span className="text-xs text-perps-muted-50">Vol</span>
+            <span className="text-xs text-muted-foreground">Vol</span>
           </div>
         </div>
 
-        <div className="flex min-w-0 items-center gap-1.5 text-xs leading-6 mt-0.5 text-perps-muted-50">
+        <div className="flex min-w-0 items-center gap-1.5 text-xs leading-6 mt-0.5 text-muted-foreground">
           <span className="shrink-0">Paired with</span>
           <TokenAvatar
             token={{ ...token.pool.quoteToken, chainId: token.chainId }}
@@ -207,7 +207,7 @@ export function TokenCard({
         <div className="mt-auto flex items-center justify-end gap-3 pt-3 text-xs">
           <span
             title={formatLaunchpadAgeLabel(age)}
-            className="shrink-0 tabular-nums text-perps-blue"
+            className="shrink-0 tabular-nums text-pink-700 dark:text-pink"
           >
             {age === 'now' || age === '—' ? age : `${age} ago`}
           </span>

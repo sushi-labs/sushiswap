@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { AutoDarkMode } from 'src/lib/perps/auto-dark-mode'
 import {
   getEvmChainById,
   isLaunchpadV2ChainId,
@@ -39,10 +38,9 @@ export default async function LaunchpadLayout({
         chainKey={chainKey}
         networks={LAUNCHPAD_V2_SUPPORTED_CHAIN_IDS}
       />
-      <AutoDarkMode />
-      <div className="relative min-h-[calc(100vh-56px)] overflow-x-hidden bg-perps-background text-perps-muted [html:has(&:not([style*='display:_none']))]:!bg-perps-background">
+      <div className="relative min-h-[calc(100vh-56px)] overflow-x-hidden bg-background text-primary">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
-          <div className="absolute left-[5%] top-0 h-72 w-72 rounded-full bg-perps-blue/[0.08] blur-3xl" />
+          <div className="absolute left-[5%] top-0 h-72 w-72 rounded-full bg-pink/[0.08] blur-3xl" />
           <div className="absolute right-[8%] top-16 h-80 w-80 rounded-full bg-pink-500/[0.06] blur-3xl" />
         </div>
         <main className="relative flex flex-1 flex-col">{children}</main>

@@ -7,8 +7,8 @@ import { Button, classNames, Message, TextField } from '@sushiswap/ui'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import type { EvmAddress } from 'sushi/evm'
 import { isAddressEqual } from 'viem'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { shortenAddress } from '../../_lib/format'
+import { LaunchpadCard } from '../../_ui/_common/launchpad-card'
 import type { LaunchpadTokenFor } from '../provider-types'
 import {
   getSushiV2FeeDispositionTransitions,
@@ -59,12 +59,12 @@ export function SushiV2ManagementActions({
 
   return (
     <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
-      <PerpsCard className="p-5 sm:p-7" fullWidth>
+      <LaunchpadCard className="p-5 sm:p-7" fullWidth>
         <div className="flex items-center gap-2">
-          <UserCircleIcon className="h-5 w-5 text-perps-blue" />
-          <h2 className="font-semibold text-perps-muted">Transfer creator</h2>
+          <UserCircleIcon className="h-5 w-5 text-pink" />
+          <h2 className="font-semibold text-primary">Transfer creator</h2>
         </div>
-        <p className="mt-3 text-xs leading-5 text-perps-muted-50">
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">
           The current creator or launchpad owner may transfer creator authority.
           The launch creator remains recorded permanently.
         </p>
@@ -73,31 +73,29 @@ export function SushiV2ManagementActions({
           value={newCreator}
           onChange={(event) => onNewCreatorChange(event.target.value)}
           placeholder="0x…"
-          className="mt-5 !bg-white/[0.04] !text-perps-muted"
+          className="mt-5 !bg-muted !text-primary"
         />
         <Button
           fullWidth
           className="mt-3"
-          variant="perps-default"
+          variant="default"
           disabled={isUpdating || !canTransferCreator}
           onClick={onTransferCreator}
         >
           Transfer creator
         </Button>
-      </PerpsCard>
+      </LaunchpadCard>
 
-      <PerpsCard className="p-5 sm:p-7" fullWidth>
+      <LaunchpadCard className="p-5 sm:p-7" fullWidth>
         <div className="flex items-center gap-2">
-          <BanknotesIcon className="h-5 w-5 text-perps-blue" />
-          <h2 className="font-semibold text-perps-muted">
-            Transfer fee recipient
-          </h2>
+          <BanknotesIcon className="h-5 w-5 text-pink" />
+          <h2 className="font-semibold text-primary">Transfer fee recipient</h2>
         </div>
-        <p className="mt-3 text-xs leading-5 text-perps-muted-50">
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">
           The launchpad owner may change where the non-Sushi trading-fee share
           is sent.
         </p>
-        <p className="mt-3 break-all font-mono text-xs text-perps-muted-50">
+        <p className="mt-3 break-all font-mono text-xs text-muted-foreground">
           Current recipient: {token.feeReceiver}
         </p>
         <TextField
@@ -105,25 +103,25 @@ export function SushiV2ManagementActions({
           value={newFeeReceiver}
           onChange={(event) => onNewFeeReceiverChange(event.target.value)}
           placeholder="0x…"
-          className="mt-5 !bg-white/[0.04] !text-perps-muted"
+          className="mt-5 !bg-muted !text-primary"
         />
         <Button
           fullWidth
           className="mt-3"
-          variant="perps-default"
+          variant="default"
           disabled={isUpdating || !isLaunchpadOwner}
           onClick={onSetFeeReceiver}
         >
           Transfer fee recipient
         </Button>
-      </PerpsCard>
+      </LaunchpadCard>
 
-      <PerpsCard className="p-5 sm:p-7" fullWidth>
+      <LaunchpadCard className="p-5 sm:p-7" fullWidth>
         <div className="flex items-center gap-2">
-          <FireIcon className="h-5 w-5 text-perps-blue" />
-          <h2 className="font-semibold text-perps-muted">Fee disposition</h2>
+          <FireIcon className="h-5 w-5 text-pink" />
+          <h2 className="font-semibold text-primary">Fee disposition</h2>
         </div>
-        <p className="mt-3 text-xs leading-5 text-perps-muted-50">
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">
           Where the non-Sushi share of trading fees goes. Changes are
           irreversible. Buyback &amp; burn and holder rewards are permanent
           choices.
@@ -145,8 +143,8 @@ export function SushiV2ManagementActions({
                 className={classNames(
                   'rounded-xl border p-3 transition',
                   isCurrent
-                    ? 'border-perps-blue/40 bg-perps-blue/[0.06]'
-                    : 'border-white/[0.06] bg-white/[0.02]',
+                    ? 'border-pink/40 bg-pink/[0.06]'
+                    : 'border-accent bg-background',
                   isUnavailable ? 'opacity-40' : '',
                 )}
               >
@@ -154,30 +152,30 @@ export function SushiV2ManagementActions({
                   <span
                     className={classNames(
                       'text-sm font-medium',
-                      isCurrent ? 'text-perps-muted' : 'text-perps-muted-50',
+                      isCurrent ? 'text-primary' : 'text-muted-foreground',
                     )}
                   >
                     {SUSHI_V2_FEE_DISPOSITION_LABELS[disposition]}
                   </span>
                   {isCurrent ? (
-                    <span className="rounded-full bg-perps-blue/[0.15] px-2 py-0.5 text-[11px] font-medium text-perps-blue">
+                    <span className="rounded-full bg-pink/[0.15] px-2 py-0.5 text-[11px] font-medium text-pink">
                       Current
                     </span>
                   ) : isUnavailable ? (
-                    <span className="text-[11px] text-perps-muted-50">
+                    <span className="text-[11px] text-muted-foreground">
                       Unavailable
                     </span>
                   ) : (
                     <Checker.Network
                       chainId={token.chainId}
                       size="xs"
-                      variant="perps-secondary"
+                      variant="secondary"
                       hideChainName
                       disabled={isUpdating || !isCurrentCreator}
                     >
                       <Button
                         size="xs"
-                        variant="perps-secondary"
+                        variant="secondary"
                         disabled={isUpdating || !isCurrentCreator}
                         onClick={() => onSetFeeDisposition(disposition)}
                       >
@@ -186,21 +184,21 @@ export function SushiV2ManagementActions({
                     </Checker.Network>
                   )}
                 </div>
-                <p className="mt-1.5 text-xs leading-5 text-perps-muted-50">
+                <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
                   {SUSHI_V2_FEE_DISPOSITION_DESCRIPTIONS[disposition]}
                 </p>
               </div>
             )
           })}
         </div>
-        <p className="mt-4 text-xs leading-5 text-perps-muted-50">
+        <p className="mt-4 text-xs leading-5 text-muted-foreground">
           {isFinalDisposition
             ? `${SUSHI_V2_FEE_DISPOSITION_LABELS[token.feeDisposition]} is permanent. Fee disposition can no longer change for this launch.`
             : isCurrentCreator
               ? 'Switching is irreversible and applies to every distribution afterwards.'
               : `Only the current creator (${shortenAddress(token.creator, 4)}) can switch modes.`}
         </p>
-      </PerpsCard>
+      </LaunchpadCard>
       {error ? (
         <Message variant="destructive" className="lg:col-span-2">
           {error}

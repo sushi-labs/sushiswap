@@ -67,7 +67,7 @@ export function getTokenTableColumns(
               <div className="flex min-w-0 items-center gap-1.5">
                 <span
                   title={token.name}
-                  className="truncate font-semibold text-white lg:max-w-[180px] xl:max-w-[240px]"
+                  className="truncate font-semibold text-primary lg:max-w-[180px] xl:max-w-[240px]"
                 >
                   {token.name}
                 </span>
@@ -86,7 +86,7 @@ export function getTokenTableColumns(
               </div>
               <div
                 title={token.symbol}
-                className="mt-0.5 truncate text-xs text-perps-muted-50 lg:max-w-[180px] xl:max-w-[240px]"
+                className="mt-0.5 truncate text-xs text-muted-foreground lg:max-w-[180px] xl:max-w-[240px]"
               >
                 {token.symbol}
               </div>
@@ -116,7 +116,7 @@ export function getTokenTableColumns(
       enableSorting: false,
       size: 140,
       cell: ({ row: { original: token } }) => (
-        <div className="flex min-w-0 items-center gap-2 text-white">
+        <div className="flex min-w-0 items-center gap-2 text-primary">
           <TokenAvatar
             token={{ ...token.pool.quoteToken, chainId: token.chainId }}
             size="xs"
@@ -162,7 +162,7 @@ export function getTokenTableColumns(
       size: 140,
       cell: ({ row }) => (
         <div className="flex items-end flex-col w-fit">
-          <span className="text-white">
+          <span className="text-primary">
             {formatUsd(row.original.metrics?.marketCapitalizationUsd)}
           </span>
 
@@ -181,7 +181,7 @@ export function getTokenTableColumns(
       enableSorting: false,
       size: 140,
       cell: ({ row }) => (
-        <span className="text-white">
+        <span className="text-primary">
           {formatUsd(row.original.metrics?.volumeUsd[window])}
         </span>
       ),
@@ -198,7 +198,7 @@ export function getTokenTableColumns(
         return (
           <span
             title={formatLaunchpadAgeLabel(age)}
-            className="whitespace-nowrap text-perps-blue"
+            className="whitespace-nowrap text-pink-700 dark:text-pink"
           >
             {age === 'now' || age === '—' ? age : `${age} ago`}
           </span>

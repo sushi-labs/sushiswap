@@ -61,7 +61,7 @@ export function TokenGrid({
     return (
       <CollectionStateCard
         icon={
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white/[0.05] text-perps-muted-50">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-muted text-muted-foreground">
             <MagnifyingGlassIcon className="h-5 w-5" />
           </span>
         }

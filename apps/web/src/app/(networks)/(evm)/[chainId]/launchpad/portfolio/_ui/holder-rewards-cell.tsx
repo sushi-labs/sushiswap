@@ -106,7 +106,6 @@ export function HolderRewardsCell({
         },
         timestamp,
         groupTimestamp: timestamp,
-        variant: 'perps',
       })
       const receipt = await receiptPromise
       if (receipt.status !== 'success') throw new Error('Reward claim failed')
@@ -124,14 +123,14 @@ export function HolderRewardsCell({
 
   const feeDisposition = launchInfo?.feeDisposition ?? token.feeDisposition
   if (!canDistribute || feeDisposition !== 'DISTRIBUTE_TO_HOLDERS')
-    return <span className="text-perps-muted-50">—</span>
+    return <span className="text-muted-foreground">—</span>
   if (isLaunchInfoError || (distributor && isRewardsError)) {
     return (
-      <div className="flex items-center justify-end gap-2 text-xs text-perps-muted-50">
+      <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
         Rewards unavailable
         <Button
           size="xs"
-          variant="perps-secondary"
+          variant="secondary"
           onClick={() =>
             void (isLaunchInfoError ? refetchLaunchInfo() : refetchRewards())
           }
@@ -143,26 +142,26 @@ export function HolderRewardsCell({
   }
   if (!launchInfo || (distributor && !rewards)) {
     return (
-      <span className="text-xs text-perps-muted-50" role="status">
+      <span className="text-xs text-muted-foreground" role="status">
         Loading rewards…
       </span>
     )
   }
   if (!distributor || !rewards)
-    return <span className="text-perps-muted-50">—</span>
+    return <span className="text-muted-foreground">—</span>
 
   const quote = token.quoteToken
   return (
     <div className="flex items-center justify-end gap-3">
       <div className="min-w-0 text-right">
         <div
-          className="truncate font-semibold text-perps-muted"
+          className="truncate font-semibold text-primary"
           title={`${formatUnits(rewards.earned, quote.decimals)} ${quote.symbol} pending`}
         >
           {formatRewardAmount(rewards.earned, quote.decimals)} {quote.symbol}
         </div>
         <div
-          className="mt-1 truncate text-xs text-perps-muted-50"
+          className="mt-1 truncate text-xs text-muted-foreground"
           title="Your estimated daily rewards at the current distribution rate. This rate can change."
         >
           ≈ {formatRewardAmount(rewards.ratePerDay, quote.decimals)}{' '}
@@ -182,12 +181,12 @@ export function HolderRewardsCell({
         <Checker.Network
           chainId={chainId}
           size="xs"
-          variant="perps-secondary"
+          variant="secondary"
           hideChainName
         >
           <Button
             size="xs"
-            variant="perps-secondary"
+            variant="secondary"
             disabled={isClaiming || rewards.earned === 0n}
             onClick={() => void claim()}
           >

@@ -12,7 +12,6 @@ import ms from 'ms'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import { zeroAddress } from 'viem'
 import { useReadContracts } from 'wagmi'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { formatRawAmount, shortenAddress } from '../../../_lib/format'
 import { useFeeDistribution } from '../../../_lib/use-fee-distribution'
 import type { LaunchpadTokenFor } from '../../../_providers/provider-types'
@@ -22,6 +21,7 @@ import {
   type SushiV2FeeDestination,
 } from '../../../_providers/sushi-v2/contract'
 import { useSushiV2LaunchInfo } from '../../../_providers/sushi-v2/use-launch-info'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 import { TokenAvatar } from '../../../_ui/_common/token-avatar'
 
 const DESTINATIONS = {
@@ -103,12 +103,12 @@ export function DistributeFeesCard({
   }
 
   return (
-    <PerpsCard className="p-4" fullWidth>
-      <h2 className="font-semibold text-perps-muted">Distribute fees</h2>
+    <LaunchpadCard className="p-4" fullWidth>
+      <h2 className="font-semibold text-primary">Distribute fees</h2>
       {feeMode === 'DISTRIBUTE_TO_HOLDERS' ? (
-        <div className="mt-2 flex items-center justify-between gap-3 text-xs text-perps-muted-50">
+        <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
           <span className="shrink-0">Current distribution:</span>{' '}
-          <span className="flex min-w-0 items-center justify-end gap-1.5 text-right font-medium text-perps-muted">
+          <span className="flex min-w-0 items-center justify-end gap-1.5 text-right font-medium text-primary">
             <span className="min-w-0 break-words">
               {rate.isError
                 ? 'Rate unavailable'
@@ -121,15 +121,11 @@ export function DistributeFeesCard({
       ) : null}
       {isPreviewError ? (
         <div
-          className="mt-3 flex items-center justify-between gap-2 text-xs text-perps-muted-50"
+          className="mt-3 flex items-center justify-between gap-2 text-xs text-muted-foreground"
           role="alert"
         >
           Fee preview unavailable
-          <Button
-            variant="perps-secondary"
-            size="xs"
-            onClick={() => void refresh()}
-          >
+          <Button variant="secondary" size="xs" onClick={() => void refresh()}>
             Retry
           </Button>
         </div>
@@ -139,7 +135,7 @@ export function DistributeFeesCard({
           <SkeletonBox className="h-10 w-full rounded-lg" />
         </div>
       ) : (
-        <div className="mt-3 divide-y divide-white/[0.06]">
+        <div className="mt-3 divide-y divide-accent">
           {[
             {
               currency: token,
@@ -169,7 +165,7 @@ export function DistributeFeesCard({
                     className="flex items-center justify-between gap-3 py-3 text-sm"
                   >
                     <div
-                      className="flex min-w-0 items-center gap-2 text-perps-muted-50"
+                      className="flex min-w-0 items-center gap-2 text-muted-foreground"
                       title={
                         destination === 'FEE_RECEIVER' ? feeReceiver : undefined
                       }
@@ -177,7 +173,7 @@ export function DistributeFeesCard({
                       <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{label}</span>
                     </div>
-                    <div className="min-w-0 text-right text-perps-muted">
+                    <div className="min-w-0 text-right text-primary">
                       <div className="flex items-center justify-end gap-1.5 font-medium">
                         <TokenAvatar
                           token={{ ...currency, chainId }}
@@ -189,7 +185,7 @@ export function DistributeFeesCard({
                         </span>
                       </div>
                       {destination === 'BUYBACK' ? (
-                        <div className="mt-0.5 text-xs text-perps-muted-50">
+                        <div className="mt-0.5 text-xs text-muted-foreground">
                           ≈{' '}
                           {formatRawAmount(
                             breakdown.launchTokenBoughtAndBurned,
@@ -200,7 +196,7 @@ export function DistributeFeesCard({
                         </div>
                       ) : null}
                       {destination === 'FEE_RECEIVER' && feeReceiver ? (
-                        <div className="mt-0.5 text-xs text-perps-muted-50">
+                        <div className="mt-0.5 text-xs text-muted-foreground">
                           {shortenAddress(feeReceiver, 4)}
                         </div>
                       ) : null}
@@ -218,23 +214,18 @@ export function DistributeFeesCard({
         </p>
       ) : null}
       <div className="mt-4">
-        <Checker.Connect
-          namespace="evm"
-          fullWidth
-          size="sm"
-          variant="perps-default"
-        >
+        <Checker.Connect namespace="evm" fullWidth size="sm" variant="default">
           <Checker.Network
             chainId={chainId}
             fullWidth
             size="sm"
-            variant="perps-default"
+            variant="default"
             hideChainName
           >
             <Button
               fullWidth
               size="sm"
-              variant="perps-default"
+              variant="default"
               disabled={
                 distribution.isDistributing ||
                 distribution.distributed ||
@@ -253,6 +244,6 @@ export function DistributeFeesCard({
           </Checker.Network>
         </Checker.Connect>
       </div>
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }

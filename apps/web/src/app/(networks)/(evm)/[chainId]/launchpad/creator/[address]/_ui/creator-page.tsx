@@ -83,7 +83,7 @@ export function CreatorPage({
           action={
             <div className="flex gap-2">
               <Button
-                variant="perps-secondary"
+                variant="secondary"
                 size="sm"
                 aria-label="Copy creator address"
                 onClick={() => staticCopy(address)}
@@ -94,7 +94,7 @@ export function CreatorPage({
               <LinkExternal
                 href={getEvmChainById(chainId).getAccountUrl(address)}
               >
-                <Button variant="perps-secondary" size="sm" asChild>
+                <Button variant="secondary" size="sm" asChild>
                   Explorer
                   <ArrowTopRightOnSquareIcon className="h-4 w-4" />
                 </Button>
@@ -116,14 +116,14 @@ export function CreatorPage({
         </div>
       </Container>
 
-      <section className="border-t border-white/[0.04] py-10">
+      <section className="border-t border-accent py-10">
         <Container maxWidth="7xl" className="w-full px-4">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-perps-muted">
+              <h2 className="text-2xl font-semibold tracking-tight text-primary">
                 Launched tokens
               </h2>
-              <p className="mt-2 text-sm text-perps-muted-50">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Confirmed launches created by this address.
               </p>
             </div>
@@ -135,7 +135,7 @@ export function CreatorPage({
                 icon={MagnifyingGlassIcon}
                 placeholder="Search launches"
                 aria-label="Search creator launches"
-                className="!bg-white/[0.04] !text-perps-muted"
+                className="!bg-muted !text-primary"
               />
               <TokenSortControls
                 sortBy={sortBy}
@@ -146,14 +146,14 @@ export function CreatorPage({
           </div>
           <div className="mt-6">
             {isPending ? (
-              <CollectionStateCard className="text-sm text-perps-muted-50">
+              <CollectionStateCard className="text-sm text-muted-foreground">
                 Loading launches…
               </CollectionStateCard>
             ) : isError ? (
               <CollectionStateCard
                 description="This creator's launches could not be loaded."
                 action={
-                  <Button variant="perps-secondary" onClick={() => refetch()}>
+                  <Button variant="secondary" onClick={() => refetch()}>
                     Try again
                   </Button>
                 }

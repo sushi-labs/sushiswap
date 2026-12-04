@@ -113,10 +113,10 @@ export function LaunchpadLogoInput({
     <div>
       <label
         htmlFor={id}
-        className={`flex min-h-28 cursor-pointer items-center justify-center rounded-xl border border-dashed p-5 text-center transition hover:border-perps-blue/40 hover:bg-perps-blue/5 ${
+        className={`flex min-h-28 cursor-pointer items-center justify-center rounded-xl border border-dashed p-5 text-center transition hover:border-pink/40 hover:bg-pink/5 ${
           isDraggingLogo
-            ? 'border-perps-blue/50 bg-perps-blue/10'
-            : 'border-white/[0.08] bg-white/[0.03]'
+            ? 'border-pink/50 bg-pink/10'
+            : 'border-accent bg-background'
         }`}
         onDragOver={handleLogoDragOver}
         onDragLeave={handleLogoDragLeave}
@@ -143,7 +143,7 @@ export function LaunchpadLogoInput({
           }`}
         >
           {previewImageUrl ? (
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/[0.08] bg-black/20">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-accent bg-muted">
               <img
                 src={previewImageUrl}
                 alt=""
@@ -153,7 +153,7 @@ export function LaunchpadLogoInput({
           ) : null}
           <span className="min-w-0">
             {!previewImageUrl ? (
-              <CloudArrowUpIcon className="mx-auto h-6 w-6 text-perps-blue" />
+              <CloudArrowUpIcon className="mx-auto h-6 w-6 text-pink" />
             ) : null}
             <span
               className={`block break-words text-sm font-medium ${
@@ -164,7 +164,7 @@ export function LaunchpadLogoInput({
                 ? 'Checking and optimizing image…'
                 : (value?.file.name ?? prompt)}
             </span>
-            <span className="mt-1 block break-words text-xs text-perps-muted-50">
+            <span className="mt-1 block break-words text-xs text-muted-foreground">
               {value
                 ? selectionDetails(value)
                 : 'PNG, JPEG, or WebP. Images over 512×512 or 1 MB are resized automatically.'}
@@ -173,7 +173,7 @@ export function LaunchpadLogoInput({
         </span>
       </label>
       {error ? (
-        <p role="alert" className="mt-2 text-sm text-red-500">
+        <p role="alert" className="mt-2 text-sm text-red">
           {error}
         </p>
       ) : null}

@@ -1,6 +1,6 @@
 import { classNames } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
+import { LaunchpadCard } from '../_common/launchpad-card'
 
 type MetricStripColumns = 3 | 4
 
@@ -12,7 +12,7 @@ export function MetricStrip({
   columns?: MetricStripColumns
 }) {
   return (
-    <PerpsCard className="overflow-hidden" fullWidth>
+    <LaunchpadCard className="overflow-hidden" fullWidth>
       <div
         className={classNames(
           'grid',
@@ -21,7 +21,7 @@ export function MetricStrip({
       >
         {children}
       </div>
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }
 
@@ -45,7 +45,7 @@ export function MetricStripItem({
   return (
     <div
       className={classNames(
-        'border-white/[0.06] px-4 py-4 sm:px-5',
+        'border-accent px-4 py-4 sm:px-5',
         columns === 3
           ? index > 0 && 'border-t sm:border-l sm:border-t-0'
           : [
@@ -56,19 +56,19 @@ export function MetricStripItem({
         className,
       )}
     >
-      <div className="text-[11px] font-medium uppercase tracking-wide text-perps-muted-50">
+      <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
         {label}
       </div>
       <div
         className={classNames(
-          'mt-1.5 text-lg font-semibold text-perps-muted',
+          'mt-1.5 text-lg font-semibold text-primary',
           valueClassName,
         )}
       >
         {value}
       </div>
       {detail ? (
-        <div className="mt-1 text-[11px] text-perps-muted-50">{detail}</div>
+        <div className="mt-1 text-[11px] text-muted-foreground">{detail}</div>
       ) : null}
     </div>
   )

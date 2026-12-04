@@ -35,9 +35,9 @@ import { EvmSimpleSwapTradeQuoteProvider } from '~evm/[chainId]/(trade)/swap/_ui
 import { SimpleSwapTradeButton } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-button'
 import { EvmSimpleSwapTradeReviewDialog } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-review-dialog/evm-simple-swap-trade-review-dialog'
 import { defaultSwapEdgeConfig } from '~evm/[chainId]/(trade)/swap/swap-edge-config'
-import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { getLaunchpadSwapCurrency } from '../../../_lib/launchpad-swap'
 import type { LaunchpadTokenWithCurrencies } from '../../../_lib/use-launchpad-token'
+import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
 import { TokenAvatar } from '../../../_ui/_common/token-avatar'
 
 type SwapSide = 'BUY' | 'SELL'
@@ -212,7 +212,7 @@ function SwapPanelContent({
   }, [setSwapAmount, token0Balance])
 
   const tokenPillClassName =
-    'flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-2 text-sm font-semibold text-perps-muted shadow-sm'
+    'flex items-center gap-2 rounded-full bg-accent px-3 py-2 text-sm font-semibold text-primary shadow-sm'
   const inputTokenPill =
     side === 'BUY' ? (
       <button
@@ -253,25 +253,19 @@ function SwapPanelContent({
     )
 
   return (
-    <PerpsCard className="p-4 sm:p-5" fullWidth>
+    <LaunchpadCard className="p-4 sm:p-5" fullWidth>
       <div className="flex items-center justify-between px-1">
         <div>
-          <div className="font-semibold text-perps-muted">
-            Trade {token.symbol}
-          </div>
+          <div className="font-semibold text-primary">Trade {token.symbol}</div>
         </div>
         <SettingsOverlay
           modules={[SettingsModule.SlippageTolerance]}
           options={{
             slippageTolerance: LAUNCHPAD_SLIPPAGE_TOLERANCE_OPTIONS,
           }}
-          theme="perps"
+          theme="default"
         >
-          <Button
-            variant="perps-secondary"
-            size="sm"
-            aria-label="Swap settings"
-          >
+          <Button variant="secondary" size="sm" aria-label="Swap settings">
             <span className="text-xs font-semibold tabular-nums">
               {displayedSlippage}%
             </span>
@@ -280,7 +274,7 @@ function SwapPanelContent({
         </SettingsOverlay>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 rounded-xl bg-white/[0.04] p-1">
+      <div className="mt-5 grid grid-cols-2 rounded-xl bg-muted p-1">
         {(['BUY', 'SELL'] as const).map((item) => (
           <button
             key={item}
@@ -290,9 +284,9 @@ function SwapPanelContent({
               'rounded-lg py-2.5 text-sm font-semibold transition',
               side === item
                 ? item === 'BUY'
-                  ? 'bg-emerald-500/15 text-emerald-400 shadow-sm'
+                  ? 'bg-green/15 text-green shadow-sm'
                   : 'bg-red/15 text-red shadow-sm'
-                : 'text-perps-muted-50 hover:text-perps-muted',
+                : 'text-muted-foreground hover:text-primary',
             )}
           >
             {item === 'BUY' ? 'Buy' : 'Sell'}
@@ -300,8 +294,8 @@ function SwapPanelContent({
         ))}
       </div>
 
-      <div className="mt-5 rounded-2xl bg-white/[0.04] p-4 shadow-[inset_1px_1px_0_rgba(255,255,255,0.05)]">
-        <div className="flex items-center justify-between text-xs text-perps-muted-50">
+      <div className="mt-5 rounded-2xl bg-muted p-4 shadow-[inset_1px_1px_0_var(--accent)]">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span>You pay</span>
           <button type="button" onClick={handleMaxAmount}>
             Balance: {token0Balance?.toSignificant(6) ?? '0'}
@@ -313,7 +307,7 @@ function SwapPanelContent({
             inputMode="decimal"
             onChange={(event) => setSwapAmount(event.target.value)}
             aria-label="Swap input amount"
-            className="min-w-0 flex-1 bg-transparent text-3xl font-medium tracking-tight text-perps-muted outline-none"
+            className="min-w-0 flex-1 bg-transparent text-3xl font-medium tracking-tight text-primary outline-none"
             placeholder="0.0"
           />
           {side === 'BUY' ? (
@@ -322,7 +316,7 @@ function SwapPanelContent({
               selected={token0}
               onSelect={selectCounterCurrency}
               includeNative={isWNativeSupported(chainId)}
-              theme="perps"
+              theme="default"
             >
               {inputTokenPill}
             </TokenSelector>
@@ -330,7 +324,7 @@ function SwapPanelContent({
             inputTokenPill
           )}
         </div>
-        <div className="mt-3 text-xs text-perps-muted-50">
+        <div className="mt-3 text-xs text-muted-foreground">
           {inputUsd > 0 ? `≈ ${formatUSD(inputUsd)}` : '—'}
         </div>
       </div>
@@ -343,7 +337,7 @@ function SwapPanelContent({
               type="button"
               onClick={() => applyPreset(preset)}
               disabled={side === 'SELL' && !token0Balance?.gt(0n)}
-              className="rounded-lg bg-white/[0.04] py-1.5 text-xs font-medium text-perps-muted-50 transition hover:bg-white/[0.08] hover:text-perps-muted disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-muted py-1.5 text-xs font-medium text-muted-foreground transition hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               {preset}
             </button>
@@ -351,21 +345,21 @@ function SwapPanelContent({
         )}
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl bg-white/[0.04] p-4 shadow-[inset_1px_1px_0_rgba(255,255,255,0.05)]">
+      <div className="relative overflow-hidden rounded-2xl bg-muted p-4 shadow-[inset_1px_1px_0_var(--accent)]">
         <div
           aria-hidden="true"
           data-state={isQuoteFetching || isQuoteLoading ? 'active' : 'inactive'}
-          className="pointer-events-none absolute inset-0 z-10 overflow-hidden transition-all before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_.5s_infinite] before:bg-gradient-to-r before:from-transparent before:via-slate-50/10 before:to-transparent data-[state=inactive]:hidden data-[state=active]:block"
+          className="pointer-events-none absolute inset-0 z-10 overflow-hidden transition-all before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_.5s_infinite] before:bg-gradient-to-r before:from-transparent before:via-pink/10 before:to-transparent data-[state=inactive]:hidden data-[state=active]:block"
         />
-        <div className="flex items-center justify-between text-xs text-perps-muted-50">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span>You receive</span>
           <span>Balance: {token1Balance?.toSignificant(6) ?? '0'}</span>
         </div>
         <div className="mt-4 flex items-center gap-3">
           <div
             className={classNames(
-              'min-w-0 flex-1 truncate text-3xl font-medium tracking-tight text-perps-muted',
-              !output && 'text-perps-muted-50',
+              'min-w-0 flex-1 truncate text-3xl font-medium tracking-tight text-primary',
+              !output && 'text-muted-foreground',
             )}
           >
             {output || '0.0'}
@@ -376,7 +370,7 @@ function SwapPanelContent({
               selected={token1}
               onSelect={selectCounterCurrency}
               includeNative={isWNativeSupported(chainId)}
-              theme="perps"
+              theme="default"
             >
               {outputTokenPill}
             </TokenSelector>
@@ -389,9 +383,9 @@ function SwapPanelContent({
       <div className="mt-4">
         <SimpleSwapTradeButton
           TradeReviewDialog={EvmSimpleSwapTradeReviewDialog}
-          variant="perps"
+          variant="default"
         />
       </div>
-    </PerpsCard>
+    </LaunchpadCard>
   )
 }

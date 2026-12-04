@@ -701,7 +701,6 @@ export function SushiV2CreateLaunchPage({
         timestamp,
         groupTimestamp: timestamp,
         autoClose: TOAST_AUTOCLOSE_TIME,
-        variant: 'perps',
       })
 
       const receipt = await receiptPromise
@@ -927,7 +926,7 @@ export function SushiV2CreateLaunchPage({
                 <Button
                   type="button"
                   fullWidth
-                  variant="perps-secondary"
+                  variant="secondary"
                   icon={ArrowLeftIcon}
                   onClick={() => setStep('details')}
                 >

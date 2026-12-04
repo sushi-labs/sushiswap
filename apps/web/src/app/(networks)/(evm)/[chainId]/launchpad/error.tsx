@@ -21,7 +21,7 @@ export default function LaunchpadError({ reset }: { reset: () => void }) {
       }
       descriptionClassName="mx-auto max-w-md"
       action={
-        <Button variant="perps-default" onClick={reset}>
+        <Button variant="default" onClick={reset}>
           Try again
         </Button>
       }
