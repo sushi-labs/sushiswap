@@ -88,6 +88,7 @@ export function ReferralHistoryCard() {
           >
             {HISTORY_FILTERS.map((filter) => (
               <Button
+                appearance="perps"
                 key={filter}
                 size="xs"
                 variant={historyFilter === filter ? 'perps-secondary' : 'ghost'}
@@ -123,6 +124,7 @@ export function ReferralHistoryCard() {
         >
           {HISTORY_FILTERS.map((filter) => (
             <Button
+              appearance="perps"
               key={filter}
               size="xs"
               variant={historyFilter === filter ? 'perps-secondary' : 'ghost'}

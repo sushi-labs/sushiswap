@@ -95,6 +95,7 @@ export const FavoriteAssets = () => {
 
   return (
     <DataTableVirtual
+      variant="perps"
       state={state}
       onSortingChange={setSorting}
       loading={isLoading}

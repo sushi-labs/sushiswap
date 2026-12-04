@@ -62,18 +62,23 @@ export const TradeTypeSelect = () => {
       onValueChange={(value) => setTradeType(value as TradeType)}
     >
       <PerpsCard>
-        <TabsList className="grid grid-cols-3 !h-9 !p-0.5 border-none bg-transparent gap-2">
+        <TabsList
+          variant="perps"
+          className="grid grid-cols-3 !h-9 !p-0.5 border-none bg-transparent gap-2 after:!rounded-xl"
+        >
           {REGULAR_TRADE_TYPES.map((_tradeType) => (
             <TabsTrigger
+              variant="perps"
               key={_tradeType}
               className="col-span-1 capitalize text-xs"
               value={_tradeType}
               asChild
             >
               <Button
+                appearance="perps"
                 size="sm"
                 variant={'ghost'}
-                className="!p-0 w-full col-span-1 capitalize !text-sm dark:data-[state=active]:bg-transparent dark:data-[state=active]:border-0"
+                className="!h-8 !min-h-8 !p-0 w-full col-span-1 capitalize !text-sm dark:data-[state=active]:bg-transparent dark:data-[state=active]:border-0"
                 aria-label={`Select ${_tradeType} trade type`}
               >
                 {_tradeType}
@@ -83,14 +88,16 @@ export const TradeTypeSelect = () => {
           <DropdownMenu>
             <DropdownMenuTrigger>
               <TabsTrigger
+                variant="perps"
                 className="col-span-1 capitalize text-xs w-full"
                 value={isProTrade ? tradeType : 'Pro'}
                 asChild
               >
                 <Button
+                  appearance="perps"
                   size="sm"
                   variant={'ghost'}
-                  className="!p-0 w-full col-span-1 capitalize !text-sm dark:data-[state=active]:bg-transparent dark:data-[state=active]:border-0"
+                  className="!h-8 !min-h-8 !p-0 w-full col-span-1 capitalize !text-sm dark:data-[state=active]:bg-transparent dark:data-[state=active]:border-0"
                   asChild
                   aria-label="Select Pro trade types"
                 >
@@ -105,6 +112,7 @@ export const TradeTypeSelect = () => {
               {proTradeType.map((_tradeType) => (
                 <DropdownMenuItem key={_tradeType} className="!p-0">
                   <TabsTrigger
+                    variant="perps"
                     className="w-full capitalize text-xs !justify-start"
                     value={_tradeType}
                     aria-label={`Select ${_tradeType} trade type`}

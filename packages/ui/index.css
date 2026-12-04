@@ -60,6 +60,37 @@
   .dark .paper {
     backdrop-filter: blur(10px) saturate(190%) contrast(70%) brightness(80%);
   }
+
+  [data-ui-appearance="perps"] {
+    --color: #000;
+    --secondary: #0000000a;
+    --muted: #0000000f;
+    --muted-foreground: #6b7280;
+    --accent: #00000014;
+    --accent-foreground: #111827;
+    --background: #f4f5f6;
+    color: var(--color);
+  }
+
+  .dark [data-ui-appearance="perps"] {
+    --color: #ffffff;
+    --secondary: #ffffff0a;
+    --muted: #ffffff0f;
+    --muted-foreground: #94a3b8;
+    --accent: #ffffff14;
+    --accent-foreground: #e2e8f0;
+    --background: #0f172a;
+  }
+
+  .black [data-ui-appearance="perps"] {
+    --color: #ffffff;
+    --secondary: #171717;
+    --muted: #202020;
+    --muted-foreground: #a9a9a9;
+    --accent: #2a2a2a;
+    --accent-foreground: #ffffff;
+    --background: #121212;
+  }
 }
 
 *,

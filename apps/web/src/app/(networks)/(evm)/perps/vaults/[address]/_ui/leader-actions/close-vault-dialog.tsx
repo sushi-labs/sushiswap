@@ -63,7 +63,9 @@ export const CloseVaultDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button variant="perps-secondary">Close Vault</Button>
+          <Button appearance="perps" variant="perps-secondary">
+            Close Vault
+          </Button>
         )}
       </PerpsDialogTrigger>
       <PerpsDialogContent aria-describedby={undefined}>
@@ -86,6 +88,7 @@ export const CloseVaultDialog = ({
 
             <PerpsChecker.Legal size="default" variant="perps-tertiary">
               <Checker.Connect
+                appearance="perps"
                 size="default"
                 variant="perps-tertiary"
                 namespace="evm"
@@ -103,6 +106,7 @@ export const CloseVaultDialog = ({
                       variant="perps-tertiary"
                     >
                       <Button
+                        appearance="perps"
                         size="default"
                         className="w-full"
                         onClick={closeVault}

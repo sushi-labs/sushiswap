@@ -37,14 +37,20 @@ const Legal: FC<ButtonProps> = ({
 
   if (!isMounted)
     return (
-      <Button fullWidth={fullWidth} size={size} {...props}>
+      <Button appearance="perps" fullWidth={fullWidth} size={size} {...props}>
         <div className="h-[1ch]" />
       </Button>
     )
 
   if (isLoading) {
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         <Dots>Checking Legal</Dots>
       </Button>
     )
@@ -52,7 +58,7 @@ const Legal: FC<ButtonProps> = ({
 
   if (error) {
     return (
-      <Button fullWidth={fullWidth} size={size} {...props}>
+      <Button appearance="perps" fullWidth={fullWidth} size={size} {...props}>
         {error?.message || 'Error Checking Legal'}
       </Button>
     )
@@ -60,14 +66,26 @@ const Legal: FC<ButtonProps> = ({
 
   if (!data?.ipAllowed)
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         Jurisdiction Not Allowed
       </Button>
     )
 
   if (!data?.userAllowed)
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         User Not Allowed
       </Button>
     )

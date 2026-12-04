@@ -172,22 +172,26 @@ export const USDCOptions = ({
 
       <PerpsChecker.Legal size="default" variant="perps-tertiary">
         <Checker.Connect
+          appearance="perps"
           size="default"
           variant="perps-tertiary"
           namespace="evm"
         >
           <Checker.Network
+            appearance="perps"
             size="default"
             chainId={usdc.chainId}
             variant="perps-tertiary"
           >
             <Checker.Amounts
+              appearance="perps"
               size="default"
               chainId={usdc.chainId}
               amount={_amount}
               variant="perps-tertiary"
             >
               <Checker.ApproveERC20
+                appearance="perps"
                 size="default"
                 amount={_amount}
                 variant="perps-tertiary"
@@ -199,6 +203,7 @@ export const USDCOptions = ({
                   tag={`${usdc.chainId}-approve-deposit-${usdc.address}`}
                 >
                   <Button
+                    appearance="perps"
                     variant="perps-tertiary"
                     size="default"
                     disabled={

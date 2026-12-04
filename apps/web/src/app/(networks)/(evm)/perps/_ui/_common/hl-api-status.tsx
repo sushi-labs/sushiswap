@@ -42,6 +42,7 @@ export const HlApiStatus = () => {
 
   return (
     <Button
+      appearance="perps"
       className={classNames(
         '!cursor-default !rounded-full !min-h-[18px] !h-[18px]',
         indicatorToTextColor(data?.indicator),

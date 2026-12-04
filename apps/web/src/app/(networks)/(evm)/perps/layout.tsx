@@ -1,3 +1,4 @@
+import { UIAppearanceProvider } from '@sushiswap/ui'
 import { Suspense } from 'react'
 import { EvmChainId } from 'sushi/evm'
 import { PerpsFooter, PerpsHeader } from './_ui/_common'
@@ -10,11 +11,15 @@ export default async function PerpsLayout({
 }) {
   return (
     <Suspense fallback={null}>
-      <Providers>
-        <PerpsHeader chainId={EvmChainId.ARBITRUM} />
-        {children}
-        <PerpsFooter />
-      </Providers>
+      <UIAppearanceProvider appearance="perps">
+        <div className="contents" data-ui-appearance="perps">
+          <Providers>
+            <PerpsHeader chainId={EvmChainId.ARBITRUM} />
+            {children}
+            <PerpsFooter />
+          </Providers>
+        </div>
+      </UIAppearanceProvider>
     </Suspense>
   )
 }

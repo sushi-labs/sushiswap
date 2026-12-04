@@ -6,7 +6,8 @@ import classNames from 'classnames'
 import { ChevronUpIcon } from 'lucide-react'
 import type { FC } from 'react'
 import * as React from 'react'
-import { textFieldVariants } from './text-field'
+import { useUIAppearance } from '../ui-appearance'
+import { textFieldVariants } from './text-field-variants'
 
 const Select = SelectPrimitive.Root
 
@@ -33,6 +34,7 @@ const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
 >(({ className, children, ...props }, ref) => {
+  const appearance = useUIAppearance()
   const content = props.asChild ? (
     children
   ) : (
@@ -47,6 +49,7 @@ const SelectTrigger = React.forwardRef<
       <SelectPrimitive.Trigger
         ref={ref}
         className={textFieldVariants({
+          appearance,
           className: classNames(className, 'flex justify-between items-center'),
         })}
         {...props}
@@ -72,50 +75,56 @@ const SelectContent = React.forwardRef<
       ...props
     },
     ref,
-  ) => (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Content
-        ref={ref}
-        collisionPadding={collisionPadding}
-        sideOffset={sideOffset}
-        className={classNames(
-          'max-h-[--radix-select-content-available-height] border border-accent p-0.5 relative z-50 min-w-[8rem] rounded-2xl overflow-hidden shadow-md animate-in fade-in-80',
-          'bg-background',
-          'black:bg-black/50',
-          position === 'popper' && 'translate-y-1 ',
-          className,
-        )}
-        position={position}
-        {...props}
-      >
-        <SelectPrimitive.ScrollUpButton>
-          <ChevronUpIcon
-            strokeWidth={2}
-            width={16}
-            height={16}
-            className="mx-auto"
-          />
-        </SelectPrimitive.ScrollUpButton>
-        <SelectPrimitive.Viewport
+  ) => {
+    const appearance = useUIAppearance()
+    return (
+      <SelectPrimitive.Portal>
+        <SelectPrimitive.Content
+          data-ui-appearance={appearance === 'perps' ? appearance : undefined}
+          ref={ref}
+          collisionPadding={collisionPadding}
+          sideOffset={sideOffset}
           className={classNames(
-            'p-1',
-            position === 'popper' &&
-              'h-[var(--radix-select-trigger-height)]  min-w-[var(--radix-select-trigger-width)]',
+            'max-h-[--radix-select-content-available-height] p-0.5 relative z-50 min-w-[8rem] overflow-hidden shadow-md animate-in fade-in-80',
+            appearance === 'perps'
+              ? 'rounded-xl paper bg-white/50 dark:bg-slate-800/50'
+              : 'rounded-2xl border border-accent bg-background',
+            'black:bg-black/50',
+            position === 'popper' && 'translate-y-1 ',
+            className,
           )}
+          position={position}
+          {...props}
         >
-          {children}
-        </SelectPrimitive.Viewport>
-        <SelectPrimitive.ScrollDownButton>
-          <ChevronUpIcon
-            strokeWidth={2}
-            width={16}
-            height={16}
-            className="rotate-180 mx-auto"
-          />
-        </SelectPrimitive.ScrollDownButton>
-      </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
-  ),
+          <SelectPrimitive.ScrollUpButton>
+            <ChevronUpIcon
+              strokeWidth={2}
+              width={16}
+              height={16}
+              className="mx-auto"
+            />
+          </SelectPrimitive.ScrollUpButton>
+          <SelectPrimitive.Viewport
+            className={classNames(
+              'p-1',
+              position === 'popper' &&
+                'h-[var(--radix-select-trigger-height)]  min-w-[var(--radix-select-trigger-width)]',
+            )}
+          >
+            {children}
+          </SelectPrimitive.Viewport>
+          <SelectPrimitive.ScrollDownButton>
+            <ChevronUpIcon
+              strokeWidth={2}
+              width={16}
+              height={16}
+              className="rotate-180 mx-auto"
+            />
+          </SelectPrimitive.ScrollDownButton>
+        </SelectPrimitive.Content>
+      </SelectPrimitive.Portal>
+    )
+  },
 )
 SelectContent.displayName = SelectPrimitive.Content.displayName
 
@@ -144,31 +153,36 @@ SelectLabel.displayName = SelectPrimitive.Label.displayName
 const SelectItem = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
->(({ className, children, ...props }, ref) => (
-  <SelectPrimitive.Item
-    ref={ref}
-    className={classNames(
-      'relative flex w-full select-none cursor-pointer items-center rounded-xl py-2 pl-8 pr-2 text-sm outline-none hover:!bg-muted focus:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-      'text-muted-foreground',
-      'black:text-accent-foreground',
-      className,
-    )}
-    {...props}
-  >
-    <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-      <SelectPrimitive.ItemIndicator>
-        <CheckIcon
-          strokeWidth={3}
-          width={16}
-          height={16}
-          className="text-pink"
-        />
-      </SelectPrimitive.ItemIndicator>
-    </span>
+>(({ className, children, ...props }, ref) => {
+  const isPerps = useUIAppearance() === 'perps'
+  return (
+    <SelectPrimitive.Item
+      ref={ref}
+      className={classNames(
+        'relative flex w-full select-none cursor-pointer items-center py-2 pl-8 pr-2 text-sm outline-none focus:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+        isPerps
+          ? 'rounded-md hover:bg-secondary text-gray-700 dark:text-slate-300'
+          : 'rounded-xl hover:!bg-muted text-muted-foreground',
+        'black:text-accent-foreground',
+        className,
+      )}
+      {...props}
+    >
+      <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+        <SelectPrimitive.ItemIndicator>
+          <CheckIcon
+            strokeWidth={3}
+            width={16}
+            height={16}
+            className={isPerps ? 'text-blue' : 'text-pink'}
+          />
+        </SelectPrimitive.ItemIndicator>
+      </span>
 
-    <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-  </SelectPrimitive.Item>
-))
+      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+    </SelectPrimitive.Item>
+  )
+})
 SelectItem.displayName = SelectPrimitive.Item.displayName
 
 const SelectSeparator = React.forwardRef<

@@ -156,6 +156,7 @@ const SlippageDialog = () => {
             </div>
 
             <Button
+              appearance="perps"
               disabled={!isValidSlippage}
               onClick={onConfirm}
               variant="perps-tertiary"

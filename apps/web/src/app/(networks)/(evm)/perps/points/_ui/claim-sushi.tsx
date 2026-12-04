@@ -217,6 +217,7 @@ export const ClaimSushi = () => {
     <PerpsDialog open={open} onOpenChange={setOpen}>
       <PerpsDialogTrigger asChild>
         <Button
+          appearance="perps"
           variant="perps-default"
           disabled={isClaimStatusLoading}
           className="!gap-0.5"
@@ -276,16 +277,19 @@ export const ClaimSushi = () => {
                 </div>
                 <Checker.Root>
                   <Checker.Connect
+                    appearance="perps"
                     variant="perps-tertiary"
                     size="default"
                     namespace="evm"
                   >
                     <Checker.Network
+                      appearance="perps"
                       chainId={PERPS_CLAIM_CHAIN_ID}
                       variant="perps-tertiary"
                       size="default"
                     >
                       <Button
+                        appearance="perps"
                         fullWidth
                         variant="perps-tertiary"
                         disabled={

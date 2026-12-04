@@ -4,12 +4,15 @@ import type { Table } from '@tanstack/react-table'
 import { DownTriangleIcon } from '../../icons/down-triangle-icon'
 import { Button } from '../button'
 import { Select, SelectContent, SelectItem, SelectPrimitive } from '../select'
+import type { TableVariant } from '../table'
 
 interface DataTableVirtualPaginationProps<TData> {
+  appearance?: TableVariant
   table: Table<TData>
 }
 
 export function DataTableVirtualPagination<TData>({
+  appearance,
   table,
 }: DataTableVirtualPaginationProps<TData>) {
   const { pageIndex, pageSize } = table.getState().pagination
@@ -32,7 +35,7 @@ export function DataTableVirtualPagination<TData>({
           }}
         >
           <SelectPrimitive.Trigger asChild>
-            <Button variant="ghost" size="xs">
+            <Button appearance={appearance} variant="ghost" size="xs">
               {pageSize} <DownTriangleIcon width={6} height={6} />
             </Button>
           </SelectPrimitive.Trigger>
@@ -53,6 +56,7 @@ export function DataTableVirtualPagination<TData>({
 
       <div className="flex items-center gap-2">
         <Button
+          appearance={appearance}
           size="sm"
           variant="perps-secondary"
           className="p-0 !text-perps-muted-50"
@@ -64,6 +68,7 @@ export function DataTableVirtualPagination<TData>({
         </Button>
 
         <Button
+          appearance={appearance}
           size="sm"
           variant="perps-secondary"
           className="p-0 !text-perps-muted-50"

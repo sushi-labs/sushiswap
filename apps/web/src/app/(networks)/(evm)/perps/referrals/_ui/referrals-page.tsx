@@ -20,6 +20,7 @@ export function ReferralsPage() {
           and review your referred traders.
         </p>
         <ConnectButton
+          appearance="perps"
           namespace="evm"
           className="mx-auto"
           variant="perps-default"

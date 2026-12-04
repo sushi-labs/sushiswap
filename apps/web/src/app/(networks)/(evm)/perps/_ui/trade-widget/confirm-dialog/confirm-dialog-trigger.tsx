@@ -18,7 +18,12 @@ export const ConfirmDialogTrigger = () => {
       : PerpsChecker.OrderAmount
 
   return (
-    <Checker.Connect size="sm" namespace="evm" variant="perps-default">
+    <Checker.Connect
+      appearance="perps"
+      size="sm"
+      namespace="evm"
+      variant="perps-default"
+    >
       <PerpsChecker.Legal size="sm" variant="perps-default">
         <PerpsChecker.StableAmount size="sm" variant="perps-default">
           <PerpsChecker.Deposit size="sm" variant="perps-default">
@@ -43,6 +48,7 @@ export const ConfirmDialogTrigger = () => {
                           ) : (
                             <DialogTrigger asChild>
                               <Button
+                                appearance="perps"
                                 fullWidth
                                 size="sm"
                                 variant="perps-default"

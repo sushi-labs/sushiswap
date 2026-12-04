@@ -352,6 +352,7 @@ const TypeToggle = ({
   return (
     <PerpsCard className="flex items-center p-0.5" rounded="lg">
       <Button
+        appearance="perps"
         size="xs"
         variant={type === 'usd' ? 'perps-secondary' : 'ghost'}
         onClick={() => setType('usd')}
@@ -365,6 +366,7 @@ const TypeToggle = ({
         $
       </Button>
       <Button
+        appearance="perps"
         size="xs"
         variant={type === 'percent' ? 'perps-secondary' : 'ghost'}
         onClick={() => setType('percent')}

@@ -27,7 +27,13 @@ export const TwapRunningTime: FC<ButtonProps> = ({
 
   if (!isTimeValid) {
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         {buttonText}
       </Button>
     )

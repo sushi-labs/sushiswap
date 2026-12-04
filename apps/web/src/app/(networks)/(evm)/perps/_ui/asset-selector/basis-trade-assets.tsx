@@ -98,6 +98,7 @@ export const BasisTradeAssets = () => {
   return (
     <div className="overflow-x-scroll hide-scrollbar md:w-[960px] pr-2">
       <DataTableVirtual
+        variant="perps"
         state={state}
         onSortingChange={setSorting}
         loading={isLoading}

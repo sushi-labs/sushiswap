@@ -100,6 +100,7 @@ export const UserVaultsTable = () => {
         <UserVaultsFilters />
       </div>
       <DataTableVirtual
+        variant="perps"
         state={state}
         loading={isLoading}
         columns={COLUMNS}

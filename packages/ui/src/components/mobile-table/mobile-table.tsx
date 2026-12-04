@@ -12,11 +12,13 @@ import {
 import classNames from 'classnames'
 import { Fragment, type ReactNode, useMemo, useRef } from 'react'
 import { useTableVirtualizer } from '../data-table/use-table-virtualizer'
+import type { TableVariant } from '../table'
 import { MobileCard } from './mobile-card'
 import { MobileCardSkeleton } from './mobile-card-skeleton'
 import { MobileTableRowAction } from './mobile-table-row-action'
 
 export interface MobileTableProps<T> {
+  variant?: TableVariant
   columns: TableOptions<T>['columns']
   data: T[]
   isLoading: boolean
@@ -38,6 +40,7 @@ export interface MobileTableProps<T> {
 }
 
 export function MobileTable<T>({
+  variant,
   columns,
   data,
   isLoading,
@@ -97,6 +100,7 @@ export function MobileTable<T>({
   function renderRow(row: Row<T>): ReactNode {
     const content = (
       <MobileCard
+        variant={variant}
         row={row}
         isExpandedOverride={isExpandedOverride}
         headers={headersById}

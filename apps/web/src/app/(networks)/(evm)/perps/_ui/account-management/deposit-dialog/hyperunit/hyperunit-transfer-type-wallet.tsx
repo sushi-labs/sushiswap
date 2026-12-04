@@ -87,6 +87,7 @@ export function HyperunitTransferTypeWallet<
     if (!asset || !_amount?.amount || !depositAddress) {
       return (
         <Button
+          appearance="perps"
           variant="perps-tertiary"
           size="default"
           className="w-full"
@@ -162,22 +163,26 @@ export function HyperunitTransferTypeWallet<
       {depositInfo}
       <PerpsChecker.Legal size="default" variant="perps-tertiary">
         <Checker.Connect
+          appearance="perps"
           size="default"
           variant="perps-tertiary"
           namespace={getNamespaceForChainId(depositOption.chainId)}
         >
           <Checker.Network
+            appearance="perps"
             size="default"
             chainId={depositOption.chainId}
             variant="perps-tertiary"
           >
             <Checker.Amounts
+              appearance="perps"
               size="default"
               chainId={depositOption.chainId}
               amount={_amount}
               variant="perps-tertiary"
             >
               <Checker.Custom
+                appearance="perps"
                 size="default"
                 showChildren={Boolean(
                   _amount?.gte(

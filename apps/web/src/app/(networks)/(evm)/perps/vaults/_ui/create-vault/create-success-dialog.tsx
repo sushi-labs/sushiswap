@@ -52,6 +52,7 @@ export const CreateSuccessDialog = ({
             </p>
 
             <Button
+              appearance="perps"
               size="default"
               className="w-full"
               onClick={goTrade}

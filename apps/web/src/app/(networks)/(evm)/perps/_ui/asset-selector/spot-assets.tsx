@@ -132,6 +132,7 @@ export const SpotAssets = () => {
       }}
     >
       <TabsList
+        variant="perps"
         className="!flex w-fit overflow-x-auto !px-0 !mx-2 !h-8 bg-transparent border-transparent !justify-start hide-scrollbar overflow-y-hidden"
         style={{
           maxWidth: `calc(100vw - 16px)`,
@@ -139,6 +140,7 @@ export const SpotAssets = () => {
       >
         {TABS.map((tab, idx) => (
           <TabsTrigger
+            variant="perps"
             key={tab}
             value={tab}
             className="flex-1 !px-1.5 !max-w-fit !text-xs capitalize !bg-transparent !border-transparent"
@@ -159,6 +161,7 @@ export const SpotAssets = () => {
         }}
       >
         <DataTableVirtual
+          variant="perps"
           state={state}
           onSortingChange={setSorting}
           loading={isLoading}

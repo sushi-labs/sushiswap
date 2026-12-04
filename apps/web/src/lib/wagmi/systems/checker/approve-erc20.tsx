@@ -62,8 +62,10 @@ function _ApproveERC20({
   fullWidth = true,
   size = 'xl',
   enabled = true,
+  appearance,
   ...props
 }: ApproveERC20Props<EvmChainId>) {
+  const isPerps = appearance === 'perps'
   const [max, setMax] = useState(true)
   const [state, { write }] = useTokenApproval({
     amount,
@@ -82,11 +84,15 @@ function _ApproveERC20({
     ApprovalState.LOADING,
     ApprovalState.PENDING,
   ].includes(state)
+  const optionTitleClassName = isPerps
+    ? 'font-semibold'
+    : 'font-semibold text-primary'
 
   return (
     <Select value={`${max}`} onValueChange={(val) => setMax(val === 'true')}>
       <HoverCard openDelay={0} closeDelay={0}>
         <Button
+          appearance={appearance}
           disabled={state !== ApprovalState.NOT_APPROVED || !write}
           className={classNames(className, 'group relative')}
           loading={loading}
@@ -106,10 +112,14 @@ function _ApproveERC20({
               'right-1 top-1 bottom-1',
             )}
           >
-            <SelectPrimitive.Trigger asChild className="hover:bg-pink-800">
+            <SelectPrimitive.Trigger
+              asChild
+              className={isPerps ? undefined : 'hover:bg-pink-800'}
+            >
               <Button
+                appearance={appearance}
                 asChild
-                size="sm"
+                size={isPerps ? 'xs' : 'sm'}
                 variant="ghost"
                 name="Select"
                 className="!h-full !w-full"
@@ -126,7 +136,6 @@ function _ApproveERC20({
               We need your approval to execute this transaction on your behalf.{' '}
               <LinkExternal
                 target="_blank"
-                className="text-pink hover:underline"
                 href="https://www.sushi.com/academy/articles/what-is-token-approval"
                 rel="noreferrer"
               >
@@ -139,9 +148,7 @@ function _ApproveERC20({
       <SelectContent className="w-80">
         <SelectItem value="false">
           <div className="flex flex-col">
-            <span className="font-semibold text-primary">
-              Approve one-time only
-            </span>
+            <span className={optionTitleClassName}>Approve one-time only</span>
             <span className="text-sm">
               {`You'll give your approval to spend `}
               {amount?.toSignificant(6)} {amount?.currency?.symbol} on your
@@ -151,7 +158,7 @@ function _ApproveERC20({
         </SelectItem>
         <SelectItem value="true">
           <div className="flex flex-col">
-            <span className="font-semibold text-primary">
+            <span className={optionTitleClassName}>
               Approve unlimited amount
             </span>
             <span className="text-sm">

@@ -92,6 +92,7 @@ export const TradeHistoryTable = () => {
 
   return isLg ? (
     <DataTableVirtual
+      variant="perps"
       state={state}
       loading={isLoading}
       columns={COLUMNS}
@@ -103,6 +104,7 @@ export const TradeHistoryTable = () => {
     />
   ) : (
     <MobileTable
+      variant="perps"
       columns={MOBILE_COLUMNS}
       data={tableData}
       isLoading={isLoading}

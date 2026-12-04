@@ -79,6 +79,7 @@ export const InterestTable = ({
 
   return isLg || isViewAll ? (
     <DataTableVirtual
+      variant="perps"
       state={state}
       loading={isLoading}
       columns={COLUMNS}
@@ -93,6 +94,7 @@ export const InterestTable = ({
     />
   ) : (
     <MobileTable
+      variant="perps"
       columns={MOBILE_COLUMNS}
       data={tableData}
       isLoading={isLoading}

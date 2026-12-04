@@ -33,6 +33,7 @@ export const PointsCTA = () => {
   return (
     <LinkInternal href="/perps/points">
       <Button
+        appearance="perps"
         variant="perps-secondary"
         className="relative overflow-hidden !px-2"
       >
@@ -60,6 +61,7 @@ const _Skeleton = () => {
   return (
     <LinkInternal href="/perps/points">
       <Button
+        appearance="perps"
         variant="perps-secondary"
         className="relative overflow-hidden !px-2"
       >

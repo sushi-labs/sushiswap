@@ -105,7 +105,13 @@ export const OrderAmount: FC<ButtonProps> = ({
 
   if (!isSizeValid) {
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         {buttonText}
       </Button>
     )

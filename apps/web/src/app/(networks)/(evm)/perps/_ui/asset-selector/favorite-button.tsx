@@ -19,6 +19,7 @@ export const FavoriteButton = ({
   )
   return (
     <Button
+      appearance="perps"
       name="perps-fav-btn"
       variant={variant}
       size={size}

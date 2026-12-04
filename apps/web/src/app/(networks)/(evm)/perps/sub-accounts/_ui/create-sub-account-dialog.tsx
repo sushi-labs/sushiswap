@@ -89,7 +89,11 @@ function CreateSubAccountDialogContent({
     <PerpsDialog open={open} onOpenChange={handleOpenChange}>
       <PerpsDialogTrigger asChild>
         {trigger ?? (
-          <Button variant="perps-tertiary" className="w-full sm:w-auto">
+          <Button
+            appearance="perps"
+            variant="perps-tertiary"
+            className="w-full sm:w-auto"
+          >
             Create Sub-Account
           </Button>
         )}
@@ -127,6 +131,7 @@ function CreateSubAccountDialogContent({
             )}
             <div className="grid grid-cols-2 gap-3">
               <Button
+                appearance="perps"
                 type="button"
                 variant="perps-secondary"
                 disabled={isPending}
@@ -136,6 +141,7 @@ function CreateSubAccountDialogContent({
               </Button>
               <PerpsChecker.Legal size="default" variant="perps-tertiary">
                 <Checker.Connect
+                  appearance="perps"
                   namespace="evm"
                   size="default"
                   variant="perps-tertiary"
@@ -145,6 +151,7 @@ function CreateSubAccountDialogContent({
                     variant="perps-tertiary"
                   >
                     <Button
+                      appearance="perps"
                       type="button"
                       variant="perps-tertiary"
                       loading={isPending}

@@ -20,6 +20,7 @@ export function PointsPage() {
             multiplier, and track your progress.
           </p>
           <ConnectButton
+            appearance="perps"
             namespace="evm"
             className="mx-auto"
             variant="perps-default"

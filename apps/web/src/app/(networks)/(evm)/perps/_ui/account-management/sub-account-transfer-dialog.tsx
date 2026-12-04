@@ -276,7 +276,7 @@ export function SubAccountTransferDialog({
     <PerpsDialog open={open} onOpenChange={handleOpenChange}>
       <PerpsDialogTrigger asChild>
         {trigger ?? (
-          <Button variant="perps-secondary" size="sm">
+          <Button appearance="perps" variant="perps-secondary" size="sm">
             Transfer
           </Button>
         )}
@@ -304,6 +304,7 @@ export function SubAccountTransferDialog({
                   </p>
                 </div>
                 <IconButton
+                  appearance="perps"
                   type="button"
                   name="Reverse transfer direction"
                   variant="perps-secondary"
@@ -378,6 +379,7 @@ export function SubAccountTransferDialog({
                     className="!border-[#FFFFFF1A] !bg-transparent !pr-16"
                   />
                   <Button
+                    appearance="perps"
                     type="button"
                     size="xs"
                     variant="perps-secondary"
@@ -403,6 +405,7 @@ export function SubAccountTransferDialog({
               )}
               {dataError && (
                 <Button
+                  appearance="perps"
                   type="button"
                   size="sm"
                   variant="perps-secondary"
@@ -421,6 +424,7 @@ export function SubAccountTransferDialog({
               )}
               <div className="grid grid-cols-2 gap-3">
                 <Button
+                  appearance="perps"
                   type="button"
                   variant="perps-secondary"
                   disabled={isBusy}
@@ -430,11 +434,13 @@ export function SubAccountTransferDialog({
                 </Button>
                 <PerpsChecker.Legal size="default" variant="perps-tertiary">
                   <Checker.Connect
+                    appearance="perps"
                     size="default"
                     variant="perps-tertiary"
                     namespace="evm"
                   >
                     <Button
+                      appearance="perps"
                       type="submit"
                       variant="perps-tertiary"
                       loading={isBusy}

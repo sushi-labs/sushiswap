@@ -20,6 +20,7 @@ export const TradeSideSelect = () => {
   return (
     <PerpsCard className="flex items-center w-full">
       <Button
+        appearance="perps"
         size="sm"
         variant={tradeSide === 'long' ? 'perps-long' : 'ghost'}
         className={classNames(
@@ -32,6 +33,7 @@ export const TradeSideSelect = () => {
         {longLabel}
       </Button>
       <Button
+        appearance="perps"
         size="sm"
         variant={tradeSide === 'short' ? 'perps-short' : 'ghost'}
         className={classNames(

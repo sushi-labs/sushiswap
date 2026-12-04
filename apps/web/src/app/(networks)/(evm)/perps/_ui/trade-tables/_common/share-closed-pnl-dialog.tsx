@@ -412,6 +412,7 @@ export function ShareClosedPnlDialog({
 
             <div className="grid w-full gap-3 grid-cols-3">
               <Button
+                appearance="perps"
                 type="button"
                 variant="perps-tertiary"
                 icon={ArrowsRightLeftIcon}
@@ -430,6 +431,7 @@ export function ShareClosedPnlDialog({
                 {pnlDisplayMode === 'percent' ? 'Show USD' : 'Show %'}
               </Button>
               <Button
+                appearance="perps"
                 type="button"
                 variant="perps-tertiary"
                 icon={ArrowDownTrayIcon}
@@ -441,6 +443,7 @@ export function ShareClosedPnlDialog({
                 Save Image
               </Button>
               <Button
+                appearance="perps"
                 type="button"
                 variant="perps-tertiary"
                 icon={LinkIcon}
@@ -451,6 +454,7 @@ export function ShareClosedPnlDialog({
                 {copied ? 'Copied Link' : 'Copy Link'}
               </Button>
               <Button
+                appearance="perps"
                 type="button"
                 variant="perps-tertiary"
                 className="col-span-3"

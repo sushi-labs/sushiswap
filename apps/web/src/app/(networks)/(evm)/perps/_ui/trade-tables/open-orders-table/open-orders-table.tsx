@@ -212,6 +212,7 @@ export const OpenOrdersTable = ({
 
   return isLg || isViewAll ? (
     <DataTableVirtual
+      variant="perps"
       state={state}
       loading={isLoading}
       columns={columns}
@@ -226,6 +227,7 @@ export const OpenOrdersTable = ({
     />
   ) : (
     <MobileTable
+      variant="perps"
       columns={columns}
       data={tableData}
       isLoading={isLoading}

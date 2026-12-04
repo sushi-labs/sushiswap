@@ -17,6 +17,7 @@ export const LeaderboardSeasonOptions = () => {
     >
       {PERPS_POINTS_SEASONS.map((season) => (
         <Button
+          appearance="perps"
           key={season}
           size="xs"
           variant={season === seasonToView ? 'perps-secondary' : 'ghost'}

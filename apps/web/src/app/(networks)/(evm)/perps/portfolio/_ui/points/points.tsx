@@ -54,7 +54,11 @@ export function Points() {
             </div>
           </div>
           <LinkInternal href="/perps/points" className="lg:!my-auto">
-            <Button variant="perps-secondary" className="w-full">
+            <Button
+              appearance="perps"
+              variant="perps-secondary"
+              className="w-full"
+            >
               <span className="bg-gradient-to-r from-[#27B0E6] from-4% via-[#7D8ACA] via-5% to-[#FA52A0] to-100% text-transparent bg-clip-text">
                 Dashboard
               </span>

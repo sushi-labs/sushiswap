@@ -28,6 +28,7 @@ export const VaultHeader = ({ vaultAddress }: { vaultAddress: EvmAddress }) => {
           <div>{truncateString(vaultAddress, 10, 'middle')}</div>
 
           <IconButton
+            appearance="perps"
             name="share"
             size="xs"
             icon={isCopied ? ClipboardCheckIcon : ClipboardCopyIcon}

@@ -73,6 +73,7 @@ export const VaultCharts = ({
           >
             {VIEWS.map((v) => (
               <Button
+                appearance="perps"
                 key={v.value}
                 size="xs"
                 variant={v.value === view.value ? 'perps-secondary' : 'ghost'}

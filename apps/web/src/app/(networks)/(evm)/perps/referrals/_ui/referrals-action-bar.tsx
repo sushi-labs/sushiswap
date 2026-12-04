@@ -130,7 +130,9 @@ function CreateCodeButton({
   return (
     <PerpsDialog open={open} onOpenChange={setOpen}>
       <PerpsDialogTrigger asChild>
-        <Button variant="sushi-gradient">Create Code</Button>
+        <Button appearance="perps" variant="sushi-gradient">
+          Create Code
+        </Button>
       </PerpsDialogTrigger>
       <PerpsDialogContent className="lg:max-w-md">
         <PerpsDialogHeader>
@@ -161,6 +163,7 @@ function CreateCodeButton({
               ) : null}
             </div>
             <Button
+              appearance="perps"
               variant="perps-tertiary"
               fullWidth
               onClick={async () => {
@@ -225,7 +228,9 @@ function RedeemCodeDialog({
   return (
     <PerpsDialog open={open} onOpenChange={setOpen}>
       <PerpsDialogTrigger asChild>
-        <Button variant="perps-secondary">Enter Code</Button>
+        <Button appearance="perps" variant="perps-secondary">
+          Enter Code
+        </Button>
       </PerpsDialogTrigger>
       <PerpsDialogContent className="lg:max-w-md">
         <PerpsDialogHeader>
@@ -259,6 +264,7 @@ function RedeemCodeDialog({
                 disabled={!isValidCode}
               >
                 <Button
+                  appearance="perps"
                   fullWidth
                   variant="perps-tertiary"
                   disabled={!isValidCode}
@@ -303,7 +309,11 @@ function ClaimRewardsDialog({
   return (
     <PerpsDialog open={open} onOpenChange={setOpen}>
       <PerpsDialogTrigger asChild>
-        <Button variant="perps-default" disabled={!hasClaimableRewards}>
+        <Button
+          appearance="perps"
+          variant="perps-default"
+          disabled={!hasClaimableRewards}
+        >
           Claim Rewards
         </Button>
       </PerpsDialogTrigger>
@@ -324,11 +334,13 @@ function ClaimRewardsDialog({
             </div>
             <Checker.Root>
               <Checker.Network
+                appearance="perps"
                 chainId={PERPS_CLAIM_CHAIN_ID}
                 variant="perps-tertiary"
                 size="default"
               >
                 <Button
+                  appearance="perps"
                   fullWidth
                   variant="perps-tertiary"
                   disabled={!claimRewards.isEnabled}
@@ -362,7 +374,9 @@ function ShareCodeDialog({
   return (
     <PerpsDialog>
       <PerpsDialogTrigger asChild>
-        <Button variant="perps-secondary">Share Code</Button>
+        <Button appearance="perps" variant="perps-secondary">
+          Share Code
+        </Button>
       </PerpsDialogTrigger>
       <PerpsDialogContent className="max-w-lg">
         <PerpsDialogHeader>

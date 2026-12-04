@@ -259,7 +259,12 @@ export const EvmCoreTransferDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button className="w-full" variant="perps-secondary" size="sm">
+          <Button
+            appearance="perps"
+            className="w-full"
+            variant="perps-secondary"
+            size="sm"
+          >
             EVM
             <ArrowsUpDownIcon className="w-3 h-3 rotate-90" /> Core
           </Button>
@@ -277,6 +282,7 @@ export const EvmCoreTransferDialog = ({
             <div className="grid grid-cols-[1fr_auto_1fr] items-center self-center gap-2">
               <div>{dst === 'spot' ? `EVM` : 'Spot'} </div>
               <IconButton
+                appearance="perps"
                 variant="perps-secondary"
                 onClick={handleDstToggle}
                 className="!rounded-full"
@@ -329,6 +335,7 @@ export const EvmCoreTransferDialog = ({
                 className="!px-2 !py-0.5 !text-sm"
               />
               <Button
+                appearance="perps"
                 size="xs"
                 variant={'perps-secondary'}
                 onClick={handleMaxAmount}
@@ -342,16 +349,19 @@ export const EvmCoreTransferDialog = ({
             <div className="mt-2">
               <PerpsChecker.Legal size="default" variant="perps-tertiary">
                 <Checker.Connect
+                  appearance="perps"
                   size="default"
                   variant="perps-tertiary"
                   namespace="evm"
                 >
                   <Checker.Network
+                    appearance="perps"
                     chainId={EvmChainId.HYPEREVM}
                     size="default"
                     variant="perps-tertiary"
                   >
                     <Checker.Custom
+                      appearance="perps"
                       size="default"
                       showChildren={Boolean(assetToSend)}
                       buttonText={'Select Asset'}
@@ -360,6 +370,7 @@ export const EvmCoreTransferDialog = ({
                       variant="perps-tertiary"
                     >
                       <Checker.Custom
+                        appearance="perps"
                         size="default"
                         showChildren={Number(amount) > 0}
                         buttonText={'Enter Amount'}
@@ -368,6 +379,7 @@ export const EvmCoreTransferDialog = ({
                         variant="perps-tertiary"
                       >
                         <Checker.Custom
+                          appearance="perps"
                           size="default"
                           showChildren={!insufficientBalance}
                           buttonText={'Insufficient Balance'}
@@ -376,6 +388,7 @@ export const EvmCoreTransferDialog = ({
                           variant="perps-tertiary"
                         >
                           <Checker.ApproveERC20
+                            appearance="perps"
                             contract={assetToSend?.spender}
                             enabled={
                               dst === 'spot' && assetToSend?.symbol === 'USDC'
@@ -386,6 +399,7 @@ export const EvmCoreTransferDialog = ({
                             size="default"
                           >
                             <Button
+                              appearance="perps"
                               size="default"
                               className="w-full"
                               onClick={send}

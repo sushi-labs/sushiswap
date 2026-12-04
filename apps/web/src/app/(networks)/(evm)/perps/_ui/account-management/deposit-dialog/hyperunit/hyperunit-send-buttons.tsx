@@ -32,6 +32,7 @@ function SendButton({
 }) {
   return (
     <Button
+      appearance="perps"
       variant="perps-tertiary"
       size="default"
       className="w-full"

@@ -15,6 +15,7 @@ export const LeaderboardTimeframe = () => {
     <div className="flex items-center gap-1 w-fit ml-auto">
       {LEADERBOARD_TIMEFRAMES.map((v) => (
         <Button
+          appearance="perps"
           key={v}
           size="xs"
           variant={v === timeframe ? 'perps-secondary' : 'ghost'}

@@ -62,7 +62,7 @@ export const LeaderActions = ({
     >
       <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
         <DropdownMenuTrigger asChild>
-          <Button variant="perps-tertiary">
+          <Button appearance="perps" variant="perps-tertiary">
             <div className="flex items-center justify-between gap-2">
               <div>Leader Actions</div>
               <ChevronDownIcon

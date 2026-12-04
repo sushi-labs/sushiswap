@@ -50,7 +50,13 @@ export const TwapSuborder: FC<ButtonProps> = ({
 
   if (!isSuborderValid) {
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         {buttonText}
       </Button>
     )

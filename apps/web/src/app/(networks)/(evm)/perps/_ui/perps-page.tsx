@@ -8,7 +8,7 @@ export const PerpsPage = () => {
   const { isLg } = useBreakpoint('lg')
   const isMounted = useIsMounted()
 
-  if (!isMounted) return <Splash />
+  if (!isMounted) return <Splash variant="perps" />
 
   return (
     <main className="bg-perps-background">

@@ -21,6 +21,7 @@ export const Leverage = () => {
     return (
       <PerpsCard className="flex items-center w-full">
         <Button
+          appearance="perps"
           size="sm"
           variant="ghost"
           fullWidth
@@ -31,6 +32,7 @@ export const Leverage = () => {
           <DownTriangleIcon width={6} height={6} />
         </Button>
         <Button
+          appearance="perps"
           size="sm"
           variant="ghost"
           fullWidth
@@ -48,7 +50,13 @@ export const Leverage = () => {
     <PerpsCard className="flex items-center w-full">
       <UpdateMarginModeDialog
         trigger={
-          <Button size="sm" variant="ghost" fullWidth className="capitalize">
+          <Button
+            appearance="perps"
+            size="sm"
+            variant="ghost"
+            fullWidth
+            className="capitalize"
+          >
             {currentLeverageTypeForAsset}
             <DownTriangleIcon width={6} height={6} />
           </Button>
@@ -59,7 +67,7 @@ export const Leverage = () => {
       />
       <UpdateLeverageDialog
         trigger={
-          <Button size="sm" variant="ghost" fullWidth>
+          <Button appearance="perps" size="sm" variant="ghost" fullWidth>
             {currentLeverageForAsset}x
             <DownTriangleIcon width={6} height={6} />
           </Button>

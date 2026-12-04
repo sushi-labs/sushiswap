@@ -19,6 +19,7 @@ export const LeaderboardSortBy = () => {
     >
       {LEADERBOARD_SORT_BY.map((v) => (
         <Button
+          appearance="perps"
           key={v}
           size="xs"
           variant={v === sortBy ? 'perps-secondary' : 'ghost'}

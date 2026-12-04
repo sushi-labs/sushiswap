@@ -105,7 +105,9 @@ export const CreateVaultDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button variant="perps-secondary">Create Vault</Button>
+          <Button appearance="perps" variant="perps-secondary">
+            Create Vault
+          </Button>
         )}
       </PerpsDialogTrigger>
       <PerpsDialogContent aria-describedby={undefined}>
@@ -211,11 +213,13 @@ export const CreateVaultDialog = ({
 
             <PerpsChecker.Legal size="default" variant="perps-tertiary">
               <Checker.Connect
+                appearance="perps"
                 size="default"
                 variant="perps-tertiary"
                 namespace="evm"
               >
                 <Checker.Custom
+                  appearance="perps"
                   size="default"
                   showChildren={activeAccount?.type === 'master'}
                   buttonText={'Switch To Master Account'}
@@ -227,6 +231,7 @@ export const CreateVaultDialog = ({
                   variant="perps-tertiary"
                 >
                   <Checker.Custom
+                    appearance="perps"
                     size="default"
                     showChildren={
                       vaultName.length >= 3 && vaultName.length <= 50
@@ -239,6 +244,7 @@ export const CreateVaultDialog = ({
                     variant="perps-tertiary"
                   >
                     <Checker.Custom
+                      appearance="perps"
                       size="default"
                       showChildren={
                         vaultDescription.length >= 10 &&
@@ -255,6 +261,7 @@ export const CreateVaultDialog = ({
                       variant="perps-tertiary"
                     >
                       <Checker.Custom
+                        appearance="perps"
                         size="default"
                         showChildren={Boolean(depositAmount)}
                         buttonText={'Enter Amount'}
@@ -263,6 +270,7 @@ export const CreateVaultDialog = ({
                         variant="perps-tertiary"
                       >
                         <Checker.Custom
+                          appearance="perps"
                           size="default"
                           showChildren={Number(depositAmount) >= 100}
                           buttonText={'Minimum 100 USDC Deposit Required'}
@@ -271,6 +279,7 @@ export const CreateVaultDialog = ({
                           variant="perps-tertiary"
                         >
                           <Checker.Custom
+                            appearance="perps"
                             size="default"
                             showChildren={!insufficientBalance}
                             buttonText={'Insufficient Balance'}
@@ -291,6 +300,7 @@ export const CreateVaultDialog = ({
                                   variant="perps-tertiary"
                                 >
                                   <Button
+                                    appearance="perps"
                                     size="default"
                                     className="w-full"
                                     onClick={form.handleSubmit(createVault)}

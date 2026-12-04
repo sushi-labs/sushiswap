@@ -5,9 +5,11 @@ import { flexRender, type Header, type Row } from '@tanstack/react-table'
 import classNames from 'classnames'
 import { type ReactElement, useEffect, useState } from 'react'
 import { IconButton } from '../iconbutton'
+import type { TableVariant } from '../table'
 
 type MobileCardProps<T> = {
   row: Row<T>
+  variant?: TableVariant
   isExpandedOverride?: boolean
   headers: {
     [k: string]: Header<T, unknown>
@@ -17,6 +19,7 @@ type MobileCardProps<T> = {
 
 export function MobileCard<T>({
   row,
+  variant,
   headers,
   isExpandedOverride,
   hideExpand,
@@ -35,7 +38,8 @@ export function MobileCard<T>({
   return (
     <div
       className={classNames(
-        'rounded-2xl border text-xs border-accent bg-secondary p-4 flex gap-2',
+        'border text-xs border-accent bg-secondary p-4 flex gap-2',
+        variant === 'perps' ? 'rounded-lg' : 'rounded-2xl',
         isExpanded ? 'flex-col' : 'flex-row justify-between',
       )}
     >
@@ -63,6 +67,7 @@ export function MobileCard<T>({
           ) : null}
 
           <IconButton
+            appearance={variant}
             size="xs"
             className={isExpanded ? 'self-end' : 'self-center'}
             icon={() => (

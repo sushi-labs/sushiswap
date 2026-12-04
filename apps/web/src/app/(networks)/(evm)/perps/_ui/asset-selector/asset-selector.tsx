@@ -69,6 +69,7 @@ export const AssetSelector = () => {
             <TriggerSkeleton />
           ) : (
             <Button
+              appearance="perps"
               aria-label="Asset Selector"
               variant="perps-secondary"
               size="sm"
@@ -105,6 +106,7 @@ export const AssetSelector = () => {
           <TriggerSkeleton />
         ) : (
           <Button
+            appearance="perps"
             aria-label="Asset Selector"
             variant="perps-secondary"
             size="sm"
@@ -161,6 +163,7 @@ const Trigger = () => {
 const TriggerSkeleton = () => {
   return (
     <Button
+      appearance="perps"
       variant="secondary"
       className="whitespace-nowrap lg:!rounded-xl !gap-1"
       size="sm"

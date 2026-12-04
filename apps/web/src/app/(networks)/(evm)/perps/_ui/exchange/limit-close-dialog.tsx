@@ -313,6 +313,7 @@ export const LimitCloseDialog = ({
                     variant="perps-tertiary"
                   >
                     <Button
+                      appearance="perps"
                       size="default"
                       variant="perps-tertiary"
                       onClick={() => {

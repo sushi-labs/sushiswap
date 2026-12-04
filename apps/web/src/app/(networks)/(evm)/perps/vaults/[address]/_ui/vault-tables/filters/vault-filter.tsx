@@ -35,7 +35,7 @@ export const VaultFilter = () => {
         className="!py-0 !px-2 !text-xs !max-h-[32px] !min-h-[32px] !h-[32px] max-w-fit capitalize cursor-pointer !text-perps-muted-50"
         asChild
       >
-        <Button variant="perps-secondary" size="sm">
+        <Button appearance="perps" variant="perps-secondary" size="sm">
           <div className="flex items-center gap-1">
             {_currentVaultFilter ? (
               <div className="!text-perps-muted">

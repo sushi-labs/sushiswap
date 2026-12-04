@@ -36,7 +36,7 @@ export const PerpsHeader: FC<HeaderProps> = ({
             href={'/swap'}
             aria-label="Go To Swap Home Page"
           >
-            <SushiWithTextIcon width={90} />
+            <SushiWithTextIcon variant="perps" width={90} />
           </LinkInternal>
         </div>
         <Navigation

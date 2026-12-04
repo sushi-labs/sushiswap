@@ -68,7 +68,9 @@ export const DialogRow = () => {
             name: activeAccount.name,
           }}
           trigger={
-            <Button variant="perps-secondary">Sub-Account Transfer</Button>
+            <Button appearance="perps" variant="perps-secondary">
+              Sub-Account Transfer
+            </Button>
           }
         />
       </div>
@@ -78,6 +80,7 @@ export const DialogRow = () => {
   return (
     <div className="flex items-center gap-2 flex-wrap">
       <Button
+        appearance="perps"
         variant="perps-secondary"
         onClick={() => openModal('swap-stables')}
       >
@@ -90,7 +93,7 @@ export const DialogRow = () => {
             tabIndex={0}
             className="opacity-50 cursor-not-allowed"
           >
-            <Button variant="perps-secondary">
+            <Button appearance="perps" variant="perps-secondary">
               Perps
               <ArrowsUpDownIcon className="w-3 h-3 rotate-90" /> Spot
             </Button>
@@ -108,6 +111,7 @@ export const DialogRow = () => {
         </HoverCard>
       ) : (
         <Button
+          appearance="perps"
           variant="perps-secondary"
           onClick={() => openModal('perp-spot-transfer')}
         >
@@ -117,6 +121,7 @@ export const DialogRow = () => {
       )}
 
       <Button
+        appearance="perps"
         variant="perps-secondary"
         onClick={() => openModal('evm-core-transfer')}
       >
@@ -124,13 +129,25 @@ export const DialogRow = () => {
         <ArrowsUpDownIcon className="w-3 h-3 rotate-90" /> Core
       </Button>
 
-      <Button variant="perps-secondary" onClick={() => openModal('send')}>
+      <Button
+        appearance="perps"
+        variant="perps-secondary"
+        onClick={() => openModal('send')}
+      >
         Send
       </Button>
-      <Button variant="perps-secondary" onClick={() => openModal('withdraw')}>
+      <Button
+        appearance="perps"
+        variant="perps-secondary"
+        onClick={() => openModal('withdraw')}
+      >
         Withdraw
       </Button>
-      <Button variant="sushi-gradient" onClick={() => openModal('deposit')}>
+      <Button
+        appearance="perps"
+        variant="sushi-gradient"
+        onClick={() => openModal('deposit')}
+      >
         Deposit
       </Button>
       <SharedPositionModal activeModal={activeModal} onClose={closeModal} />

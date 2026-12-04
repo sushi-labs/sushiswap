@@ -151,6 +151,7 @@ export const PositionsTable = () => {
     <>
       {isLg ? (
         <DataTableVirtual
+          variant="perps"
           state={state}
           loading={isLoading}
           columns={columns}
@@ -162,6 +163,7 @@ export const PositionsTable = () => {
         />
       ) : (
         <MobileTable
+          variant="perps"
           columns={columns}
           data={tableData}
           isLoading={isLoading}

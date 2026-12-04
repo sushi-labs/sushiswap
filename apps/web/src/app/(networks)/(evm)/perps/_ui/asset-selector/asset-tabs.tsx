@@ -78,6 +78,7 @@ export const AssetTabs = () => {
       }}
     >
       <TabsList
+        variant="perps"
         className="!flex w-fit overflow-x-auto !px-0 !mx-2 !h-8 bg-transparent border-transparent !justify-start hide-scrollbar overflow-y-hidden"
         style={{
           maxWidth: `calc(100vw - 16px)`,
@@ -85,6 +86,7 @@ export const AssetTabs = () => {
       >
         {TABS.map((tab, idx) => (
           <TabsTrigger
+            variant="perps"
             key={tab.value}
             value={tab.value}
             className="w-fit !px-1.5 !text-xs capitalize !bg-transparent !border-transparent"

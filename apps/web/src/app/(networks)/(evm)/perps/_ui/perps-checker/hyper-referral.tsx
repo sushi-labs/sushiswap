@@ -38,6 +38,7 @@ export const HyperReferral: FC<ButtonProps> = ({
   if (!hasAcceptedHyperReferral) {
     return (
       <Button
+        appearance="perps"
         fullWidth={fullWidth}
         size={size}
         onClick={handleApproveBuilderFee}

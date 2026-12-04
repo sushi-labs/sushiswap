@@ -1,7 +1,13 @@
 'use client'
 
 import { useIsMounted } from '@sushiswap/hooks'
-import { Button, cloudinaryFetchLoader, PopoverPrimitive } from '@sushiswap/ui'
+import {
+  Button,
+  classNames,
+  cloudinaryFetchLoader,
+  PopoverPrimitive,
+} from '@sushiswap/ui'
+import { JazzIcon } from '@sushiswap/ui/icons/jazz-icon'
 import { WalletIcon } from '@sushiswap/ui/icons/wallet-icon'
 import Image from 'next/image'
 import { useMemo } from 'react'
@@ -59,6 +65,7 @@ export function UserPortfolio({
       <div className="inline-flex">
         {!address || !isMounted ? (
           <ConnectButton
+            appearance={isPerps ? 'perps' : undefined}
             variant={isPerps ? 'perps-default' : 'default'}
             namespace={namespace}
             loading={isRestoring}
@@ -66,6 +73,7 @@ export function UserPortfolio({
         ) : (
           <SidebarTrigger>
             <Button
+              appearance={isPerps ? 'perps' : undefined}
               variant={isPerps ? 'perps-secondary' : 'secondary'}
               onClick={() => (isOpen ? close() : open())}
               className="items-center"
@@ -74,17 +82,24 @@ export function UserPortfolio({
                 <Image
                   alt="ens-avatar"
                   src={avatar}
-                  width={16}
-                  height={16}
+                  width={isPerps ? 20 : 16}
+                  height={isPerps ? 20 : 16}
                   className="rounded-full"
                   loader={cloudinaryFetchLoader}
                 />
+              ) : isPerps ? (
+                <JazzIcon diameter={20} address={address} />
               ) : (
                 <WalletIcon width={16} height={16} />
               )}
               <span className="hidden lg:block">{shortenAddress(address)}</span>
               {walletCount > 1 ? (
-                <div className="w-4 h-4 rounded-full bg-pink text-white font-medium text-[8px] flex items-center justify-center">
+                <div
+                  className={classNames(
+                    'w-4 h-4 rounded-full text-white font-medium flex items-center justify-center',
+                    isPerps ? 'bg-blue text-[10px]' : 'bg-pink text-[8px]',
+                  )}
+                >
                   +{walletCount - 1}
                 </div>
               ) : null}

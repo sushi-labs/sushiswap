@@ -51,6 +51,7 @@ export const SettingsDialog = () => {
     <PerpsDialog>
       <PerpsDialogTrigger asChild>
         <IconButton
+          appearance="perps"
           variant="perps-secondary"
           className="!rounded-xl"
           icon={Cog6ToothIcon}

@@ -172,7 +172,12 @@ export const WithdrawDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button className="w-full" variant="perps-secondary" size="sm">
+          <Button
+            appearance="perps"
+            className="w-full"
+            variant="perps-secondary"
+            size="sm"
+          >
             Withdraw
           </Button>
         )}
@@ -198,16 +203,19 @@ export const WithdrawDialog = ({
 
             <PerpsChecker.Legal size="default" variant="perps-tertiary">
               <Checker.Connect
+                appearance="perps"
                 size="default"
                 variant="perps-tertiary"
                 namespace="evm"
               >
                 <Checker.Network
+                  appearance="perps"
                   size="default"
                   chainId={chainId}
                   variant="perps-tertiary"
                 >
                   <Checker.Custom
+                    appearance="perps"
                     size="default"
                     showChildren={Boolean(amount)}
                     buttonText={'Enter Amount'}
@@ -216,6 +224,7 @@ export const WithdrawDialog = ({
                     variant="perps-tertiary"
                   >
                     <Checker.Custom
+                      appearance="perps"
                       size="default"
                       showChildren={!insufficientBalance}
                       buttonText={'Insufficient Balance'}
@@ -224,6 +233,7 @@ export const WithdrawDialog = ({
                       variant="perps-tertiary"
                     >
                       <Checker.Custom
+                        appearance="perps"
                         size="default"
                         showChildren={Number(amount) >= MIN_WITHDRAW_AMOUNT}
                         buttonText={`Minimum Withdraw ${MIN_WITHDRAW_AMOUNT} USDC`}
@@ -232,6 +242,7 @@ export const WithdrawDialog = ({
                         variant="perps-tertiary"
                       >
                         <Button
+                          appearance="perps"
                           size="default"
                           className="w-full"
                           onClick={withdrawUsdc}

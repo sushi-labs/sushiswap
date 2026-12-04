@@ -134,6 +134,7 @@ export function ReferralsSummaryCards() {
           actionButton={
             shareLink ? (
               <IconButton
+                appearance="perps"
                 name="share"
                 size="sm"
                 icon={isCopied ? ClipboardCheckIcon : ClipboardCopyIcon}

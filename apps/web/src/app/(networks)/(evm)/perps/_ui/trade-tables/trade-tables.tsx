@@ -196,6 +196,7 @@ export const TradeTables = ({ className }: { className?: string }) => {
         <div className="flex flex-wrap justify-between p-1 gap-2 pt-0">
           <PerpsCard rounded="full">
             <TabsList
+              variant="perps-pill"
               className={classNames(
                 '!px-0.5 !h-8 !bg-perps-muted/[.02] !max-w-[calc(100vw-36px)] hide-scrollbar overflow-x-auto overflow-y-hidden !rounded-full !border-transparent !justify-start',
               )}
@@ -206,12 +207,14 @@ export const TradeTables = ({ className }: { className?: string }) => {
             >
               {tabNameRewrite?.map((tab) => (
                 <TabsTrigger
+                  variant="perps"
                   key={tab.value}
                   value={tab.value}
                   className="!px-1.5 !text-xs"
                   asChild
                 >
                   <Button
+                    appearance="perps"
                     size="xs"
                     variant={
                       activeTab === tab.value ? 'perps-secondary' : 'ghost'
@@ -249,7 +252,11 @@ export const TradeTables = ({ className }: { className?: string }) => {
             {!address ? (
               <div className="absolute inset-0 backdrop-blur-sm z-10 select-none flex items-center justify-center rounded-md">
                 <div>
-                  <ConnectButton namespace="evm" variant="perps-default" />
+                  <ConnectButton
+                    appearance="perps"
+                    namespace="evm"
+                    variant="perps-default"
+                  />
                 </div>
               </div>
             ) : null}

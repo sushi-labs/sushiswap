@@ -105,6 +105,7 @@ export const HyperunitOptions = ({
         >
           {TRANSFER_TYPES.map((v) => (
             <Button
+              appearance="perps"
               key={v}
               size="xs"
               variant={v === transferType ? 'perps-secondary' : 'ghost'}
@@ -154,6 +155,7 @@ export const HyperunitOptions = ({
                   </div>
                 )}
                 <IconButton
+                  appearance="perps"
                   name="share"
                   size="xs"
                   icon={isCopied ? ClipboardCheckIcon : ClipboardCopyIcon}
@@ -165,11 +167,13 @@ export const HyperunitOptions = ({
             </PerpsCard>
           ) : null}
           <Checker.Connect
+            appearance="perps"
             size="default"
             variant="perps-tertiary"
             namespace="evm"
           >
             <Button
+              appearance="perps"
               variant="perps-tertiary"
               size="default"
               className="w-full"

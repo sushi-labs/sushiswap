@@ -44,6 +44,7 @@ export const Epochs = ({
           <PerpsCard className="flex items-center p-0.5" rounded="lg">
             {PERPS_POINTS_SEASONS.map((option) => (
               <Button
+                appearance="perps"
                 key={option}
                 size="xs"
                 variant={season === option ? 'perps-secondary' : 'ghost'}

@@ -90,7 +90,9 @@ export const DistributeVaultDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button variant="perps-secondary">Distribute</Button>
+          <Button appearance="perps" variant="perps-secondary">
+            Distribute
+          </Button>
         )}
       </PerpsDialogTrigger>
       <PerpsDialogContent aria-describedby={undefined}>
@@ -118,11 +120,13 @@ export const DistributeVaultDialog = ({
 
             <PerpsChecker.Legal size="default" variant="perps-tertiary">
               <Checker.Connect
+                appearance="perps"
                 size="default"
                 variant="perps-tertiary"
                 namespace="evm"
               >
                 <Checker.Custom
+                  appearance="perps"
                   size="default"
                   showChildren={Boolean(amount)}
                   buttonText={'Enter Amount'}
@@ -131,6 +135,7 @@ export const DistributeVaultDialog = ({
                   variant="perps-tertiary"
                 >
                   <Checker.Custom
+                    appearance="perps"
                     size="default"
                     showChildren={!insufficientBalance}
                     buttonText={'Insufficient Balance'}
@@ -151,6 +156,7 @@ export const DistributeVaultDialog = ({
                           variant="perps-tertiary"
                         >
                           <Button
+                            appearance="perps"
                             size="default"
                             className="w-full"
                             onClick={distributeVault}

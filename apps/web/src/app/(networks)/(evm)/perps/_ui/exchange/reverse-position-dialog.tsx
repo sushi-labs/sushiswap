@@ -236,6 +236,7 @@ export const ReversePositionDialog = ({
                     variant="perps-tertiary"
                   >
                     <Button
+                      appearance="perps"
                       size="default"
                       variant={
                         positionToClose.side === 'A'

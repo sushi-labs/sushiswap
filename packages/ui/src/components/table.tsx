@@ -2,6 +2,8 @@ import classNames from 'classnames'
 import Link from 'next/link'
 import * as React from 'react'
 
+export type TableVariant = 'default' | 'perps'
+
 const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement> & { hideScrollbar?: boolean }
@@ -62,12 +64,13 @@ TableFooter.displayName = 'TableFooter'
 
 const TableRow = React.forwardRef<
   HTMLTableRowElement,
-  React.HTMLAttributes<HTMLTableRowElement>
->(({ className, ...props }, ref) => (
+  React.HTMLAttributes<HTMLTableRowElement> & { variant?: TableVariant }
+>(({ className, variant, ...props }, ref) => (
   <tr
     ref={ref}
     className={classNames(
-      'border-b border-accent black:border-white/[0.1] transition-colors hover:bg-secondary black:hover:bg-background hover:bg-opacity-50 data-[state=selected]:bg-secondary black:data-[state=selected]:bg-background',
+      'border-b black:border-white/[0.1] transition-colors hover:bg-secondary black:hover:bg-background hover:bg-opacity-50 data-[state=selected]:bg-secondary black:data-[state=selected]:bg-background',
+      variant === 'perps' ? 'border-secondary' : 'border-accent',
       className,
     )}
     {...props}
@@ -77,12 +80,13 @@ TableRow.displayName = 'TableRow'
 
 const TableHead = React.forwardRef<
   HTMLTableCellElement,
-  React.ThHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
+  React.ThHTMLAttributes<HTMLTableCellElement> & { variant?: TableVariant }
+>(({ className, variant, ...props }, ref) => (
   <th
     ref={ref}
     className={classNames(
-      'h-10 px-2 whitespace-nowrap text-left align-middle text-xs font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
+      'px-2 whitespace-nowrap text-left align-middle text-xs text-muted-foreground [&:has([role=checkbox])]:pr-0',
+      variant === 'perps' ? 'h-12 font-semibold' : 'h-10 font-medium',
       className,
     )}
     {...props}
@@ -92,12 +96,13 @@ TableHead.displayName = 'TableHead'
 
 const TableCell = React.forwardRef<
   HTMLTableCellElement,
-  React.TdHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
+  React.TdHTMLAttributes<HTMLTableCellElement> & { variant?: TableVariant }
+>(({ className, variant, ...props }, ref) => (
   <td
     ref={ref}
     className={classNames(
-      'h-[42px] relative text-sm font-medium px-4 align-middle [&:has([role=checkbox])]:pr-0',
+      'relative text-sm font-medium align-middle [&:has([role=checkbox])]:pr-0',
+      variant === 'perps' ? 'h-[76px] p-4' : 'h-[42px] px-4',
       className,
     )}
     {...props}

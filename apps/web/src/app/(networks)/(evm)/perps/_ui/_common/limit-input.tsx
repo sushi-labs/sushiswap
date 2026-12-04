@@ -64,6 +64,7 @@ export const LimitInput = ({
             className={classNames('!text-lg font-medium text-right')}
           />
           <Button
+            appearance="perps"
             size="xs"
             variant="ghost"
             onClick={handleSetToCurrentMidPrice}

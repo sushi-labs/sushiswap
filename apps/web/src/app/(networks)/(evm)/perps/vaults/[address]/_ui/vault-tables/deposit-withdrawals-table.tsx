@@ -67,6 +67,7 @@ export const DepositsWithdrawalsTable = () => {
 
   return isLg ? (
     <DataTableVirtual
+      variant="perps"
       state={state}
       loading={isLoading}
       columns={COLUMNS}
@@ -78,6 +79,7 @@ export const DepositsWithdrawalsTable = () => {
     />
   ) : (
     <MobileTable
+      variant="perps"
       columns={MOBILE_COLUMNS}
       data={tableData}
       isLoading={isLoading}

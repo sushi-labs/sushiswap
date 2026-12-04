@@ -307,7 +307,12 @@ export const DepositDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button size="sm" variant="perps-default" className="w-full">
+          <Button
+            appearance="perps"
+            size="sm"
+            variant="perps-default"
+            className="w-full"
+          >
             Deposit
           </Button>
         )}

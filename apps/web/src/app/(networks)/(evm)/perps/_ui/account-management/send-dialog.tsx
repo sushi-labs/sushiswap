@@ -163,7 +163,11 @@ export const SendDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button className="w-full" variant="perps-secondary">
+          <Button
+            appearance="perps"
+            className="w-full"
+            variant="perps-secondary"
+          >
             Send
           </Button>
         )}
@@ -199,6 +203,7 @@ export const SendDialog = ({
                   className="!px-2 !py-0.5 !text-sm"
                 />
                 <Button
+                  appearance="perps"
                   size="xs"
                   variant={'perps-secondary'}
                   onClick={handleMaxAmount}
@@ -245,11 +250,13 @@ export const SendDialog = ({
             <div className="mt-2">
               <PerpsChecker.Legal size="default" variant="perps-tertiary">
                 <Checker.Connect
+                  appearance="perps"
                   variant="perps-tertiary"
                   size="default"
                   namespace="evm"
                 >
                   <Checker.Custom
+                    appearance="perps"
                     size="default"
                     showChildren={Boolean(assetToSend)}
                     buttonText={'Select Asset'}
@@ -258,6 +265,7 @@ export const SendDialog = ({
                     variant="perps-tertiary"
                   >
                     <Checker.Custom
+                      appearance="perps"
                       size="default"
                       showChildren={isEvmAddress(dstAddress)}
                       buttonText={'Enter Address'}
@@ -266,6 +274,7 @@ export const SendDialog = ({
                       variant="perps-tertiary"
                     >
                       <Checker.Custom
+                        appearance="perps"
                         size="default"
                         showChildren={Number(amount) > 0}
                         buttonText={'Enter Amount'}
@@ -274,6 +283,7 @@ export const SendDialog = ({
                         variant="perps-tertiary"
                       >
                         <Checker.Custom
+                          appearance="perps"
                           size="default"
                           showChildren={!insufficientBalance}
                           buttonText={'Insufficient Balance'}
@@ -282,6 +292,7 @@ export const SendDialog = ({
                           variant="perps-tertiary"
                         >
                           <Button
+                            appearance="perps"
                             size="default"
                             className="w-full"
                             onClick={sendTokens}

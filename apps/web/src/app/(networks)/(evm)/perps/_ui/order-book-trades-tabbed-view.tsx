@@ -37,15 +37,19 @@ export const OrderBookTradesTabbedView = () => {
         onValueChange={(value) => setTab(value as OBTTab)}
       >
         <div className="flex items-center justify-between px-2">
-          <TabsList className="!flex !bg-transparent border-0 gap-2 !pt-0 !h-8">
+          <TabsList
+            variant="perps"
+            className="!flex !bg-transparent border-0 gap-2 !pt-0 !h-8"
+          >
             <TabsTrigger
+              variant="perps"
               value="order-book"
               className="flex-1 !bg-transparent border-0"
               asChild
             >
               <button
                 className={classNames(
-                  '!p-0 w-full col-span-1 capitalize !text-xs',
+                  '!px-1 !py-0 w-full col-span-1 capitalize !text-xs',
                   tab === 'order-book' ? 'text-[#EDF0F3]' : 'text-[#EDF0F380]',
                 )}
                 type="button"
@@ -54,13 +58,14 @@ export const OrderBookTradesTabbedView = () => {
               </button>
             </TabsTrigger>
             <TabsTrigger
+              variant="perps"
               value="trades"
               className="flex-1 !bg-transparent border-0"
               asChild
             >
               <button
                 className={classNames(
-                  '!p-0 w-full col-span-1 capitalize !text-xs',
+                  '!px-1 !py-0 w-full col-span-1 capitalize !text-xs',
                   tab === 'trades' ? 'text-[#EDF0F3]' : 'text-[#EDF0F380]',
                 )}
                 type="button"

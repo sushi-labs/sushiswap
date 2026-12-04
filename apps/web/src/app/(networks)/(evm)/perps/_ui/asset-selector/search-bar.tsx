@@ -34,6 +34,7 @@ export const SearchBar = () => {
       <AssetListModeToggle />
       <div className="lg:hidden block">
         <IconButton
+          appearance="perps"
           icon={XIcon}
           name="close assets"
           onClick={() => setOpen(false)}

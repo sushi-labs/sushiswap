@@ -79,7 +79,13 @@ export const TakeStopTrigger: FC<ButtonProps> = ({
 
   if (!isTriggerPriceValid) {
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         {buttonText}
       </Button>
     )

@@ -90,7 +90,13 @@ export const Deposit: FC<ButtonProps> = ({
 
   if (isLoading) {
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         Loading User...
       </Button>
     )
@@ -98,7 +104,7 @@ export const Deposit: FC<ButtonProps> = ({
 
   if (error) {
     return (
-      <Button fullWidth={fullWidth} size={size} {...props}>
+      <Button appearance="perps" fullWidth={fullWidth} size={size} {...props}>
         {error?.message || 'Error Loading User'}
       </Button>
     )
@@ -120,6 +126,7 @@ export const Deposit: FC<ButtonProps> = ({
           className="w-full"
         >
           <Button
+            appearance="perps"
             fullWidth={fullWidth}
             size={size}
             variant={props.variant}
@@ -144,7 +151,12 @@ export const Deposit: FC<ButtonProps> = ({
     return (
       <DepositDialog
         trigger={
-          <Button fullWidth={fullWidth} size={size} {...props}>
+          <Button
+            appearance="perps"
+            fullWidth={fullWidth}
+            size={size}
+            {...props}
+          >
             Deposit
           </Button>
         }
@@ -161,6 +173,7 @@ export const Deposit: FC<ButtonProps> = ({
       <HoverCard openDelay={0} closeDelay={0}>
         <HoverCardTrigger asChild tabIndex={0}>
           <Button
+            appearance="perps"
             fullWidth={fullWidth}
             size={size}
             {...props}
@@ -200,7 +213,12 @@ export const Deposit: FC<ButtonProps> = ({
 
           <SwapStablesDialog
             trigger={
-              <Button fullWidth={fullWidth} size={size} {...props}>
+              <Button
+                appearance="perps"
+                fullWidth={fullWidth}
+                size={size}
+                {...props}
+              >
                 Swap to {quoteSymbol}
               </Button>
             }
@@ -221,7 +239,12 @@ export const Deposit: FC<ButtonProps> = ({
         </p>
         <PerpSpotTransferDialog
           trigger={
-            <Button fullWidth={fullWidth} size={size} {...props}>
+            <Button
+              appearance="perps"
+              fullWidth={fullWidth}
+              size={size}
+              {...props}
+            >
               Transfer to Perps {asset?.dex ? `(${asset.dex})` : ''}
             </Button>
           }
@@ -236,7 +259,12 @@ export const Deposit: FC<ButtonProps> = ({
     return (
       <DepositDialog
         trigger={
-          <Button fullWidth={fullWidth} size={size} {...props}>
+          <Button
+            appearance="perps"
+            fullWidth={fullWidth}
+            size={size}
+            {...props}
+          >
             Deposit
           </Button>
         }

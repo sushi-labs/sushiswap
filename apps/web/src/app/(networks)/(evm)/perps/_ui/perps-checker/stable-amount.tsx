@@ -29,7 +29,12 @@ export const StableAmount: FC<ButtonProps> = ({
     return (
       <SwapStablesDialog
         trigger={
-          <Button fullWidth={fullWidth} size={size} {...props}>
+          <Button
+            appearance="perps"
+            fullWidth={fullWidth}
+            size={size}
+            {...props}
+          >
             Swap USDC to {quoteSymbol}
           </Button>
         }

@@ -314,7 +314,12 @@ export const SwapStablesDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button className="w-full" variant="perps-secondary" size="sm">
+          <Button
+            appearance="perps"
+            className="w-full"
+            variant="perps-secondary"
+            size="sm"
+          >
             Swap{' '}
             {nonSelectableSwapData
               ? `${nonSelectableSwapData?.assetSymbolToSend} for ${nonSelectableSwapData?.assetSymbolToBuy}`
@@ -375,6 +380,7 @@ export const SwapStablesDialog = ({
                 className="!px-2 !py-0.5 !text-sm"
               />
               <Button
+                appearance="perps"
                 size="xs"
                 variant={'perps-secondary'}
                 onClick={handleMaxAmount}
@@ -424,16 +430,19 @@ export const SwapStablesDialog = ({
             <div className="mt-2">
               <PerpsChecker.Legal size="default" variant="perps-tertiary">
                 <Checker.Connect
+                  appearance="perps"
                   size="default"
                   variant="perps-tertiary"
                   namespace="evm"
                 >
                   <Checker.Network
+                    appearance="perps"
                     chainId={EvmChainId.HYPEREVM}
                     size="default"
                     variant="perps-tertiary"
                   >
                     <Checker.Custom
+                      appearance="perps"
                       size="default"
                       showChildren={Boolean(assetToSend)}
                       buttonText={'Select Asset'}
@@ -442,6 +451,7 @@ export const SwapStablesDialog = ({
                       variant="perps-tertiary"
                     >
                       <Checker.Custom
+                        appearance="perps"
                         size="default"
                         showChildren={Number(amount) > 0}
                         buttonText={'Enter Amount'}
@@ -450,6 +460,7 @@ export const SwapStablesDialog = ({
                         variant="perps-tertiary"
                       >
                         <Checker.Custom
+                          appearance="perps"
                           size="default"
                           showChildren={Number(amount) > 10}
                           buttonText={'Value Must Be Greater Than 10'}
@@ -458,6 +469,7 @@ export const SwapStablesDialog = ({
                           variant="perps-tertiary"
                         >
                           <Checker.Custom
+                            appearance="perps"
                             size="default"
                             showChildren={!insufficientBalance}
                             buttonText={'Insufficient Balance'}
@@ -478,6 +490,7 @@ export const SwapStablesDialog = ({
                                   variant="perps-tertiary"
                                 >
                                   <Button
+                                    appearance="perps"
                                     size="default"
                                     className="w-full"
                                     onClick={swapStables}

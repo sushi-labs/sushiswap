@@ -15,7 +15,7 @@ import {
 import type { IconComponent } from '../types'
 import { buttonIconVariants } from './button'
 import { Chip, type chipVariants } from './chip'
-import { textFieldVariants } from './text-field'
+import { textFieldVariants } from './text-field-variants'
 import {
   Tooltip,
   TooltipContent,

@@ -41,6 +41,7 @@ export const UserVaultsTypeFilter = () => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
+          appearance="perps"
           variant="perps-secondary"
           size="sm"
           aria-label="Table Filter Select"

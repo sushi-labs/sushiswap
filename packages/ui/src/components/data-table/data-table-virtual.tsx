@@ -31,12 +31,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  type TableVariant,
 } from '../table'
 import { DataTableColumnHeader } from './data-table-column-header'
 import { DataTableVirtualPagination } from './data-table-virtual-pagination'
 import { useTableVirtualizer } from './use-table-virtualizer'
 
 export interface DataTableVirtualProps<TData, TValue> {
+  variant?: TableVariant
   scrollMode?: 'element' | 'window'
   scrollClassName?: string
   footer?: ReactNode
@@ -124,6 +126,7 @@ export function DataTableVirtual<TData, TValue>(
 
 export function DataTableVirtualView<TData, TValue>({
   table,
+  variant,
   scrollMode = 'element',
   scrollClassName,
   footer,
@@ -185,10 +188,11 @@ export function DataTableVirtualView<TData, TValue>({
         {showColumnHeaders ? (
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
+              <TableRow key={headerGroup.id} variant={variant}>
                 {headerGroup.headers.map((header) => {
                   return (
                     <TableHead
+                      variant={variant}
                       style={{ width: header.getSize() }}
                       key={header.id}
                       className={classNames(
@@ -197,7 +201,10 @@ export function DataTableVirtualView<TData, TValue>({
                       )}
                     >
                       {header.isPlaceholder ? null : (
-                        <DataTableColumnHeader header={header} />
+                        <DataTableColumnHeader
+                          appearance={variant}
+                          header={header}
+                        />
                       )}
                     </TableHead>
                   )
@@ -212,10 +219,15 @@ export function DataTableVirtualView<TData, TValue>({
             Array.from({ length: skeletonRowCount })
               .fill(null)
               .map((_, i) => (
-                <TableRow key={i} testdata-id="table-rows-loading">
+                <TableRow
+                  key={i}
+                  variant={variant}
+                  testdata-id="table-rows-loading"
+                >
                   {table.getVisibleFlatColumns().map((column, _i) => {
                     return (
                       <TableCell
+                        variant={variant}
                         style={{ width: column.getSize() }}
                         key={column.id}
                         className={column.columnDef.meta?.body?.className}
@@ -241,6 +253,7 @@ export function DataTableVirtualView<TData, TValue>({
                 const _row = (
                   <TableRow
                     key={row.id}
+                    variant={variant}
                     data-index={virtualRow.index}
                     ref={
                       hasScrollContainer
@@ -282,6 +295,7 @@ export function DataTableVirtualView<TData, TValue>({
                         </td>
                       ) : (
                         <TableCell
+                          variant={variant}
                           style={{ width: cell.column.getSize() }}
                           testdata-id={`${testId}-${r}-${i}-td`}
                           key={cell.id}
@@ -312,8 +326,12 @@ export function DataTableVirtualView<TData, TValue>({
               ) : null}
             </>
           ) : (
-            <TableRow className={classNames(trClassName ?? '')}>
+            <TableRow
+              variant={variant}
+              className={variant === 'perps' ? undefined : trClassName}
+            >
               <TableCell
+                variant={variant}
                 testdata-id="table-no-results"
                 colSpan={columns.length}
                 className="h-24 text-center"
@@ -327,7 +345,7 @@ export function DataTableVirtualView<TData, TValue>({
       {footer}
       {pagination ? (
         <div>
-          <DataTableVirtualPagination table={table} />
+          <DataTableVirtualPagination appearance={variant} table={table} />
         </div>
       ) : null}
     </div>

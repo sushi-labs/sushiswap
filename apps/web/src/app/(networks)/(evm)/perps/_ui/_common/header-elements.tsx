@@ -1,5 +1,6 @@
 import {
   Button,
+  buttonVariants,
   classNames,
   type NavigationElement,
   type NavigationElementDropdown,
@@ -11,10 +12,15 @@ import {
   NavigationMenuPrimitive,
   NavigationMenuTrigger,
   navigationElementShowMap,
-  navigationMenuTriggerStyle,
 } from '@sushiswap/ui'
 import { DownTriangleIcon } from '@sushiswap/ui/icons/down-triangle-icon'
 import { SushiWithTextIcon } from '@sushiswap/ui/icons/sushi-with-text-icon'
+
+const navigationLinkStyle = buttonVariants({
+  variant: 'ghost',
+  appearance: 'perps',
+  className: 'focus:bg-transparent hover:!bg-secondary',
+})
 
 export const EXPLORE_NAVIGATION_LINKS =
   (): NavigationElementDropdown['items'] => {
@@ -70,8 +76,8 @@ export const headerElements = (): NavigationElement[] => {
       item: (
         <NavigationMenuItem className={NavigationElementType.Custom}>
           <NavigationMenuPrimitive.Trigger asChild>
-            <Button variant="ghost" className="ml-1">
-              <SushiWithTextIcon width={80} />
+            <Button appearance="perps" variant="ghost" className="ml-1">
+              <SushiWithTextIcon variant="perps" width={80} />
               <DownTriangleIcon width={6} height={6} />
             </Button>
           </NavigationMenuPrimitive.Trigger>
@@ -99,13 +105,7 @@ export const headerElements = (): NavigationElement[] => {
           key={`trade:custom`}
           className={navigationElementShowMap['perps-desktop']}
         >
-          <NavigationMenuLink
-            href={'/perps'}
-            className={classNames(
-              navigationMenuTriggerStyle,
-              'focus:bg-transparent hover:!bg-secondary',
-            )}
-          >
+          <NavigationMenuLink href={'/perps'} className={navigationLinkStyle}>
             Trade
           </NavigationMenuLink>
         </NavigationMenuItem>
@@ -121,10 +121,7 @@ export const headerElements = (): NavigationElement[] => {
         >
           <NavigationMenuLink
             href={'/perps/portfolio'}
-            className={classNames(
-              navigationMenuTriggerStyle,
-              'focus:bg-transparent hover:!bg-secondary',
-            )}
+            className={navigationLinkStyle}
           >
             Portfolio
           </NavigationMenuLink>
@@ -141,10 +138,7 @@ export const headerElements = (): NavigationElement[] => {
         >
           <NavigationMenuLink
             href={'/perps/referrals'}
-            className={classNames(
-              navigationMenuTriggerStyle,
-              'focus:bg-transparent hover:!bg-secondary',
-            )}
+            className={navigationLinkStyle}
           >
             Referrals
           </NavigationMenuLink>
@@ -164,10 +158,7 @@ export const headerElements = (): NavigationElement[] => {
         >
           <NavigationMenuLink
             href={'/perps/points'}
-            className={classNames(
-              navigationMenuTriggerStyle,
-              'focus:bg-transparent hover:!bg-secondary',
-            )}
+            className={navigationLinkStyle}
           >
             Points
           </NavigationMenuLink>
@@ -187,10 +178,7 @@ export const headerElements = (): NavigationElement[] => {
         >
           <NavigationMenuLink
             href={'/perps/leaderboard'}
-            className={classNames(
-              navigationMenuTriggerStyle,
-              'focus:bg-transparent hover:!bg-secondary',
-            )}
+            className={navigationLinkStyle}
           >
             Leaderboard
           </NavigationMenuLink>

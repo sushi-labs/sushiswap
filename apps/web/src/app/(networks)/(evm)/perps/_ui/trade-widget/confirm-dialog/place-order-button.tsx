@@ -84,6 +84,7 @@ export const PlaceOrderButton = ({ onMutate }: { onMutate?: () => void }) => {
 
   return (
     <Button
+      appearance="perps"
       loading={tradeType === 'TWAP' ? isTwapPending : isPending}
       variant={tradeSide === 'long' ? 'perps-long' : 'perps-short'}
       onClick={handleExecuteOrders}

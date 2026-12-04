@@ -31,7 +31,13 @@ export const EnableTrading: FC<ButtonProps> = ({
 
   if (isLoadingSushiAgent) {
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         Loading Agent...
       </Button>
     )
@@ -39,7 +45,7 @@ export const EnableTrading: FC<ButtonProps> = ({
 
   if (sushiAgentError) {
     return (
-      <Button fullWidth={fullWidth} size={size} {...props}>
+      <Button appearance="perps" fullWidth={fullWidth} size={size} {...props}>
         {sushiAgentError?.message || 'Error Loading Agent Info'}
       </Button>
     )
@@ -54,6 +60,7 @@ export const EnableTrading: FC<ButtonProps> = ({
   ) {
     return (
       <Button
+        appearance="perps"
         fullWidth={fullWidth}
         size={size}
         {...props}

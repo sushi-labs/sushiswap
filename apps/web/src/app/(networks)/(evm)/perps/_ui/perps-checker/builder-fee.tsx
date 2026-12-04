@@ -34,6 +34,7 @@ export const BuilderFee: FC<ButtonProps> = ({
   if (!hasApprovedBuilder) {
     return (
       <Button
+        appearance="perps"
         fullWidth={fullWidth}
         size={size}
         onClick={handleApproveBuilderFee}

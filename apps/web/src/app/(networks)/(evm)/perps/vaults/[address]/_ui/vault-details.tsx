@@ -184,6 +184,7 @@ export const VaultDetails = ({
                 <div>{truncateString(data?.leader || '', 10, 'middle')}</div>
 
                 <IconButton
+                  appearance="perps"
                   name="share"
                   size="xs"
                   icon={isCopied ? ClipboardCheckIcon : ClipboardCopyIcon}
@@ -308,6 +309,7 @@ export const VaultDetails = ({
         >
           {OPTIONS.map((v) => (
             <Button
+              appearance="perps"
               key={v}
               size="xs"
               variant={v === view ? 'perps-secondary' : 'ghost'}

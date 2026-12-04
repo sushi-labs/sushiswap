@@ -43,7 +43,13 @@ export const SimpleDeposit: FC<ButtonProps> = ({
 
   if (isLoading) {
     return (
-      <Button fullWidth={fullWidth} size={size} disabled {...props}>
+      <Button
+        appearance="perps"
+        fullWidth={fullWidth}
+        size={size}
+        disabled
+        {...props}
+      >
         Loading User...
       </Button>
     )
@@ -51,7 +57,7 @@ export const SimpleDeposit: FC<ButtonProps> = ({
 
   if (error) {
     return (
-      <Button fullWidth={fullWidth} size={size} {...props}>
+      <Button appearance="perps" fullWidth={fullWidth} size={size} {...props}>
         {error?.message || 'Error Loading User'}
       </Button>
     )
@@ -64,7 +70,12 @@ export const SimpleDeposit: FC<ButtonProps> = ({
     return (
       <DepositDialog
         trigger={
-          <Button fullWidth={fullWidth} size={size} {...props}>
+          <Button
+            appearance="perps"
+            fullWidth={fullWidth}
+            size={size}
+            {...props}
+          >
             Deposit
           </Button>
         }

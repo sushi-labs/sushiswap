@@ -4,6 +4,7 @@ import { useBreakpoint } from '@sushiswap/hooks'
 import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
 import React, { useId } from 'react'
+import { useUIAppearance } from '../ui-appearance'
 import { IconButton } from './iconbutton'
 
 const perpsDialogVariants = cva(
@@ -64,13 +65,20 @@ const PerpsDialogClose = DialogPrimitive.Close
 const PerpsDialogPortal = ({
   children,
   ...props
-}: DialogPrimitive.DialogPortalProps) => (
-  <DialogPrimitive.Portal {...props}>
-    <div className="fixed inset-0 z-50 flex items-start justify-center sm:items-center">
-      {children}
-    </div>
-  </DialogPrimitive.Portal>
-)
+}: DialogPrimitive.DialogPortalProps) => {
+  const appearance = useUIAppearance()
+
+  return (
+    <DialogPrimitive.Portal {...props}>
+      <div
+        data-ui-appearance={appearance === 'perps' ? appearance : undefined}
+        className="fixed inset-0 z-50 flex items-start justify-center sm:items-center"
+      >
+        {children}
+      </div>
+    </DialogPrimitive.Portal>
+  )
+}
 PerpsDialogPortal.displayName = 'PerpsDialogPortal'
 
 interface PerpsDialogOverlay
@@ -112,6 +120,7 @@ const PerpsDialogContent = React.forwardRef<
     ref,
   ) => {
     const { isLg } = useBreakpoint('lg')
+    const appearance = useUIAppearance()
     return (
       <PerpsDialogPortal>
         <PerpsDialogOverlay variant={variant} />
@@ -138,6 +147,7 @@ const PerpsDialogContent = React.forwardRef<
               className={perpsDialogCloseVariants({ variant })}
             >
               <IconButton
+                appearance={appearance}
                 variant={isLg ? 'ghost' : 'perps-secondary'}
                 size={isLg ? 'sm' : 'default'}
                 icon={XMarkIcon}

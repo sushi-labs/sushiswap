@@ -57,7 +57,13 @@ export * from './stat'
 export * from './swapped'
 export * from './switch'
 export * from './tabs'
-export * from './text-field'
+export {
+  TextField,
+  type TextFieldBaseProps,
+  TextFieldDescription,
+  type TextFieldProps,
+} from './text-field'
+export * from './text-field-variants'
 export * from './time-ago'
 export * from './timer'
 export * from './toggle'

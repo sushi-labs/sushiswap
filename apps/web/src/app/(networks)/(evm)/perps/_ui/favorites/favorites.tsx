@@ -48,6 +48,7 @@ export const Favorites = () => {
           rounded="xl"
         >
           <Button
+            appearance="perps"
             size="xs"
             variant={displayType === 'usd' ? 'perps-default' : 'ghost'}
             onClick={() => setDisplayType('usd')}
@@ -56,6 +57,7 @@ export const Favorites = () => {
             $
           </Button>
           <Button
+            appearance="perps"
             size="xs"
             variant={displayType === 'percentage' ? 'perps-default' : 'ghost'}
             onClick={() => setDisplayType('percentage')}
@@ -95,6 +97,7 @@ export const Favorites = () => {
               return (
                 <div key={idx} className="flex items-center gap-2">
                   <Button
+                    appearance="perps"
                     size="xs"
                     variant="ghost"
                     className="text-sm font-medium whitespace-nowrap !gap-1 tabular-nums focus:bg-transparent hover:!bg-secondary"

@@ -34,18 +34,21 @@ export const TwapTables = () => {
         {!isLg ? <TradeFilter /> : null}
         <PerpsCard className="hide-scrollbar overflow-x-auto" rounded="full">
           <TabsList
+            variant="perps-pill"
             className={classNames(
               '!px-0.5 !h-8 !bg-perps-muted/[.02] !rounded-full !border-transparent',
             )}
           >
             {TWAP_TABLES_TABS.map((tab) => (
               <TabsTrigger
+                variant="perps"
                 key={tab.value}
                 value={tab.value}
                 className="!px-1.5 !py-.5 !text-xs"
                 asChild
               >
                 <Button
+                  appearance="perps"
                   size="xs"
                   variant={
                     activeTwapTab === tab.value ? 'perps-secondary' : 'ghost'

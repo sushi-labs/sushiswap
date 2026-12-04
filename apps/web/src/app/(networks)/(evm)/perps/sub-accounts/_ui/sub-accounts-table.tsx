@@ -111,6 +111,7 @@ export function SubAccountsTable(): ReactElement {
           Connect your wallet to view your sub-accounts.
         </p>
         <ConnectButton
+          appearance="perps"
           namespace="evm"
           className="mx-auto"
           variant="perps-default"
@@ -123,6 +124,7 @@ export function SubAccountsTable(): ReactElement {
     <PerpsCard key={address} className="py-3 px-2 lg:py-5 lg:px-0">
       {isLg ? (
         <DataTableVirtual
+          variant="perps"
           state={state}
           loading={subAccounts.isLoading}
           columns={COLUMNS}
@@ -135,6 +137,7 @@ export function SubAccountsTable(): ReactElement {
         />
       ) : (
         <MobileTable
+          variant="perps"
           columns={COLUMNS}
           data={tableData}
           isLoading={subAccounts.isLoading}
@@ -150,6 +153,7 @@ export function SubAccountsTable(): ReactElement {
         >
           <span>Unable to load sub-accounts.</span>
           <Button
+            appearance="perps"
             size="xs"
             variant="perps-secondary"
             onClick={() => void subAccounts.refetch()}

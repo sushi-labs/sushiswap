@@ -160,7 +160,7 @@ export const ActiveAccountSelector = () => {
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
-        <Button variant="perps-secondary" className="!px-2">
+        <Button appearance="perps" variant="perps-secondary" className="!px-2">
           <div className="flex items-center gap-0.5">
             {activeOption?.icon}
             <ChevronDownIcon

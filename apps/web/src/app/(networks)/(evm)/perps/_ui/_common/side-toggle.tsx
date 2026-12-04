@@ -24,6 +24,7 @@ export const SideToggle = <T extends string = DefaultSide>({
   return (
     <PerpsCard className="flex items-center p-0.5" rounded="lg">
       <Button
+        appearance="perps"
         size="xs"
         variant={side === left ? 'perps-secondary' : 'ghost'}
         onClick={() => setSide(left)}
@@ -35,6 +36,7 @@ export const SideToggle = <T extends string = DefaultSide>({
         {baseSymbol}
       </Button>
       <Button
+        appearance="perps"
         size="xs"
         variant={side === right ? 'perps-secondary' : 'ghost'}
         onClick={() => setSide(right)}

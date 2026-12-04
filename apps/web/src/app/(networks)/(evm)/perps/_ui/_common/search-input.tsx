@@ -27,6 +27,7 @@ export const SearchInput = ({
             transition={{ duration: 0.18, ease: 'easeOut' }}
           >
             <IconButton
+              appearance="perps"
               icon={MagnifyingGlassIcon}
               name="open search"
               onClick={() => setOpen(true)}
@@ -67,6 +68,7 @@ export const SearchInput = ({
                   )}
                 >
                   <IconButton
+                    appearance="perps"
                     icon={XIcon}
                     name="close search"
                     onClick={() => {

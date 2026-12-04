@@ -18,6 +18,7 @@ export const UserVaultsPnLTimeframe = () => {
     >
       {USER_VAULTS_PNL_TIMEFRAMES.map((v) => (
         <Button
+          appearance="perps"
           key={v}
           size="xs"
           variant={v === pnlTimeframe ? 'perps-secondary' : 'ghost'}

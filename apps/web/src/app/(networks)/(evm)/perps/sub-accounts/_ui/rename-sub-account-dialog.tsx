@@ -81,6 +81,7 @@ export function RenameSubAccountDialog({
       <PerpsDialogTrigger asChild>
         {trigger ?? (
           <IconButton
+            appearance="perps"
             icon={PencilIcon}
             iconProps={{ className: 'h-3.5 w-3.5' }}
             size="xs"
@@ -120,6 +121,7 @@ export function RenameSubAccountDialog({
             ) : null}
             <div className="grid grid-cols-2 gap-3">
               <Button
+                appearance="perps"
                 type="button"
                 variant="perps-secondary"
                 disabled={isPending}
@@ -133,6 +135,7 @@ export function RenameSubAccountDialog({
               >
                 <PerpsChecker.Legal size="default" variant="perps-tertiary">
                   <Button
+                    appearance="perps"
                     type="submit"
                     variant="perps-tertiary"
                     loading={isPending}

@@ -8,7 +8,7 @@ import {
 } from 'react-datepicker'
 
 import { CalendarIcon } from '../icons/calendar-icon'
-import { textFieldVariants } from './text-field'
+import { textFieldVariants } from './text-field-variants'
 
 type DateFieldProps = ReactDatePickerProps &
   VariantProps<typeof textFieldVariants> & {

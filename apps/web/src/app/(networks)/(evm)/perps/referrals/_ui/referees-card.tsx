@@ -186,6 +186,7 @@ export function RefereesCard() {
 
       <div className="mt-4 rounded-md min-h-[300px]">
         <DataTableVirtual
+          variant="perps"
           state={tableState}
           loading={referredUsers.isLoading}
           columns={REFEREE_COLUMNS}

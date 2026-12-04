@@ -1,8 +1,10 @@
 'use client'
 
 import { InterfaceEventName, sendAnalyticsEvent } from '@sushiswap/telemetry'
+import classNames from 'classnames'
 import Link from 'next/link'
 import type { AnchorHTMLAttributes, FC } from 'react'
+import { useUIAppearance } from '../ui-appearance'
 
 const LinkInternal = Link
 const LinkExternal: FC<AnchorHTMLAttributes<HTMLAnchorElement>> = ({
@@ -10,6 +12,8 @@ const LinkExternal: FC<AnchorHTMLAttributes<HTMLAnchorElement>> = ({
   rel = 'noopener noreferrer',
   ...props
 }) => {
+  const appearance = useUIAppearance()
+
   return (
     <button
       onClick={() =>
@@ -23,7 +27,10 @@ const LinkExternal: FC<AnchorHTMLAttributes<HTMLAnchorElement>> = ({
         {...props}
         target={target}
         rel={rel}
-        className={'cursor-pointer text-pink hover:underline'}
+        className={classNames(
+          'cursor-pointer hover:underline',
+          appearance === 'perps' ? 'text-blue' : 'text-pink',
+        )}
       />
     </button>
   )

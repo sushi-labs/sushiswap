@@ -127,7 +127,13 @@ export const VaultDepositDialog = ({
   return (
     <PerpsDialog open={resolvedOpen} onOpenChange={handleOpenChange}>
       <PerpsDialogTrigger asChild>
-        {trigger ? trigger : <Button variant="perps-secondary">Deposit</Button>}
+        {trigger ? (
+          trigger
+        ) : (
+          <Button appearance="perps" variant="perps-secondary">
+            Deposit
+          </Button>
+        )}
       </PerpsDialogTrigger>
       <PerpsDialogContent>
         <PerpsDialogHeader>
@@ -151,16 +157,19 @@ export const VaultDepositDialog = ({
 
             <PerpsChecker.Legal size="default" variant="perps-tertiary">
               <Checker.Connect
+                appearance="perps"
                 size="default"
                 variant="perps-tertiary"
                 namespace="evm"
               >
                 <Checker.Network
+                  appearance="perps"
                   size="default"
                   chainId={chainId}
                   variant="perps-tertiary"
                 >
                   <Checker.Custom
+                    appearance="perps"
                     size="default"
                     showChildren={vaultDetails?.allowDeposits}
                     buttonText={'This vault does not accept deposits'}
@@ -169,6 +178,7 @@ export const VaultDepositDialog = ({
                     variant="perps-tertiary"
                   >
                     <Checker.Custom
+                      appearance="perps"
                       size="default"
                       showChildren={Boolean(amount)}
                       buttonText={'Enter Amount'}
@@ -177,6 +187,7 @@ export const VaultDepositDialog = ({
                       variant="perps-tertiary"
                     >
                       <Checker.Custom
+                        appearance="perps"
                         size="default"
                         showChildren={!insufficientBalance}
                         buttonText={'Insufficient Balance'}
@@ -185,6 +196,7 @@ export const VaultDepositDialog = ({
                         variant="perps-tertiary"
                       >
                         <Checker.Custom
+                          appearance="perps"
                           size="default"
                           showChildren={Number(amount) >= MIN_DEPOSIT_AMOUNT}
                           buttonText={`Minimum Deposit ${MIN_DEPOSIT_AMOUNT} USDC`}
@@ -205,6 +217,7 @@ export const VaultDepositDialog = ({
                                 variant="perps-tertiary"
                               >
                                 <Button
+                                  appearance="perps"
                                   size="default"
                                   className="w-full"
                                   onClick={depositUsdc}

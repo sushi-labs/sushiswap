@@ -540,6 +540,7 @@ export function AnyTokenAnyChainDeposit({
       <PerpsChecker.Legal size="default" variant="perps-tertiary">
         {submitted ? (
           <Button
+            appearance="perps"
             variant="perps-tertiary"
             size="default"
             className="w-full"
@@ -568,6 +569,7 @@ export function AnyTokenAnyChainDeposit({
           </Button>
         ) : isSubmitting ? (
           <Button
+            appearance="perps"
             variant="perps-tertiary"
             size="default"
             className="w-full"
@@ -578,22 +580,26 @@ export function AnyTokenAnyChainDeposit({
           </Button>
         ) : (
           <Checker.Connect
+            appearance="perps"
             size="default"
             variant="perps-tertiary"
             namespace="evm"
           >
             <Checker.Network
+              appearance="perps"
               size="default"
               chainId={depositOption.chainId}
               variant="perps-tertiary"
             >
               <Checker.Amounts
+                appearance="perps"
                 size="default"
                 chainId={depositOption.chainId}
                 amount={fromAmount}
                 variant="perps-tertiary"
               >
                 <Checker.Custom
+                  appearance="perps"
                   onClick={() => {}}
                   size="default"
                   showChildren={hasRoute}
@@ -609,6 +615,7 @@ export function AnyTokenAnyChainDeposit({
                   disabled={!hasRoute}
                 >
                   <Checker.ApproveERC20
+                    appearance="perps"
                     size="default"
                     id={APPROVE_TAG}
                     variant="perps-tertiary"
@@ -618,6 +625,7 @@ export function AnyTokenAnyChainDeposit({
                   >
                     <Checker.Success tag={APPROVE_TAG}>
                       <Button
+                        appearance="perps"
                         variant="perps-tertiary"
                         size="default"
                         className="w-full"

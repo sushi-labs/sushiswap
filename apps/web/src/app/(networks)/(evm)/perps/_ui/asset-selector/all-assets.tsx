@@ -93,6 +93,7 @@ export const AllAssets = ({ filter }: { filter?: 'perps-only' }) => {
 
   return (
     <DataTableVirtual
+      variant="perps"
       state={state}
       onSortingChange={setSorting}
       loading={isLoading}

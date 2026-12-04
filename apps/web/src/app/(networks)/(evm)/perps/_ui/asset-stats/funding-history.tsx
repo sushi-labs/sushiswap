@@ -91,6 +91,7 @@ export const FundingHistory = ({
     <PerpsDialog open={open} onOpenChange={setOpen}>
       <PerpsDialogTrigger asChild>
         <Button
+          appearance="perps"
           variant="perps-secondary"
           className="w-fit text-xs lg:text-sm whitespace-nowrap"
           disabled={!activeAsset}

@@ -36,6 +36,7 @@ export const FooterNav = ({
       >
         {OPTIONS.map((option) => (
           <Button
+            appearance="perps"
             onClick={() => setView(option.value)}
             key={option.value}
             variant={option.value === view ? 'perps-default' : 'ghost'}

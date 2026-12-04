@@ -474,7 +474,7 @@ export const Chart = () => {
             <div className={classNames('h-[385px] lg:h-full relative')}>
               <div className="absolute top-[calc(50%-20px)] left-[calc(50%-20px)]">
                 <div className="w-[50px] h-[50px] animate-[bounce_.5s_linear_infinite_0.17s] absolute">
-                  <SushiIcon width={50} height={50} />
+                  <SushiIcon variant="perps" width={50} height={50} />
                 </div>
                 <div className="w-[50px] h-[5px] bg-black opacity-20 absolute top-[51px] left-0 rounded-[50%] animate-shadow" />
               </div>

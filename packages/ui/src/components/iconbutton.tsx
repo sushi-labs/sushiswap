@@ -12,22 +12,19 @@ import {
 } from './tooltip'
 
 const iconButtonVariants = cva(
-  'rounded-full cursor-pointer whitespace-nowrap inline-flex gap-2 items-center justify-center font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-pink',
+  'rounded-full cursor-pointer whitespace-nowrap inline-flex gap-2 items-center justify-center font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
   {
     variants: {
       variant: {
-        default:
-          'bg-pink hover:bg-pink-600 focus:bg-pink-700 active:bg-pink-600 text-white',
+        default: 'text-white',
         destructive:
           'bg-red hover:bg-red-600 focus:bg-red-700 active:bg-red-600 text-white',
         warning:
           'bg-amber-400 hover:bg-amber-500 focus:bg-amber-600 active:bg-amber-500 text-amber-900',
-        outline:
-          '!border border-accent bg-background hover:bg-muted hover:text-accent-foreground',
-        secondary:
-          'bg-secondary border border-accent hover:bg-muted focus:bg-accent black:bg-muted black:hover:bg-accent black:focus:bg-accent',
-        ghost: 'hover:bg-muted focus:bg-accent transition-all',
-        link: 'text-pink hover:underline hover:text-pink-700 font-semibold !p-0 !h-[unset] !min-h-[unset]',
+        outline: 'hover:bg-muted',
+        secondary: 'bg-secondary hover:bg-muted focus:bg-accent',
+        ghost: 'focus:bg-accent',
+        link: 'font-semibold !p-0 !h-[unset] !min-h-[unset]',
         blank: '',
         'perps-default':
           'bg-gradient-to-b text-perps-blue from-[#349BFE]/[0.13] to-[#349BFE]/[0.05] shadow-[inset_1.5px_2px_1px_-2px_rgba(52,155,254,0.4),inset_-1.5px_-1.5px_1px_-2px_rgba(52,155,254,0.325)] transition-all hover:from-[#349BFE]/[0.18] hover:to-[#349BFE]/[0.08] hover:border-[#349BFE]/[0.15]',
@@ -49,10 +46,67 @@ const iconButtonVariants = cva(
         lg: 'min-h-[44px] h-[44px] min-w-[44px] w-[44px]',
         xl: 'min-h-[52px] h-[52px] min-w-[52px] w-[52px]',
       },
+      appearance: {
+        default: 'ring-pink',
+        perps: 'ring-blue',
+      },
     },
+    compoundVariants: [
+      {
+        appearance: 'default',
+        variant: 'default',
+        className:
+          'bg-pink hover:bg-pink-600 focus:bg-pink-700 active:bg-pink-600',
+      },
+      {
+        appearance: 'perps',
+        variant: 'default',
+        className:
+          'bg-blue hover:bg-blue-600 focus:bg-blue-700 active:bg-blue-600',
+      },
+      {
+        appearance: 'default',
+        variant: 'outline',
+        className:
+          '!border border-accent bg-background hover:text-accent-foreground',
+      },
+      {
+        appearance: 'perps',
+        variant: 'outline',
+        className:
+          'border dark:border-slate-200/5 border-gray-900/5 focus:bg-accent',
+      },
+      {
+        appearance: 'default',
+        variant: 'secondary',
+        className:
+          'border border-accent black:bg-muted black:hover:bg-accent black:focus:bg-accent',
+      },
+      {
+        appearance: 'default',
+        variant: 'ghost',
+        className: 'hover:bg-muted transition-all',
+      },
+      {
+        appearance: 'perps',
+        variant: 'ghost',
+        className: 'hover:bg-secondary',
+      },
+      {
+        appearance: 'default',
+        variant: 'link',
+        className: 'text-pink hover:underline hover:text-pink-700',
+      },
+      {
+        appearance: 'perps',
+        variant: 'link',
+        className: 'text-blue hover:text-blue-700',
+      },
+    ],
     defaultVariants: {
       variant: 'default',
       size: 'default',
+      appearance: 'default',
     },
   },
 )
@@ -72,6 +126,7 @@ export interface IconButtonProps
 const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
   (
     {
+      appearance,
       className,
       children,
       asChild,
@@ -94,7 +149,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         {...(asChild ? {} : { type: type ?? 'button' })}
         aria-label={name}
         testdata-id={testId}
-        className={iconButtonVariants({ variant, size, className })}
+        className={iconButtonVariants({ appearance, variant, size, className })}
         ref={ref}
         {...props}
       >

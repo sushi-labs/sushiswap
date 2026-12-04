@@ -9,6 +9,7 @@ import { flexRender, type Header } from '@tanstack/react-table'
 import classNames from 'classnames'
 import { useCallback, useMemo } from 'react'
 import { Button } from '../button'
+import type { TableVariant } from '../table'
 import {
   Tooltip,
   TooltipContent,
@@ -20,10 +21,12 @@ type DataTableColumnHeaderProps<TData, TValue> = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   'title'
 > & {
+  appearance?: TableVariant
   header: Header<TData, TValue>
 }
 
 export function DataTableColumnHeader<TData, TValue>({
+  appearance,
   header,
 }: DataTableColumnHeaderProps<TData, TValue>) {
   const onClick = useCallback(() => {
@@ -84,7 +87,12 @@ export function DataTableColumnHeader<TData, TValue>({
   return (
     <div className={classNames('flex items-center', className)}>
       {description ? (
-        <Button onClick={onClick} variant="ghost" size="xs">
+        <Button
+          appearance={appearance}
+          onClick={onClick}
+          variant="ghost"
+          size="xs"
+        >
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -104,7 +112,13 @@ export function DataTableColumnHeader<TData, TValue>({
           </TooltipProvider>
         </Button>
       ) : (
-        <Button onClick={onClick} variant="ghost" size="xs" className="!gap-0">
+        <Button
+          appearance={appearance}
+          onClick={onClick}
+          variant="ghost"
+          size="xs"
+          className="!gap-0"
+        >
           {Title}
           {header.column.getIsSorted() === 'desc' ? (
             <CaretDownIcon className="ml-2 h-4 w-4" />

@@ -98,6 +98,7 @@ export const AccountCharts = () => {
           >
             {VIEWS.map((v) => (
               <Button
+                appearance="perps"
                 key={v.value}
                 size="xs"
                 variant={v.value === view.value ? 'perps-secondary' : 'ghost'}
@@ -141,6 +142,7 @@ export const AccountCharts = () => {
         {!address ? (
           <div className="flex items-center justify-center h-full min-h-[192px]">
             <ConnectButton
+              appearance="perps"
               namespace="evm"
               className="mx-auto"
               variant="perps-default"

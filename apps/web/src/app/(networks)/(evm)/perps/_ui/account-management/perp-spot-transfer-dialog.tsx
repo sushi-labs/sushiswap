@@ -207,7 +207,12 @@ export const PerpSpotTransferDialog = ({
           {trigger ? (
             trigger
           ) : (
-            <Button className="w-full" variant="perps-secondary" size="sm">
+            <Button
+              appearance="perps"
+              className="w-full"
+              variant="perps-secondary"
+              size="sm"
+            >
               Perps
               <ArrowsUpDownIcon className="w-3 h-3 rotate-90" /> Spot
             </Button>
@@ -233,7 +238,12 @@ export const PerpSpotTransferDialog = ({
         {trigger ? (
           trigger
         ) : (
-          <Button className="w-full" variant="perps-secondary" size="sm">
+          <Button
+            appearance="perps"
+            className="w-full"
+            variant="perps-secondary"
+            size="sm"
+          >
             Perps
             <ArrowsUpDownIcon className="w-3 h-3 rotate-90" /> Spot
           </Button>
@@ -256,6 +266,7 @@ export const PerpSpotTransferDialog = ({
                   : 'Spot'}{' '}
               </div>
               <IconButton
+                appearance="perps"
                 variant="perps-secondary"
                 onClick={handleDstToggle}
                 className="!rounded-full"
@@ -315,6 +326,7 @@ export const PerpSpotTransferDialog = ({
                 className="!px-2 !py-0.5 !text-sm"
               />
               <Button
+                appearance="perps"
                 size="xs"
                 variant={'perps-secondary'}
                 onClick={handleMaxAmount}
@@ -335,11 +347,13 @@ export const PerpSpotTransferDialog = ({
 
             <PerpsChecker.Legal size="default" variant="perps-tertiary">
               <Checker.Connect
+                appearance="perps"
                 size="default"
                 variant="perps-tertiary"
                 namespace="evm"
               >
                 <Checker.Custom
+                  appearance="perps"
                   size="default"
                   showChildren={Boolean(amount) && Number(amount) > 0}
                   buttonText={'Enter Amount'}
@@ -348,6 +362,7 @@ export const PerpSpotTransferDialog = ({
                   variant="perps-tertiary"
                 >
                   <Checker.Custom
+                    appearance="perps"
                     size="default"
                     showChildren={!insufficientBalance}
                     buttonText={'Insufficient Balance'}
@@ -356,6 +371,7 @@ export const PerpSpotTransferDialog = ({
                     variant="perps-tertiary"
                   >
                     <Button
+                      appearance="perps"
                       size="default"
                       className="w-full"
                       onClick={transferUsdc}
