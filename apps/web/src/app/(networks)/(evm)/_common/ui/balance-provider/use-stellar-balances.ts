@@ -41,7 +41,6 @@ export function useStellarBalances(
           './fetch-stellar-balances'
         )
         return fetchStellarBalances({
-          chainId,
           account,
           tokenAddresses: [tokenAddress],
         })
