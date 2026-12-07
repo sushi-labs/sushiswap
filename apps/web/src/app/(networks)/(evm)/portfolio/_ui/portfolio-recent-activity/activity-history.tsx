@@ -1,4 +1,11 @@
-import { Button, Loader } from '@sushiswap/ui'
+import {
+  Button,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  Loader,
+} from '@sushiswap/ui'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { ActivityList } from './activity-list'
 import {
@@ -7,6 +14,24 @@ import {
 } from './use-portfolio-activity'
 
 const PAGE_SIZE = 20
+
+export function ActivityHistoryDialogContent({
+  wallets,
+}: {
+  wallets: PortfolioActivityWallets
+}): ReactNode {
+  return (
+    <DialogContent className="!flex max-h-[85dvh] flex-col overflow-hidden">
+      <DialogHeader className="shrink-0">
+        <DialogTitle>Activity</DialogTitle>
+        <DialogDescription className="sr-only">
+          Transactions for your connected wallets.
+        </DialogDescription>
+      </DialogHeader>
+      <ActivityHistory wallets={wallets} inDialog />
+    </DialogContent>
+  )
+}
 
 export function ActivityHistory({
   wallets,

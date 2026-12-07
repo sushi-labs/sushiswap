@@ -1,18 +1,12 @@
 'use client'
 
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
-import {
-  Button,
-  Card,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@sushiswap/ui'
+import { Button, Card, Dialog, DialogTrigger } from '@sushiswap/ui'
 import { type ReactNode, useId } from 'react'
-import { ActivityHistory } from './activity-history'
+import {
+  ActivityHistory,
+  ActivityHistoryDialogContent,
+} from './activity-history'
 import { ActivityList } from './activity-list'
 import {
   type PortfolioActivityWallets,
@@ -75,15 +69,7 @@ export function PortfolioRecentActivity({
           </div>
           <ActivityList activity={activity} />
         </Card>
-        <DialogContent className="!flex max-h-[85dvh] flex-col overflow-hidden">
-          <DialogHeader className="shrink-0">
-            <DialogTitle>Activity</DialogTitle>
-            <DialogDescription className="sr-only">
-              Transactions for your connected wallets.
-            </DialogDescription>
-          </DialogHeader>
-          <ActivityHistory wallets={wallets} inDialog />
-        </DialogContent>
+        <ActivityHistoryDialogContent wallets={wallets} />
       </Dialog>
     </section>
   )

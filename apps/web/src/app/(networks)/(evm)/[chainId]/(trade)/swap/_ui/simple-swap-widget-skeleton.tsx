@@ -21,7 +21,7 @@ function SimpleSwapWidgetSkeleton({
           Loading Stellar swap
         </span>
       )}
-      <SimpleSwapWidgetFrame chainId={chainId}>
+      <SimpleSwapWidgetFrame chainId={chainId} loading>
         <CurrencyInputSkeleton
           showTokenDetails={isStellar}
           label={
