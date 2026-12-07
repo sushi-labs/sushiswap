@@ -1,0 +1,87 @@
+import { CheckIcon, DocumentDuplicateIcon } from '@heroicons/react/24/outline'
+import type { GetPortfolioWallet } from '@sushiswap/graph-client/data-api'
+import {
+  Button,
+  ClipboardController,
+  TabsList,
+  TabsTrigger,
+} from '@sushiswap/ui'
+import type { ReactElement, ReactNode } from 'react'
+import { shortenAddress } from 'sushi'
+
+const PORTFOLIO_TABS = [
+  { id: 'overview', title: 'Overview' },
+  { id: 'tokens', title: 'Tokens' },
+  { id: 'positions', title: 'Positions' },
+  { id: 'activity', title: 'Activity' },
+] as const
+
+export function PortfolioHeader({
+  address,
+  walletCount,
+  isRestoring,
+  children,
+}: {
+  address: GetPortfolioWallet[keyof GetPortfolioWallet]
+  walletCount: number
+  isRestoring: boolean
+  children: ReactNode
+}): ReactElement {
+  return (
+    <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto]">
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight lg:text-[2.75rem] lg:leading-tight">
+          Portfolio
+        </h1>
+        {walletCount > 1 ? (
+          <p className="mt-1 text-sm text-muted-foreground">
+            {walletCount} connected wallets
+          </p>
+        ) : address ? (
+          <ClipboardController>
+            {({ isCopied, setCopied }) => (
+              <Button
+                size="xs"
+                variant="blank"
+                className="!px-0 text-muted-foreground"
+                aria-label={isCopied ? 'Address copied' : 'Copy wallet address'}
+                onClick={() => setCopied(address)}
+              >
+                {shortenAddress(address)}
+                {isCopied ? (
+                  <CheckIcon className="size-3.5" />
+                ) : (
+                  <DocumentDuplicateIcon className="size-3.5" />
+                )}
+              </Button>
+            )}
+          </ClipboardController>
+        ) : (
+          <p className="mt-1 text-sm text-muted-foreground">
+            {isRestoring
+              ? 'Connecting wallet…'
+              : 'Connect a wallet to view your portfolio.'}
+          </p>
+        )}
+      </div>
+
+      <TabsList
+        variant="underline"
+        aria-label="Portfolio sections"
+        className="!justify-between !gap-2 lg:!hidden"
+      >
+        {PORTFOLIO_TABS.map(({ id, title }) => (
+          <TabsTrigger
+            key={id}
+            value={id}
+            variant="underline"
+            className="!px-1 !py-2 text-sm"
+          >
+            {title}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {children}
+    </div>
+  )
+}

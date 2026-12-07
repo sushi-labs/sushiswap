@@ -12,11 +12,14 @@ import { createRoot, type Root } from 'react-dom/client'
 import { EvmChainId, type EvmID } from 'sushi/evm'
 import type { ContractFunctionParameters } from 'viem'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { useSteerAccountPosition } from './use-steer-account-position'
+import {
+  useSteerAccountPosition,
+  useSteerAccountPositions,
+} from './use-steer-account-position'
 
 type Contract = ContractFunctionParameters & { chainId?: EvmChainId }
 type ContractResults = {
-  result: bigint | { amountToken0: bigint; amountToken1: bigint }
+  result?: bigint | { amountToken0: bigint; amountToken1: bigint }
 }[]
 
 const readContracts = vi.hoisted(() =>
@@ -64,6 +67,22 @@ function PositionReader({
   const position = useSteerAccountPosition(options)
 
   useEffect(() => onChange(position), [onChange, position])
+
+  return null
+}
+
+type PositionList = ReturnType<typeof useSteerAccountPositions>
+
+function PositionsReader({
+  vaultIds,
+  onChange,
+}: {
+  vaultIds: EvmID[]
+  onChange: (positions: PositionList) => void
+}): null {
+  const positions = useSteerAccountPositions({ account, vaultIds })
+
+  useEffect(() => onChange(positions), [onChange, positions])
 
   return null
 }
@@ -187,4 +206,63 @@ it('refreshes the cached balance, share supply, and reserves for just the select
     token0Balance: 10n,
     token1Balance: 20n,
   })
+})
+
+it('keeps readable positions when another held vault fails to return reserves', async () => {
+  const onPositions = vi.fn<(positions: PositionList) => void>()
+
+  readContracts.mockImplementation(async (contracts) =>
+    contracts.map(({ args, functionName }) => {
+      switch (functionName) {
+        case 'balanceOf':
+          return { result: 2n }
+        case 'totalSupply':
+          return { result: 10n }
+        case 'vaultBalancesByAddressWithFees':
+          if (args?.[0] === vaultAddress) return {}
+          return { result: { amountToken0: 100n, amountToken1: 200n } }
+        default:
+          throw new Error(`Unexpected contract call ${functionName}`)
+      }
+    }),
+  )
+
+  act(() => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <PositionsReader
+          vaultIds={[vaultId, otherVaultId]}
+          onChange={onPositions}
+        />
+      </QueryClientProvider>,
+    )
+  })
+
+  await act(async () => {
+    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0))
+  })
+  expect(onPositions.mock.lastCall?.[0]).toMatchObject({
+    data: [{ id: otherVaultId, token0Balance: 20n, token1Balance: 40n }],
+    isError: true,
+    isLoading: false,
+  })
+})
+
+it('resolves an empty vault catalog without reading contracts', () => {
+  const onPositions = vi.fn<(positions: PositionList) => void>()
+
+  act(() => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <PositionsReader vaultIds={[]} onChange={onPositions} />
+      </QueryClientProvider>,
+    )
+  })
+
+  expect(onPositions.mock.lastCall?.[0]).toMatchObject({
+    data: [],
+    isError: false,
+    isLoading: false,
+  })
+  expect(readContracts).not.toHaveBeenCalled()
 })

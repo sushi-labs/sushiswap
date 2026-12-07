@@ -30,8 +30,11 @@ export const useSteerAccountPositions = ({
   enabled = true,
 }: UseSteerAccountPositions) => {
   const queryClient = useQueryClient()
+  const vaultCount = vaultIds?.length
+  const canRead = Boolean(enabled && account && vaultCount)
   const {
     data: accountBalances,
+    isError: isAccountBalancesError,
     isLoading: isAccountBalancesLoading,
     queryKey: accountBalancesQueryKey,
   } = useReadContracts({
@@ -40,7 +43,7 @@ export const useSteerAccountPositions = ({
         ? getBalanceOfsContracts({ account, vaultIds })
         : undefined,
     query: {
-      enabled: Boolean(enabled && account && vaultIds),
+      enabled: canRead,
       select: (results) => {
         return results.flatMap((res, i) => {
           if (typeof res.result === 'undefined') return []
@@ -52,12 +55,13 @@ export const useSteerAccountPositions = ({
 
   const {
     data: totalSupplies,
+    isError: isTotalSuppliesError,
     isLoading: isTotalSuppliesLoading,
     queryKey: totalSuppliesQueryKey,
   } = useReadContracts({
     contracts: vaultIds ? getTotalSuppliesContracts({ vaultIds }) : undefined,
     query: {
-      enabled: Boolean(enabled && vaultIds),
+      enabled: Boolean(enabled && vaultCount),
       select: (results) => {
         return results.flatMap((res, i) => {
           if (typeof res.result === 'undefined') return []
@@ -69,12 +73,13 @@ export const useSteerAccountPositions = ({
 
   const {
     data: vaultReserves,
+    isError: isVaultReservesError,
     isLoading: isVaultReservesInitialLoading,
     queryKey: vaultReservesQueryKey,
   } = useReadContracts({
     contracts: vaultIds ? getVaultsReservesContracts({ vaultIds }) : undefined,
     query: {
-      enabled: Boolean(enabled && vaultIds),
+      enabled: Boolean(enabled && vaultCount),
       select: (results) => {
         return results.flatMap((res, i) => {
           if (typeof res.result === 'undefined') return []
@@ -94,9 +99,8 @@ export const useSteerAccountPositions = ({
   )
   useWatchByInterval({ keys: queryKeys, interval: 10_000 })
 
-  const canRefetch = Boolean(enabled && account && vaultIds?.length)
   const refetch = useCallback(async (): Promise<void> => {
-    if (!canRefetch) return
+    if (!canRead) return
 
     // The position card can be unmounted when a deposit confirms.
     await Promise.all(
@@ -108,23 +112,49 @@ export const useSteerAccountPositions = ({
         }),
       ),
     )
-  }, [canRefetch, queryClient, queryKeys])
+  }, [canRead, queryClient, queryKeys])
 
-  const data = useMemo(() => {
-    if (!accountBalances || !totalSupplies || !vaultReserves) return undefined
+  const { data, hasIncompleteReads } = useMemo(() => {
+    if (enabled && account && vaultCount === 0) {
+      return { data: [], hasIncompleteReads: false }
+    }
 
-    const positions = getAccountPositions({
+    if (!accountBalances || !totalSupplies || !vaultReserves) {
+      return { data: undefined, hasIncompleteReads: false }
+    }
+
+    const data = getAccountPositions({
       accountBalances,
       totalSupplies,
       vaultReserves,
     })
 
-    return positions
-  }, [accountBalances, totalSupplies, vaultReserves])
+    return {
+      data,
+      hasIncompleteReads:
+        accountBalances.length !== vaultCount ||
+        accountBalances.some(
+          ({ vaultId, balance }) =>
+            balance > 0n && !data.some(({ id }) => id === vaultId),
+        ),
+    }
+  }, [
+    account,
+    accountBalances,
+    enabled,
+    totalSupplies,
+    vaultCount,
+    vaultReserves,
+  ])
 
   return {
     data,
     refetch,
+    isError:
+      isAccountBalancesError ||
+      isTotalSuppliesError ||
+      isVaultReservesError ||
+      hasIncompleteReads,
     isLoading:
       isAccountBalancesLoading ||
       isTotalSuppliesLoading ||

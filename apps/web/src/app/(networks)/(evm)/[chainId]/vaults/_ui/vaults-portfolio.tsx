@@ -108,16 +108,30 @@ function ConnectedVaultsPortfolio({
   const [sorting, setSorting] = useState<SortingState>([
     { id: 'positionSize', desc: true },
   ])
-  const { data: positions, isLoading } = useSteerAccountPositionsExtended({
-    account,
-    chainId,
-  })
+  const {
+    data: positions,
+    isError,
+    isLoading,
+  } = useSteerAccountPositionsExtended({ account, chainId })
 
   const data = useMemo(
     () =>
       positions?.filter(({ vault }) => matchesVaultSearch(vault, search)) ?? [],
     [positions, search],
   )
+
+  if (isError && !isLoading && !positions?.length) {
+    return (
+      <VaultsPortfolioCard>
+        <p
+          className="p-4 text-center text-sm text-muted-foreground"
+          role="status"
+        >
+          Unable to load vault positions.
+        </p>
+      </VaultsPortfolioCard>
+    )
+  }
 
   return (
     <VaultsPortfolioCard

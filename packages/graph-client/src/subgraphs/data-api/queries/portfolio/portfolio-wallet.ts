@@ -19,6 +19,7 @@ export const PortfolioWalletQuery = graphql(
       totalUSD
       amountUSD24Change
       percentageChange24h
+      status
       tokens {
         id
         chainId
@@ -26,6 +27,7 @@ export const PortfolioWalletQuery = graphql(
         name
         symbol
         decimals
+        price
         price24hChange
         amountUSD24Change
         balance

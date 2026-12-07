@@ -1,5 +1,10 @@
 import type { PortfolioWalletToken } from '@sushiswap/graph-client/data-api'
-import type { ChainId } from 'sushi'
+import {
+  getUnifiedSwapParams,
+  isUnifiedSwapChainId,
+  selectUnifiedSwapToken,
+} from 'src/lib/swap/unified-swap'
+import { type ChainId, getChainById } from 'sushi'
 import {
   type EvmAddress,
   EvmChainId,
@@ -14,12 +19,14 @@ const nativeAddressAliases: Partial<Record<ChainId, EvmAddress>> = {
   [EvmChainId.POLYGON]: '0x0000000000000000000000000000000000001010',
 }
 
+type PortfolioToken = Pick<PortfolioWalletToken, 'chainId' | 'address'>
+
 function hasSushiToken(chainId: ChainId): chainId is keyof typeof SUSHI {
   return Object.hasOwn(SUSHI, chainId)
 }
 
 export function getTokenParams(
-  token: Pick<PortfolioWalletToken, 'chainId' | 'address'>,
+  token: PortfolioToken,
   isNative: boolean,
 ): string {
   if (
@@ -31,19 +38,39 @@ export function getTokenParams(
     }).toString()
   }
 
-  let token0: typeof token.address | 'NATIVE' = token.address
+  return new URLSearchParams({
+    token0: getPortfolioTokenParam(token, isNative),
+  }).toString()
+}
 
+export function getPortfolioSellHref(
+  token: PortfolioToken,
+  isNative: boolean,
+): string | undefined {
+  const { chainId } = token
+  if (!isUnifiedSwapChainId(chainId)) return undefined
+
+  const params = selectUnifiedSwapToken(
+    getUnifiedSwapParams('', chainId),
+    'INPUT',
+    chainId,
+    getPortfolioTokenParam(token, isNative),
+  )
+  return `/${getChainById(chainId).key}/swap?${params.toString()}`
+}
+
+function getPortfolioTokenParam(
+  { chainId, address }: PortfolioToken,
+  isNative: boolean,
+): PortfolioToken['address'] | 'NATIVE' {
   if (
-    token.chainId === EvmChainId.ARC &&
-    token.address.toLowerCase() === evmNativeAddress.toLowerCase()
+    chainId === EvmChainId.ARC &&
+    address.toLowerCase() === evmNativeAddress.toLowerCase()
   ) {
-    token0 = USDC[token.chainId].address
-  } else if (
-    isNative ||
-    token.address.toLowerCase() === nativeAddressAliases[token.chainId]
-  ) {
-    token0 = 'NATIVE'
+    return USDC[chainId].address
   }
 
-  return new URLSearchParams({ token0 }).toString()
+  return isNative || address.toLowerCase() === nativeAddressAliases[chainId]
+    ? 'NATIVE'
+    : address
 }

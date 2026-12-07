@@ -1,4 +1,10 @@
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@sushiswap/ui'
+import {
+  classNames,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type { ReactElement } from 'react'
 import { type ChainId, getChainById } from 'sushi'
@@ -9,10 +15,12 @@ export function NetworkFilter({
   options,
   selectedChainId,
   onSelectChainId,
+  triggerClassName = '!rounded-lg',
 }: {
   selectedChainId: NetworkFilterType
   onSelectChainId: (chainId: NetworkFilterType) => void
   options: NetworkFilterType[]
+  triggerClassName?: string
 }): ReactElement {
   return (
     <Select
@@ -24,7 +32,10 @@ export function NetworkFilter({
     >
       <SelectTrigger
         aria-label="Filter by network"
-        className="!w-fit shrink-0 !border-0 !rounded-lg text-sm !bg-muted focus:!border-pink"
+        className={classNames(
+          '!w-fit shrink-0 !border-0 text-sm !bg-muted focus:!border-pink',
+          triggerClassName,
+        )}
       >
         {selectedChainId === 'All' ? (
           'All'

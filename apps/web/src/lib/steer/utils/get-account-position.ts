@@ -16,36 +16,21 @@ export function getAccountPositions({
   totalSupplies,
   vaultReserves,
 }: GetAccountPositions) {
-  if (
-    accountBalances.length !== totalSupplies.length ||
-    accountBalances.length !== vaultReserves.length
-  ) {
-    throw new Error(
-      'accountBalances, totalSupplies, and vaultReserves must be the same length',
-    )
-  }
+  return accountBalances.flatMap(({ vaultId, balance: accountBalance }) => {
+    const supply = totalSupplies.find((entry) => entry.vaultId === vaultId)
+    const reserves = vaultReserves.find((entry) => entry.vaultId === vaultId)
 
-  const vaultIds = accountBalances.map((_) => _.vaultId)
-
-  return vaultIds.flatMap((vaultId) => {
-    const accountBalanceEl = accountBalances.find((_) => _.vaultId === vaultId)
-    const totalSupplyEl = totalSupplies.find((_) => _.vaultId === vaultId)
-    const vaultReserveEl = vaultReserves.find((_) => _.vaultId === vaultId)
-
-    if (!accountBalanceEl || !totalSupplyEl || !vaultReserveEl) {
+    if (!supply || !reserves) {
       return []
     }
 
-    const accountBalance = accountBalanceEl.balance
-    const totalSupply = totalSupplyEl.totalSupply
-    const vaultReserve = vaultReserveEl
-
+    const { totalSupply } = supply
     let token0Balance = 0n
     let token1Balance = 0n
 
     if (totalSupply !== 0n) {
-      token0Balance = (vaultReserve.reserve0 * accountBalance) / totalSupply
-      token1Balance = (vaultReserve.reserve1 * accountBalance) / totalSupply
+      token0Balance = (reserves.reserve0 * accountBalance) / totalSupply
+      token1Balance = (reserves.reserve1 * accountBalance) / totalSupply
     }
 
     const { address, chainId } = getChainIdAddressFromId(vaultId)

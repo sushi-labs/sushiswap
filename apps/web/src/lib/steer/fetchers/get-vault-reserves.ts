@@ -36,7 +36,7 @@ export function getVaultsReservesContracts({
 }
 
 interface GetVaultsReserves extends GetVaultsReservesContracts {
-  client: PublicClient
+  client: Pick<PublicClient, 'multicall'>
 }
 
 export async function getVaultsReserves({

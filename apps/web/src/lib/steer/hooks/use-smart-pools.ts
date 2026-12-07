@@ -3,14 +3,17 @@
 import {
   type GetSmartPools,
   getSmartPools,
-  type SmartPoolsV1,
 } from '@sushiswap/graph-client/data-api'
-import { useQuery } from '@tanstack/react-query'
+import { queryOptions, useQuery } from '@tanstack/react-query'
+
+export function smartPoolsQueryOptions(args: GetSmartPools, enabled = true) {
+  return queryOptions({
+    queryKey: ['smart-pools', args],
+    queryFn: () => getSmartPools(args),
+    enabled: Boolean(enabled && args.chainId),
+  })
+}
 
 export function useSmartPools(args: GetSmartPools, shouldFetch = true) {
-  return useQuery<SmartPoolsV1>({
-    queryKey: ['smart-pools', args],
-    queryFn: async () => await getSmartPools(args),
-    enabled: Boolean(shouldFetch && args.chainId),
-  })
+  return useQuery(smartPoolsQueryOptions(args, shouldFetch))
 }

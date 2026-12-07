@@ -1,5 +1,4 @@
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
-import { getPortfolioWallet } from '@sushiswap/graph-client/data-api'
 import {
   classNames,
   SkeletonBox,
@@ -7,47 +6,13 @@ import {
   SkeletonText,
   TextField,
 } from '@sushiswap/ui'
-import { useQuery } from '@tanstack/react-query'
-import ms from 'ms'
 import { useCallback, useMemo, useState } from 'react'
 import { useAccounts } from 'src/lib/wallet/hooks/use-accounts'
-import { ChainId, formatPercent, formatUSD } from 'sushi'
+import { formatPercent, formatUSD } from 'sushi'
 import { getPortfolioTokenTotals } from './get-portfolio-token-totals'
 import { NetworkFilter, type NetworkFilterType } from './network-filter'
 import { PortfolioTokensList } from './portfolio-tokens-list'
-
-function usePortfolioWallet(
-  addresses: {
-    evmAddress: ReturnType<typeof useAccounts>['evm']['address']
-    svmAddress: ReturnType<typeof useAccounts>['svm']['address']
-    stellarAddress: ReturnType<typeof useAccounts>['stellar']['address']
-  },
-  refetchInterval = ms('10m'),
-) {
-  return useQuery({
-    queryKey: ['portfolio-wallet', addresses],
-    queryFn: async () => {
-      if (
-        !addresses.evmAddress &&
-        !addresses.svmAddress &&
-        !addresses.stellarAddress
-      )
-        return null
-      const data = await getPortfolioWallet(addresses)
-      const tokens = data.tokens.filter(
-        (token) => token.chainId !== ChainId.APTOS,
-      )
-      return tokens.length === data.tokens.length
-        ? data
-        : { ...data, ...getPortfolioTokenTotals(tokens), tokens }
-    },
-    enabled:
-      !!addresses.evmAddress ||
-      !!addresses.svmAddress ||
-      !!addresses.stellarAddress,
-    refetchInterval,
-  })
-}
+import { usePortfolioWallet } from './use-portfolio-wallet'
 
 export function PortfolioWalletTokens() {
   const { evm, svm, stellar } = useAccounts()

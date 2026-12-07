@@ -23,7 +23,7 @@ export function getTotalSuppliesContracts({
 }
 
 interface GetTotalSupplies extends GetTotalSuppliesContracts {
-  client: PublicClient
+  client: Pick<PublicClient, 'multicall'>
 }
 
 export async function getTotalSupplies({ client, vaultIds }: GetTotalSupplies) {

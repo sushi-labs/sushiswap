@@ -26,7 +26,7 @@ export function getBalanceOfsContracts({
 }
 
 interface GetBalanceOfs extends GetBalanceOfsContracts {
-  client: PublicClient
+  client: Pick<PublicClient, 'multicall'>
 }
 
 export async function getBalanceOfs({

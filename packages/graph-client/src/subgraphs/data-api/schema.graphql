@@ -23,15 +23,6 @@ type SushiDayBuckets {
 }
 
 type Query {
-  """
-  Search the public token and pool catalogs, or browse trending tokens with a blank query.
-  """
-  globalSearch(
-    query: String! = ""
-    chainIds: [ChainId!]
-    type: GlobalSearchType! = ALL
-    first: Int! = 6
-  ): GlobalSearchResult!
   sushiDayBuckets(chainId: SushiSwapChainId!): SushiDayBuckets!
   bladePools(chainId: BladeChainId!): [BladePool!]!
   bladePool(address: Bytes!, chainId: BladeChainId!): BladePool!
@@ -98,9 +89,16 @@ type Query {
   """The latest 100 liquidity removes, newest first."""
   v4Burns(poolId: Bytes!, chainId: SushiSwapV4ChainId!): [V4LiquidityChange!]!
   portfolioWallet(evmAddress: EvmAddress, svmAddress: SvmAddress, stellarAddress: StellarAccountAddress, chainIds: [PortfolioChainId!], customTokens: [PortfolioTokenId!]): PortfolioWallet!
+  portfolioValueHistory(wallets: PortfolioWalletsInput!, range: PortfolioValueHistoryRange!): PortfolioValueHistory!
+  portfolioActivity(wallets: PortfolioWalletsInput!, first: Int!, after: String): PortfolioActivity!
   portfolioLiquidityPositions(id: ID!): PortfolioPositions!
   portfolioClaimables(id: ID!): PortfolioClaimables!
   portfolioHistory(id: ID!): [PortfolioTransaction!]!
+
+  """
+  Search the public token and pool catalogs, or browse trending tokens with a blank query.
+  """
+  globalSearch(query: String! = "", chainIds: [ChainId!], type: GlobalSearchType! = ALL, first: Int! = 6): GlobalSearchResult!
   smartPools(chainId: SmartPoolChainId!): [BasicSmartPool!]!
   vault(chainId: SmartPoolChainId!, vaultAddress: Bytes!): Vault!
   vaults(chainId: SmartPoolChainId!, poolAddress: Bytes!): [Vault!]!
@@ -1193,6 +1191,11 @@ enum Protocol {
 type Token {
   id: ID!
   chainId: Int!
+
+  """
+  Native currency is 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, already
+  translated from the zero address V4 uses on chain.
+  """
   address: String!
   name: String!
   symbol: String!
@@ -1739,12 +1742,135 @@ enum PortfolioWalletStatus {
 }
 
 type PortfolioWallet {
+  """
+  Wallet-token subtotal. Use token chainId and address to reconcile vault receipts.
+  """
   totalUSD: Float!
   amountUSD24Change: Float
   percentageChange24h: Float
   tokens: [PortfolioToken!]!
   status: PortfolioWalletStatus!
   failedChainIds: [PortfolioChainId!]!
+}
+
+input PortfolioWalletsInput {
+  evmAddress: EvmAddress
+  svmAddress: SvmAddress
+  stellarAddress: StellarAccountAddress
+}
+
+enum PortfolioValueHistoryRange {
+  """The previous 24 hours."""
+  DAY
+  WEEK
+  MONTH
+  YEAR
+  ALL
+}
+
+type PortfolioValueHistoryPoint {
+  """Unix seconds."""
+  timestamp: Int!
+  totalUSD: Float!
+  tokensUSD: Float!
+  vaultsUSD: Float!
+}
+
+type PortfolioValueHistory {
+  """
+  Total USD value at the latest available point in the requested range. Null when no points are available.
+  """
+  totalUSD: Float
+
+  """USD change between comparable points in the requested range."""
+  changeUSD: Float
+
+  """
+  changeUSD divided by the starting point's totalUSD, multiplied by 100. Null when changeUSD is unavailable or the starting value is zero.
+  """
+  percentChangeUSD: Float
+
+  """Unix timestamp of the first available point in the requested range."""
+  availableFrom: Int
+
+  """Unix timestamp of the last available point in the requested range."""
+  availableTo: Int
+
+  """Ascending points for the requested range."""
+  points: [PortfolioValueHistoryPoint!]!
+}
+
+enum PortfolioActivityAction {
+  """Swap within one chain."""
+  SWAP
+
+  """Swap across two chains."""
+  XSWAP
+
+  """Conversion of the native asset to its wrapped token."""
+  WRAP
+
+  """Conversion of the wrapped token back to the native asset."""
+  UNWRAP
+  SEND
+  RECEIVE
+  LIQUIDITY_COLLECTION
+  LIQUIDITY_WITHDRAWAL
+  VAULT_DEPOSIT
+  VAULT_WITHDRAWAL
+}
+
+type PortfolioActivityToken {
+  address: ContractAddress!
+  symbol: String
+
+  """Integer amount in base units."""
+  amount: BigInt!
+  decimals: Int!
+}
+
+type PortfolioActivityEvent {
+  id: ID!
+
+  """Origin chain of the activity."""
+  fromChainId: PortfolioChainId!
+
+  """
+  Destination chain of an XSWAP, or the activity chain for other actions.
+  """
+  toChainId: PortfolioChainId!
+
+  """Transaction hash on fromChainId."""
+  fromTxHash: String!
+
+  """Transaction hash on toChainId for an XSWAP."""
+  toTxHash: String
+
+  """Unix seconds."""
+  timestamp: Int!
+  action: PortfolioActivityAction!
+  sends: [PortfolioActivityToken!]!
+  receives: [PortfolioActivityToken!]!
+
+  """
+  Execution-time USD value, when available. Swaps are valued from one side.
+  """
+  valueUSD: Float
+  vaultId: ID
+  pair: String
+}
+
+type PortfolioActivityPageInfo {
+  """
+  Pass this opaque cursor with the same wallet set to continue, including after a short page.
+  """
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+type PortfolioActivity {
+  events: [PortfolioActivityEvent!]!
+  pageInfo: PortfolioActivityPageInfo!
 }
 
 enum TransactionTokenType {
@@ -1786,6 +1912,46 @@ type PortfolioTransaction {
   approve: PortfolioTransactionToken
   gasFeeNative: Float!
   gasFeeUSD: Float!
+}
+
+enum GlobalSearchType {
+  ALL
+  TOKENS
+  POOLS
+}
+
+type GlobalSearchResult {
+  tokens: [GlobalSearchToken!]!
+  pools: [GlobalSearchPool!]!
+}
+
+type GlobalSearchToken {
+  id: ID!
+  chainId: ChainId!
+  address: ContractAddress!
+  name: String!
+  symbol: String!
+  decimals: Int!
+  approvalStatus: TokenApprovalStatus!
+  logoUrl: String
+}
+
+type GlobalSearchPool {
+  id: ID!
+  chainId: ChainId!
+  identifier: String!
+  name: String!
+  protocol: Protocol!
+  token0: GlobalSearchPoolAsset!
+  token1: GlobalSearchPoolAsset!
+}
+
+type GlobalSearchPoolAsset {
+  chainId: ChainId!
+  address: String!
+  name: String!
+  symbol: String!
+  decimals: Int!
 }
 
 type BasicSmartPool {
@@ -1894,11 +2060,30 @@ scalar TerminalPoolKey
 
 scalar TerminalPositionId
 
+type TerminalToken {
+  address: EvmAddress!
+  name: String!
+  symbol: String!
+  decimals: Int!
+}
+
 type TerminalQueries {
+  """Active pool and stored token definitions, without market valuation."""
+  pool(key: TerminalPoolKey!): TerminalPool!
+
   """
   Active pools. Pool key breaks sort ties; reuse the same ordering on subsequent pages.
   """
   pools(chainId: TerminalChainId!, after: TerminalPoolKey, first: Int = 50, orderBy: TerminalPoolOrderBy = CREATED_BLOCK, orderDirection: TerminalOrderDirection = DESC): TerminalPoolConnection!
+
+  """
+  Active pools that traded in the interval, ranked by their USD volume there,
+  capped at 1000 turns of the pool's current USD-anchor liquidity, optionally
+  filtered by token name, symbol or address. The first page fixes the ranking for ten
+  minutes; endCursor continues that ranking, while each page's metrics are
+  live.
+  """
+  discoverPools(chainId: TerminalChainId!, search: String, interval: TerminalMarketInterval = ONE_DAY, orderDirection: TerminalOrderDirection = DESC, after: String, first: Int = 50): TerminalDiscoveryConnection!
 
   """
   The pool's trades with block timestamps in [from, to), newest first by
@@ -1917,14 +2102,16 @@ type TerminalQueries {
   A pool's TVL and volume over time, newest first: the token amounts of every
   open position at each point, in range or not and excluding fees, valued in
   the denomination at the pool's own last price. Buckets starting in
-  [from, to) each get a point, an empty one carrying the level forward;
-  buckets starting after now, or ending at or before the pool's creation, are
-  omitted, so the oldest holds the creation. Empty buckets count toward
+  [from, to) each get a point, an empty one carrying the level forward; the
+  newest is now's, or the newest stored minute's when later, and buckets
+  ending at or before the pool's creation are omitted, so the oldest holds the
+  creation. Empty buckets count toward
   first. EVENT returns one point per trade or liquidity change in [from, to),
   newest first by (timestamp, block, log). Pages over unverified history may
   shift between requests when repairs remove or insert events. Pages and
-  streamCursor follow TerminalPage; on a live stream a quiet bucket boundary
-  sends nothing, so carry the newest level forward into new buckets.
+  streamCursor follow TerminalPage. A live stream upserts every point from
+  each change on; a quiet bucket boundary sends nothing, so carry the newest
+  level forward into new buckets.
   """
   poolSeries(input: TerminalPoolSeriesInput!): TerminalSeriesConnection!
 
@@ -1959,10 +2146,39 @@ type TerminalQueries {
   by (block, log).
   """
   positionChanges(input: TerminalPositionChangesInput!): TerminalPositionChangeConnection!
+
+  """
+  A token's holders on a chain, largest balance first, live as of the chain's
+  token ledger's live block. Null until the chain's token ledger is live, for
+  an address that never emitted a Transfer, and for a token whose balances do
+  not follow its Transfer events. Pages follow current
+  balances, so a holder whose balance changes between pages may be skipped or
+  repeated.
+  """
+  tokenHolders(input: TerminalTokenHoldersInput!): TerminalTokenHolders
+
+  """
+  The tokens a wallet holds on a chain with their live balances, in a stable
+  order. Tokens whose balances do not follow their Transfer events are left
+  out. Null until the chain's token ledger is live.
+  """
+  walletHoldings(input: TerminalWalletHoldingsInput!): TerminalWalletHoldingConnection
   market(pool: TerminalPoolKey!): TerminalMarket!
-  metrics(input: TerminalMetricsInput!): TerminalMetrics!
-  marketStats(input: TerminalMetricsInput!): TerminalMarketStats!
+
+  """
+  The token's supply as its chain's token ledger derives it. Null for a native
+  currency or unregistered token, until the chain's ledger is live, and for a
+  token the ledger cannot derive: an excluded emitter or an untrusted token.
+  """
   supply(chainId: TerminalChainId!, token: EvmAddress!): TerminalSupply
+
+  """
+  A registered ERC-20 token's safety checks that no event carries, checked
+  when read: a token's first read waits for its check, and an answer due
+  again is served while a fresh one runs. Every field is null for an address
+  that is not a registered ERC-20 token.
+  """
+  tokenSecurity(chainId: TerminalChainId!, token: EvmAddress!): TerminalTokenSecurity!
 
   """Verification scopes ordered by key ascending; after is a scope key."""
   coverage(chainId: TerminalChainId!, after: ID, first: Int = 100): TerminalCoverageConnection!
@@ -1981,13 +2197,13 @@ enum TerminalOrderDirection {
 
 type TerminalPoolConnection {
   nodes: [TerminalPool!]!
-  hasNextPage: Boolean!
+  hasMore: Boolean!
   endCursor: TerminalPoolKey
 }
 
 type TerminalCoverageConnection {
   nodes: [TerminalCoverage!]!
-  hasNextPage: Boolean!
+  hasMore: Boolean!
   endCursor: ID
 }
 
@@ -1996,8 +2212,8 @@ interface TerminalPool {
   chainId: TerminalChainId!
   deployment: String!
   dex: String
-  token0: EvmAddress!
-  token1: EvmAddress!
+  token0: TerminalToken!
+  token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
   fee: TerminalPoolFee!
@@ -2027,8 +2243,8 @@ type TerminalUniswapV3Pool implements TerminalPool {
   chainId: TerminalChainId!
   deployment: String!
   dex: String
-  token0: EvmAddress!
-  token1: EvmAddress!
+  token0: TerminalToken!
+  token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
   fee: TerminalStaticFee!
@@ -2042,8 +2258,8 @@ type TerminalPancakeSwapInfinityPool implements TerminalPool {
   chainId: TerminalChainId!
   deployment: String!
   dex: String
-  token0: EvmAddress!
-  token1: EvmAddress!
+  token0: TerminalToken!
+  token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
   fee: TerminalPoolFee!
@@ -2060,8 +2276,8 @@ type TerminalUniswapV4Pool implements TerminalPool {
   chainId: TerminalChainId!
   deployment: String!
   dex: String
-  token0: EvmAddress!
-  token1: EvmAddress!
+  token0: TerminalToken!
+  token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
   fee: TerminalPoolFee!
@@ -2237,6 +2453,7 @@ type TerminalCandle {
 
   """
   Sum of known USD trade amounts; trades without USD pricing contribute zero.
+  Volumes skip transactions that trade both directions in the pool.
   """
   volumeUsd: Float!
   volumeBase: Float!
@@ -2313,8 +2530,8 @@ type TerminalSeriesPoint {
   """
   Token0's amount in USD at the close: the pool's price at the close and its
   USD anchor's price just before it, as metrics value TVL. Null for EVENT
-  points and stream updates, without a price or USD anchor, or with
-  incomplete history.
+  points, without a price or USD anchor, or with incomplete history. Stream
+  updates omit it, like every USD field: pages own them.
   """
   value0Usd: Float
 
@@ -2324,15 +2541,21 @@ type TerminalSeriesPoint {
   """value0Usd + value1Usd, when both are known."""
   valueUsd: Float
 
-  """Sum of absolute raw token0 trade amounts."""
+  """
+  Sum of absolute raw token0 trade amounts. Buckets skip transactions that
+  trade both directions in the pool; EVENT points carry their trade's own
+  amount.
+  """
   volume0: BigInt!
 
-  """Sum of absolute raw token1 trade amounts."""
+  """Sum of absolute raw token1 trade amounts, counted like volume0."""
   volume1: BigInt!
 
   """
   USD value of the bucket's trades, each at its stored price; trades without
-  one count nothing. Null for EVENT points and stream updates.
+  one count nothing, nor do transactions that trade both directions in the
+  pool.
+  Null for EVENT points; stream updates omit it.
   """
   volumeUsd: Float
 
@@ -2363,11 +2586,46 @@ enum TerminalSeriesEventKind {
 
 type TerminalWindow {
   interval: TerminalMarketInterval!
+
+  """
+  Known USD volume: priced trades only, zero when none are priced, skipping
+  transactions that trade both directions in the pool.
+  """
   volumeUsd: Float!
   feesUsd: Float!
+
+  """Trades in the window, one per pool swap."""
   tradeCount: Int!
   pricedCount: Int!
   unpricedCount: Int!
+
+  """
+  Swaps that took token0 out of the pool: buys of token0, sells of token1.
+  """
+  buyCount0: Int!
+
+  """Known USD volume of the buyCount0 swaps, counted like volumeUsd."""
+  buyVolume0Usd: Float!
+
+  """
+  The pool's prices and values strictly before the window starts, as the
+  pricing engine values it, to compare with the market's current ones. Read
+  only when selected.
+  """
+  baseline: TerminalWindowBaseline
+}
+
+"""
+The pricing engine's values for a pool strictly before a window's start, by the
+same rules as the market's current ones. All are null when the pool was
+created inside the window.
+"""
+type TerminalWindowBaseline {
+  price0Usd: Float
+  price1Usd: Float
+  tvlUsd: Float
+  value0Usd: Float
+  value1Usd: Float
 }
 
 type TerminalMarket {
@@ -2393,35 +2651,171 @@ type TerminalMarket {
   Token1's principal valued in USD; consumers apply their own trust caps.
   """
   value1Usd: Float
+
+  """
+  FDV and market cap value the same supply: an ERC-20 token's burn-adjusted
+  supply on this chain, or the native currency's global circulating supply
+  from CoinGecko. Null without a price or a supply observed within the hour.
+  """
   fdv0Usd: Float
   fdv1Usd: Float
   marketCap0Usd: Float
   marketCap1Usd: Float
-  asOf: Int!
-  isStale: Boolean!
 
   """
-  Whether verification and projection cover the market state block. False can
-  mean the state is newer than chain finality, not that ingestion is behind.
+  The second the windows are anchored to: each starts its length before it and
+  runs through the read's snapshot, as prices and values do, so every trade
+  streamCursor covers is counted.
   """
-  canonicalComplete: Boolean!
+  asOf: Int!
   pricingComplete: Boolean!
   verifiedThrough: BigInt
-  marketRevision: BigInt!
-  streamCursor: BigInt!
+
+  """
+  Resumes /stream/terminal/trades from this read's snapshot: the trade stream
+  delivers exactly the trades committed after it.
+  """
+  streamCursor: String!
+}
+
+input TerminalTokenHoldersInput {
+  chainId: TerminalChainId!
+  token: EvmAddress!
+  first: Int = 50
+  after: String
+}
+
+type TerminalTokenHolders {
+  """Holders with a positive balance."""
+  holderCount: Int!
+
+  """Mints less burns: the token's Transfers from and to the zero address."""
+  supply: BigInt!
+
+  """The balance of 0x000000000000000000000000000000000000dEaD."""
+  burned: BigInt!
+
+  """
+  The ten largest balances summed, leaving out the burn address and the
+  pooled liquidity Terminal's protocols hold. Divide by supply for the top 10
+  holders' share.
+  """
+  top10Balance: BigInt!
+
+  """
+  The highest block live balances include; a block live capture missed stays
+  missing until verification corrects it.
+  """
+  liveBlock: BigInt!
+
+  """Every block up to this one is applied exactly."""
+  verifiedBlock: BigInt!
+  holders: TerminalTokenHolderConnection!
+
+  """
+  Resumes /stream/terminal/holders from this read's snapshot, bound to the
+  token and first; null on later pages. Each update replaces this first page
+  whole; drop later pages loaded before it, as ranks move across them.
+  """
+  streamCursor: String
+}
+
+type TerminalTokenHolderConnection {
+  nodes: [TerminalTokenHolder!]!
+  endCursor: String
+  hasMore: Boolean!
+}
+
+type TerminalTokenHolder {
+  holder: EvmAddress!
+  balance: BigInt!
+}
+
+input TerminalWalletHoldingsInput {
+  chainId: TerminalChainId!
+  holder: EvmAddress!
+  first: Int = 50
+  after: String
+}
+
+type TerminalWalletHoldingConnection {
+  nodes: [TerminalWalletHolding!]!
+  endCursor: String
+  hasMore: Boolean!
+
+  """The highest block the balances include."""
+  liveBlock: BigInt!
+}
+
+type TerminalWalletHolding {
+  token: EvmAddress!
+  balance: BigInt!
 }
 
 type TerminalSupply {
-  contractTotalSupply: BigInt!
-  adjustedSupply: BigInt!
+  """
+  Mints less burns: the contract's totalSupply() less its zero-address balance.
+  """
+  totalSupply: BigInt!
+
+  """
+  totalSupply less the balance of 0x000000000000000000000000000000000000dEaD.
+  FDV and market cap value this supply.
+  """
+  burnAdjustedSupply: BigInt!
   blockNumber: BigInt!
   observedAt: Int!
   isStale: Boolean!
 }
 
+type TerminalTokenSecurity {
+  """
+  Whether Sourcify holds the contract's verified source; null until it
+  answers. A contract verified only on a block explorer reads false. Verified
+  stays verified; false is checked again on a read an hour later.
+  """
+  verified: Boolean
+
+  """Unix seconds of the latest check attempt, including one that failed."""
+  checkedAt: Int
+
+  """
+  The token's first buyers, counted from its trades whether or not Sourcify
+  answers; null for an address that is not a registered ERC-20 token.
+  """
+  firstBuyers: TerminalFirstBuyers
+}
+
+type TerminalFirstBuyers {
+  """
+  The token's first buyers, up to 100: the distinct transaction senders of
+  its first buys across its earliest pools, from its very first trade,
+  creator included, counting trades not yet verified.
+  """
+  count: Int!
+
+  """
+  How many of them still hold nearly everything they bought: a live balance
+  of at least 95% of their buys in the token's pools, a margin for transfer
+  taxes. Null while the ledger cannot serve the token.
+  """
+  holding: Int
+}
+
 type TerminalCoverage {
   key: ID!
-  family: String!
+
+  """
+  What the scope verifies: `event_history`, a market family's events, or
+  `token_ledger`, the chain's token balances.
+  """
+  kind: String!
+
+  """
+  The market family whose event history the scope verifies; null for the
+  token ledger.
+  """
+  family: String
   fromBlock: BigInt!
   verifiedBlock: BigInt
   verifiedHash: Bytes
@@ -2445,127 +2839,6 @@ enum TerminalCandleInterval {
   ONE_HOUR
   FOUR_HOURS
   ONE_DAY
-}
-
-input TerminalMetricsInput {
-  pool: TerminalPoolKey!
-}
-
-type TerminalMetrics {
-  version: BigInt!
-  priceUsd: Float
-  marketCapitalizationUsd: Float
-  fullyDilutedValuationUsd: Float
-  currentTvlUsd: Float
-
-  """
-  Known USD volume of observed trades per window, including unfinalized trades.
-  Zero for no trades; null when trades exist but none are priced. Partial sums
-  remain available; inspect volumeCoverage for missing USD valuations.
-  """
-  volumeUsd: TerminalNullableWindowValues!
-
-  """
-  Pricing counts for the same observed trades as volumeUsd, not verification coverage.
-  """
-  volumeCoverage: TerminalVolumeCoverage!
-  tvlChangePercent: TerminalNullableWindowValues!
-  asOf: String!
-  source: String!
-
-  """
-  Whether the market snapshot is missing or older than two minutes.
-  Independent of finality, verification progress and USD pricing coverage.
-  """
-  isStale: Boolean!
-}
-
-type TerminalVolumeCoverage {
-  h1: TerminalPricingCoverage!
-  h6: TerminalPricingCoverage!
-  h12: TerminalPricingCoverage!
-  h24: TerminalPricingCoverage!
-}
-
-type TerminalPricingCoverage {
-  pricedCount: Int!
-  unpricedCount: Int!
-}
-
-type TerminalNullableWindowValues {
-  h1: Float
-  h6: Float
-  h12: Float
-  h24: Float
-}
-
-type TerminalMarketStats {
-  m5: TerminalMarketStatsWindow!
-  h1: TerminalMarketStatsWindow!
-  h6: TerminalMarketStatsWindow!
-  h24: TerminalMarketStatsWindow!
-
-  """
-  Latest non-null post-swap marginal pool price before `asOf`, used for live
-  replay.
-  """
-  priceUsd: Float
-
-  """
-  The upper bound every window in this response was calculated against. All four
-  come from one database snapshot taken at this instant, so they are always
-  mutually consistent -- a shorter window never reports more volume than a
-  longer one containing it.
-  """
-  asOf: String!
-
-  """
-  Terminal pool cursor captured in the same database snapshot as all windows.
-  """
-  streamCursor: BigInt!
-}
-
-type TerminalMarketStatsWindow {
-  pricedCount: Int!
-  unpricedCount: Int!
-
-  """
-  Upper bound this window was calculated against. Always equal to the response's
-  top-level `asOf`, because every window comes from the same snapshot; read it
-  from either place.
-  """
-  asOf: String!
-
-  """
-  Known USD buy volume, or null when none of the window's trades are priced.
-  """
-  buyVolumeUsd: Float
-
-  """
-  Known USD sell volume, or null when none of the window's trades are priced.
-  """
-  sellVolumeUsd: Float
-
-  """
-  Known USD volume. Compare pricedCount with totalTradeCount to distinguish
-  complete, partial and unavailable coverage.
-  """
-  totalVolumeUsd: Float
-  buyCount: Int!
-  sellCount: Int!
-
-  """
-  Trades in the window, counted per pool swap. One transaction that touches the
-  pool more than once — a split route, or an arbitrage that buys and sells —
-  counts once per swap, so this is always `buyCount` + `sellCount`.
-  """
-  totalTradeCount: Int!
-
-  """Window-start marginal USD price of the managed base token."""
-  priceBaselineUsd: Float
-
-  """USD price change from priceBaselineUsd."""
-  priceChangePercent: Float
 }
 
 input TerminalPositionsInput {
@@ -2719,6 +2992,35 @@ type TerminalPositionChange {
   """Fees collected, where the position manager reports them."""
   fees: TerminalTokenAmounts
   transactionSender: EvmAddress
+}
+
+type TerminalDiscoveryConnection {
+  nodes: [TerminalDiscoveredPool!]!
+  hasMore: Boolean!
+  endCursor: String
+}
+
+"""
+A ranked pool with its live discovery metrics over the requested interval.
+"""
+type TerminalDiscoveredPool {
+  pool: TerminalPool!
+  buys: Int!
+  priceChangePercent: Float
+
+  """
+  The base token's market cap: its burn-adjusted supply on this chain, or the
+  native currency's global circulating supply from CoinGecko, at its USD price.
+  Null without a price or a supply observed within the hour.
+  """
+  marketCapUsd: Float
+  holders: Int
+  sparkline: [Float!]!
+  volumeUsd: Float!
+  tradeCount: Int!
+  price0Usd: Float
+  price1Usd: Float
+  tvlUsd: Float
 }
 
 type StellarTokenMetadata {
@@ -2884,7 +3186,9 @@ scalar ContractAddress
 """A field whose value is a Solana address"""
 scalar SvmAddress
 
-"""A field whose value is an EVM address"""
+"""
+A field whose value is an EVM address. Native currency is 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, already translated from the zero address protocols such as Uniswap V4 use on chain; the zero address never denotes native currency.
+"""
 scalar EvmAddress
 
 """A field whose value is a Stellar account address (G…)"""
@@ -2946,44 +3250,4 @@ enum DataSource {
   STALE_CACHE
   WEB3
   COINGECKO
-}
-
-enum GlobalSearchType {
-  ALL
-  TOKENS
-  POOLS
-}
-
-type GlobalSearchResult {
-  tokens: [GlobalSearchToken!]!
-  pools: [GlobalSearchPool!]!
-}
-
-type GlobalSearchToken {
-  id: ID!
-  chainId: ChainId!
-  address: ContractAddress!
-  name: String!
-  symbol: String!
-  decimals: Int!
-  approvalStatus: TokenApprovalStatus!
-  logoUrl: String
-}
-
-type GlobalSearchPool {
-  id: ID!
-  chainId: ChainId!
-  identifier: String!
-  name: String!
-  protocol: Protocol!
-  token0: GlobalSearchPoolAsset!
-  token1: GlobalSearchPoolAsset!
-}
-
-type GlobalSearchPoolAsset {
-  chainId: ChainId!
-  address: String!
-  name: String!
-  symbol: String!
-  decimals: Int!
 }
