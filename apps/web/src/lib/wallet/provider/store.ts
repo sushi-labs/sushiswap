@@ -1,13 +1,15 @@
 import { useSyncExternalStore } from 'react'
 import type { WalletConnection, WalletNamespace } from '../types'
 
-let connections: WalletConnection[] = []
+const initialConnections: WalletConnection[] = []
+let connections = initialConnections
 const shouldTrackWalletRestoration = process.env.NEXT_PUBLIC_APP_ENV !== 'test'
-let isRestoringByNamespace: Record<WalletNamespace, boolean> = {
+const initialRestorationState: Record<WalletNamespace, boolean> = {
   evm: shouldTrackWalletRestoration,
   svm: shouldTrackWalletRestoration,
   stellar: false,
 }
+let isRestoringByNamespace = initialRestorationState
 // Restoration only covers the initial provider hydration. Once a namespace
 // settles, delayed provider status changes must not put the UI back into its
 // startup loading state.
@@ -126,14 +128,16 @@ export function watchConnections(listener: () => void) {
   }
 }
 
+// A streamed component can hydrate after the providers have restored the wallet.
+// Use the state that produced the server markup until hydration completes.
 export function useConnections(): WalletConnection[] {
   return useSyncExternalStore(
     (cb) => {
       connectionListeners.add(cb)
       return () => connectionListeners.delete(cb)
     },
-    () => connections,
-    () => connections,
+    getConnections,
+    () => initialConnections,
   )
 }
 
@@ -144,6 +148,6 @@ export function useWalletRestorationState(): Record<WalletNamespace, boolean> {
       return () => restorationListeners.delete(cb)
     },
     () => isRestoringByNamespace,
-    () => isRestoringByNamespace,
+    () => initialRestorationState,
   )
 }

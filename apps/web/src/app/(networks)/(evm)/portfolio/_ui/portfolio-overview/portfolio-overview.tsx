@@ -7,12 +7,12 @@ import { type ReactElement, useEffect, useState } from 'react'
 import { SendTokenDialog } from 'src/app/(networks)/_ui/user-portfolio/portfolio-tokens/send-token-dialog'
 import { usePortfolioWallet } from 'src/app/(networks)/_ui/user-portfolio/portfolio-tokens/use-portfolio-wallet'
 import { isUnifiedSwapChainId } from 'src/lib/swap/unified-swap'
+import { useHydratedChainId } from 'src/lib/wagmi/hooks/use-hydrated-chain-id'
 import { useWalletConnection } from 'src/lib/wallet'
 import { useAccounts } from 'src/lib/wallet/hooks/use-accounts'
 import { EvmChainId } from 'sushi/evm'
 import { isStellarChainId, StellarChainId } from 'sushi/stellar'
 import { isSvmChainId, SvmChainId } from 'sushi/svm'
-import { useChainId } from 'wagmi'
 import { PortfolioActions } from '../portfolio-actions'
 import {
   type PortfolioHoldingCurrency,
@@ -32,7 +32,7 @@ type PortfolioWalletAddress = AddressFor<PortfolioHoldingCurrency['chainId']>
 export function PortfolioOverview(): ReactElement {
   const { evm, svm, stellar } = useAccounts()
   const { isRestoring } = useWalletConnection()
-  const chainId = useChainId()
+  const chainId = useHydratedChainId()
   const queryClient = useQueryClient()
   const wallets = {
     evmAddress: evm.address,
