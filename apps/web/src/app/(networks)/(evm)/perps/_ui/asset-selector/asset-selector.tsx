@@ -37,8 +37,13 @@ export const AssetSelector = () => {
   useEffect(() => {
     if (!asset) return
     const toggleSelector = (event: KeyboardEvent) => {
-      //command + k or ctrl + k
-      if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.shiftKey &&
+        !event.altKey &&
+        !event.repeat &&
+        event.key.toLowerCase() === 'k'
+      ) {
         event.preventDefault()
         setOpen(!open)
       }
@@ -71,6 +76,7 @@ export const AssetSelector = () => {
             <Button
               appearance="perps"
               aria-label="Asset Selector"
+              aria-keyshortcuts="Meta+Shift+K Control+Shift+K"
               variant="perps-secondary"
               size="sm"
               className="whitespace-nowrap hover:!bg-transparent items-center"
@@ -108,6 +114,7 @@ export const AssetSelector = () => {
           <Button
             appearance="perps"
             aria-label="Asset Selector"
+            aria-keyshortcuts="Meta+Shift+K Control+Shift+K"
             variant="perps-secondary"
             size="sm"
             className="whitespace-nowrap hover:!bg-transparent items-center"

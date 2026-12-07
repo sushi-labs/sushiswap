@@ -1,6 +1,7 @@
 export * from './analytics/index.js'
 export * from './blade/index.js'
 export * from './buyback/index.js'
+export * from './global-search/index.js'
 export * from './launchpad/index.js'
 export * from './perps/index.js'
 export * from './pool/index.js'

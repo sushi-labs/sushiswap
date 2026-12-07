@@ -3,6 +3,7 @@
 import { LinkInternal, Navigation } from '@sushiswap/ui'
 import { SushiWithTextIcon } from '@sushiswap/ui/icons/sushi-with-text-icon'
 import type { FC } from 'react'
+import { GlobalSearch } from 'src/app/(networks)/_ui/global-search/global-search'
 import { WagmiHeaderComponents } from 'src/lib/wagmi/components/wagmi-header-components'
 import type { ChainId } from 'sushi'
 import { launchpadHeaderElements } from './header-elements'
@@ -35,10 +36,13 @@ export const LaunchpadHeader: FC<LaunchpadHeaderProps> = ({
           hideSushiDropdown
           leftElements={launchpadHeaderElements(chainKey)}
           rightElement={
-            <WagmiHeaderComponents
-              networks={networks}
-              selectedNetwork={chainId}
-            />
+            <>
+              <GlobalSearch />
+              <WagmiHeaderComponents
+                networks={networks}
+                selectedNetwork={chainId}
+              />
+            </>
           }
         />
       </div>

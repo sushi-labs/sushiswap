@@ -17,27 +17,30 @@ import {
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { type ReactElement, useLayoutEffect, useRef, useState } from 'react'
 import { getNetworkName } from 'src/lib/network'
-import type { TokenSelectorChainId } from './config'
+import type { ChainId } from 'sushi'
 
 const NETWORK_BUTTON_WIDTH = 52.5
 const NETWORK_GAP = 8
 
-interface NetworkSelectorBarProps<TChainId extends TokenSelectorChainId> {
+interface NetworkSelectorBarProps<TChainId extends ChainId> {
   networks: readonly TChainId[]
-  selectedNetwork: TChainId
+  selectedNetwork: TChainId | undefined
   onSelect: (chainId: TChainId) => void
+  onSelectAll?: () => void
 }
 
-export function NetworkSelectorBar<TChainId extends TokenSelectorChainId>({
+export function NetworkSelectorBar<TChainId extends ChainId>({
   networks,
   selectedNetwork,
   onSelect,
+  onSelectAll,
 }: NetworkSelectorBarProps<TChainId>): ReactElement {
   const [open, setOpen] = useState(false)
   const [visibleCount, setVisibleCount] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
   const moreButtonRef = useRef<HTMLButtonElement>(null)
   const hasOverflow = networks.length > visibleCount
+  const hasAllButton = Boolean(onSelectAll)
 
   useLayoutEffect(() => {
     const container = containerRef.current
@@ -50,20 +53,16 @@ export function NetworkSelectorBar<TChainId extends TokenSelectorChainId>({
       // Layout widths stay accurate while the dialog's opening animation scales it.
       const width = Number.parseFloat(getComputedStyle(container).width)
       const moreWidth = Number.parseFloat(getComputedStyle(moreButton).width)
-      const allNetworksWidth =
-        networks.length * (NETWORK_BUTTON_WIDTH + NETWORK_GAP) - NETWORK_GAP
+      const slotWidth = NETWORK_BUTTON_WIDTH + NETWORK_GAP
+      const availableWidth = width - (hasAllButton ? slotWidth : 0)
+      const allNetworksWidth = networks.length * slotWidth - NETWORK_GAP
 
-      if (allNetworksWidth <= width) {
+      if (allNetworksWidth <= availableWidth) {
         setVisibleCount(networks.length)
         setOpen(false)
       } else {
         setVisibleCount(
-          Math.max(
-            0,
-            Math.floor(
-              (width - moreWidth) / (NETWORK_BUTTON_WIDTH + NETWORK_GAP),
-            ),
-          ),
+          Math.max(0, Math.floor((availableWidth - moreWidth) / slotWidth)),
         )
       }
     }
@@ -73,12 +72,13 @@ export function NetworkSelectorBar<TChainId extends TokenSelectorChainId>({
     observer.observe(container)
     observer.observe(moreButton)
     return () => observer.disconnect()
-  }, [networks.length])
+  }, [networks.length, hasAllButton])
 
   const visibleNetworks = networks.slice(0, visibleCount)
 
   if (
     visibleNetworks.length > 0 &&
+    selectedNetwork !== undefined &&
     networks.includes(selectedNetwork) &&
     !visibleNetworks.includes(selectedNetwork)
   ) {
@@ -90,8 +90,25 @@ export function NetworkSelectorBar<TChainId extends TokenSelectorChainId>({
       ref={containerRef}
       className="relative flex w-full min-w-0 shrink-0 items-center py-2"
       style={{ gap: NETWORK_GAP }}
+      role="group"
       aria-label="Networks"
     >
+      {onSelectAll ? (
+        <Button
+          type="button"
+          variant="ghost"
+          aria-label="All networks"
+          aria-pressed={selectedNetwork === undefined}
+          style={{ width: NETWORK_BUTTON_WIDTH }}
+          className={classNames(
+            '!h-12 shrink-0 !p-2 rounded-lg border font-normal',
+            selectedNetwork === undefined ? 'border-pink' : 'border-accent',
+          )}
+          onClick={onSelectAll}
+        >
+          All
+        </Button>
+      ) : null}
       {visibleNetworks.map((network) => (
         <Button
           key={network}

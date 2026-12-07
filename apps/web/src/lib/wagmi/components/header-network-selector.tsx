@@ -83,7 +83,7 @@ export const HeaderNetworkSelector: FC<{
             {getNetworkName(selectedNetwork ?? chainId)}
           </div>
         )}
-        <ChevronDown className="w-4 h-4 dark:text-[#A0A0A0]" />
+        <ChevronDown className="w-4 h-4 text-primary hidden lg:block" />
       </Button>
     </NetworkSelector>
   )

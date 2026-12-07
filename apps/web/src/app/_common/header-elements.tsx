@@ -204,14 +204,14 @@ export const headerElements = ({
           key={`portfolio:custom`}
           className={classNames(
             navigationElementShowMap['desktop'],
-            'md:hidden lg:hidden xl:flex',
+            'md:hidden lg:flex xl:flex',
           )}
         >
           <NavigationMenuLink
             href={'/portfolio'}
             className={classNames(
               navigationMenuTriggerStyle,
-              'focus:bg-transparent hover:!bg-secondary',
+              'focus:bg-transparent hover:!bg-muted',
             )}
           >
             Portfolio

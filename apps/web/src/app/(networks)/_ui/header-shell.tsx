@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import { headerElements } from 'src/app/_common/header-elements'
 import { SushiNavigationDropdown } from 'src/app/_common/navigation'
 import type { ChainId } from 'sushi'
+import { GlobalSearch } from './global-search/global-search'
 
 interface HeaderShellProps {
   chainId: ChainId
@@ -49,13 +50,18 @@ export function HeaderShell({
       </div>
       <Navigation
         className={classNames(
-          '!pl-0 lg:!pl-4 !z-[unset]',
+          '!px-0  !z-[unset]',
           variant === 'transparent' &&
             '!bg-[unset] dark:!bg-[unset] !border-transparent dark:!border-transparent',
         )}
         hideSushiDropdown
         leftElements={headerElements({ chainId, includeOnramper })}
-        rightElement={rightElement}
+        rightElement={
+          <>
+            <GlobalSearch />
+            {rightElement}
+          </>
+        }
       />
     </>
   )
