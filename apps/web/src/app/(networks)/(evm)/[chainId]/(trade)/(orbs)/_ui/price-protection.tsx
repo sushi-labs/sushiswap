@@ -81,7 +81,7 @@ export const PriceProtection: FC<{
                 }
               />
             </div>
-            <div className="my-4 h-px w-full dark:bg-slate-200/5 bg-gray-900/5" />
+            <div className="my-4 h-px w-full bg-accent-foreground opacity-5" />
           </>
         ) : null}
         <div className="flex justify-between gap-[60px] mb-3">
@@ -108,7 +108,7 @@ export const PriceProtection: FC<{
               </HoverCardPrimitive.Portal>
             </Label>
           </div>
-          <span className="text-sm font-semibold dark:text-slate-400 text-gray-600">
+          <span className="text-sm font-semibold text-muted-foreground">
             {isAuto ? `${DEFAULT_PRICE_PROTECTION}%` : `${priceProtection}%`}
           </span>
         </div>

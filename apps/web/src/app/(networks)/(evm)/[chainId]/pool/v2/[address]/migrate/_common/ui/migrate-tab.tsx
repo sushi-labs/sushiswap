@@ -675,7 +675,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
                                               <div className="flex flex-col gap-1">
                                                 {midPrice?.toSignificant(6)}{' '}
                                                 {token1?.symbol}
-                                                <span className="text-xs text-gray-500 dark:text-slate-400">
+                                                <span className="text-xs text-muted-foreground">
                                                   $
                                                   {fiatAmountsAsNumber[0].toFixed(
                                                     2,
@@ -726,7 +726,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
                                                       ).symbol
                                                     }
                                                   </div>
-                                                  <span className="text-xs font-normal text-gray-600 dark:text-slate-400">
+                                                  <span className="text-xs font-normal text-muted-foreground">
                                                     {formatUSD(v3FiatValue0)}
                                                   </span>
                                                 </div>
@@ -756,14 +756,14 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
                                                       ).symbol
                                                     }
                                                   </div>
-                                                  <span className="text-xs font-normal text-gray-600 dark:text-slate-400">
+                                                  <span className="text-xs font-normal text-muted-foreground">
                                                     {formatUSD(v3FiatValue1)}
                                                   </span>
                                                 </div>
                                               </List.KeyValue>
                                             )}
                                             <div className="p-4">
-                                              <div className="h-0.5 w-full bg-gray-100 dark:bg-slate-200/5" />
+                                              <div className="h-0.5 w-full bg-muted" />
                                             </div>
                                             {token0Value && (
                                               <List.KeyValue
@@ -790,7 +790,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
                                                       ).symbol
                                                     }
                                                   </div>
-                                                  <span className="text-xs font-normal text-gray-600 dark:text-slate-400">
+                                                  <span className="text-xs font-normal text-muted-foreground">
                                                     {formatUSD(
                                                       refund0FiatValue,
                                                     )}
@@ -822,7 +822,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
                                                       ).symbol
                                                     }
                                                   </div>
-                                                  <span className="text-xs font-normal text-gray-600 dark:text-slate-400">
+                                                  <span className="text-xs font-normal text-muted-foreground">
                                                     {formatUSD(
                                                       refund1FiatValue,
                                                     )}

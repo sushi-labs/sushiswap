@@ -87,19 +87,17 @@ export const ListItem: ListItemComponent = ({
             </div>
           )}
           <div className="flex flex-col gap-0.5 items-start">
-            <span className="text-sm font-medium dark:text-slate-200">
+            <span className="text-sm font-medium dark:text-accent-foreground">
               {title}
             </span>
             {subtitle && (
-              <span className="text-[10px] text-gray-700 dark:text-slate-400 text-left">
+              <span className="text-[10px] text-muted-foreground text-left">
                 {subtitle}
               </span>
             )}
           </div>
           {typeof value === 'string' ? (
-            <span className="text-xs text-gray-500 dark:text-slate-500">
-              {value}
-            </span>
+            <span className="text-xs text-muted-foreground">{value}</span>
           ) : (
             value
           )}

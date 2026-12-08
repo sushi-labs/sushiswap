@@ -21,7 +21,7 @@ export function ManageV3PoolPositionsTable({
       hideClosedPositions={hideClosed}
       actions={
         <div className="flex items-center gap-3 whitespace-nowrap">
-          <span className="text-sm font-medium text-gray-600 dark:text-slate-400">
+          <span className="text-sm font-medium text-muted-foreground">
             Hide closed
           </span>
           <Switch

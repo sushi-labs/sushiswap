@@ -105,7 +105,7 @@ const _SteerStrategyLiquidityDistribution: FC<
   }
 
   if (rangeState === 'invalid' || !data || !current || !steerRange) {
-    return <div className="text-slate-300 text-sm">Invalid data.</div>
+    return <div className="text-muted-foreground text-sm">Invalid data.</div>
   }
 
   return (

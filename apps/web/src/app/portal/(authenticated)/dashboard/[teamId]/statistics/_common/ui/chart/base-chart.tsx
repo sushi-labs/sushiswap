@@ -173,7 +173,7 @@ export function BaseChart<EnabledTimeframes extends Timeframe[]>({
           params.splice(showCount, restLength)
 
           const date = new Date(Number(params[0].data[0]))
-          return `<div class="flex flex-col gap-0.5 paper bg-white/50 dark:bg-slate-800 black:bg-muted px-4 py-3 rounded-xl overflow-hidden shadow-lg">
+          return `<div class="flex flex-col gap-0.5 paper bg-[color:color-mix(in_srgb,var(--background)_50%,transparent)] dark:bg-muted black:bg-muted px-4 py-3 rounded-xl overflow-hidden shadow-lg">
             ${params
               .map(
                 (serie, i) =>
@@ -188,8 +188,8 @@ export function BaseChart<EnabledTimeframes extends Timeframe[]>({
                   </div>`,
               )
               .join('')}
-                    ${restLength > 0 ? `<div class="text-xs text-gray-500 dark:text-slate-400 black:text-muted-foreground font-medium mt-1">And ${restLength} more</div>` : ''}       
-                    <span class="text-xs text-gray-500 dark:text-slate-400 black:text-muted-foreground font-medium mt-1">
+                    ${restLength > 0 ? `<div class="text-xs text-muted-foreground font-medium mt-1">And ${restLength} more</div>` : ''}
+                    <span class="text-xs text-muted-foreground font-medium mt-1">
                     ${
                       date instanceof Date && !Number.isNaN(date?.getTime())
                         ? format(

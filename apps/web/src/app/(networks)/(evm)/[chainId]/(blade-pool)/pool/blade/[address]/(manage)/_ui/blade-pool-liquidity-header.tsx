@@ -93,7 +93,7 @@ export const BladePoolLiquidityHeader: FC<PoolHeader> = ({
                 </Badge>
               </div>
               <div className="flex flex-col items-center gap-1 sm:items-start">
-                <h1 className="text-center text-xl font-bold text-gray-900 dark:text-slate-50 break-words sm:text-left sm:text-2xl">
+                <h1 className="text-center text-xl font-bold text-primary break-words sm:text-left sm:text-2xl">
                   {tokenSymbols.map((symbol, index) => (
                     <Fragment key={index}>
                       {index > 0 && (

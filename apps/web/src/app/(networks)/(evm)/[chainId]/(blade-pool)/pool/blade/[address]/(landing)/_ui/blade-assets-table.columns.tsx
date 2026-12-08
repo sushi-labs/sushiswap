@@ -21,9 +21,7 @@ export const NAME_COLUMN: ColumnDef<BladePoolAsset, unknown> = {
             <CurrencyFiatIcon width={20} height={20} />
           </div>
           <div className="flex flex-col">
-            <span className="font-medium text-gray-900 text-sm dark:text-slate-50">
-              USD
-            </span>
+            <span className="font-medium text-primary text-sm">USD</span>
           </div>
         </div>
       )
@@ -37,7 +35,7 @@ export const NAME_COLUMN: ColumnDef<BladePoolAsset, unknown> = {
           <Currency.Icon disableLink currency={token} width={20} height={20} />
         </div>
         <div className="flex flex-col">
-          <span className="font-medium text-gray-900 text-sm dark:text-slate-50">
+          <span className="font-medium text-primary text-sm">
             {token.symbol}
           </span>
         </div>

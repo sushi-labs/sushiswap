@@ -28,7 +28,7 @@ export async function TeamBalanceCard({ teamId }: { teamId: string }) {
               currency: 'USD',
             })}
           </div>
-          {/* <div className="text-sm text-slate-300 flex justify-between">
+          {/* <div className="text-sm text-muted-foreground flex justify-between">
             <span>Which should last you until:</span>
             <span>29th of September 2024</span>
           </div> */}

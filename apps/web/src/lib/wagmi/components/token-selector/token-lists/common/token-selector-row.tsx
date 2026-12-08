@@ -132,9 +132,7 @@ function TokenSelectorRowBase<TChainId extends TokenSelectorChainId>({
                     <div
                       className={classNames(
                         'rounded-full',
-                        isPerps
-                          ? 'bg-perps-background'
-                          : 'bg-white dark:bg-slate-800 black:bg-gray-900',
+                        isPerps ? 'bg-perps-background' : 'bg-background',
                       )}
                     >
                       <CheckCircleIcon
@@ -208,9 +206,7 @@ function TokenSelectorRowBase<TChainId extends TokenSelectorChainId>({
                           className={classNames(
                             selected ? 'font-semibold' : 'font-medium',
                             'truncate text-right',
-                            isPerps
-                              ? 'text-perps-muted'
-                              : 'text-gray-900 dark:text-slate-50 black:text-slate-50',
+                            isPerps ? 'text-perps-muted' : 'text-primary',
                           )}
                         >
                           {balance?.toSignificant(6)}
@@ -268,7 +264,7 @@ function TokenSelectorRowBase<TChainId extends TokenSelectorChainId>({
                             'block truncate text-right text-sm font-medium',
                             isPerps
                               ? 'text-perps-muted-50'
-                              : 'text-gray-500 dark:text-slate-400',
+                              : 'text-muted-foreground',
                           )}
                         >
                           {price

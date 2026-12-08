@@ -250,13 +250,13 @@ it('switches history periods and inverts the active series, including spot and b
       controls.map(
         (button) => button.getAttribute('aria-label') ?? button.textContent,
       ),
-    ).toEqual(['1D', '1W', '1M', '1Y', 'All Time'])
+    ).toEqual(['1D', '1W', '1M', '1Y', 'ALL'])
     for (const control of controls.slice(0, 4)) {
       act(() => control.click())
       expectDateWindow(points[0].timestamp * 1000, now)
     }
     const allTime = controls.find(
-      (button) => button.getAttribute('aria-label') === 'All Time',
+      (button) => button.getAttribute('aria-label') === 'ALL',
     )
     if (!allTime) throw new Error('Missing all-time control')
     act(() => allTime.click())

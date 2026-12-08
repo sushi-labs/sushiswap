@@ -178,7 +178,7 @@ export const SimpleSwapTokenNotFoundDialog = () => {
               <List>
                 {token1NotInList ? <List.Label>Token 1</List.Label> : null}
                 <List.Control>
-                  <p className="p-3 text-sm text-gray-900 dark:text-slate-50">
+                  <p className="p-3 text-sm text-primary">
                     Could not retrieve token info for{' '}
                     <a
                       target="_blank"
@@ -206,7 +206,7 @@ export const SimpleSwapTokenNotFoundDialog = () => {
                         <Badge
                           position="bottom-right"
                           badgeContent={
-                            <div className="bg-white rounded-full dark:bg-slate-800">
+                            <div className="bg-secondary rounded-full">
                               <NetworkIcon
                                 width={20}
                                 height={20}
@@ -276,7 +276,7 @@ export const SimpleSwapTokenNotFoundDialog = () => {
               <List>
                 {token0NotInList ? <List.Label>Token 2</List.Label> : null}
                 <List.Control>
-                  <p className="p-3 text-sm text-gray-900 dark:text-slate-50">
+                  <p className="p-3 text-sm text-primary">
                     Could not retrieve token info for{' '}
                     <a
                       target="_blank"
@@ -304,7 +304,7 @@ export const SimpleSwapTokenNotFoundDialog = () => {
                         <Badge
                           position="bottom-right"
                           badgeContent={
-                            <div className="bg-white rounded-full dark:bg-slate-800">
+                            <div className="bg-secondary rounded-full">
                               <NetworkIcon
                                 width={20}
                                 height={20}

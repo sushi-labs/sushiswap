@@ -84,7 +84,7 @@ async function AcademyArticlePage({ params }: Props) {
             <ArticleLinks article={article} />
             <hr className="border border-accent" />
           </aside>
-          <article className="!prose-invert prose prose-slate">
+          <article className="!prose-invert prose">
             <div
               dangerouslySetInnerHTML={{
                 __html: body,

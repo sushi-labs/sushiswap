@@ -41,9 +41,7 @@ export const ClaimableRewardsTab: FC = () => {
         <CardHeader className="!px-0 !py-2">
           <CardTitle>
             Claimable Rewards{' '}
-            <span className="text-gray-400 dark:text-slate-500">
-              ({data.length})
-            </span>
+            <span className="text-muted-foreground">({data.length})</span>
           </CardTitle>
         </CardHeader>
         <DataTable

@@ -43,7 +43,7 @@ export const BladePoolHero: FC<BladePoolHeroProps> = ({ pool }) => {
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-7">
           <div className="relative flex">
             <Badge
-              className="!-right-[12px] !-bottom-0 z-[11] rounded-full border-2 border-slate-900 dark:border-slate-100"
+              className="!-right-[12px] !-bottom-0 z-[11] rounded-full border-2 border-primary"
               position="bottom-right"
               badgeContent={
                 <NetworkIcon chainId={pool.chainId} width={20} height={20} />

@@ -82,7 +82,7 @@ export const BladeAddSectionWidget: FC<BladeAddSectionWidgetProps> = ({
               )}
             {index !== inputs.length - 1 && (
               <div className="absolute left-1/2 transform -translate-x-1/2 -bottom-6 z-10">
-                <div className="p-1 bg-white dark:bg-slate-900 border border-accent rounded-full">
+                <div className="p-1 bg-background border border-accent rounded-full">
                   <PlusIcon
                     width={20}
                     height={20}

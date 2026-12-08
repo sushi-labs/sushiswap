@@ -12,7 +12,7 @@ function Block({ name, url }: FaqCategories[number]) {
       className={classNames(
         'md:text-lg md:py-3 md:px-5 px-4 py-2 rounded-lg text-sm whitespace-nowrap border',
         'bg-black bg-opacity-5 border-black border-opacity-30',
-        'dark:bg-white dark:bg-opacity-5 dark:border-slate-500 dark:border-opacity-20',
+        'dark:bg-white dark:bg-opacity-5 dark:border-accent dark:border-opacity-20',
       )}
     >
       {name}

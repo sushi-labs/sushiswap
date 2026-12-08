@@ -83,7 +83,7 @@ export function MobileNetworkSelector<
             'absolute inset-0 z-20 rounded-t-2xl p-6',
             theme === 'perps'
               ? 'bg-perps-background text-perps-muted'
-              : 'bg-gray-100 dark:bg-slate-800',
+              : 'bg-muted',
           )}
         >
           <DialogPrimitive.Close asChild className="absolute top-6 right-6">

@@ -191,7 +191,7 @@ const DropdownMenuSeparator = React.forwardRef<
   <DropdownMenuPrimitive.Separator
     ref={ref}
     className={classNames(
-      '-mx-1 my-1 h-px bg-gray-900/5 dark:bg-slate-200/5',
+      '-mx-1 my-1 h-px bg-[color:color-mix(in_srgb,var(--accent-foreground)_5%,transparent)]',
       className,
     )}
     {...props}

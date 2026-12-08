@@ -48,9 +48,7 @@ const CardOverlay = React.forwardRef<HTMLDivElement, CardOverlayProps>(
       ref={ref}
       className={classNames(
         'data-[state=active]:flex data-[state=inactive]:hidden rounded-2xl z-10 pointer-events-none absolute inset-0 justify-center items-center',
-        'bg-white/[0.8]',
-        'dark:bg-slate-900/[0.8]',
-        'black:bg-slate-900/[0.8]',
+        'bg-[color:color-mix(in_srgb,var(--background)_80%,transparent)]',
         className,
       )}
       {...props}

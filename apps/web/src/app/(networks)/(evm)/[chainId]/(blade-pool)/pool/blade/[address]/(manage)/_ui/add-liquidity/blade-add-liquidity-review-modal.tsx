@@ -347,7 +347,7 @@ const _BladeAddLiquidityReviewModal: FC<BladeAddLiquidityReviewModalProps> = ({
                               height={18}
                             />
                             <div>
-                              <div className="font-semibold text-sm text-gray-900 dark:text-slate-50">
+                              <div className="font-semibold text-sm text-primary">
                                 {input.token.symbol}
                               </div>
                               <div className="text-sm text-muted-foreground">
@@ -358,10 +358,10 @@ const _BladeAddLiquidityReviewModal: FC<BladeAddLiquidityReviewModalProps> = ({
                         }
                       >
                         <div className="flex flex-col items-end">
-                          <span className="text-sm text-gray-900 dark:text-slate-50 font-semibold">
+                          <span className="text-sm text-primary font-semibold">
                             {parsedAmount.toSignificant(6)}
                           </span>
-                          <span className="text-sm text-gray-400 dark:text-slate-400">
+                          <span className="text-sm text-muted-foreground">
                             {usdValue !== null ? formatUSD(usdValue) : '-'}
                           </span>
                         </div>

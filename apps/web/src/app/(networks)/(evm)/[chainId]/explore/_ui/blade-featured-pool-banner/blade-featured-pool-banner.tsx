@@ -42,7 +42,7 @@ export const BladeFeaturedPoolBanner: FC<BladeFeaturedPoolBannerProps> = ({
           <div className="flex w-full flex-col items-center gap-3 md:items-start md:justify-start md:gap-4">
             <div className="flex min-w-[54px]">
               <Badge
-                className="!-right-[12px] !-bottom-0 z-[11] rounded-full border-2 border-slate-900"
+                className="!-right-[12px] !-bottom-0 z-[11] rounded-full border-2 border-primary dark:border-background black:border-background"
                 position="bottom-right"
                 badgeContent={
                   <NetworkIcon chainId={pool.chainId} width={20} height={20} />

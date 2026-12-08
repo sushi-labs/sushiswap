@@ -166,8 +166,8 @@ export function NearIntentsCrossChainSwapTradeStats() {
       </TradeStatRow>
 
       {status ? (
-        <div className="flex justify-between items-center border-t border-gray-200 dark:border-slate-200/5 mt-2 pt-2">
-          <span className="font-medium text-sm text-gray-700 dark:text-slate-300">
+        <div className="flex justify-between items-center border-t border-muted mt-2 pt-2">
+          <span className="font-medium text-sm text-muted-foreground">
             Status
           </span>
           <span className="font-semibold text-right">{status}</span>

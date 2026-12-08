@@ -85,7 +85,7 @@ export function BalancePanel<TChainId extends BalanceChainId>({
       onClick={onClick}
       className={classNames(
         type === 'INPUT'
-          ? 'text-pink hover:text-pink-600 active:text-pink-700 hover:dark:text-slate-300'
+          ? 'text-pink hover:text-pink-600 active:text-pink-700 hover:dark:text-accent-foreground'
           : 'text-muted-foreground',
         'font-medium flex gap-1.5 items-center py-1 rounded-md text-xs',
       )}

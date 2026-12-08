@@ -12,7 +12,7 @@ function Block({ name, description, url, image }: FaqProducts[number]) {
       className={classNames(
         'flex flex-col justify-center md:text-lg md:py-6 px-3 py-4 rounded-lg text-sm border items-center space-y-6',
         'bg-black bg-opacity-[0.02] border-black border-opacity-30',
-        'dark:bg-white dark:bg-opacity-5 dark:border-slate-500 dark:border-opacity-20',
+        'dark:bg-white dark:bg-opacity-5 dark:border-accent dark:border-opacity-20',
       )}
     >
       {image ? (

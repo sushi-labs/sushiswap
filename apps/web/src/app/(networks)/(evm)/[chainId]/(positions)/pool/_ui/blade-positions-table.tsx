@@ -81,9 +81,7 @@ const NAME_COLUMN: ColumnDef<BladePosition, unknown> = {
           </Badge>
         </div>
         <div className="flex flex-col gap-0.5">
-          <span className="font-medium text-gray-900 dark:text-slate-50">
-            {poolName}
-          </span>
+          <span className="font-medium text-primary">{poolName}</span>
           {pool.isDeprecated && (
             <div className="flex gap-1">
               <div className="bg-amber-100 text-amber-900 text-[10px] px-2 rounded-full">
@@ -130,7 +128,7 @@ const POSITION_SIZE_COLUMN: ColumnDef<BladePosition, number> = {
   cell: ({ getValue }) => {
     const positionSize = getValue()
     return (
-      <span className="font-medium text-gray-900 dark:text-slate-50">
+      <span className="font-medium text-primary">
         {formatUSD(positionSize)}
       </span>
     )
@@ -148,7 +146,7 @@ const APR_COLUMN: ColumnDef<BladePosition, unknown> = {
   header: 'APR',
   accessorFn: (row) => row.pool.totalApr1d,
   cell: ({ row }) => (
-    <span className="font-medium text-gray-900 dark:text-slate-50">
+    <span className="font-medium text-primary">
       {formatPercent(row.original.pool.totalApr1d)}
     </span>
   ),
@@ -194,12 +192,12 @@ export const BladePositionsTable: FC<BladePositionsTableProps> = ({
           <div className="flex items-center justify-between">
             <span>
               My Blade Positions{' '}
-              <span className="text-gray-400 dark:text-slate-500">
+              <span className="text-muted-foreground">
                 ({_positions.length})
               </span>
             </span>
             <div className="flex items-center gap-3 whitespace-nowrap">
-              <span className="text-sm font-medium text-gray-600 dark:text-slate-400">
+              <span className="text-sm font-medium text-muted-foreground">
                 Show stablecoin types
               </span>
               <Switch

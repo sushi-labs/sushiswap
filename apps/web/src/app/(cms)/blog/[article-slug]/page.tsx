@@ -86,7 +86,7 @@ async function BlogArticlePage({ params }: Props) {
           <ArticleAuthors article={article} />
         </div>
         <div
-          className="prose dark:!prose-invert prose-slate !min-w-full"
+          className="prose dark:!prose-invert !min-w-full"
           dangerouslySetInnerHTML={{
             __html: body,
           }}

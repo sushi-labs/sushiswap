@@ -266,7 +266,7 @@ function CurrencyInput<
     >
       <div
         data-state={fetching ? 'active' : 'inactive'}
-        className="transition-all data-[state=inactive]:hidden data-[state=active]:block absolute inset-0 overflow-hidden p-4 before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_.5s_infinite] before:bg-gradient-to-r before:from-transparent dark:before:via-slate-50/10 before:via-gray-900/[0.07] before:to-transparent"
+        className="transition-all data-[state=inactive]:hidden data-[state=active]:block absolute inset-0 overflow-hidden p-4 before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_.5s_infinite] before:bg-gradient-to-r before:from-transparent before:via-[color:color-mix(in_srgb,var(--color)_8%,transparent)] before:to-transparent"
       />
       {label ? (
         <span id={labelId} className="text-sm text-muted-foreground">
@@ -299,9 +299,7 @@ function CurrencyInput<
                 {currency.symbol}
               </>
             ) : (
-              <span className="text-gray-400 dark:text-slate-500">
-                No token selected
-              </span>
+              <span className="text-muted-foreground">No token selected</span>
             )}
           </div>
         ) : null}

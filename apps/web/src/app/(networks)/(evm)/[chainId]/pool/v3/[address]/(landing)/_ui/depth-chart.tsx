@@ -484,7 +484,7 @@ export function DepthChart({
               y2={innerHeight}
               stroke="currentColor"
               strokeDasharray="4 5"
-              className="text-slate-500"
+              className="text-muted-foreground"
             />
             {hoverX !== null && hoverY !== null ? (
               <>
@@ -495,7 +495,7 @@ export function DepthChart({
                   y2={innerHeight}
                   stroke="currentColor"
                   strokeDasharray="3 4"
-                  className="text-slate-400"
+                  className="text-muted-foreground"
                 />
                 <circle
                   cx={hoverX}
@@ -515,7 +515,7 @@ export function DepthChart({
             y1={innerHeight}
             y2={innerHeight}
             stroke="currentColor"
-            className="text-slate-300 dark:text-slate-700"
+            className="text-accent"
           />
           {axisPoints.map((point) => (
             <text
@@ -523,7 +523,7 @@ export function DepthChart({
               x={xScale(point.logicalIndex)}
               y={innerHeight + 24}
               textAnchor="middle"
-              className="fill-slate-400 text-[10px]"
+              className="fill-muted-foreground text-[10px]"
             >
               {formatNumber(point.price)}
             </text>

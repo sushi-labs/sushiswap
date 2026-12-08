@@ -61,7 +61,7 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
     cell: (props) => (
       <div className="flex items-center gap-3 lg:gap-5">
         <Badge
-          className="border-2 border-slate-900 rounded-full z-[11]"
+          className="border-2 border-background rounded-full z-[11]"
           position="bottom-right"
           badgeContent={
             <NetworkIcon

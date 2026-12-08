@@ -6,7 +6,7 @@ import classNames from 'classnames'
 import * as React from 'react'
 
 const labelVariants = cva(
-  'text-sm font-medium dark:text-slate-200 [line-height:1] peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+  'text-sm font-medium dark:text-accent-foreground [line-height:1] peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
 )
 
 const Label = React.forwardRef<

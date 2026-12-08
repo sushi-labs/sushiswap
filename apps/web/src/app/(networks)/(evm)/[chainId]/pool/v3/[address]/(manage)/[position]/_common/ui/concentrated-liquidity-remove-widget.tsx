@@ -447,7 +447,7 @@ export const ConcentratedLiquidityRemoveWidget: FC<
                         ?.toSignificant(6)}{' '}
                       {expectedToken0?.symbol}
                     </div>
-                    <span className="text-xs text-gray-500 dark:text-slate-400">
+                    <span className="text-xs text-muted-foreground">
                       ${fiatAmountsAsNumber[0].toFixed(2)}
                     </span>
                   </div>
@@ -474,7 +474,7 @@ export const ConcentratedLiquidityRemoveWidget: FC<
                         ?.toSignificant(6)}{' '}
                       {expectedToken1?.symbol}
                     </div>
-                    <span className="text-xs text-gray-500 dark:text-slate-400">
+                    <span className="text-xs text-muted-foreground">
                       ${fiatAmountsAsNumber[1].toFixed(2)}
                     </span>
                   </div>

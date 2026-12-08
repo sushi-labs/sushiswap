@@ -31,14 +31,14 @@ function MostSearchedQuestionsDesktop({
 
   return (
     <div className="grid grid-cols-2 gap-x-16 lg:gap-x-24">
-      <div className="divide-y divide-slate-500 divide-opacity-50">
+      <div className="divide-y divide-accent divide-opacity-50">
         {firstHalf.map((topic, i) => (
           <div key={i} className="pt-2.5 pb-2.5 first:pt-0 last:pb-0">
             <Question {...topic} />
           </div>
         ))}
       </div>
-      <div className="divide-y divide-slate-500 divide-opacity-50">
+      <div className="divide-y divide-accent divide-opacity-50">
         {secondHalf.map((topic, i) => (
           <div key={i} className="pt-2.5 pb-2.5 first:pt-0 last:pb-0">
             <Question {...topic} />
@@ -55,7 +55,7 @@ function MostSearchedQuestionsMobile({
   questions: FaqMostSearched
 }) {
   return (
-    <div className="divide-y divide-slate-500 divide-opacity-50 gap-y-4">
+    <div className="divide-y divide-accent divide-opacity-50 gap-y-4">
       {questions.map((topic, i) => (
         <div key={i} className="first:pt-0 py-3 last:pb-0">
           <Question {...topic} />

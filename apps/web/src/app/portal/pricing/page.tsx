@@ -40,7 +40,7 @@ function EnterpriseCard() {
           <CardTitle className="whitespace-nowrap">Enterprise Plan</CardTitle>
         </CardHeader>
         <CardContent>
-          <span className="text-sm text-slate-400">Custom pricing</span>
+          <span className="text-sm text-muted-foreground">Custom pricing</span>
           <Link href="mailto:portal-support@sushi.com">
             <Button variant="secondary">Contact Us</Button>
           </Link>
@@ -54,7 +54,7 @@ function EnterpriseCard() {
           {enterpriseFeatures.map((feature) => (
             <div key={feature} className="flex items-center space-x-4">
               <CheckIcon width={16} height={16} className="shrink-0" />
-              <span className="text-slate-400 text-sm md:whitespace-nowrap">
+              <span className="text-muted-foreground text-sm md:whitespace-nowrap">
                 {feature}
               </span>
             </div>

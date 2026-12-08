@@ -42,7 +42,7 @@ const dialogOverlayVariants = cva(
       variant: {
         default: 'bg-black/10 backdrop-blur-sm',
         perps: 'bg-black/10 backdrop-blur-sm',
-        opaque: 'bg-gray-100 dark:bg-slate-900',
+        opaque: 'bg-secondary',
       },
     },
     defaultVariants: {

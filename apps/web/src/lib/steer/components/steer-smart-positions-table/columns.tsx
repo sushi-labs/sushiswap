@@ -30,7 +30,7 @@ export const STEER_NAME_COLUMN: ColumnDef<
       <div className="flex items-center gap-5">
         <div className="flex min-w-[54px]">
           <Badge
-            className="border-2 border-slate-900 rounded-full z-[11]"
+            className="border-2 border-background rounded-full z-[11]"
             position="bottom-right"
             badgeContent={
               <NetworkIcon chainId={original.chainId} width={14} height={14} />
@@ -43,15 +43,13 @@ export const STEER_NAME_COLUMN: ColumnDef<
           </Badge>
         </div>
         <div className="flex flex-col gap-0.5">
-          <span className="flex items-center gap-1 text-sm font-medium text-gray-900 dark:text-slate-50">
+          <span className="flex items-center gap-1 text-sm font-medium text-primary">
             {unwrapEvmToken(original.token0).symbol}{' '}
-            <span className="font-normal text-gray-900 dark:text-slate-500">
-              /
-            </span>{' '}
+            <span className="font-normal text-muted-foreground">/</span>{' '}
             {unwrapEvmToken(original.token1).symbol}{' '}
             <div
               className={classNames(
-                'text-[10px] bg-gray-200 dark:bg-slate-700 rounded-lg px-1 ml-1',
+                'text-[10px] bg-accent rounded-lg px-1 ml-1',
               )}
             />
           </span>
@@ -69,7 +67,7 @@ export const STEER_NAME_COLUMN: ColumnDef<
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <div className="bg-gray-200 text-gray-700 dark:bg-slate-800 dark:text-slate-300 text-[10px] px-2 rounded-full">
+                  <div className="bg-muted text-accent-foreground text-[10px] px-2 rounded-full">
                     {formatPercent(vault.swapFee)}
                   </div>
                 </TooltipTrigger>

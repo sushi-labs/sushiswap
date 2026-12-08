@@ -114,9 +114,7 @@ export function TokenSelectorImportRow<TChainId extends TokenSelectorChainId>({
               <span
                 className={classNames(
                   'font-semibold',
-                  isPerps
-                    ? 'text-perps-muted'
-                    : 'text-gray-900 group-hover:text-gray-900 dark:text-slate-50 dark:group-hover:text-white',
+                  isPerps ? 'text-perps-muted' : 'text-primary',
                 )}
               >
                 {currency.symbol}
@@ -126,7 +124,7 @@ export function TokenSelectorImportRow<TChainId extends TokenSelectorChainId>({
                   'max-w-full truncate text-sm',
                   isPerps
                     ? 'text-perps-muted-50'
-                    : 'text-gray-500 dark:text-slate-400 group-hover:dark:text-blue-100',
+                    : 'text-muted-foreground group-hover:dark:text-blue-100',
                 )}
               >
                 {currency.name}
@@ -227,7 +225,7 @@ export function TokenSelectorImportRow<TChainId extends TokenSelectorChainId>({
                     <Badge
                       position="bottom-right"
                       badgeContent={
-                        <div className="bg-white rounded-full dark:bg-slate-800">
+                        <div className="bg-background rounded-full">
                           <NetworkIcon
                             width={20}
                             height={20}

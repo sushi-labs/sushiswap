@@ -55,9 +55,7 @@ export const BladeRemoveSectionWidget: FC<BladeRemoveSectionWidgetProps> = ({
           <Card variant="outline" className="p-6">
             <div className="flex justify-between gap-4">
               <div>
-                <h1 className="py-1 text-3xl text-gray-900 dark:text-slate-50">
-                  {percentage}%
-                </h1>
+                <h1 className="py-1 text-3xl text-primary">{percentage}%</h1>
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -115,7 +113,7 @@ export const BladeRemoveSectionWidget: FC<BladeRemoveSectionWidgetProps> = ({
             <span className="text-sm text-muted-foreground">
               Estimated Value
             </span>
-            <span className="text-lg font-semibold text-gray-900 dark:text-slate-50">
+            <span className="text-lg font-semibold text-primary">
               {formatUSD(estimatedValue)}
             </span>
           </div>

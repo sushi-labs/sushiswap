@@ -2,7 +2,7 @@ import { SkeletonText } from '@sushiswap/ui'
 
 export default function AnswerLoading() {
   return (
-    <div className="prose dark:!prose-invert prose-slate space-y-3 w-full">
+    <div className="prose dark:!prose-invert space-y-3 w-full">
       <SkeletonText />
       <SkeletonText />
       <SkeletonText />

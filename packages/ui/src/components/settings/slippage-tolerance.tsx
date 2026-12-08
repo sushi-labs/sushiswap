@@ -108,7 +108,7 @@ export const SlippageTolerance: FC<{
             </div>
             <div
               className={classNames(
-                'my-4 h-px w-full dark:bg-slate-200/5 bg-gray-900/5',
+                'my-4 h-px w-full bg-[color:color-mix(in_srgb,var(--accent-foreground)_5%,transparent)]',
                 isPerps && '!bg-white/[0.06]',
               )}
             />
@@ -172,7 +172,7 @@ export const SlippageTolerance: FC<{
           </div>
           <span
             className={classNames(
-              isDangerous ? '!text-red' : 'dark:text-slate-400 text-gray-600',
+              isDangerous ? '!text-red' : 'text-muted-foreground',
               isPerps && !isDangerous && '!text-perps-muted-50',
               'text-sm font-semibold',
             )}

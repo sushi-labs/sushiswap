@@ -62,7 +62,7 @@ export const Rate: FC<Rate> = ({ children, price }) => {
   return (
     <div
       className={classNames(
-        'text-slate-300 hover:text-slate-200 flex justify-between border-t border-opacity-40 border-slate-700',
+        'text-muted-foreground hover:text-primary flex justify-between border-t border-[color:color-mix(in_srgb,var(--accent)_40%,transparent)]',
       )}
     >
       <p
@@ -85,7 +85,8 @@ export const Rate: FC<Rate> = ({ children, price }) => {
             onClick={toggleInvert}
             onKeyDown={toggleInvert}
           >
-            {content} <span className="text-slate-500">(${usdPrice})</span>
+            {content}{' '}
+            <span className="text-muted-foreground">(${usdPrice})</span>
           </Button>
         ) : (
           'Enter an amount'

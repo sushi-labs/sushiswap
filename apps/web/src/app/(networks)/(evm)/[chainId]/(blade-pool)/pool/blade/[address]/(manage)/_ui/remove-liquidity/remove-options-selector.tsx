@@ -164,9 +164,7 @@ export const RemoveOptionsSelector: FC<RemoveOptionsSelectorProps> = ({
 
           {selectedOption === 'multiple' && (
             <div className="space-y-3 px-3 pb-3">
-              <div className="text-sm text-gray-500 dark:text-slate-500">
-                Composition
-              </div>
+              <div className="text-sm text-muted-foreground">Composition</div>
               {tokensToReceive.map((tokenData, index) => {
                 const wrappedCurrency = tokenData.token.wrap()
                 return (

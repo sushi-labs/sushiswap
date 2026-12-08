@@ -86,9 +86,7 @@ export const BladePoolsTable: FC<BladePoolsTableProps> = ({
             <CardTitle>
               Blade Pools{' '}
               {pools?.length ? (
-                <span className="text-gray-400 dark:text-slate-500">
-                  ({pools.length})
-                </span>
+                <span className="text-muted-foreground">({pools.length})</span>
               ) : null}
             </CardTitle>
           </div>

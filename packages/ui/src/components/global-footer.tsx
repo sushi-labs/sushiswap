@@ -127,7 +127,7 @@ const Component = ({ children, maxWidth = '5xl', ...props }: FooterProps) => {
     ) => {
       return (
         <div key={title} className="flex flex-col gap-[10px]">
-          <span className="font-semibold tracking-tighter text-sm sm:text-xs text-gray-900 dark:text-slate-100">
+          <span className="font-semibold tracking-tighter text-sm sm:text-xs text-accent-foreground">
             {title}
           </span>
           {Object.entries(items).map(([item, { href, rel, target }]) => (
@@ -136,7 +136,7 @@ const Component = ({ children, maxWidth = '5xl', ...props }: FooterProps) => {
               href={href}
               target={target}
               rel={rel}
-              className="text-sm cursor-pointer sm:text-xs text-gray-600 dark:text-slate-400 hover:underline"
+              className="text-sm cursor-pointer sm:text-xs text-muted-foreground hover:underline"
             >
               {item}
             </a>
@@ -159,12 +159,9 @@ const Component = ({ children, maxWidth = '5xl', ...props }: FooterProps) => {
         <div className="col-span-2">{children && children}</div>
         <div className="flex flex-col gap-5">
           <div className="flex items-center justify-start gap-3 pt-2">
-            <SushiWithTextIcon
-              height={20}
-              className="text-gray-700 dark:text-slate-50"
-            />
+            <SushiWithTextIcon height={20} className="text-accent-foreground" />
           </div>
-          <p className="text-xs text-gray-600 dark:text-slate-400">
+          <p className="text-xs text-muted-foreground">
             Our community is building a comprehensive decentralized trading
             platform for the future of finance. Join us!
           </p>
@@ -172,25 +169,25 @@ const Component = ({ children, maxWidth = '5xl', ...props }: FooterProps) => {
             <LinkExternal href="https://github.com/sushiswap">
               <GithubIcon
                 width={16}
-                className="text-gray-700 hover:text-gray-900 dark:text-slate-300 dark:hover:text-slate-50"
+                className="text-muted-foreground hover:text-accent-foreground"
               />
             </LinkExternal>
             <LinkExternal href="https://twitter.com/sushiswap">
               <TwitterIcon
                 width={16}
-                className="text-gray-700 hover:text-gray-900 dark:text-slate-300 dark:hover:text-slate-50"
+                className="text-muted-foreground hover:text-accent-foreground"
               />
             </LinkExternal>
             <LinkExternal href="https://instagram.com/instasushiswap">
               <InstagramIcon
                 width={16}
-                className="text-gray-700 hover:text-gray-900 dark:text-slate-300 dark:hover:text-slate-50"
+                className="text-muted-foreground hover:text-accent-foreground"
               />
             </LinkExternal>
             <LinkExternal href="https://sushi.com/discord">
               <DiscordIcon
                 width={16}
-                className="text-gray-700 hover:text-gray-900 dark:text-slate-300 dark:hover:text-slate-50"
+                className="text-muted-foreground hover:text-accent-foreground"
               />
             </LinkExternal>
           </div>
@@ -215,13 +212,13 @@ const Component = ({ children, maxWidth = '5xl', ...props }: FooterProps) => {
       </Container>
       <Container maxWidth={maxWidth} className="mx-auto mt-20 mb-3">
         <div className="flex justify-between py-2 mx-4 border-t border-accent">
-          <span className="text-xs text-gray-600 dark:text-slate-400">
+          <span className="text-xs text-muted-foreground">
             Copyright © 2023 Sushi. All rights reserved.
           </span>
-          <div className="flex divide-x dark:divide-slate-200/20 gap-">
+          <div className="flex divide-x divide-accent gap-">
             <a
               href="https://www.sushi.com/legal/terms-of-use"
-              className="text-xs font-medium px-3 text-gray-600 dark:text-slate-300"
+              className="text-xs font-medium px-3 text-muted-foreground"
             >
               Terms of Use
             </a>

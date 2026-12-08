@@ -15,7 +15,7 @@ export const Line: FC<LineProps> = ({ value, xScale, innerHeight }) =>
         strokeWidth={1}
         stroke="currentColor"
         fill="none"
-        className="text-gray-900 dark:text-slate-300"
+        className="text-primary"
         x1={xScale(value)}
         y1="0"
         x2={xScale(value)}

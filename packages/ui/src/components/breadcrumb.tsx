@@ -73,7 +73,7 @@ export const Breadcrumb: FC<{
         className={classNames(
           '!font-normal hover:underline',
           pathname.split('/').length === 2
-            ? '!text-gray-900 dark:!text-slate-50'
+            ? '!text-primary'
             : '!text-accent-foreground',
         )}
       >
@@ -104,7 +104,7 @@ export const Breadcrumb: FC<{
                     truncate ? 'max-w-[120px] truncate' : 'overflow-ellipsis',
                     i < items.length - 1
                       ? '!font-normal !text-muted-foreground'
-                      : '!font-medium !text-gray-900 dark:!text-slate-50',
+                      : '!font-medium !text-primary',
                   )}
                 >
                   <LinkInternal href={link}>{segment.label}</LinkInternal>

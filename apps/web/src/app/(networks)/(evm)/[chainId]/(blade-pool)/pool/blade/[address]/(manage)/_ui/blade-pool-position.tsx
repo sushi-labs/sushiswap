@@ -116,17 +116,15 @@ const PoolPositionConnected: FC<PoolPositionProps> = ({ pool }) => {
       className="bg-white dark:bg-secondary border border-accent rounded-xl shadow-sm"
     >
       <CardHeader className="pb-0">
-        <CardTitle className="text-lg font-semibold text-gray-900 dark:text-slate-50">
+        <CardTitle className="text-lg font-semibold text-primary">
           Position Details
         </CardTitle>
       </CardHeader>
       <CardContent className="!gap-2 !pt-6">
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-900 dark:text-slate-50">
-              Total
-            </span>
-            <span className="text-sm font-medium text-gray-900 dark:text-slate-50">
+            <span className="text-sm font-medium text-primary">Total</span>
+            <span className="text-sm font-medium text-primary">
               {isLoading ? (
                 <SkeletonText fontSize="sm" className="!w-16" />
               ) : (
@@ -229,7 +227,7 @@ const PoolPositionConnected: FC<PoolPositionProps> = ({ pool }) => {
                   </div>
 
                   <div className="flex items-center gap-1 text-right">
-                    <span className="text-sm font-semibold text-gray-900 dark:text-slate-50">
+                    <span className="text-sm font-semibold text-primary">
                       {isLoading ? (
                         <SkeletonText fontSize="sm" className="!w-16" />
                       ) : (
