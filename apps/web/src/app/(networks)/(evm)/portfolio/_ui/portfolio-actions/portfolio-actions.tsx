@@ -54,7 +54,7 @@ export function PortfolioActions({
         })}
       >
         <ArrowsUpDownIcon
-          className="size-5 block text-pink lg:text-primary"
+          className="size-5 block text-pink lg:!text-white"
           aria-hidden="true"
         />
         Swap
