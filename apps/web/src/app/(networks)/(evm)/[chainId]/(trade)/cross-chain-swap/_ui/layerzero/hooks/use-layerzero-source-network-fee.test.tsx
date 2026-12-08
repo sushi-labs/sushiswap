@@ -7,10 +7,7 @@ import {
 } from '@tanstack/react-query'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import type {
-  ValueTransferEvmTransactionStep,
-  ValueTransferUserStep,
-} from 'src/lib/swap/value-transfer/schemas'
+import type { ValueTransferEvmTransactionStep } from 'src/lib/swap/value-transfer/schemas'
 import type { ValueTransferTrade } from 'src/lib/swap/value-transfer/trade'
 import {
   valueTransferTestSource,
@@ -74,10 +71,6 @@ function approvalStep(
   }
 }
 
-function tradeWithSteps(steps: ValueTransferUserStep[]): ValueTransferTrade {
-  return { ...trade, quote: { ...trade.quote, userSteps: steps } }
-}
-
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
@@ -86,10 +79,10 @@ afterEach(() => {
 describe('Value Transfer source gas estimate', () => {
   it('does not estimate a disconnected preview', async () => {
     expect(
-      await estimateValueTransferSourceNetworkFee({
-        ...trade,
-        sourceAddress: undefined,
-      }),
+      await estimateValueTransferSourceNetworkFee(
+        { ...trade, sourceAddress: undefined },
+        [],
+      ),
     ).toEqual({ status: 'connect-wallet' })
   })
 
@@ -99,14 +92,15 @@ describe('Value Transfer source gas estimate', () => {
       .mockResolvedValue(100_000n)
     vi.spyOn(publicClient, 'getGasPrice').mockResolvedValue(20n)
     const result = await estimateValueTransferSourceNetworkFee(
-      tradeWithSteps([bridge]),
+      trade,
+      [bridge],
       publicClient,
     )
     expect(result).toEqual({ status: 'estimated', amount: 2_000_000n })
     expect(estimateGas.mock.lastCall?.[0].value).toBe(1000n)
   })
 
-  it('estimates the transfer after an approval even when the cached quote retains it', async () => {
+  it('estimates the transfer when the built steps retain an approved allowance', async () => {
     const readContract = vi
       .spyOn(publicClient, 'readContract')
       .mockResolvedValue(trade.amountIn)
@@ -117,7 +111,8 @@ describe('Value Transfer source gas estimate', () => {
 
     expect(
       await estimateValueTransferSourceNetworkFee(
-        tradeWithSteps([approvalStep(), bridge]),
+        trade,
+        [approvalStep(), bridge],
         publicClient,
       ),
     ).toEqual({ status: 'estimated', amount: 2_000_000n })
@@ -142,7 +137,8 @@ describe('Value Transfer source gas estimate', () => {
       const estimateGas = vi.spyOn(publicClient, 'estimateGas')
       expect(
         await estimateValueTransferSourceNetworkFee(
-          tradeWithSteps([approvalStep(approvalAmount), bridge]),
+          trade,
+          [approvalStep(approvalAmount), bridge],
           publicClient,
         ),
       ).toEqual({ status: 'approval-required' })
@@ -156,7 +152,8 @@ describe('Value Transfer source gas estimate', () => {
     )
     await expect(
       estimateValueTransferSourceNetworkFee(
-        tradeWithSteps([approvalStep(), bridge]),
+        trade,
+        [approvalStep(), bridge],
         publicClient,
       ),
     ).rejects.toThrow('RPC unavailable')
@@ -168,7 +165,8 @@ describe('Value Transfer source gas estimate', () => {
     vi.spyOn(publicClient, 'getGasPrice').mockResolvedValue(20n)
     expect(
       await estimateValueTransferSourceNetworkFee(
-        tradeWithSteps([{ ...bridge, description: 'Approve and bridge HYPE' }]),
+        trade,
+        [{ ...bridge, description: 'Approve and bridge HYPE' }],
         publicClient,
       ),
     ).toEqual({ status: 'estimated', amount: 2_000_000n })
@@ -179,7 +177,8 @@ describe('Value Transfer source gas estimate', () => {
     const estimateGas = vi.spyOn(publicClient, 'estimateGas')
     expect(
       await estimateValueTransferSourceNetworkFee(
-        tradeWithSteps([approvalStep()]),
+        trade,
+        [approvalStep()],
         publicClient,
       ),
     ).toEqual({ status: 'unavailable' })
@@ -197,19 +196,7 @@ describe('Value Transfer source gas estimate', () => {
     const readContract = vi.spyOn(hypeClient, 'readContract')
     vi.spyOn(hypeClient, 'getGasPrice').mockResolvedValue(20n)
     const hypeTrade: ValueTransferTrade = {
-      ...tradeWithSteps([
-        {
-          ...bridge,
-          chainKey: 'hyperliquid',
-          transaction: {
-            encoded: {
-              ...bridge.transaction.encoded,
-              chainId: EvmChainId.HYPEREVM,
-              value: '110000000000001000',
-            },
-          },
-        },
-      ]),
+      ...trade,
       fromChainId: EvmChainId.HYPEREVM,
       token0: EvmNative.fromChainId(EvmChainId.HYPEREVM),
       amountIn: 110_000_000_000_000_000n,
@@ -219,49 +206,29 @@ describe('Value Transfer source gas estimate', () => {
         chainId: EvmChainId.HYPEREVM,
       },
     }
+    const hypeBridge: ValueTransferEvmTransactionStep = {
+      ...bridge,
+      chainKey: 'hyperliquid',
+      transaction: {
+        encoded: {
+          ...bridge.transaction.encoded,
+          chainId: EvmChainId.HYPEREVM,
+          value: '110000000000001000',
+        },
+      },
+    }
     expect(
-      await estimateValueTransferSourceNetworkFee(hypeTrade, hypeClient),
+      await estimateValueTransferSourceNetworkFee(
+        hypeTrade,
+        [hypeBridge],
+        hypeClient,
+      ),
     ).toEqual({
       status: 'estimated',
       amount: 2_000_000n,
     })
     expect(estimateGas.mock.lastCall?.[0].value).toBe(110_000_000_000_001_000n)
     expect(readContract).not.toHaveBeenCalled()
-  })
-
-  it('builds fresh user steps when the quote omits them', async () => {
-    const fetch = vi.fn().mockResolvedValue(
-      Response.json({
-        userSteps: [
-          {
-            type: 'SIGNATURE',
-            description: 'bridge',
-            chainKey: 'ethereum',
-            signerAddress: valueTransferTestSource,
-            signature: {
-              type: 'EIP712',
-              typedData: {
-                primaryType: 'Order',
-                domain: {
-                  verifyingContract:
-                    '0x0000000000000000000000000000000000000001',
-                },
-                types: {},
-                message: {},
-              },
-            },
-          },
-        ],
-      }),
-    )
-    vi.stubGlobal('fetch', fetch)
-    expect(await estimateValueTransferSourceNetworkFee(trade)).toEqual({
-      status: 'estimated',
-      amount: 0n,
-    })
-    expect(JSON.parse(fetch.mock.lastCall?.[1].body)).toEqual({
-      quoteId: 'quote-1',
-    })
   })
 })
 
@@ -270,7 +237,10 @@ describe('Value Transfer source gas refresh', () => {
   let container: HTMLDivElement
   let queryClient: QueryClient
   let fee: LayerZeroSourceNetworkFee
-  const quote = tradeWithSteps([approvalStep(), bridge])
+  const quote = { ...trade, quote: { ...trade.quote, userSteps: [bridge] } }
+  const fetchMock = vi.fn(async () =>
+    Response.json({ userSteps: [approvalStep(), bridge] }),
+  )
 
   function Harness(props: Parameters<typeof useLayerZeroSourceNetworkFee>[0]) {
     fee = useLayerZeroSourceNetworkFee(props)
@@ -292,6 +262,8 @@ describe('Value Transfer source gas refresh', () => {
 
   beforeEach(() => {
     vi.useFakeTimers()
+    fetchMock.mockClear()
+    vi.stubGlobal('fetch', fetchMock)
     focusManager.setFocused(true)
     queryClient = new QueryClient({
       defaultOptions: { queries: { gcTime: 0 } },
@@ -318,6 +290,13 @@ describe('Value Transfer source gas refresh', () => {
     await renderFee(publicClient)
     expect(fee).toEqual({ status: 'approval-required' })
     expect(publicClient.estimateGas).not.toHaveBeenCalled()
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/cross-chain/value-transfer/build-user-steps',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({ quoteId: quote.quote.id }),
+      }),
+    )
 
     readContract.mockResolvedValue(trade.amountIn)
     await act(async () => {

@@ -10,7 +10,11 @@ import {
   createInfoToast,
   createSuccessToast,
 } from '@sushiswap/notifications'
-import { type UseMutationResult, useMutation } from '@tanstack/react-query'
+import {
+  type UseMutationResult,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query'
 import ms from 'ms'
 import { useRef } from 'react'
 import { NETWORK_PASSPHRASE } from 'src/app/(networks)/(non-evm)/stellar/_common/lib/constants'
@@ -56,6 +60,7 @@ import { usePublicClient, useSendTransaction, useSignTypedData } from 'wagmi'
 import { useRefetchBalances } from '../../../../../../_common/ui/balance-provider/use-refetch-balances'
 import { useLayerZeroXSwap } from '../xswap-provider'
 import { useIsLayerZeroXSwapMaintenance } from './use-is-layerzero-xswap-maintenance'
+import { valueTransferUserStepsQueryOptions } from './value-transfer-user-steps-query'
 
 async function submitSignatures(
   body: ValueTransferSubmitSignatureRequest,
@@ -102,6 +107,7 @@ export function useLayerZeroExecute(): UseMutationResult<
   const { sendTransactionAsync } = useSendTransaction()
   const { signTypedDataAsync } = useSignTypedData()
   const { signTransaction } = useSvmSignTransaction()
+  const queryClient = useQueryClient()
   const { refetchChain } = useRefetchBalances()
   const { data: maintenance } = useIsLayerZeroXSwapMaintenance()
   const { approved } = useApproved(APPROVE_TAG_XSWAP)
@@ -144,6 +150,9 @@ export function useLayerZeroExecute(): UseMutationResult<
         throw new Error(
           'This transfer has already been submitted or another submission is in progress',
         )
+      const reviewedSteps = queryClient.getQueryData(
+        valueTransferUserStepsQueryOptions(reviewed.quote.id).queryKey,
+      )
       const steps = await fetchValueTransferUserSteps({
         quoteId: reviewed.quote.id,
       })
@@ -151,7 +160,7 @@ export function useLayerZeroExecute(): UseMutationResult<
         reviewed.srcChain.chainType === 'EVM'
           ? await fetchValueTransferMetadata()
           : {}
-      validateValueTransferUserSteps(reviewed, steps, metadata)
+      validateValueTransferUserSteps(reviewed, steps, metadata, reviewedSteps)
       let txHash: string | undefined
       const signatures: Hex[] = []
       const signatureCount = steps.filter(

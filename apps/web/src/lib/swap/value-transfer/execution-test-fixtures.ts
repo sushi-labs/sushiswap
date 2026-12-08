@@ -1,5 +1,6 @@
 import { EvmToken } from 'sushi/evm'
 import {
+  type ValueTransferUserStep,
   valueTransferBuildUserStepsResponseSchema,
   valueTransferQuoteSchema,
 } from './schemas'
@@ -257,6 +258,13 @@ export const metadata = {
     },
   },
 }
+
+export function makeExecutionSteps(): ValueTransferUserStep[] {
+  return valueTransferBuildUserStepsResponseSchema.parse({
+    userSteps: quoteFixture.userSteps,
+  }).userSteps
+}
+
 export function makeExecutionTrade(aori = false) {
   const quote = valueTransferQuoteSchema.parse(
     structuredClone(aori ? aoriFixture : quoteFixture),

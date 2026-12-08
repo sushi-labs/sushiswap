@@ -35,6 +35,7 @@ import {
   type LayerZeroExecutionState,
   useLayerZeroExecutions,
 } from './use-layerzero-executions'
+import { valueTransferUserStepsQueryOptions } from './value-transfer-user-steps-query'
 
 const mocks = vi.hoisted(() => ({
   useXswap: vi.fn(),
@@ -222,6 +223,57 @@ describe('Value Transfer sequential execution', () => {
     expect(executions.isSubmitting).toBe(false)
     expect(review.open).toBe(false)
     expect(confirmation.open).toBe(true)
+  })
+
+  it('uses the built transaction when the quote embeds different calldata', async () => {
+    const quotedSteps = structuredClone(currentQuote.quote.userSteps ?? [])
+    const quotedBridge = quotedSteps[1]
+    const builtBridge = currentQuote.quote.userSteps?.[1]
+    if (
+      quotedBridge?.type !== 'TRANSACTION' ||
+      quotedBridge.chainType !== 'EVM' ||
+      builtBridge?.type !== 'TRANSACTION' ||
+      builtBridge.chainType !== 'EVM'
+    )
+      throw new Error('Expected EVM bridge fixture')
+    quotedBridge.transaction.encoded.data = '0x1234'
+    const quote = {
+      ...currentQuote,
+      quote: { ...currentQuote.quote, userSteps: quotedSteps },
+    }
+    client.setQueryData(
+      valueTransferUserStepsQueryOptions(quote.quote.id).queryKey,
+      currentQuote.quote.userSteps,
+    )
+
+    await act(async () => {
+      await execute.mutateAsync({ id: 'first', quote })
+    })
+
+    const { to, data, value } = builtBridge.transaction.encoded
+    expect(mocks.send).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ to, data, value: BigInt(value ?? '0') }),
+    )
+  })
+
+  it('rejects a built transaction that changes the reviewed calldata', async () => {
+    const reviewedSteps = structuredClone(currentQuote.quote.userSteps ?? [])
+    const bridge = reviewedSteps[1]
+    if (bridge?.type !== 'TRANSACTION' || bridge.chainType !== 'EVM')
+      throw new Error('Expected EVM bridge fixture')
+    bridge.transaction.encoded.data = '0x1234'
+    client.setQueryData(
+      valueTransferUserStepsQueryOptions(currentQuote.quote.id).queryKey,
+      reviewedSteps,
+    )
+
+    await act(async () => {
+      await expect(
+        execute.mutateAsync({ id: 'first', quote: currentQuote }),
+      ).rejects.toThrow('The transfer transaction changed.')
+    })
+
+    expect(mocks.send).not.toHaveBeenCalled()
   })
 
   it.each([false, true])(
