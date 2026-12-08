@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, classNames, FormattedNumber } from '@sushiswap/ui'
+import { Button, FormattedNumber } from '@sushiswap/ui'
 import type { Row } from '@tanstack/react-table'
 import { type ReactNode, useState } from 'react'
 import { Bound } from 'src/lib/constants'
@@ -11,8 +11,10 @@ import {
 import { usePriceInverter } from 'src/lib/hooks/use-price-inverter'
 import { useIsTickAtLimit } from 'src/lib/pool/v3'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
-
-const RANGE_INSET_PERCENT = 100 / 6
+import {
+  getPositionPriceRange,
+  PositionPriceRangeTrack,
+} from '../position-price-range-track'
 
 export function PriceRangeCell({
   original,
@@ -35,6 +37,7 @@ export function PriceRangeCell({
   const currencyBase = inverted ? token1 : token0
   const currentPrice = inverted ? pool.token1Price : pool.token0Price
   const tickAtLimit = useIsTickAtLimit(fee, tickLower, tickUpper)
+  const isFullRange = tickAtLimit[Bound.LOWER] && tickAtLimit[Bound.UPPER]
   const displayTickAtLimit = inverted
     ? {
         [Bound.LOWER]: tickAtLimit[Bound.UPPER],
@@ -42,27 +45,22 @@ export function PriceRangeCell({
       }
     : tickAtLimit
 
-  const inRange = tickCurrent >= tickLower && tickCurrent < tickUpper
-  const status = !validRange
-    ? { label: 'Invalid range', color: 'bg-red' }
-    : liquidity === 0n
-      ? { label: 'Closed position', color: 'bg-muted-foreground' }
-      : inRange
-        ? { label: 'In range', color: 'bg-green' }
-        : { label: 'Out of range', color: 'bg-yellow' }
-
-  let markerPosition = 50
-  if (inRange) {
-    const tickProgress = (tickCurrent - tickLower) / (tickUpper - tickLower)
-    const priceProgress = inverted ? 1 - tickProgress : tickProgress
-    markerPosition =
-      RANGE_INSET_PERCENT + priceProgress * (100 - 2 * RANGE_INSET_PERCENT)
-  } else if (validRange) {
-    const belowRange = inverted
-      ? tickCurrent >= tickUpper
-      : tickCurrent < tickLower
-    markerPosition = belowRange ? 4 : 96
-  }
+  const range = getPositionPriceRange({
+    tickCurrent,
+    tickLower,
+    tickUpper,
+    inverted,
+    isFullRange,
+  })
+  const isClosed = liquidity === 0n
+  const status =
+    range.status === 'invalid'
+      ? 'Invalid range'
+      : isClosed
+        ? 'Closed position'
+        : range.status === 'in-range'
+          ? 'In range'
+          : 'Out of range'
 
   return (
     <Button
@@ -77,7 +75,7 @@ export function PriceRangeCell({
         setManuallyInverted((prev) => !prev)
       }}
     >
-      <span className="sr-only">Invert price quote. {status.label}. </span>
+      <span className="sr-only">Invert price quote. {status}. </span>
       <span className="text-sm font-semibold tabular-nums text-primary">
         {validRange ? (
           <>
@@ -103,27 +101,7 @@ export function PriceRangeCell({
         )}
       </span>
       <span className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 md:flex-nowrap">
-        <span
-          aria-hidden="true"
-          className="relative h-1 w-28 max-w-full shrink-0 rounded-full bg-muted"
-        >
-          {validRange && (
-            <span
-              className={classNames(
-                'absolute inset-y-0 rounded-full opacity-30',
-                status.color,
-              )}
-              style={{ insetInline: `${RANGE_INSET_PERCENT}%` }}
-            />
-          )}
-          <span
-            className={classNames(
-              'absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-background',
-              status.color,
-            )}
-            style={{ left: `${markerPosition}%` }}
-          />
-        </span>
+        <PositionPriceRangeTrack range={range} isClosed={isClosed} size="sm" />
         <span className="text-xs font-normal tabular-nums text-muted-foreground md:whitespace-nowrap">
           Current: <FormattedNumber number={currentPrice.toSignificant(6)} />{' '}
           {currencyQuote.symbol} per {currencyBase.symbol}

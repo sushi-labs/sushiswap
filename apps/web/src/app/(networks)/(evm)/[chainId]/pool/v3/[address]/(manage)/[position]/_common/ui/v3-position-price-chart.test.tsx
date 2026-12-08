@@ -11,12 +11,14 @@ import { V3PositionPriceChart } from './v3-position-price-chart'
 interface ChartRenderProps {
   option: {
     xAxis: [{ min: number; max: number }]
+    yAxis: { min: number; max: number }
     series: [
       {
         data: [number, number][]
         showSymbol: boolean
         markLine: { precision: number; data: { yAxis: number }[] }
         markArea: { data: [{ yAxis: number }, { yAxis: number }][] }
+        markPoint?: { data: { coord: [number, number] }[] }
       },
     ]
   }
@@ -149,6 +151,7 @@ it('switches history periods and inverts the active series, including spot and b
     inverted: boolean,
     currentPrice: number | undefined,
     fullRange = false,
+    bounds?: [number, number],
   ): void {
     act(() =>
       root.render(
@@ -160,9 +163,12 @@ it('switches history periods and inverts the active series, including spot and b
             liquidity={1n}
             isPositionLoading={false}
             currentPrice={currentPrice}
-            priceLower={fullRange ? 0 : inverted ? 1 / 3.5 : 2.5}
+            priceLower={
+              bounds?.[0] ?? (fullRange ? 0 : inverted ? 1 / 3.5 : 2.5)
+            }
             priceUpper={
-              fullRange ? Number.POSITIVE_INFINITY : inverted ? 1 / 2.5 : 3.5
+              bounds?.[1] ??
+              (fullRange ? Number.POSITIVE_INFINITY : inverted ? 1 / 2.5 : 3.5)
             }
           />
         </QueryClientProvider>,
@@ -200,6 +206,23 @@ it('switches history periods and inverts the active series, including spot and b
         label: { show: true, formatter: '3' },
       },
     ])
+    expect(latestSeries().markPoint?.data).toMatchObject([{ coord: [now, 3] }])
+
+    render(false, 3, false, [1.5, 4.75])
+    expect(latestSeries().markLine.data).toMatchObject([
+      { yAxis: 1.5, label: { formatter: '1.5' } },
+      { yAxis: 4.75, label: { formatter: '4.75' } },
+      { name: 'Current price', yAxis: 3 },
+    ])
+
+    render(false, 3, false, [0.001, 500])
+    expect(latestSeries().markLine.data).toMatchObject([
+      { name: 'Current price', yAxis: 3 },
+    ])
+    expect(renderChart.mock.lastCall?.[0].option.yAxis).toMatchObject({
+      min: expect.closeTo(1.86),
+      max: expect.closeTo(4.14),
+    })
 
     render(true, 1 / 3)
     expect(latestSeries().markLine.precision).toBe(-1)
@@ -214,7 +237,7 @@ it('switches history periods and inverts the active series, including spot and b
       {
         name: 'Current price',
         yAxis: 1 / 3,
-        label: { formatter: '0.33333333' },
+        label: { formatter: '0.3333' },
       },
     ])
 

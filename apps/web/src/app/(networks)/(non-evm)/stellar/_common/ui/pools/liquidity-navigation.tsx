@@ -49,13 +49,14 @@ function LiquidityNavigationLinks({
   return (
     <nav aria-label="Liquidity" inert={isLoading}>
       <div className="hidden md:block">
-        <ToggleGroup className="h-fit w-fit">
+        <ToggleGroup className="h-fit w-fit" variant="rounded">
           {links.map(({ href, label, page }) => (
             <Toggle
               key={page}
               asChild
               pressed={activePage === page}
-              className="w-[250px]"
+              className="w-[120px]"
+              variant="rounded"
             >
               <LinkInternal
                 href={href}

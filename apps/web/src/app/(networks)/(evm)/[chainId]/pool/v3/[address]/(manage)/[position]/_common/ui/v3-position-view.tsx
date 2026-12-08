@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowsRightLeftIcon } from '@heroicons/react/24/outline'
 import {
   Button,
   Card,
@@ -8,9 +9,6 @@ import {
   CardHeader,
   CardTitle,
   FormattedNumber,
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
   LinkInternal,
   Separator,
   SkeletonText,
@@ -33,10 +31,11 @@ import { useIsTickAtLimit } from 'src/lib/pool/v3/use-is-tick-at-limit'
 import { useConcentratedPositionInfo } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-position-info'
 import { useConcentratedLiquidityPositionsFromTokenId } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-positions-from-token-id'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
-import { formatPercent } from 'sushi'
+import { formatPercent, type Price } from 'sushi'
 import {
   type EvmAddress,
   EvmChainId,
+  type EvmToken,
   getEvmChainById,
   isMerklChainId,
   type SushiSwapV3ChainId,
@@ -47,10 +46,38 @@ import {
   ConcentratedLiquidityProvider,
   useConcentratedDerivedMintInfo,
 } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
+import { getPositionPriceRange } from '~evm/[chainId]/pool/_ui/position-price-range-track'
 import { DistributionDataTable } from '../../../../_ui/distribution-data-table'
 import { KatanaStakingMessage } from '../../../../_ui/katana-staking-message'
 import { PositionFeesCard, PositionRewardsCard } from './position-claim-cards'
 import { V3PositionPriceChart } from './v3-position-price-chart'
+import { V3PositionPriceRange } from './v3-position-price-range'
+
+function getPositionPriceBound(
+  { price, atLimit, direction }: Parameters<typeof formatTickPrice>[0],
+  current: Price<EvmToken, EvmToken> | undefined,
+): {
+  value?: number
+  displayValue?: string
+  relativeChange?: string
+} {
+  const displayValue = formatTickPrice({ price, atLimit, direction })
+  if (atLimit[direction]) {
+    return {
+      value: direction === Bound.LOWER ? 0 : Number.POSITIVE_INFINITY,
+      displayValue,
+    }
+  }
+
+  return {
+    value: price?.toNumber(),
+    displayValue,
+    relativeChange:
+      price && current?.gt(0)
+        ? formatPercent(price.sub(current).div(current).toSignificant(4))
+        : undefined,
+  }
+}
 
 const Component: FC<{
   chainId: SushiSwapV3ChainId
@@ -119,13 +146,12 @@ const Component: FC<{
 
   const tickAtLimit = useIsTickAtLimit(
     positionDetails?.fee,
-    position?.tickLower,
-    position?.tickUpper,
+    positionDetails?.tickLower,
+    positionDetails?.tickUpper,
   )
+  const isFullRange = tickAtLimit[Bound.LOWER] && tickAtLimit[Bound.UPPER]
 
   const inverted = Boolean(token1 && base?.isSame(token1))
-  const currencyQuote = inverted ? token0 : token1
-  const currencyBase = inverted ? token1 : token0
   const baseSymbol = (inverted ? _token1 : _token0)?.symbol
   const quoteSymbol = (inverted ? _token0 : _token1)?.symbol
   const currentPrice = inverted ? pool?.token1Price : pool?.token0Price
@@ -135,9 +161,37 @@ const Component: FC<{
         [Bound.UPPER]: tickAtLimit[Bound.LOWER],
       }
     : tickAtLimit
-  const fullRange = Boolean(
-    tickAtLimit[Bound.LOWER] && tickAtLimit[Bound.UPPER],
+  const displayedLiquidity = isPreviousPosition
+    ? undefined
+    : positionDetails?.liquidity
+  const range =
+    !isPreviousPosition && pool && positionDetails
+      ? getPositionPriceRange({
+          tickCurrent: pool.tickCurrent,
+          tickLower: positionDetails.tickLower,
+          tickUpper: positionDetails.tickUpper,
+          inverted,
+          isFullRange,
+        })
+      : undefined
+
+  const lower = getPositionPriceBound(
+    {
+      price: priceLower,
+      atLimit: displayTickAtLimit,
+      direction: Bound.LOWER,
+    },
+    currentPrice,
   )
+  const upper = getPositionPriceBound(
+    {
+      price: priceUpper,
+      atLimit: displayTickAtLimit,
+      direction: Bound.UPPER,
+    },
+    currentPrice,
+  )
+  const currentPriceValue = currentPrice?.toNumber()
 
   const { data: campaignsData, isLoading: isCampaignsLoading } =
     useRewardCampaigns({
@@ -181,208 +235,82 @@ const Component: FC<{
     isPositionLoading
 
   return (
-    <>
+    <div>
       <div className="flex flex-col gap-6">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-6">
-          <div className="flex min-w-0 flex-col items-start">
-            {currentPrice && currencyBase && currencyQuote ? (
-              <button
-                type="button"
-                title="Invert price"
-                className="text-left text-xl font-medium sm:text-2xl"
-                onClick={() => setInvert((previous) => !previous)}
-              >
-                1 {baseSymbol} ={' '}
-                <FormattedNumber number={currentPrice.toSignificant(6)} />{' '}
-                {quoteSymbol}
-              </button>
-            ) : (
-              <SkeletonText fontSize="xl" className="max-w-48" />
-            )}
-            <V3PositionPriceChart
-              chainId={chainId}
-              address={positionDetails?.address ?? poolAddress}
-              liquidity={
-                isPreviousPosition ? undefined : positionDetails?.liquidity
-              }
-              isPositionLoading={isPositionDetailsLoading || isPreviousPosition}
-              inverted={inverted}
-              baseSymbol={baseSymbol}
-              quoteSymbol={quoteSymbol}
-              currentPrice={currentPrice?.toNumber()}
-              priceLower={
-                displayTickAtLimit[Bound.LOWER] ? 0 : priceLower?.toNumber()
-              }
-              priceUpper={
-                displayTickAtLimit[Bound.UPPER]
-                  ? Number.POSITIVE_INFINITY
-                  : priceUpper?.toNumber()
-              }
-            />
-            <div className="grid w-full grid-cols-2 gap-3 mt-6">
-              <Card variant="outline">
-                <CardContent className="!gap-2 !pt-4 !p-4 ">
-                  <div className="text-sm">Min Price</div>
-
-                  <div className="flex flex-col">
-                    {pool && currencyBase && currencyQuote ? (
-                      <span className="font-medium">
-                        {fullRange ? (
-                          '0'
-                        ) : (
-                          <>
-                            <FormattedNumber
-                              number={formatTickPrice({
-                                price: priceLower,
-                                atLimit: displayTickAtLimit,
-                                direction: Bound.LOWER,
-                              })}
-                            />{' '}
-                            {unwrapEvmToken(currencyQuote)?.symbol}{' '}
-                            <HoverCard closeDelay={0} openDelay={0}>
-                              <HoverCardTrigger asChild>
-                                <span className="text-sm underline decoration-dotted underline-offset-2 text-muted-foreground font-normal">
-                                  (
-                                  {formatPercent(
-                                    priceLower
-                                      ?.sub(
-                                        inverted
-                                          ? pool.token1Price
-                                          : pool.token0Price,
-                                      )
-                                      .div(
-                                        inverted
-                                          ? pool.token1Price
-                                          : pool.token0Price,
-                                      )
-                                      .toSignificant(4),
-                                  )}
-                                  )
-                                </span>
-                              </HoverCardTrigger>
-                              <HoverCardContent className="!p-0 max-w-[320px]">
-                                <CardHeader>
-                                  <CardTitle>Min. Price</CardTitle>
-                                  <CardDescription>
-                                    If the current price moves down{' '}
-                                    {formatPercent(
-                                      priceLower
-                                        ?.sub(
-                                          inverted
-                                            ? pool.token1Price
-                                            : pool.token0Price,
-                                        )
-                                        .div(
-                                          inverted
-                                            ? pool.token1Price
-                                            : pool.token0Price,
-                                        )
-                                        .toSignificant(4),
-                                    )}{' '}
-                                    from the current price, your position will
-                                    be 100%{' '}
-                                    {unwrapEvmToken(currencyBase).symbol}
-                                  </CardDescription>
-                                </CardHeader>
-                              </HoverCardContent>
-                            </HoverCard>
-                          </>
-                        )}
-                      </span>
+          <Card
+            variant="outline"
+            className="min-w-0 self-start [container-type:inline-size]"
+          >
+            <CardContent className="!gap-4 !p-4 sm:!gap-5 sm:!p-6">
+              <V3PositionPriceChart
+                heading={
+                  <div className="flex min-w-0 flex-col items-start gap-1">
+                    <h2 className="text-sm text-muted-foreground">
+                      Current price
+                    </h2>
+                    {!isPreviousPosition &&
+                    currentPrice &&
+                    baseSymbol &&
+                    quoteSymbol ? (
+                      <Button
+                        type="button"
+                        variant="blank"
+                        size={null}
+                        title="Invert price"
+                        className="group max-w-full !whitespace-normal rounded text-left !text-xl !font-semibold tracking-tight sm:!text-2xl"
+                        onClick={() => setInvert((previous) => !previous)}
+                      >
+                        <span className="min-w-0 break-words">
+                          1 {baseSymbol} ={' '}
+                          <FormattedNumber
+                            number={currentPrice.toSignificant(6)}
+                          />{' '}
+                          {quoteSymbol}
+                        </span>
+                        <ArrowsRightLeftIcon
+                          aria-hidden="true"
+                          className="size-4 shrink-0 text-muted-foreground group-hover:text-pink"
+                        />
+                      </Button>
+                    ) : isLoading || isPreviousPosition ? (
+                      <SkeletonText
+                        fontSize="2xl"
+                        className="w-48 max-w-full"
+                      />
                     ) : (
-                      <SkeletonText />
+                      <span className="text-2xl text-muted-foreground">—</span>
                     )}
                   </div>
-                  {currencyBase && (
-                    <span className="text-xs text-muted-foreground">
-                      Your position will be 100%{' '}
-                      {unwrapEvmToken(currencyBase).symbol} at this price.
-                    </span>
-                  )}
-                </CardContent>
-              </Card>
-              <Card variant="outline">
-                <CardContent className="!gap-2 !pt-4 !p-4 ">
-                  <div className="text-sm">Max Price</div>
-                  <div className="flex flex-col">
-                    {priceUpper && pool && currencyQuote && currencyBase ? (
-                      <span className="font-medium">
-                        {fullRange ? (
-                          '∞'
-                        ) : (
-                          <>
-                            <FormattedNumber
-                              number={formatTickPrice({
-                                price: priceUpper,
-                                atLimit: displayTickAtLimit,
-                                direction: Bound.UPPER,
-                              })}
-                            />{' '}
-                            {unwrapEvmToken(currencyQuote)?.symbol}{' '}
-                            <HoverCard closeDelay={0} openDelay={0}>
-                              <HoverCardTrigger asChild>
-                                <span className="text-sm underline decoration-dotted underline-offset-2 text-muted-foreground font-normal">
-                                  (
-                                  {formatPercent(
-                                    priceUpper
-                                      ?.sub(
-                                        inverted
-                                          ? pool.token1Price
-                                          : pool.token0Price,
-                                      )
-                                      .div(
-                                        inverted
-                                          ? pool.token1Price
-                                          : pool.token0Price,
-                                      )
-                                      .toSignificant(4),
-                                  )}
-                                  )
-                                </span>
-                              </HoverCardTrigger>
-                              <HoverCardContent className="!p-0 max-w-[320px]">
-                                <CardHeader>
-                                  <CardTitle>Max. Price</CardTitle>
-                                  <CardDescription>
-                                    If the current price moves up +
-                                    {formatPercent(
-                                      priceUpper
-                                        ?.sub(
-                                          inverted
-                                            ? pool.token1Price
-                                            : pool.token0Price,
-                                        )
-                                        .div(
-                                          inverted
-                                            ? pool.token1Price
-                                            : pool.token0Price,
-                                        )
-                                        .toSignificant(4),
-                                    )}{' '}
-                                    from the current price, your position will
-                                    be 100%{' '}
-                                    {unwrapEvmToken(currencyQuote).symbol}
-                                  </CardDescription>
-                                </CardHeader>
-                              </HoverCardContent>
-                            </HoverCard>
-                          </>
-                        )}
-                      </span>
-                    ) : (
-                      <SkeletonText />
-                    )}
-                  </div>
-                  {currencyQuote && (
-                    <span className="text-xs text-muted-foreground">
-                      Your position will be 100%{' '}
-                      {unwrapEvmToken(currencyQuote).symbol} at this price.
-                    </span>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+                }
+                chainId={chainId}
+                address={positionDetails?.address ?? poolAddress}
+                liquidity={displayedLiquidity}
+                isPositionLoading={
+                  isPositionDetailsLoading || isPreviousPosition
+                }
+                inverted={inverted}
+                baseSymbol={baseSymbol}
+                quoteSymbol={quoteSymbol}
+                currentPrice={currentPriceValue}
+                priceLower={lower.value}
+                priceUpper={upper.value}
+              />
+              <Separator />
+              <V3PositionPriceRange
+                baseSymbol={baseSymbol}
+                quoteSymbol={quoteSymbol}
+                currentPrice={
+                  isPreviousPosition ? undefined : currentPriceValue
+                }
+                lower={isPreviousPosition ? undefined : lower}
+                upper={isPreviousPosition ? undefined : upper}
+                range={range}
+                isClosed={displayedLiquidity === 0n}
+                isLoading={isLoading || isPreviousPosition}
+              />
+            </CardContent>
+          </Card>
           <div className="flex min-w-0 flex-col gap-6">
             <LiquidityAllocationCard
               title="Position Value"
@@ -463,7 +391,7 @@ const Component: FC<{
           </>
         ) : null}
       </div>
-    </>
+    </div>
   )
 }
 
