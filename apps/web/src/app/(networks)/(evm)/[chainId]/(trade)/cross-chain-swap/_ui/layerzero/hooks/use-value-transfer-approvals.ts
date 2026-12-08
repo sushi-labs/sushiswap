@@ -3,10 +3,7 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
-import {
-  fetchValueTransferMetadata,
-  fetchValueTransferUserSteps,
-} from 'src/lib/swap/value-transfer/api'
+import { fetchValueTransferMetadata } from 'src/lib/swap/value-transfer/api'
 import {
   getValueTransferApproval,
   validateValueTransferUserSteps,
@@ -18,6 +15,7 @@ import type {
 import type { ValueTransferTrade } from 'src/lib/swap/value-transfer/trade'
 import { Amount } from 'sushi'
 import { type EvmAddress, EvmToken } from 'sushi/evm'
+import { valueTransferUserStepsQueryOptions } from './value-transfer-user-steps-query'
 
 export interface ValueTransferApproval {
   amount: Amount<EvmToken>
@@ -60,45 +58,32 @@ export function useValueTransferApprovals({
   enabled: boolean
 }): UseQueryResult<ValueTransferApproval[], Error> {
   const queryClient = useQueryClient()
+  const quoteInputs = [
+    quote?.sourceAddress,
+    quote?.recipient,
+    quote?.fromChainId,
+    quote?.toChainId,
+    quote?.token0.id,
+    quote?.token1.id,
+    quote?.amountIn.toString(),
+    quote?.quoteRequest.options?.feeTolerance?.amount,
+  ]
   return useQuery({
-    queryKey: [
-      'value-transfer-approvals',
-      quote?.quote.id,
-      quote?.sourceAddress,
-      quote?.recipient,
-      quote?.fromChainId,
-      quote?.token0.id,
-      quote?.amountIn.toString(),
-    ],
-    initialData: () => {
-      const cached = queryClient.getQueryState<ValueTransferMetadataResponse>([
-        'value-transfer-metadata',
-      ])
-      if (!quote?.quote.userSteps?.length || !cached?.data) return undefined
-      try {
-        // Quotes refresh while a wallet approval may be pending. Revalidate
-        // against cached deployments without unmounting the ERC20 checker.
-        // Stale metadata refreshes in the background via initialDataUpdatedAt.
-        return getValueTransferApprovals(
-          quote,
-          quote.quote.userSteps,
-          cached.data,
+    queryKey: ['value-transfer-approvals', quote?.quote.id, ...quoteInputs],
+    placeholderData: (previous, previousQuery) => {
+      // Keep pending wallet approvals mounted while the same inputs re-quote.
+      if (
+        quoteInputs.every(
+          (input, index) => input === previousQuery?.queryKey[index + 2],
         )
-      } catch {
-        // The query below reports validation errors and keeps approval blocked.
-        return undefined
-      }
+      )
+        return previous
     },
-    initialDataUpdatedAt: () =>
-      queryClient.getQueryState(['value-transfer-metadata'])?.dataUpdatedAt,
-    queryFn: async ({ signal }) => {
+    queryFn: async () => {
       if (!quote) throw new Error('No LayerZero quote')
-      const steps = quote.quote.userSteps?.length
-        ? quote.quote.userSteps
-        : await fetchValueTransferUserSteps({
-            quoteId: quote.quote.id,
-            signal,
-          })
+      const steps = await queryClient.fetchQuery(
+        valueTransferUserStepsQueryOptions(quote.quote.id),
+      )
       const metadata = await queryClient.fetchQuery({
         queryKey: ['value-transfer-metadata'],
         queryFn: ({ signal }) => fetchValueTransferMetadata(signal),

@@ -2,20 +2,21 @@ import {
   getBase64Decoder,
   type TransactionMessageBytesBase64,
 } from '@solana/kit'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { getSvmRpc } from 'src/lib/svm/rpc'
-import { fetchValueTransferUserSteps } from 'src/lib/swap/value-transfer/api'
 import {
   buildValueTransferStellarTransaction,
   getValueTransferApproval,
   isValueTransferApproval,
   validateValueTransferSolanaTransaction,
 } from 'src/lib/swap/value-transfer/execution'
+import type { ValueTransferUserStep } from 'src/lib/swap/value-transfer/schemas'
 import type { ValueTransferTrade } from 'src/lib/swap/value-transfer/trade'
 import { EvmChainId, isEvmAddress } from 'sushi/evm'
 import { isStellarAccountAddress } from 'sushi/stellar'
 import { type Client, erc20Abi, type PublicClient } from 'viem'
 import { estimateTotalFee } from 'viem/op-stack'
+import { valueTransferUserStepsQueryOptions } from './value-transfer-user-steps-query'
 
 export type LayerZeroSourceNetworkFee =
   | { status: 'estimated'; amount: bigint }
@@ -28,15 +29,11 @@ type FeeClient = Client &
 
 export async function estimateValueTransferSourceNetworkFee(
   quote: ValueTransferTrade,
+  steps: readonly ValueTransferUserStep[],
   publicClient?: FeeClient,
 ): Promise<LayerZeroSourceNetworkFee> {
   if (!quote.sourceAddress || !quote.recipient)
     return { status: 'connect-wallet' }
-  const steps = quote.quote.userSteps?.length
-    ? quote.quote.userSteps
-    : await fetchValueTransferUserSteps({
-        quoteId: quote.quote.id,
-      })
   if (!steps.some((step) => !isValueTransferApproval(step))) {
     return { status: 'unavailable' }
   }
@@ -67,7 +64,7 @@ export async function estimateValueTransferSourceNetworkFee(
           args: [quote.sourceAddress, approval.spender],
         })
         if (allowance < quote.amountIn) return { status: 'approval-required' }
-        // A cached quote can retain satisfied approvals. Approval gas is
+        // Cached steps can retain satisfied approvals. Approval gas is
         // separate from the transfer's network fee.
         continue
       }
@@ -122,6 +119,7 @@ export function useLayerZeroSourceNetworkFee({
   enabled: boolean
   publicClient: FeeClient | undefined
 }): LayerZeroSourceNetworkFee {
+  const queryClient = useQueryClient()
   const connected = Boolean(quote?.sourceAddress && quote.recipient)
   const sourceClientReady =
     quote?.srcChain.chainType !== 'EVM' ||
@@ -135,9 +133,12 @@ export function useLayerZeroSourceNetworkFee({
       quote?.fromChainId,
       publicClient?.chain?.id,
     ],
-    queryFn: () => {
+    queryFn: async () => {
       if (!quote) throw new Error('No LayerZero quote')
-      return estimateValueTransferSourceNetworkFee(quote, publicClient)
+      const steps = await queryClient.fetchQuery(
+        valueTransferUserStepsQueryOptions(quote.quote.id),
+      )
+      return estimateValueTransferSourceNetworkFee(quote, steps, publicClient)
     },
     enabled: enabled && connected && sourceClientReady,
     staleTime: 20_000,
