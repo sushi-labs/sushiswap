@@ -81,7 +81,7 @@ export const TableFiltersPoolType: FC = () => {
         <Button
           icon={ChevronDownIcon}
           aria-label="Select a protocol"
-          variant="secondary"
+          variant="ghost"
           role="combobox"
           size="sm"
           aria-expanded={open}

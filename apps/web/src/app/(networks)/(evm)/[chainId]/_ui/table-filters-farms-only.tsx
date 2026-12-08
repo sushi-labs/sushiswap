@@ -27,7 +27,7 @@ export const TableFiltersFarmsOnly: FC = () => {
     <Toggle
       onPressedChange={toggle}
       pressed={isPending ? checked : farmsOnly}
-      className="data-[state=on]:border-pink data-[state=off]:!border-accent data-[state=off]:bg-secondary data-[state=on]:bg-background"
+      className="data-[state=on]:border-pink data-[state=off]:!border-transparent data-[state=off]:bg-background data-[state=off]:hover:bg-muted data-[state=on]:bg-secondary"
     >
       <span>🧑‍🌾</span> Farms only
     </Toggle>

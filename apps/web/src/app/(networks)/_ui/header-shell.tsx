@@ -48,7 +48,7 @@ export function HeaderShell({
       </div>
       <Navigation
         className={classNames(
-          '!px-0  !z-[unset]',
+          '!px-1  !z-[unset]',
           variant === 'transparent' && '!bg-[unset] dark:!bg-[unset]',
         )}
         hideSushiDropdown

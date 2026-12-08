@@ -36,7 +36,7 @@ export function GlobalSearch(): ReactElement {
           name="Search tokens and pools"
           aria-keyshortcuts="Meta+K Control+K"
           icon={MagnifyingGlassIcon}
-          variant="outline"
+          variant="ghost"
           size="sm"
           className="shrink-0 text-muted-foreground"
         />

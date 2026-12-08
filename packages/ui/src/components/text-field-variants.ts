@@ -11,6 +11,8 @@ const textFieldVariants = cva(
       variant: {
         default:
           'border-0 flex items-center px-3 font-medium block bg-secondary group-hover:bg-muted group-focus:bg-accent',
+        ghost:
+          'border-0 flex items-center px-3 font-medium block bg-transparent group-hover:bg-muted group-focus:bg-accent',
         naked: 'border-0 bg-transparent',
         outline:
           'bg-secondary flex items-center px-3 font-medium block border border-accent group-hover:border-black/20 group-focus:border-black/30 hover:border-black/30 focus-within:border-black/30 dark:group-hover:border-white/20 dark:group-focus:border-white/30 dark:hover:border-white/30 dark:focus-within:border-white/30',

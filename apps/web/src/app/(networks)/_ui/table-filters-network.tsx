@@ -62,14 +62,13 @@ export const TableFiltersNetwork: FC<{
       <PopoverTrigger asChild>
         <Button
           icon={ChevronDownIcon}
-          variant="secondary"
+          variant="ghost"
           role="combobox"
           size="sm"
           aria-expanded={open}
           iconPosition="end"
           className={classNames(className, '!text-muted-foreground')}
         >
-          <span>Network</span>
           <NetworkIcon type="circle" chainId={network} width={14} height={14} />
           <span>{getNetworkName(network)}</span>
         </Button>

@@ -9,12 +9,10 @@ import type {
 import {
   Card,
   CardHeader,
-  CardTitle,
   DataTableSortMenu,
   DataTableVirtual,
   Loader,
   MobileTable,
-  SkeletonText,
 } from '@sushiswap/ui'
 import type {
   ColumnDef,
@@ -22,11 +20,19 @@ import type {
   SortingState,
   TableState,
 } from '@tanstack/react-table'
-import { type FC, type ReactNode, useCallback, useMemo, useState } from 'react'
+import {
+  type FC,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { usePoolsInfinite } from 'src/lib/hooks/api/use-pools-infinite'
 import { type EvmAddress, getEvmChainById, SushiSwapProtocol } from 'sushi/evm'
+import { useCountState } from '../explore/count-provider'
 import {
   ACTION_COLUMN,
   APR_WITH_REWARDS_COLUMN,
@@ -86,6 +92,9 @@ export const PoolsTable: FC<PoolsTableProps> = ({
 }) => {
   const { tokenSymbols, protocols, farmsOnly, smartPoolsOnly } =
     usePoolFilters()
+  const {
+    mutate: { setPoolCount },
+  } = useCountState()
 
   const [sorting, setSorting] = useState<SortingState>([
     { id: 'liquidityUSD', desc: true },
@@ -125,6 +134,10 @@ export const PoolsTable: FC<PoolsTableProps> = ({
     [pools],
   )
 
+  useEffect(() => {
+    setPoolCount(count)
+  }, [count, setPoolCount])
+
   const state: Partial<TableState> = useMemo(() => {
     return {
       sorting,
@@ -162,23 +175,9 @@ export const PoolsTable: FC<PoolsTableProps> = ({
         </div>
       }
     >
-      <Card className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent">
-        <CardHeader className="!px-0 md:!px-6">
-          <div className="flex items-center justify-between gap-3">
-            <CardTitle className="shrink-0">
-              {isLoading ? (
-                <div className="!w-28 !h-[18px]">
-                  <SkeletonText />
-                </div>
-              ) : (
-                <span>
-                  Pools{' '}
-                  <span className="text-muted-foreground text-sm font-normal">
-                    ({count ?? 0})
-                  </span>
-                </span>
-              )}
-            </CardTitle>
+      <Card className="!bg-transparent !border-transparent">
+        <CardHeader className="!px-0 md:!px-6 !py-2 md:!py-0">
+          <div className="flex justify-end">
             <DataTableSortMenu
               label="pools"
               options={SORT_OPTIONS}

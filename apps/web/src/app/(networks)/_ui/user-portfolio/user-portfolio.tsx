@@ -74,7 +74,7 @@ export function UserPortfolio({
           <SidebarTrigger>
             <Button
               appearance={isPerps ? 'perps' : undefined}
-              variant={isPerps ? 'perps-secondary' : 'secondary'}
+              variant={isPerps ? 'perps-secondary' : 'ghost'}
               onClick={() => (isOpen ? close() : open())}
               className="items-center"
             >

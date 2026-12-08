@@ -6,7 +6,7 @@ import * as React from 'react'
 
 import { ViewGroup } from '../components/view'
 
-const variants: ToggleProps['variant'][] = ['default', 'outline']
+const variants = ['default', 'outline', 'rounded', 'ghost'] as const
 const sizes: ToggleProps['size'][] = ['xs', 'sm', 'default', 'lg']
 
 const meta = {
@@ -67,14 +67,24 @@ export const Variants = (args: ToggleProps) => {
   return <ViewGroup direction="row">{items}</ViewGroup>
 }
 
-function SlidingToggleGroup({
+function ExampleToggleGroup({
   variant,
 }: Pick<ToggleProps, 'variant'>): React.ReactElement {
-  const [selected, setSelected] = React.useState('Explore')
+  const labels =
+    variant === 'ghost'
+      ? ['1W', '1M', '3M', 'All']
+      : ['Explore', 'My Positions']
+  const [selected, setSelected] = React.useState(
+    variant === 'ghost' ? 'All' : 'Explore',
+  )
 
   return (
-    <ToggleGroup aria-label={`${variant} toggles`}>
-      {['Explore', 'My Positions'].map((label) => (
+    <ToggleGroup
+      aria-label={`${variant} toggles`}
+      role="group"
+      variant={variant === 'outline' ? 'default' : variant}
+    >
+      {labels.map((label) => (
         <Toggle
           key={label}
           variant={variant}
@@ -92,8 +102,12 @@ export const SlidingGroups = {
   render: () => (
     <ViewGroup>
       {variants.map((variant) => (
-        <SlidingToggleGroup key={variant} variant={variant} />
+        <ExampleToggleGroup key={variant} variant={variant} />
       ))}
     </ViewGroup>
   ),
+} satisfies Story
+
+export const GhostGroup = {
+  render: () => <ExampleToggleGroup variant="ghost" />,
 } satisfies Story

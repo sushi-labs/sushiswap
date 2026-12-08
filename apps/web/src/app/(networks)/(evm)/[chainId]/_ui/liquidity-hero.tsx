@@ -45,7 +45,7 @@ export const LiquidityHero = ({ chainId }: { chainId: ChainId }) => {
           <CreatePoolDropdown chainId={chainId}>
             <Button
               asChild
-              variant="secondary"
+              variant="ghost"
               className="!w-full md:w-fit md:!px-8"
             >
               Create Pool

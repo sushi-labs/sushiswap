@@ -30,7 +30,7 @@ export const TableFiltersSearchToken: FC = () => {
         size="sm"
         icon={MagnifyingGlassIcon}
         delimiters={[',', ' ', ';', ':', 'Enter']}
-        variant="outline"
+        variant="ghost"
         values={isPending ? values : (tokenSymbols ?? [])}
         onValueChange={onValueChange}
         placeholder="Search"

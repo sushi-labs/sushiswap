@@ -8,6 +8,7 @@ import { PoolsTable } from '~evm/[chainId]/_ui/pools-table'
 import { TableFiltersPoolType } from '~evm/[chainId]/_ui/table-filters-pool-type'
 import { TableFiltersResetButton } from '~evm/[chainId]/_ui/table-filters-reset-button'
 import { TableFiltersFarmsOnly } from '../../_ui/table-filters-farms-only'
+import { NavigationItems } from '../navigation-items'
 
 export default async function PoolsPage(props: {
   params: Promise<{ chainId: string }>
@@ -21,17 +22,21 @@ export default async function PoolsPage(props: {
 
   return (
     <Container maxWidth="7xl" className="px-4 mb-8">
-      <div className="flex flex-wrap gap-3 md:mb-4">
-        <TableFiltersSearchToken />
-        <TableFiltersPoolType />
-        <TableFiltersFarmsOnly />
-        <TableFiltersNetwork
-          network={chainId}
-          supportedNetworks={POOL_SUPPORTED_NETWORKS}
-          unsupportedNetworkHref="/ethereum/explore/pools"
-          className="lg:hidden block"
-        />
-        <TableFiltersResetButton />
+      <div className="flex flex-wrap justify-between items-center gap-3 md:mb-4">
+        <NavigationItems chainId={chainId} />
+
+        <div className="flex flex-wrap gap-3">
+          <TableFiltersSearchToken />
+          <TableFiltersPoolType />
+          <TableFiltersFarmsOnly />
+          <TableFiltersNetwork
+            network={chainId}
+            supportedNetworks={POOL_SUPPORTED_NETWORKS}
+            unsupportedNetworkHref="/ethereum/explore/pools"
+            className="lg:hidden block"
+          />
+          <TableFiltersResetButton />
+        </div>
       </div>
       <PoolsTable chainId={chainId} />
     </Container>

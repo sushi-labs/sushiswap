@@ -84,23 +84,18 @@ export function V2PositionsTable({
   )
 
   return (
-    <Card className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent">
-      <CardHeader className="!px-0 !pt-3 md:!pt-6 md:!px-6">
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2 !p-0">
         <div className="flex items-center justify-between gap-3">
-          <CardTitle className="shrink-0">
-            My Positions{' '}
-            <span className="text-muted-foreground text-sm font-normal">
-              ({positions?.length ?? 0})
-            </span>
-            {canMigrate && positions && positions?.length > 0 ? (
-              <LinkInternal
-                href={`/${getChainById(chainId).key}/migrate?${searchParams.toString()}`}
-                className="text-pink ml-2 text-xs font-normal"
-              >
-                Migrate V2 Positions
-              </LinkInternal>
-            ) : null}
-          </CardTitle>
+          {canMigrate && positions && positions?.length > 0 ? (
+            <LinkInternal
+              href={`/${getChainById(chainId).key}/migrate?${searchParams.toString()}`}
+              className="text-pink ml-2 text-xs font-normal"
+            >
+              Migrate V2 Positions
+            </LinkInternal>
+          ) : null}
+
           <DataTableSortMenu
             label="positions"
             options={SORT_OPTIONS}

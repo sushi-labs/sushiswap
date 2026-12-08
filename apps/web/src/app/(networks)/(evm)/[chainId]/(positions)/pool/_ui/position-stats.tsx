@@ -100,7 +100,7 @@ export const PositionStats = ({ chainId }: { chainId: PoolChainId }) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
       <div className="col-span-1">
-        <Card>
+        <Card variant="outline">
           <CardContent className="pt-5">
             <DataItem
               label="Position Value"
@@ -113,7 +113,7 @@ export const PositionStats = ({ chainId }: { chainId: PoolChainId }) => {
         </Card>
       </div>
       <div className="col-span-1">
-        <Card>
+        <Card variant="outline">
           <CardContent className="pt-5">
             <DataItem
               label={
@@ -137,7 +137,7 @@ export const PositionStats = ({ chainId }: { chainId: PoolChainId }) => {
         </Card>
       </div>
       <div className="col-span-1 sm:col-span-2 lg:col-span-1">
-        <Card>
+        <Card variant="outline">
           <CardContent className="pt-5">
             <DataItem
               label={

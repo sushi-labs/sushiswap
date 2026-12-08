@@ -20,29 +20,27 @@ export default async function MyPositionsPage(props: {
   }
 
   return (
-    <>
-      <Container maxWidth="7xl" className="px-4">
-        <div className="flex flex-wrap justify-between gap-3 items-center">
-          <div className="flex flex-col xs:flex-row gap-3 flex-wrap items-start xs:items-center">
-            <TableFiltersSearchToken />
-            <PositionTypeSelector />
-            <TableFiltersNetwork
-              network={chainId}
-              // todo: remove Mantle from PoolChainIds
-              supportedNetworks={POOL_SUPPORTED_NETWORKS}
-              unsupportedNetworkHref="/ethereum/pool"
-            />
-            <span className="block md:hidden">
-              <HideClosedPositions />
-            </span>
-            <TableFiltersResetButton />
-          </div>
-          <span className="hidden md:block">
+    <Container maxWidth="7xl" className="px-4">
+      <div className="flex flex-wrap justify-between gap-3 items-center">
+        <div className="flex flex-col xs:flex-row gap-3 flex-wrap items-start xs:items-center">
+          <TableFiltersSearchToken />
+          <PositionTypeSelector />
+          <TableFiltersNetwork
+            network={chainId}
+            // todo: remove Mantle from PoolChainIds
+            supportedNetworks={POOL_SUPPORTED_NETWORKS}
+            unsupportedNetworkHref="/ethereum/pool"
+          />
+          <span className="block md:hidden">
             <HideClosedPositions />
           </span>
+          <TableFiltersResetButton />
         </div>
-        <PositionsTab chainId={chainId} />
-      </Container>
-    </>
+        <span className="hidden md:block">
+          <HideClosedPositions />
+        </span>
+      </div>
+      <PositionsTab chainId={chainId} />
+    </Container>
   )
 }

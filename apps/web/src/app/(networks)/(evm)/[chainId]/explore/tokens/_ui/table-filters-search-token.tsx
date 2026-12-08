@@ -26,14 +26,14 @@ export const TableFiltersSearchToken: FC = () => {
   )
 
   return (
-    <div className="w-full md:w-auto">
+    <div>
       <ChipInput
         aria-label="Search tokens"
         className="min-w-0"
         size="sm"
         icon={MagnifyingGlassIcon}
         delimiters={[',', ' ', ';', ':', 'Enter']}
-        variant="outline"
+        variant="ghost"
         values={isPending ? values : (tokenSymbols ?? [])}
         onValueChange={onValueChange}
         placeholder="Search tokens"

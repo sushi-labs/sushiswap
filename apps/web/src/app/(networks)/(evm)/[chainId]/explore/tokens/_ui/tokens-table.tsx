@@ -12,9 +12,17 @@ import {
 } from '@sushiswap/ui'
 import { flexRender, type Row, type SortingState } from '@tanstack/react-table'
 import Link from 'next/link'
-import { type ReactNode, useCallback, useMemo, useState } from 'react'
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import { useTokens } from 'src/lib/hooks/api/use-tokens'
+
 import { getEvmChainById } from 'sushi/evm'
+import { useCountState } from '../../count-provider'
 import {
   FDV_COLUMN,
   PRICE_CHANGE_1D_COLUMN,
@@ -52,6 +60,9 @@ export function TokensTable({
   onRowClick,
 }: TokensTableProps): ReactNode {
   const { tokenSymbols } = useTokenFilters()
+  const {
+    mutate: { setTokenCount },
+  } = useCountState()
 
   const [sorting, setSorting] = useState<SortingState>([
     { id: 'marketCapUSD', desc: true },
@@ -100,24 +111,14 @@ export function TokensTable({
     })
   }, [tokens, tokenSymbols])
 
+  useEffect(() => {
+    setTokenCount(data.length)
+  }, [data, setTokenCount])
+
   return (
-    <Card className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent">
-      <CardHeader className="!px-0 md:!px-6">
-        <div className="flex items-center justify-between gap-3">
-          <CardTitle className="shrink-0">
-            {isLoading ? (
-              <div className="!w-28 !h-[18px]">
-                <SkeletonText />
-              </div>
-            ) : (
-              <span>
-                Tokens{' '}
-                <span className="text-muted-foreground text-sm font-normal">
-                  ({tokens?.count ?? 0})
-                </span>
-              </span>
-            )}
-          </CardTitle>
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 md:!px-6 !py-2 md:!py-0">
+        <div className="flex justify-end">
           <DataTableSortMenu
             label="tokens"
             options={SORT_OPTIONS}

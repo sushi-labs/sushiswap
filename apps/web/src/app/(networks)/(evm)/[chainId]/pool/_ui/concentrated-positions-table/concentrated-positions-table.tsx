@@ -151,15 +151,9 @@ export function ConcentratedPositionsTable({
   )
 
   return (
-    <Card className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent">
-      <CardHeader className="!px-0 md:!px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <CardTitle className="flex-grow whitespace-nowrap">
-            My Positions{' '}
-            <span className="text-muted-foreground text-sm font-normal">
-              ({_positions.length})
-            </span>
-          </CardTitle>
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2 !p-0">
+        <div className="flex justify-end">
           <DataTableSortMenu
             label="positions"
             options={SORT_OPTIONS}

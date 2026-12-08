@@ -68,11 +68,7 @@ export const HeaderNetworkSelector: FC<{
       onSelect={onSwitchNetwork}
       networks={networks}
     >
-      <Button
-        variant="secondary"
-        testId="network-selector"
-        className={className}
-      >
+      <Button variant="ghost" testId="network-selector" className={className}>
         <NetworkIcon
           chainId={selectedNetwork ?? chainId}
           width={20}

@@ -17,11 +17,11 @@ export const PositionTypeSelector = () => {
   } = usePositionFilters()
   return (
     <Select value={tab} onValueChange={setTab}>
-      <SelectTrigger className="!w-fit !border !border-accent" asChild>
+      <SelectTrigger className="!w-fit !bg-transparent hover:!bg-muted" asChild>
         <Button
           icon={ChevronDownIcon}
           aria-label="Select a protocol"
-          variant="secondary"
+          variant="ghost"
           size="sm"
           iconPosition="end"
           className="!text-muted-foreground !min-h-[36px] !h-[36px] focus:!bg-secondary"

@@ -39,7 +39,7 @@ export const TableFiltersResetButton: FC = () => {
         onClick={reset}
         icon={XMarkIcon}
         iconPosition="end"
-        variant="outline"
+        variant="ghost"
         size="sm"
       >
         Reset

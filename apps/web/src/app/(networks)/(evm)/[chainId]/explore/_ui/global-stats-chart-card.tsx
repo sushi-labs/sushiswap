@@ -41,7 +41,7 @@ function getChartParts({
     </span>
   )
   const timeframes = (
-    <ToggleGroup className="h-fit">
+    <ToggleGroup className="h-fit" variant="ghost">
       {TIMEFRAME_OPTIONS.map((time) => (
         <Toggle
           key={time}
@@ -49,6 +49,7 @@ function getChartParts({
           pressed={timeframe === time}
           size="xs"
           disabled={!onTimeframeChange}
+          variant="ghost"
         >
           {time}
         </Toggle>
@@ -79,7 +80,7 @@ export function GlobalStatsChartCard(
   const { heading, timeframes, legend } = getChartParts(props)
 
   return (
-    <Card>
+    <Card variant="outline">
       <CardContent className="pt-6 pb-3">
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap gap-1 justify-between">

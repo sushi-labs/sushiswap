@@ -9,7 +9,6 @@ import { getEvmChainById, isEvmChainId } from 'sushi/evm'
 import { getStaticChainParams } from '~evm/[chainId]/get-static-chain-params'
 import { Header } from '../../header'
 import { GlobalStatsCharts } from '../_ui/global-stats-charts'
-import { NavigationItems } from '../navigation-items'
 import { TokensFiltersProvider } from './_ui/tokens-filters-provider'
 
 export const metadata: Metadata = {
@@ -56,9 +55,6 @@ export default async function ExploreLayout(props: {
           </Container>
           <Container maxWidth="7xl" className="px-4 py-4">
             <GlobalStatsCharts chainId={chainId} />
-          </Container>
-          <Container maxWidth="7xl" className="px-4 flex gap-2 pb-4">
-            <NavigationItems chainId={chainId} />
           </Container>
           <section className="flex flex-col flex-1">
             <TokensFiltersProvider>{children}</TokensFiltersProvider>

@@ -39,10 +39,14 @@ export const LiquidityNavDesktop = ({ chainId }: { chainId: ChainId }) => {
   const activeTab = getActiveTab(pathname)
 
   return (
-    <ToggleGroup className="h-fit w-fit">
+    <ToggleGroup className="h-fit w-fit" variant="rounded">
       {linkOptions.map((i, idx) => (
         <LinkInternal href={i.href} key={idx}>
-          <Toggle className="w-[250px]" pressed={activeTab === i.value}>
+          <Toggle
+            className="w-[120px]"
+            pressed={activeTab === i.value}
+            variant="rounded"
+          >
             {i.label}
           </Toggle>
         </LinkInternal>
