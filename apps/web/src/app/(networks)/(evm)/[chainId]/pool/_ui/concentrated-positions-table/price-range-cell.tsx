@@ -1,9 +1,8 @@
 'use client'
 
-import { ArrowSmLeftIcon, ArrowSmRightIcon } from '@heroicons/react-v1/solid'
-import { classNames, FormattedNumber } from '@sushiswap/ui'
+import { Button, classNames, FormattedNumber } from '@sushiswap/ui'
 import type { Row } from '@tanstack/react-table'
-import { type FC, useMemo, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Bound } from 'src/lib/constants'
 import {
   formatTickPrice,
@@ -12,145 +11,124 @@ import {
 import { usePriceInverter } from 'src/lib/hooks/use-price-inverter'
 import { useIsTickAtLimit } from 'src/lib/pool/v3'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
-import { Position } from 'sushi/evm'
 
-export const PriceRangeCell: FC<
-  Row<ConcentratedLiquidityPositionWithV3Pool>
-> = ({ original }) => {
+const RANGE_INSET_PERCENT = 100 / 6
+
+export function PriceRangeCell({
+  original,
+}: Row<ConcentratedLiquidityPositionWithV3Pool>): ReactNode {
   const [manuallyInverted, setManuallyInverted] = useState(false)
-  const position = useMemo(() => {
-    if (original.liquidity) {
-      return new Position({
-        pool: original.pool,
-        liquidity: original.liquidity,
-        tickLower: original.tickLower,
-        tickUpper: original.tickUpper,
-      })
-    }
-
-    return undefined
-  }, [
-    original.liquidity,
-    original.pool,
-    original.tickLower,
-    original.tickUpper,
-  ])
-
-  const closed = original.liquidity === 0n
-  const pricesFromPosition = getPriceOrderingFromPositionForUI(position)
+  const { fee, liquidity, pool, tickLower, tickUpper } = original
+  const { tickCurrent, token0, token1 } = pool
+  const validRange = tickLower < tickUpper
+  const pricesFromPosition = getPriceOrderingFromPositionForUI(
+    validRange ? original.position.position : undefined,
+  )
 
   const { priceLower, priceUpper, base } = usePriceInverter({
-    priceLower: pricesFromPosition.priceLower,
-    priceUpper: pricesFromPosition.priceUpper,
-    quote: pricesFromPosition.quote,
-    base: pricesFromPosition.base,
+    ...pricesFromPosition,
     invert: manuallyInverted,
   })
 
-  const inverted = original.pool.token1
-    ? base?.isSame(original.pool.token1)
-    : undefined
-  const currencyQuote = inverted ? original.pool.token0 : original.pool.token1
-  const currencyBase = inverted ? original.pool.token1 : original.pool.token0
+  const inverted = base?.isSame(token1)
+  const currencyQuote = inverted ? token0 : token1
+  const currencyBase = inverted ? token1 : token0
+  const currentPrice = inverted ? pool.token1Price : pool.token0Price
+  const tickAtLimit = useIsTickAtLimit(fee, tickLower, tickUpper)
+  const displayTickAtLimit = inverted
+    ? {
+        [Bound.LOWER]: tickAtLimit[Bound.UPPER],
+        [Bound.UPPER]: tickAtLimit[Bound.LOWER],
+      }
+    : tickAtLimit
 
-  const invalidRange = Boolean(original.tickLower >= original.tickUpper)
+  const inRange = tickCurrent >= tickLower && tickCurrent < tickUpper
+  const status = !validRange
+    ? { label: 'Invalid range', color: 'bg-red' }
+    : liquidity === 0n
+      ? { label: 'Closed position', color: 'bg-muted-foreground' }
+      : inRange
+        ? { label: 'In range', color: 'bg-green' }
+        : { label: 'Out of range', color: 'bg-yellow' }
 
-  const tickAtLimit = useIsTickAtLimit(
-    original.fee,
-    original.tickLower,
-    original.tickUpper,
-  )
-  const fullRange = Boolean(
-    tickAtLimit[Bound.LOWER] && tickAtLimit[Bound.UPPER],
-  )
-
-  const below =
-    original.pool && true
-      ? original.pool.tickCurrent < original.tickLower
-      : undefined
-  const above =
-    original.pool && true
-      ? original.pool.tickCurrent >= original.tickUpper
-      : undefined
-  const inRange =
-    typeof below === 'boolean' && typeof above === 'boolean'
-      ? !below && !above
-      : false
+  let markerPosition = 50
+  if (inRange) {
+    const tickProgress = (tickCurrent - tickLower) / (tickUpper - tickLower)
+    const priceProgress = inverted ? 1 - tickProgress : tickProgress
+    markerPosition =
+      RANGE_INSET_PERCENT + priceProgress * (100 - 2 * RANGE_INSET_PERCENT)
+  } else if (validRange) {
+    const belowRange = inverted
+      ? tickCurrent >= tickUpper
+      : tickCurrent < tickLower
+    markerPosition = belowRange ? 4 : 96
+  }
 
   return (
-    <div
-      className="flex flex-col gap-1"
+    <Button
+      type="button"
+      variant="blank"
+      size={null}
+      title="Invert price quote"
+      className="max-w-full flex-col !items-start !gap-1 !whitespace-normal rounded-md text-left"
       onClick={(e) => {
         e.preventDefault()
         e.stopPropagation()
         setManuallyInverted((prev) => !prev)
       }}
-      onKeyDown={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        setManuallyInverted((prev) => !prev)
-      }}
     >
-      <div className="flex items-center gap-2 whitespace-nowrap">
-        <div
-          className={classNames(
-            invalidRange || !inRange
-              ? 'bg-red'
-              : closed
-                ? 'bg-muted-foreground'
-                : 'bg-green',
-            'w-2 h-2 rounded-full shrink-0',
-          )}
-        />
-        <span className="whitespace-nowrap text-sm flex items-center gap-1 text-primary">
-          {fullRange ? (
-            '0'
-          ) : (
+      <span className="sr-only">Invert price quote. {status.label}. </span>
+      <span className="text-sm font-semibold tabular-nums text-primary">
+        {validRange ? (
+          <>
             <FormattedNumber
               number={formatTickPrice({
                 price: priceLower,
-                atLimit: tickAtLimit,
+                atLimit: displayTickAtLimit,
                 direction: Bound.LOWER,
               })}
-            />
-          )}{' '}
-          {currencyQuote?.symbol}
-          <div className="flex items-center">
-            <ArrowSmLeftIcon
-              width={16}
-              height={16}
-              className="text-muted-foreground"
-            />
-            <ArrowSmRightIcon
-              width={16}
-              height={16}
-              className="text-muted-foreground ml-[-7px]"
-            />
-          </div>
-          {fullRange ? (
-            '∞'
-          ) : (
+            />{' '}
+            –{' '}
             <FormattedNumber
               number={formatTickPrice({
                 price: priceUpper,
-                atLimit: tickAtLimit,
+                atLimit: displayTickAtLimit,
                 direction: Bound.UPPER,
               })}
-            />
-          )}{' '}
-          {currencyQuote?.symbol}
-        </span>
-      </div>
-      <span className="text-xs flex items-center gap-1 text-muted-foreground whitespace-nowrap">
-        Current:{' '}
-        <FormattedNumber
-          number={(inverted
-            ? original.pool?.token1Price
-            : original.pool?.token0Price
-          )?.toSignificant(6)}
-        />{' '}
-        {currencyQuote?.symbol} per {currencyBase?.symbol}{' '}
+            />{' '}
+            {currencyQuote.symbol}
+          </>
+        ) : (
+          '—'
+        )}
       </span>
-    </div>
+      <span className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 md:flex-nowrap">
+        <span
+          aria-hidden="true"
+          className="relative h-1 w-28 max-w-full shrink-0 rounded-full bg-muted"
+        >
+          {validRange && (
+            <span
+              className={classNames(
+                'absolute inset-y-0 rounded-full opacity-30',
+                status.color,
+              )}
+              style={{ insetInline: `${RANGE_INSET_PERCENT}%` }}
+            />
+          )}
+          <span
+            className={classNames(
+              'absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-background',
+              status.color,
+            )}
+            style={{ left: `${markerPosition}%` }}
+          />
+        </span>
+        <span className="text-xs font-normal tabular-nums text-muted-foreground md:whitespace-nowrap">
+          Current: <FormattedNumber number={currentPrice.toSignificant(6)} />{' '}
+          {currencyQuote.symbol} per {currencyBase.symbol}
+        </span>
+      </span>
+    </Button>
   )
 }

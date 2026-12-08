@@ -13,6 +13,7 @@ export const PRICE_RANGE_COLUMN: ColumnDef<
   header: 'Price range',
   cell: (props) => <PriceRangeCell {...props.row} />,
   meta: {
+    disableLink: true,
     body: {
       skeleton: <SkeletonText fontSize="lg" />,
     },
