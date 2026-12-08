@@ -31,7 +31,7 @@ export function ClaimableFeesActionCell({
           href={`/${getEvmChainById(original.chainId).key}/pool?tab=v3`}
           className={buttonVariants({
             size: 'sm',
-            variant: 'secondary',
+            variant: 'ghost',
             className: 'w-full',
           })}
         >

@@ -34,7 +34,7 @@ export function SpotSettingsOverlay() {
                   }}
                   className="!rounded-full -mr-1.5 !bg-opacity-50"
                   iconPosition="end"
-                  variant="secondary"
+                  variant="ghost"
                   size="xs"
                   asChild
                   icon={XMarkIcon}

@@ -24,7 +24,10 @@ const MigrateTabContentPositions: FC<{ chainId: SushiSwapV2ChainId }> = ({
   if (!isConnected) {
     return (
       <Container maxWidth="7xl" className="px-4">
-        <Card className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent">
+        <Card
+          variant="outline"
+          className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent"
+        >
           <div className="flex flex-col justify-center gap-2 items-center min-h-[250px]">
             <p className="text-muted-foreground text-sm">
               Connect your wallet to migrate your positions.
@@ -42,7 +45,10 @@ const MigrateTabContentPositions: FC<{ chainId: SushiSwapV2ChainId }> = ({
         if (!isLoading && positions.length === 0) {
           return (
             <Container maxWidth="7xl" className="px-4">
-              <Card className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent">
+              <Card
+                variant="outline"
+                className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent"
+              >
                 <div className="flex flex-col justify-center gap-2 items-center min-h-[250px]">
                   <p className="text-muted-foreground text-sm">
                     No positions found for migration.

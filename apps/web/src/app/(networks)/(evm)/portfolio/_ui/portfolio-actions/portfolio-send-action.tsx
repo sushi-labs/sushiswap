@@ -45,9 +45,10 @@ export function PortfolioSendAction({
     <Dialog open={sendOpen} onOpenChange={setSendOpen}>
       <DialogTrigger asChild>
         <Button
-          className="flex-1 lg:flex-none lg:!border lg:border-accent lg:!bg-background lg:!text-primary lg:hover:!bg-muted lg:min-w-28"
+          className="flex-1  lg:hover:!bg-muted lg:min-w-28"
           icon={PaperAirplaneIcon}
-          iconProps={{ className: 'hidden lg:block text-pink' }}
+          iconProps={{ className: 'text-pink' }}
+          variant="ghost"
         >
           Send
         </Button>
@@ -68,7 +69,7 @@ export function PortfolioSendAction({
             Couldn&apos;t load tokens to send.
           </p>
         ) : (
-          <div className="flex max-h-[50vh] flex-col gap-1 overflow-auto">
+          <div className="flex max-h-[50vh] flex-col gap-1 overflow-auto scroll">
             {tokens.map((token) => {
               const currency = getPortfolioTokenCurrency(token)
               if (!currency) return null
@@ -77,7 +78,7 @@ export function PortfolioSendAction({
                 <Button
                   key={`${token.chainId}:${token.address}`}
                   variant="ghost"
-                  className="!justify-start"
+                  className="!justify-start !rounded-lg"
                   onClick={() => {
                     setSendOpen(false)
                     onSend(currency)

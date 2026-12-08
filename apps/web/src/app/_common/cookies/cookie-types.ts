@@ -6,7 +6,13 @@ export const cookieTypes = [
   'hotjar',
 ] as const
 
-export type CookieDialogVariant = 'default' | 'perps'
+export type CookieDialogVariant = 'default' | 'networks' | 'perps'
+
+export const cookieDialogButtonVariants = {
+  default: 'secondary',
+  networks: 'ghost',
+  perps: 'perps-secondary',
+} as const satisfies Record<CookieDialogVariant, string>
 
 export type CookieType = (typeof cookieTypes)[number]
 

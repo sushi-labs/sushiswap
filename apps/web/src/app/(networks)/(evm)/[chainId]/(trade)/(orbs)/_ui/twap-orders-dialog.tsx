@@ -315,7 +315,12 @@ const TwapOrderDialogContent = ({
   return (
     <>
       <DialogTitle className="flex gap-4 items-center">
-        <IconButton icon={ArrowLeftIcon} name="Close" onClick={onBack} />
+        <IconButton
+          variant="ghost"
+          icon={ArrowLeftIcon}
+          name="Close"
+          onClick={onBack}
+        />
         {orderTitle}
       </DialogTitle>
       {showOrderFills ? (
@@ -507,7 +512,7 @@ const TwapOrderDialogContent = ({
           </Accordion>
           <Button
             onClick={onShowOrderFills}
-            variant="secondary"
+            variant="ghost"
             className="flex items-center justify-between"
           >
             <span>View Order Fills ({selectedOrder.fills?.length})</span>
@@ -689,7 +694,7 @@ export const TwapOrdersDialogTriggerButton = () => {
   return (
     <TwapOrdersDialog>
       <DialogTrigger asChild>
-        <Button fullWidth size="xl" variant="secondary" disabled={!address}>
+        <Button fullWidth size="xl" variant="ghost" disabled={!address}>
           Orders
         </Button>
       </DialogTrigger>

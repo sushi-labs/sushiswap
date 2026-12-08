@@ -168,7 +168,11 @@ export const CollectFeesBox: React.FC<CollectFeesBoxProps> = ({ pool }) => {
   }
 
   return (
-    <Card className="min-w-0 space-y-4 p-5 text-primary" aria-busy={isLoading}>
+    <Card
+      variant="outline"
+      className="min-w-0 space-y-4 p-5 text-primary"
+      aria-busy={isLoading}
+    >
       <div className="space-y-1">
         <h3 className="font-semibold">Collect Fees</h3>
         <p className="text-sm text-muted-foreground">

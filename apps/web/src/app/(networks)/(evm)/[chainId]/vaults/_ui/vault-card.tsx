@@ -28,7 +28,7 @@ export function VaultCard({
   return (
     <Card
       variant="outline"
-      className="group/vault-card isolate grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-2.5 transition-colors hover:border-muted-foreground/40 max-md:rounded-none max-md:border-x-0 max-md:border-t-0 md:min-h-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_auto] md:bg-secondary md:p-5 xl:gap-x-6 xl:px-6"
+      className="group/vault-card isolate grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-2.5 transition-colors hover:border-muted-foreground/40 max-md:rounded-none max-md:border-x-0 max-md:border-t-0 md:min-h-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_auto] md:p-5 xl:gap-x-6 xl:px-6"
     >
       <div className="flex min-w-0 items-center gap-3">
         <div className="flex size-11 shrink-0 items-center justify-center md:size-14">

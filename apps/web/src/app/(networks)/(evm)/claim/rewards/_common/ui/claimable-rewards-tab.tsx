@@ -37,8 +37,8 @@ export const ClaimableRewardsTab: FC = () => {
 
   return (
     <Container maxWidth="7xl" className="px-4 mx-auto">
-      <Card>
-        <CardHeader>
+      <Card className="!bg-transparent !border-transparent">
+        <CardHeader className="!px-0 !py-2">
           <CardTitle>
             Claimable Rewards{' '}
             <span className="text-gray-400 dark:text-slate-500">

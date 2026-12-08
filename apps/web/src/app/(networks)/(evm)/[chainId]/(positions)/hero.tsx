@@ -131,7 +131,7 @@ export const Hero: FC<{ chainId: EvmChainId }> = ({ chainId }) => {
             fullWidth
             asChild
             icon={GiftIcon}
-            variant="secondary"
+            variant="ghost"
             className={classNames(!canIncentivize && 'invisible')}
             size="sm"
           >

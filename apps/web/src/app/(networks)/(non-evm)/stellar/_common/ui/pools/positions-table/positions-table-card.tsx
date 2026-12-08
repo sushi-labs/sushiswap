@@ -27,8 +27,11 @@ export function PositionsTableCard({
   children: ReactNode
 }): ReactElement {
   return (
-    <Card className="mt-3 md:mt-0" aria-busy={isLoading || undefined}>
-      <CardHeader className="!px-4 md:!px-6">
+    <Card
+      className="!bg-transparent !border-transparent"
+      aria-busy={isLoading || undefined}
+    >
+      <CardHeader className="!px-0 !py-2">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-h-5 items-center gap-2">
             <CardTitle>

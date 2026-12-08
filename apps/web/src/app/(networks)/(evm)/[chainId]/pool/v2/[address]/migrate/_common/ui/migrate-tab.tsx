@@ -385,7 +385,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
 
     return (
       <DialogProvider>
-        <Card>
+        <Card variant="outline">
           <CardContent className="pt-6 !pb-3">
             <div className="flex flex-col gap-6 md:flex-row">
               <CardGroup>
@@ -498,7 +498,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
           <CardContent className="pt-2">
             <div className="grid grid-cols-3 gap-x-10 py-2">
               <div className="col-span-3 space-y-6 py-4">
-                <Card className="!bg-muted shadow-none">
+                <Card variant="outline" className="!bg-muted shadow-none">
                   <CardHeader>
                     <CardTitle>Migrated value</CardTitle>
                     <CardDescription>
@@ -520,7 +520,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
                     </CardGroup>
                   </CardContent>
                 </Card>
-                <Card className="!bg-muted shadow-none">
+                <Card variant="outline" className="!bg-muted shadow-none">
                   <CardHeader>
                     <CardTitle>Refunded tokens</CardTitle>
                     <CardDescription>
@@ -622,7 +622,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
                                             <IconButton
                                               name="Settings"
                                               icon={Cog6ToothIcon}
-                                              variant="secondary"
+                                              variant="ghost"
                                             />
                                           </SettingsOverlay>
                                         </div>

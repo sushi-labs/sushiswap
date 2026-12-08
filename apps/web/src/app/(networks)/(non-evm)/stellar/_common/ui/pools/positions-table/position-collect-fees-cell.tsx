@@ -76,7 +76,7 @@ export const PositionCollectFeesCell = ({
     <div className="flex flex-col gap-1">
       <Button
         size="sm"
-        variant="secondary"
+        variant="ghost"
         onClick={handleCollectFees}
         disabled={collectFeesMutation.isPending || !hasFees}
       >

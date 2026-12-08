@@ -152,9 +152,10 @@ export function VaultHistoryChart({
       value={formatValue(value)}
       action={
         history.length > 0 && (
-          <ToggleGroup role="group" aria-label={periodLabel}>
+          <ToggleGroup variant="ghost" role="group" aria-label={periodLabel}>
             {PERIODS.map((option) => (
               <Toggle
+                variant="ghost"
                 key={option.label}
                 size="xs"
                 pressed={period === option}

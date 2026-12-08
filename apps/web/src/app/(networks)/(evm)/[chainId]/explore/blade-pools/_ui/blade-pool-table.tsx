@@ -79,8 +79,8 @@ export const BladePoolsTable: FC<BladePoolsTableProps> = ({
   )
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2">
         <div className="flex w-full items-center justify-between flex-wrap gap-2 xs:gap-0">
           <div className="flex items-center gap-2 shrink-0">
             <CardTitle>

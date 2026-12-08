@@ -58,7 +58,7 @@ export const LiquidityDepthWidget: FC<LiquidityDepthWidgetProps> = ({
   }
 
   return (
-    <Card className="min-w-0">
+    <Card variant="outline" className="min-w-0">
       <CardHeader>
         <CardTitle>Liquidity Distribution</CardTitle>
       </CardHeader>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { NetworkPageStylesProvider } from 'src/lib/ui/network-page-styles'
 import {
   getEvmChainById,
   isLaunchpadV2ChainId,
@@ -32,7 +33,7 @@ export default async function LaunchpadLayout({
   const chainKey = getEvmChainById(chainId).key
 
   return (
-    <>
+    <NetworkPageStylesProvider enabled={false}>
       <LaunchpadHeader
         chainId={chainId}
         chainKey={chainKey}
@@ -45,6 +46,6 @@ export default async function LaunchpadLayout({
         </div>
         <main className="relative flex flex-1 flex-col">{children}</main>
       </div>
-    </>
+    </NetworkPageStylesProvider>
   )
 }

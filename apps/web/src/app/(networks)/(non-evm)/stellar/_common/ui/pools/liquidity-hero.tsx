@@ -32,7 +32,7 @@ export function LiquidityHero({
         {activePage === 'explore' ? (
           <Button
             asChild
-            variant="secondary"
+            variant="ghost"
             className="flex-1 md:flex-none md:px-8"
           >
             <LinkInternal href="/stellar/pool/add">Create Pool</LinkInternal>

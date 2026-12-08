@@ -109,7 +109,7 @@ export function GlobalStatsChartsLayout({
           <GlobalStatsChartCard key={chart.value} {...chart} />
         ))}
       </div>
-      <Card className="p-4 sm:hidden block">
+      <Card variant="outline" className="p-4 sm:hidden block">
         <Tabs
           value={activeChart}
           onValueChange={(value) => {

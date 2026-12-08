@@ -205,7 +205,7 @@ function UnsupportedSwap(): ReactElement | null {
       <h2 className="font-semibold text-2xl">Trade tokens</h2>
       {(['INPUT', 'OUTPUT'] as const).map((side) => (
         <UnifiedSwapTokenSelector key={side} side={side}>
-          <Button type="button" variant="secondary" fullWidth>
+          <Button type="button" variant="ghost" fullWidth>
             {side === 'INPUT' ? 'Sell' : 'Buy'} on{' '}
             {getNetworkName(side === 'INPUT' ? form.chainId0 : form.chainId1)}
           </Button>

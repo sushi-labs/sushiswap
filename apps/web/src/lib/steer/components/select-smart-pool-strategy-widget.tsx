@@ -55,11 +55,12 @@ export const SelectSmartPoolStrategyWidget = ({
           <RadioGroup.Option key={vault.id} value={i}>
             {({ checked }) => (
               <Toggle
+                variant="ghost"
                 pressed={checked}
                 asChild
-                className="!h-full !w-full !p-0 !text-left !justify-start bg-secondary data-[state=on]:!bg-background !rounded-2xl data-[state=on]:!border-pink"
+                className="!h-full !w-full !p-0 !text-left !justify-start !rounded-2xl data-[state=on]:!border-pink"
               >
-                <Card>
+                <Card variant="outline">
                   <div className="flex flex-col gap-2">
                     <CardHeader className="gap-2">
                       <CardTitle className="flex gap-1 items-start">

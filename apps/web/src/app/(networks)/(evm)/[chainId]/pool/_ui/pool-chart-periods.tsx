@@ -28,9 +28,10 @@ export function PoolChartPeriods<T extends PoolChartPeriod>({
   setPeriod,
 }: PoolChartPeriods<T>) {
   return (
-    <ToggleGroup>
+    <ToggleGroup variant="ghost">
       {periods.map((period) => (
         <Toggle
+          variant="ghost"
           size="xs"
           pressed={period === selectedPeriod}
           onClick={() => setPeriod(period)}

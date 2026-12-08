@@ -18,7 +18,7 @@ import { UnstakeSection } from './unstake-section'
 export const ManageBarCard = () => {
   const [tab, setTab] = useState<'stake' | 'unstake'>('stake')
   return (
-    <Card>
+    <Card variant="outline">
       <CardContent className="!pt-6 !gap-2 !pb-3">
         <h3 className="text-xl font-medium">Manage stake</h3>
         <Tabs

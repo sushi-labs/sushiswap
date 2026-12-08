@@ -24,7 +24,7 @@ interface PositionCard {
 
 export function PositionCardSkeleton(): ReactElement {
   return (
-    <Card className="w-[320px]">
+    <Card variant="outline" className="w-[320px]">
       <CardContent className="!pt-6 !gap-2">
         <div className="flex flex-col">
           <SkeletonText fontSize="2xl" style={{ height: 32 }} />
@@ -57,7 +57,7 @@ export const PositionCard: FC<PositionCard> = ({ position }) => {
     Number(position.pool.liquidityUSD)
 
   return (
-    <Card className="w-[320px]">
+    <Card variant="outline" className="w-[320px]">
       <CardContent className="!pt-6 !gap-2">
         <div className="flex flex-col">
           <h1 className="text-2xl font-medium text-primary">

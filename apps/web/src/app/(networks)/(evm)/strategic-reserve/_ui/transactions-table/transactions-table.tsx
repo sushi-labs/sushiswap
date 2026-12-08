@@ -59,8 +59,8 @@ export function TransactionsTable(): React.ReactElement {
   }, [data])
 
   return (
-    <Card>
-      <CardHeader className="gap-2 px-4 md:px-6 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2">
         <CardTitle>
           <div className="flex items-start gap-1">
             <span>Buyback history</span>
@@ -83,7 +83,7 @@ export function TransactionsTable(): React.ReactElement {
                   pageSize: Math.max(transactions.length, 1),
                 },
               }}
-              thClassName="!mx-2 first:!pl-0 last:!pr-0 !h-10 bg-secondary"
+              thClassName="!mx-2 first:!pl-0 last:!pr-0 !h-10 bg-background"
               scrollClassName="!border-t-0"
               estimateSize={64}
               testId="reserve-transaction"
@@ -110,7 +110,7 @@ export function TransactionsTable(): React.ReactElement {
             </span>
             <Button
               type="button"
-              variant="secondary"
+              variant="ghost"
               size="sm"
               loading={isFetching}
               onClick={() => {
@@ -129,7 +129,7 @@ export function TransactionsTable(): React.ReactElement {
           <div className="flex justify-center pt-4" aria-live="polite">
             <Button
               type="button"
-              variant="secondary"
+              variant="ghost"
               size="sm"
               disabled={isFetching}
               loading={isFetchingNextPage}

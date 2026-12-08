@@ -50,8 +50,8 @@ export function SelectPositionType({
       >
         <SelectTrigger className="!w-fit" asChild>
           <Button
-            variant="secondary"
-            className="!border !border-accent"
+            variant="ghost"
+            className="!bg-transparent"
             aria-label="Position type"
           >
             <SelectValue>{positionType.toUpperCase()}</SelectValue>

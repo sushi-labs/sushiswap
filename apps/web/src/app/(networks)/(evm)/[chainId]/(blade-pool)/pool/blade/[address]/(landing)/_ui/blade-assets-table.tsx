@@ -44,8 +44,8 @@ export const BladeAssetsTable: FC<BladeAssetsTableProps> = ({ pool }) => {
   )
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2">
         <div className="flex w-full items-center justify-between">
           <CardTitle>Assets</CardTitle>
           <div className="flex min-w-[220px] items-center justify-end gap-3">

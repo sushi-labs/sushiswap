@@ -11,7 +11,7 @@ export function PoolPosition(): ReactElement {
 
   if (address) return <PoolPositionDesktop />
   return (
-    <Card>
+    <Card variant="outline">
       <CardHeader>
         <CardTitle className="text-sm text-muted-foreground !font-normal">
           Unstaked Position Value

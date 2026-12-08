@@ -20,7 +20,7 @@ export function VaultBalance({
   const { address } = useConnection()
 
   return (
-    <Card>
+    <Card variant="outline">
       {isMounted && address ? (
         <SteerPositionDetails
           vault={vault}
@@ -62,7 +62,7 @@ function VaultRemoveDialog({
         icon={icon}
         title="Remove from Vault"
         description={`${pair} · ${getEvmChainById(vault.chainId).name}`}
-        trigger={<Button variant="secondary">Remove deposit</Button>}
+        trigger={<Button variant="ghost">Remove deposit</Button>}
       >
         <SteerPositionRemove vault={vault} onConfirmed={() => setOpen(false)} />
       </VaultTransactionDialog>

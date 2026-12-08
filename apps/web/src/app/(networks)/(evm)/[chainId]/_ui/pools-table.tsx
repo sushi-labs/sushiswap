@@ -176,9 +176,10 @@ export const PoolsTable: FC<PoolsTableProps> = ({
       }
     >
       <Card className="!bg-transparent !border-transparent">
-        <CardHeader className="!px-0 md:!px-6 !py-2 md:!py-0">
+        <CardHeader className="!px-0 !py-2">
           <div className="flex justify-end">
             <DataTableSortMenu
+              buttonVariant="ghost"
               label="pools"
               options={SORT_OPTIONS}
               sorting={sorting}

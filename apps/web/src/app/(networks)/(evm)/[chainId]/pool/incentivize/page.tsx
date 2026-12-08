@@ -290,7 +290,7 @@ const Incentivize = withCheckerRoot(() => {
                 </label>
                 <DateField
                   id="reward-start-date"
-                  variant="outline"
+                  variant="ghost"
                   className="pr-10"
                   selected={startDate}
                   onChange={setStartDate}
@@ -318,7 +318,7 @@ const Incentivize = withCheckerRoot(() => {
                 </label>
                 <DateField
                   id="reward-end-date"
-                  variant="outline"
+                  variant="ghost"
                   className="pr-10"
                   selected={endDate}
                   onChange={setEndDate}

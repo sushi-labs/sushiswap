@@ -15,7 +15,7 @@ export function PositionsPageContent({
 }): ReactElement {
   return (
     <Container maxWidth="7xl" className="px-4 mb-8">
-      <div className="flex flex-wrap items-center gap-3 md:mb-4">
+      <div className="mb-3 flex flex-wrap items-center gap-3 md:mb-4">
         {isLoading ? (
           <div aria-hidden="true">
             <ChipInput

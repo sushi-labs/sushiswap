@@ -133,7 +133,7 @@ export function BladePoolPairsChart({
 
   if (isLoading) {
     return (
-      <Card className="w-full">
+      <Card variant="outline" className="w-full">
         <div className="flex flex-wrap items-center justify-between gap-4 border-accent border-b px-6 py-4">
           <PoolChartTypes
             charts={pairsChartTypes}
@@ -154,7 +154,7 @@ export function BladePoolPairsChart({
   }
 
   return (
-    <Card className="w-full">
+    <Card variant="outline" className="w-full">
       <div className="flex flex-wrap items-center justify-between gap-4 border-accent border-b px-6 py-4">
         <PoolChartTypes
           charts={pairsChartTypes}

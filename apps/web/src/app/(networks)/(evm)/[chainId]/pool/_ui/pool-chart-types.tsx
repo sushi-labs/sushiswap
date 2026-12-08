@@ -19,9 +19,10 @@ export function PoolChartTypes<C extends string>({
   setChart,
 }: PoolChartTypesProps<C>) {
   return (
-    <ToggleGroup>
+    <ToggleGroup variant="ghost">
       {charts.map((chart) => (
         <Toggle
+          variant="ghost"
           size="xs"
           pressed={chart === selectedChart}
           onClick={() => setChart(chart)}

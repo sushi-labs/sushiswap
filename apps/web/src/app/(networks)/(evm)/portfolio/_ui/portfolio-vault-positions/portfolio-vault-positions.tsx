@@ -24,10 +24,7 @@ export function PortfolioVaultPositions({
   onViewAll,
 }: PortfolioVaultPositionsProps): ReactElement {
   return (
-    <Card
-      variant="outline"
-      className="p-4 sm:p-6 bg-background lg:bg-secondary"
-    >
+    <Card variant="outline" className="p-4 sm:p-6">
       {account ? (
         <ConnectedVaultPositions
           account={account}

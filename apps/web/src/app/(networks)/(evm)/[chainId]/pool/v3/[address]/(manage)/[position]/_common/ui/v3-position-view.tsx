@@ -220,7 +220,7 @@ const Component: FC<{
               }
             />
             <div className="grid w-full grid-cols-2 gap-3 mt-6">
-              <Card>
+              <Card variant="outline">
                 <CardContent className="!gap-2 !pt-4 !p-4 ">
                   <div className="text-sm">Min Price</div>
 
@@ -301,7 +301,7 @@ const Component: FC<{
                   )}
                 </CardContent>
               </Card>
-              <Card>
+              <Card variant="outline">
                 <CardContent className="!gap-2 !pt-4 !p-4 ">
                   <div className="text-sm">Max Price</div>
                   <div className="flex flex-col">
@@ -411,8 +411,8 @@ const Component: FC<{
               <Separator />
             </div>
             <KatanaStakingMessage pool={poolAddress} chainId={chainId} />
-            <Card>
-              <CardHeader>
+            <Card className="!bg-transparent !border-transparent">
+              <CardHeader className="!px-0 !py-2">
                 <CardTitle>Reward distributions</CardTitle>
                 <CardDescription>
                   Anyone can add distributions to this pool.{' '}

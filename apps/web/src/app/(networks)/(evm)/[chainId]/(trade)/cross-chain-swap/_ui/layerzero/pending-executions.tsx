@@ -26,7 +26,7 @@ export function LayerZeroPendingExecutions({
       {pending.map((item) => (
         <Button
           key={item.id}
-          variant="secondary"
+          variant="ghost"
           fullWidth
           onClick={() => onSelect(item.id)}
         >

@@ -55,11 +55,8 @@ export function PortfolioHoldings({
   const isPreview = Boolean(onViewAll && !isFiltered)
 
   return (
-    <Card
-      variant="outline"
-      className="min-w-0 space-y-3 border-transparent lg:border-accent lg:bg-secondary lg:p-5"
-    >
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
+    <Card className="!bg-transparent !border-transparent">
+      <div className="mb-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
         <h2 className="col-start-1 row-start-1 flex items-center gap-2 text-lg font-semibold">
           Tokens
           {data && <Chip variant="muted">{tokens.length}</Chip>}
@@ -77,7 +74,7 @@ export function PortfolioHoldings({
                 options={networks}
                 selectedChainId={selectedChainId}
                 onSelectChainId={setNetwork}
-                triggerClassName="!rounded-full"
+                triggerClassName="!rounded-full !bg-transparent"
               />
             </div>
             <span className="col-start-3 row-start-1 justify-self-end rounded-full border border-accent bg-background px-2 py-2 text-sm font-semibold tabular-nums xs:px-3">
@@ -92,7 +89,7 @@ export function PortfolioHoldings({
       </div>
 
       {data?.status === 'PARTIAL' && (
-        <p className="text-xs text-muted-foreground">
+        <p className="mb-3 text-xs text-muted-foreground">
           Some networks couldn’t be loaded.
         </p>
       )}
@@ -126,7 +123,7 @@ export function PortfolioHoldings({
       {isPreview && tokens.length >= DESKTOP_PREVIEW_SIZE && (
         <div
           className={classNames(
-            'text-center',
+            'mt-3 text-center',
             tokens.length === DESKTOP_PREVIEW_SIZE && 'lg:hidden',
           )}
         >

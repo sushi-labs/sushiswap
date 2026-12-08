@@ -63,7 +63,7 @@ export const BladeRemoveSectionWidget: FC<BladeRemoveSectionWidgetProps> = ({
                 <Button
                   size="sm"
                   fullWidth
-                  variant={percentage === '25' ? 'default' : 'secondary'}
+                  variant={percentage === '25' ? 'default' : 'ghost'}
                   onClick={() => setPercentage('25')}
                   testId="remove-liquidity-25"
                 >
@@ -72,7 +72,7 @@ export const BladeRemoveSectionWidget: FC<BladeRemoveSectionWidgetProps> = ({
                 <Button
                   size="sm"
                   fullWidth
-                  variant={percentage === '50' ? 'default' : 'secondary'}
+                  variant={percentage === '50' ? 'default' : 'ghost'}
                   onClick={() => setPercentage('50')}
                   testId="remove-liquidity-50"
                 >
@@ -81,7 +81,7 @@ export const BladeRemoveSectionWidget: FC<BladeRemoveSectionWidgetProps> = ({
                 <Button
                   size="sm"
                   fullWidth
-                  variant={percentage === '75' ? 'default' : 'secondary'}
+                  variant={percentage === '75' ? 'default' : 'ghost'}
                   onClick={() => setPercentage('75')}
                   testId="remove-liquidity-75"
                 >
@@ -90,7 +90,7 @@ export const BladeRemoveSectionWidget: FC<BladeRemoveSectionWidgetProps> = ({
                 <Button
                   size="sm"
                   fullWidth
-                  variant={percentage === '100' ? 'default' : 'secondary'}
+                  variant={percentage === '100' ? 'default' : 'ghost'}
                   onClick={() => setPercentage('100')}
                   testId="remove-liquidity-max"
                 >

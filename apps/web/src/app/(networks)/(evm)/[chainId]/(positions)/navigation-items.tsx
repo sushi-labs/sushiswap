@@ -1,45 +1,52 @@
 'use client'
 
-import { LinkInternal } from '@sushiswap/ui'
-import { useSearchParams } from 'next/navigation'
-import { PathnameButton } from 'src/app/_ui/pathname-button'
+import { buttonVariants, LinkInternal } from '@sushiswap/ui'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { isActivePathname } from 'src/app/_ui/pathname-button'
 import { isV3MigrateChainId } from 'src/lib/wagmi/hooks/migrate/types'
 import { type EvmChainId, getEvmChainById } from 'sushi/evm'
 
 export function NavigationItems({ chainId }: { chainId: EvmChainId }) {
+  const pathname = usePathname()
   const searchParams = useSearchParams()
   const canMigrate = isV3MigrateChainId(chainId)
+  const chainPath = `/${getEvmChainById(chainId).key}`
+  const positionsPath = `${chainPath}/pool`
+  const migratePath = `${chainPath}/migrate`
+  const className = buttonVariants({
+    variant: 'ghost',
+    size: 'sm',
+    className: 'aria-[current=page]:bg-muted',
+  })
 
   return (
     <>
       <LinkInternal
+        id="my-positions"
+        testdata-id="my-positions-button"
+        className={className}
+        aria-current={
+          isActivePathname(pathname, positionsPath) ? 'page' : undefined
+        }
         shallow={true}
         scroll={false}
-        href={`/${getEvmChainById(chainId).key}/pool?${searchParams.toString()}`}
+        href={`${positionsPath}?${searchParams.toString()}`}
       >
-        <PathnameButton
-          id="my-positions"
-          pathname={`/${getEvmChainById(chainId).key}/pool`}
-          asChild
-          size="sm"
-        >
-          My Positions
-        </PathnameButton>
+        My Positions
       </LinkInternal>
       {canMigrate ? (
         <LinkInternal
+          id="migrate"
+          testdata-id="migrate-button"
+          className={className}
+          aria-current={
+            isActivePathname(pathname, migratePath) ? 'page' : undefined
+          }
           shallow={true}
           scroll={false}
-          href={`/${getEvmChainById(chainId).key}/migrate?${searchParams.toString()}`}
+          href={`${migratePath}?${searchParams.toString()}`}
         >
-          <PathnameButton
-            id="migrate"
-            pathname={`/${getEvmChainById(chainId).key}/migrate`}
-            asChild
-            size="sm"
-          >
-            Migrate
-          </PathnameButton>
+          Migrate
         </LinkInternal>
       ) : null}
     </>

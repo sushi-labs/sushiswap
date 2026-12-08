@@ -19,6 +19,7 @@ import {
   useTransition,
 } from 'react'
 import { useSwapTokenSelector } from 'src/lib/swap/swap-token-selector-context'
+import { useSecondaryButtonVariant } from 'src/lib/ui/network-page-styles'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, type Percent } from 'sushi'
 import type { BalanceChainId } from '~evm/_common/ui/balance-provider/types'
@@ -75,6 +76,7 @@ function CurrencyInput<
   TNetwork extends BalanceChainId = TChainId,
   TAllowPairSelection extends boolean = false,
 >(props: CurrencyInputProps<TChainId, TNetwork, TAllowPairSelection>) {
+  const secondaryButtonVariant = useSecondaryButtonVariant()
   const {
     id,
     disabled,
@@ -182,7 +184,7 @@ function CurrencyInput<
       <Button
         data-state={currencyLoading ? 'inactive' : 'active'}
         size="lg"
-        variant={currency ? 'secondary' : 'default'}
+        variant={currency ? secondaryButtonVariant : 'default'}
         id={id}
         type="button"
         className={classNames(
@@ -237,6 +239,7 @@ function CurrencyInput<
     )
   }, [
     SwapTokenSelector,
+    secondaryButtonVariant,
     type,
     currencyClassName,
     currencyLoading,

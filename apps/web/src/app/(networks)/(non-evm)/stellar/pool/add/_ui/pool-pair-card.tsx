@@ -11,7 +11,7 @@ export function PoolPairCard({
   showPairHint: boolean
 }): ReactElement {
   return (
-    <Card className="divide-y divide-accent px-4 sm:px-6">
+    <Card variant="outline" className="divide-y divide-accent px-4 sm:px-6">
       <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-x-8">
         <div className="py-3">{tokenSelection}</div>
         <div className="border-t border-accent py-3 md:border-t-0">

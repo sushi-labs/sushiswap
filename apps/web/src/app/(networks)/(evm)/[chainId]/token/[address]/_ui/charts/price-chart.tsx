@@ -219,12 +219,14 @@ export function PriceChart({
               </div>
             </div>
             <ToggleGroup
+              variant="ghost"
               className="shrink-0"
               role="group"
               aria-label="Price chart timeframe"
             >
               {Object.values(CHART_DURATION).map((timeframe) => (
                 <Toggle
+                  variant="ghost"
                   key={timeframe}
                   size="xs"
                   pressed={timeframe === duration}

@@ -36,7 +36,7 @@ export const ManageV2LiquidityCard: FC<ManageV2LiquidityCardProps> = ({
   const pool = useMemo(() => hydrateV2Pool(rawPool), [rawPool])
 
   return (
-    <Card>
+    <Card variant="outline">
       <CardHeader>
         <CardTitle>Manage</CardTitle>
         <CardDescription>Manage your position</CardDescription>

@@ -2,7 +2,6 @@
 
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 import type { SmartPoolChainId } from '@sushiswap/graph-client/data-api'
-import { useBreakpoint, useIsMounted } from '@sushiswap/hooks'
 import {
   Tabs,
   TabsContent,
@@ -21,26 +20,15 @@ export function VaultsContent({
 }): ReactElement {
   const [tab, setTab] = useState('all')
   const [search, setSearch] = useState('')
-  const { isMd } = useBreakpoint('md')
-  const isMounted = useIsMounted()
-  const tabVariant = isMounted && isMd ? 'default' : 'underline'
 
   return (
     <Tabs value={tab} onValueChange={setTab}>
       <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-        <TabsList variant={tabVariant} aria-label="Vaults">
-          <TabsTrigger
-            value="all"
-            variant={tabVariant}
-            className="text-sm md:min-w-28"
-          >
+        <TabsList variant="rounded" aria-label="Vaults" className="w-fit">
+          <TabsTrigger value="all" variant="rounded" className="md:min-w-28">
             All vaults
           </TabsTrigger>
-          <TabsTrigger
-            value="my"
-            variant={tabVariant}
-            className="text-sm md:min-w-28"
-          >
+          <TabsTrigger value="my" variant="rounded" className="md:min-w-28">
             My vaults
           </TabsTrigger>
         </TabsList>
@@ -48,7 +36,7 @@ export function VaultsContent({
           type="text"
           role="searchbox"
           inputMode="search"
-          variant="outline"
+          variant="ghost"
           icon={MagnifyingGlassIcon}
           iconProps={{ 'aria-hidden': true }}
           aria-label="Search vaults"

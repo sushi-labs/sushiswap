@@ -26,7 +26,10 @@ export const ToggleZapCard: FC<ToggleZapCardProps> = ({
   )
 
   return (
-    <Card className="bg-gradient-to-r from-blue/20 to-pink/20">
+    <Card
+      variant="outline"
+      className="bg-gradient-to-r from-blue/20 to-pink/20"
+    >
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <span className="text-base tracking-tighter saturate-200 flex items-center gap-2 bg-gradient-to-r from-blue to-pink bg-clip-text text-transparent">

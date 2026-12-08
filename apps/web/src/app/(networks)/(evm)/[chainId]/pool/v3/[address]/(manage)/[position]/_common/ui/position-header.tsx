@@ -103,10 +103,12 @@ export const PositionHeader: FC<PoolHeader> = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <BackButton
-        backUrl={backUrl}
-        className="text-sm text-pink hover:underline"
-      />
+      <div>
+        <BackButton
+          backUrl={backUrl}
+          className="text-sm text-pink hover:underline"
+        />
+      </div>
       <div className="flex flex-col gap-1 mb-2">
         <h1 className="text-3xl md:text-4xl font-medium">{title.main}</h1>
         <h2 className="md:text-lg text-muted-foreground">{title.sub}</h2>
@@ -209,7 +211,7 @@ export const PositionHeader: FC<PoolHeader> = ({
                       size="sm"
                       name="Settings"
                       icon={Cog6ToothIcon}
-                      variant="secondary"
+                      variant="ghost"
                       className="absolute -top-8 -right-6"
                     />
                   </SettingsOverlay>
@@ -237,7 +239,7 @@ export const PositionHeader: FC<PoolHeader> = ({
             onOpenChange={setIsRemoveLiquidityOpen}
           >
             <DialogTrigger asChild>
-              <Button variant="secondary" className="w-full md:w-fit">
+              <Button variant="ghost" className="w-full md:w-fit">
                 Remove Liquidity
               </Button>
             </DialogTrigger>
@@ -268,7 +270,7 @@ export const PositionHeader: FC<PoolHeader> = ({
                       size="sm"
                       name="Settings"
                       icon={Cog6ToothIcon}
-                      variant="secondary"
+                      variant="ghost"
                       className="absolute -top-8 -right-6"
                     />
                   </SettingsOverlay>

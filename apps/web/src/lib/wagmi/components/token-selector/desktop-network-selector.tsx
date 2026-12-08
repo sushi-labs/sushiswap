@@ -13,6 +13,7 @@ import {
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { useCallback } from 'react'
 import { getNetworkName } from 'src/lib/network'
+import { useSecondaryButtonVariant } from 'src/lib/ui/network-page-styles'
 import { useChainIds } from 'src/lib/wallet/hooks/use-chain-ids'
 import type { EvmChainId } from 'sushi/evm'
 import type { StellarChainId } from 'sushi/stellar'
@@ -31,6 +32,7 @@ export function DesktopNetworkSelector<
   TChainId extends EvmChainId | SvmChainId | StellarChainId,
 >({ networks, selectedNetwork, onSelect }: DesktopNetworkSelector<TChainId>) {
   const theme = useTokenSelectorTheme()
+  const secondaryButtonVariant = useSecondaryButtonVariant()
   const chainIds = useChainIds()
 
   const _onSelect = useCallback(
@@ -78,7 +80,13 @@ export function DesktopNetworkSelector<
               onSelect={_onSelect}
             >
               <Button
-                className={'flex items-center !justify-normal gap-2'}
+                className={classNames(
+                  'flex items-center !justify-normal gap-2',
+                  theme !== 'perps' &&
+                    secondaryButtonVariant === 'ghost' &&
+                    selectedNetwork === network &&
+                    'bg-muted',
+                )}
                 fullWidth
                 variant={
                   theme === 'perps'
@@ -86,7 +94,7 @@ export function DesktopNetworkSelector<
                       ? 'perps-secondary'
                       : 'ghost'
                     : selectedNetwork === network
-                      ? 'secondary'
+                      ? secondaryButtonVariant
                       : 'ghost'
                 }
               >

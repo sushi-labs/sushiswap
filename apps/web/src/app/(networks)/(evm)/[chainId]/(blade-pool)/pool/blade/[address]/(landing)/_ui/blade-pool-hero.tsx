@@ -175,7 +175,7 @@ export const BladePoolHero: FC<BladePoolHeroProps> = ({ pool }) => {
           </Button>
         </Link>
         <Button
-          variant="secondary"
+          variant="ghost"
           className="w-full px-4 py-2 sm:w-auto sm:px-6"
           onClick={() => {
             const highlights = document.getElementById('highlights')

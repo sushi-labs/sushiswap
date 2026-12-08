@@ -40,13 +40,14 @@ export function PoolTransactionsCard<TTransaction>({
   getTransactionUrl,
 }: PoolTransactionsCardProps<TTransaction>): ReactElement {
   return (
-    <Card className="!bg-transparent lg:!bg-secondary !border-transparent lg:!border-accent">
-      <CardHeader className="!px-0 !pt-3 lg:!px-6 lg:!pt-6">
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CardTitle>Transactions</CardTitle>
-          <ToggleGroup>
+          <ToggleGroup variant="ghost">
             {FILTERS.map(({ type, label }) => (
               <Toggle
+                variant="ghost"
                 key={type}
                 size="xs"
                 pressed={filter === type}

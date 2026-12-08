@@ -59,9 +59,9 @@ export function PortfolioReceiveDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
-          variant="outline"
+          variant="ghost"
           icon={ArrowDownIcon}
-          iconProps={{ className: 'hidden lg:block text-pink' }}
+          iconProps={{ className: 'text-pink' }}
           className="flex-1 lg:min-w-28 lg:flex-none"
         >
           Receive

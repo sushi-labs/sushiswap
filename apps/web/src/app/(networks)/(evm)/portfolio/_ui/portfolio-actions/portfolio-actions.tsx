@@ -48,13 +48,13 @@ export function PortfolioActions({
       <Link
         href={`/${getChainById(chainId).key}/swap`}
         className={buttonVariants({
-          variant: 'secondary',
+          variant: 'ghost',
           className:
             'flex-1 lg:flex-none lg:min-w-36 lg:!border-transparent lg:!bg-pink lg:!text-white lg:hover:!bg-pink-600',
         })}
       >
         <ArrowsUpDownIcon
-          className="hidden size-5 lg:block"
+          className="size-5 block text-pink lg:text-primary"
           aria-hidden="true"
         />
         Swap

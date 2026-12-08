@@ -36,7 +36,10 @@ export const InfoCard: FC<InfoCardProps> = ({
           glowClassName,
         )}
       />
-      <Card className="relative z-10 border-gray-100 bg-white dark:border-[rgba(255,255,255,0.04)] dark:bg-[#111729]">
+      <Card
+        variant="outline"
+        className="relative z-10 border-gray-100 bg-white dark:border-[rgba(255,255,255,0.04)] dark:bg-[#111729]"
+      >
         <CardHeader>
           <div className="flex items-center justify-center gap-2.5">
             <CheckCircleIcon className="h-6 w-6 shrink-0 text-[#1AC87F]" />
@@ -53,7 +56,7 @@ export const InfoCard: FC<InfoCardProps> = ({
         <CardFooter className="justify-center">
           <a href={href}>
             <Button
-              variant="secondary"
+              variant="ghost"
               icon={ArrowRightIcon}
               className="!h-auto !whitespace-normal"
               iconProps={{

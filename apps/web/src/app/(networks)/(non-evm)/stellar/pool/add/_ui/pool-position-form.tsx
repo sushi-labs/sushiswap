@@ -172,8 +172,7 @@ export function PoolPositionForm({
       <Toggle
         type="button"
         size="sm"
-        variant="outline"
-        className="bg-secondary data-[state=on]:!border-pink data-[state=on]:!bg-background"
+        variant="ghost"
         pressed={!inverted}
         aria-label={`${token1.symbol} per ${token0.symbol}`}
         onPressedChange={() => setInverted(false)}
@@ -183,8 +182,7 @@ export function PoolPositionForm({
       <Toggle
         type="button"
         size="sm"
-        variant="outline"
-        className="bg-secondary data-[state=on]:!border-pink data-[state=on]:!bg-background"
+        variant="ghost"
         pressed={inverted}
         aria-label={`${token0.symbol} per ${token1.symbol}`}
         onPressedChange={() => setInverted(true)}
@@ -224,7 +222,7 @@ export function PoolPositionForm({
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <Card className="min-w-0 px-4 py-3 sm:px-6">
+      <Card variant="outline" className="min-w-0 px-4 py-3 sm:px-6">
         <FormSection
           title="Set price range"
           description="Select a price range to provide liquidity. You will not earn fees when the price moves outside this range."
@@ -333,7 +331,7 @@ export function PoolPositionForm({
           </div>
         </FormSection>
       </Card>
-      <Card className="min-w-0 px-4 py-3 sm:px-6">
+      <Card variant="outline" className="min-w-0 px-4 py-3 sm:px-6">
         <FormSection
           title="Liquidity"
           description="Depending on your range, the supplied tokens for this position will not always be a 50:50 ratio. Enter either amount to calculate the other."

@@ -14,6 +14,10 @@ const tabsListVariants = cva('inline-flex items-center text-muted-foreground', {
         'isolate justify-center rounded-full bg-muted p-0.5',
         'after:rounded-full after:bg-secondary black:after:bg-accent',
       ],
+      rounded: [
+        'isolate justify-center gap-1 rounded-[0.625rem] bg-muted p-0.5',
+        'after:rounded-lg after:border after:border-accent after:bg-secondary',
+      ],
       underline: [
         'w-full justify-start gap-8 border-b border-b-accent',
         'after:-bottom-px after:h-0.5 after:bg-pink',
@@ -38,7 +42,7 @@ const tabsListVariants = cva('inline-flex items-center text-muted-foreground', {
         'isolate border border-accent h-10 justify-center rounded-lg bg-background p-1 px-0.5',
     },
     {
-      variant: ['default', 'underline', 'perps', 'perps-pill'],
+      variant: ['default', 'rounded', 'underline', 'perps', 'perps-pill'],
       class: [
         'relative [anchor-scope:--active-tab]',
         "after:pointer-events-none after:absolute after:hidden after:invisible after:content-['']",
@@ -52,14 +56,14 @@ const tabsListVariants = cva('inline-flex items-center text-muted-foreground', {
       class: 'after:border after:border-accent black:after:border-white/[0.08]',
     },
     {
-      variant: ['default', 'perps', 'perps-pill'],
+      variant: ['default', 'rounded', 'perps', 'perps-pill'],
       class: [
         'after:-z-10',
         'after:top-[anchor(--active-tab_top,0px)] after:h-[anchor-size(--active-tab_height,0px)]',
       ],
     },
     {
-      variant: ['default', 'underline', 'perps', 'perps-pill'],
+      variant: ['default', 'rounded', 'underline', 'perps', 'perps-pill'],
       animated: true,
       // Keep display stable while Radix switches the active anchor.
       class:
@@ -95,6 +99,10 @@ const tabsTriggerVariants = cva(
           'border rounded-full px-3 py-1.5 text-sm data-[state=inactive]:border-transparent data-[state=active]:border-accent data-[state=active]:bg-secondary black:data-[state=active]:bg-accent black:data-[state=active]:border-white/[0.08]',
           'supports-[anchor-scope:--active-tab]:group-data-[variant=default]/tabs-list:data-[state=active]:bg-transparent supports-[anchor-scope:--active-tab]:group-data-[variant=default]/tabs-list:data-[state=active]:border-transparent',
         ],
+        rounded: [
+          'h-9 rounded-lg border bg-transparent px-4 text-sm hover:bg-muted data-[state=inactive]:border-transparent data-[state=inactive]:text-muted-foreground data-[state=active]:border-accent data-[state=active]:bg-secondary',
+          'supports-[anchor-scope:--active-tab]:group-data-[variant=rounded]/tabs-list:data-[state=active]:bg-transparent supports-[anchor-scope:--active-tab]:group-data-[variant=rounded]/tabs-list:data-[state=active]:border-transparent',
+        ],
         underline: [
           '-mb-px rounded-none border-b-2 border-b-transparent bg-transparent px-0 py-1.5 text-muted-foreground data-[state=active]:border-b-pink',
           'supports-[anchor-scope:--active-tab]:group-data-[variant=underline]/tabs-list:data-[state=active]:border-b-transparent',
@@ -111,11 +119,11 @@ const tabsTriggerVariants = cva(
     },
     compoundVariants: [
       {
-        variant: ['default', 'underline', 'perps'],
+        variant: ['default', 'rounded', 'underline', 'perps'],
         class: 'data-[state=active]:[anchor-name:--active-tab]',
       },
       {
-        variant: ['default', 'underline'],
+        variant: ['default', 'rounded', 'underline'],
         class: 'ring-pink data-[state=inactive]:hover:text-primary',
       },
     ],

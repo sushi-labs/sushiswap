@@ -29,12 +29,12 @@ interface PoolPositionProps {
 
 const PoolPositionDisconnected: FC = () => {
   return (
-    <Card>
+    <Card variant="outline">
       <CardHeader>
         <CardTitle>My Position</CardTitle>
       </CardHeader>
       <CardContent>
-        <ConnectButton fullWidth variant="secondary" />
+        <ConnectButton fullWidth variant="ghost" />
       </CardContent>
     </Card>
   )
@@ -111,7 +111,10 @@ const PoolPositionConnected: FC<PoolPositionProps> = ({ pool }) => {
   const totalValue = positionValue + lockedPositionValue
 
   return (
-    <Card className="bg-white dark:bg-secondary border border-accent rounded-xl shadow-sm">
+    <Card
+      variant="outline"
+      className="bg-white dark:bg-secondary border border-accent rounded-xl shadow-sm"
+    >
       <CardHeader className="pb-0">
         <CardTitle className="text-lg font-semibold text-gray-900 dark:text-slate-50">
           Position Details

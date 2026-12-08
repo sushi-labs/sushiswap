@@ -52,7 +52,11 @@ export function HeaderShell({
           variant === 'transparent' && '!bg-[unset] dark:!bg-[unset]',
         )}
         hideSushiDropdown
-        leftElements={headerElements({ chainId, includeOnramper })}
+        leftElements={headerElements({
+          chainId,
+          includeOnramper,
+          menuButtonVariant: 'ghost',
+        })}
         rightElement={
           <>
             <GlobalSearch />

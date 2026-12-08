@@ -20,7 +20,7 @@ export const VotingPowerCard = () => {
   const { isPricesLoading, pricePer, apy } = useSushiBar()
 
   return (
-    <Card>
+    <Card variant="outline">
       <CardContent className="pt-6 !pb-3.5">
         <div className="flex flex-col gap-4 md:flex-row md:justify-between">
           <div className="pb-1.5 md:pb-0">

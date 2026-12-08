@@ -75,7 +75,7 @@ export const RemoveSectionWidget: FC<RemoveSectionWidgetProps> = ({
               size="sm"
               name="Settings"
               icon={Cog6ToothIcon}
-              variant="secondary"
+              variant="ghost"
             />
           </SettingsOverlay>
         </WidgetAction>
@@ -89,7 +89,7 @@ export const RemoveSectionWidget: FC<RemoveSectionWidgetProps> = ({
         className={balance?.eq(ZERO) ? 'opacity-40 pointer-events-none' : ''}
       >
         <div className="flex flex-col gap-6">
-          <Card className="p-6 !bg-muted">
+          <Card variant="outline" className="p-6 !bg-muted">
             <div className="flex justify-between gap-4">
               <div>
                 <h1 className="py-1 text-3xl text-primary">{percentage}%</h1>
@@ -98,7 +98,7 @@ export const RemoveSectionWidget: FC<RemoveSectionWidgetProps> = ({
                 <Button
                   size="sm"
                   fullWidth
-                  variant={percentage === '25' ? 'default' : 'secondary'}
+                  variant={percentage === '25' ? 'default' : 'ghost'}
                   onClick={() => setPercentage('25')}
                   testId="remove-liquidity-25"
                 >
@@ -107,7 +107,7 @@ export const RemoveSectionWidget: FC<RemoveSectionWidgetProps> = ({
                 <Button
                   size="sm"
                   fullWidth
-                  variant={percentage === '50' ? 'default' : 'secondary'}
+                  variant={percentage === '50' ? 'default' : 'ghost'}
                   onClick={() => setPercentage('50')}
                   testId="remove-liquidity-50"
                 >
@@ -116,7 +116,7 @@ export const RemoveSectionWidget: FC<RemoveSectionWidgetProps> = ({
                 <Button
                   size="sm"
                   fullWidth
-                  variant={percentage === '75' ? 'default' : 'secondary'}
+                  variant={percentage === '75' ? 'default' : 'ghost'}
                   onClick={() => setPercentage('75')}
                   testId="remove-liquidity-75"
                 >
@@ -125,7 +125,7 @@ export const RemoveSectionWidget: FC<RemoveSectionWidgetProps> = ({
                 <Button
                   size="sm"
                   fullWidth
-                  variant={percentage === '100' ? 'default' : 'secondary'}
+                  variant={percentage === '100' ? 'default' : 'ghost'}
                   onClick={() => setPercentage('100')}
                   testId="remove-liquidity-max"
                 >
@@ -144,7 +144,7 @@ export const RemoveSectionWidget: FC<RemoveSectionWidgetProps> = ({
               />
             </div>
           </Card>
-          <Card className="p-6 !bg-muted">
+          <Card variant="outline" className="p-6 !bg-muted">
             <CardGroup>
               <CardLabel>You&apos;ll receive at least:</CardLabel>
               <CardCurrencyAmountItem amount={token0Minimum} />

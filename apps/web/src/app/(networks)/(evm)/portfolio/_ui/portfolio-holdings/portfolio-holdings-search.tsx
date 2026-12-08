@@ -40,7 +40,7 @@ export function PortfolioHoldingsSearch({
         duration: reduceMotion ? 0 : 0.25,
         ease: 'easeInOut',
       }}
-      className="flex h-9 min-w-0 items-center overflow-hidden rounded-full border border-accent bg-background focus-within:border-pink/60"
+      className="flex h-9 min-w-0 items-center overflow-hidden rounded-full bg-background focus-within:border-pink/60"
     >
       {isOpen && (
         <motion.div
@@ -58,7 +58,7 @@ export function PortfolioHoldingsSearch({
             inputMode="search"
             aria-label="Filter tokens"
             placeholder="Search"
-            className="pl-2.5 text-base sm:pl-3 sm:text-sm"
+            className="pl-2.5 text-base sm:pl-3 sm:text-sm "
             value={value}
             onValueChange={onValueChange}
             onKeyDown={handleSearchKeyDown}

@@ -250,7 +250,7 @@ const _ZapSectionLegacy: FC<ZapSectionLegacyProps> = ({
               size="sm"
               name="Settings"
               icon={Cog6ToothIcon}
-              variant="secondary"
+              variant="ghost"
             />
           </SettingsOverlay>
         </WidgetAction>

@@ -115,8 +115,8 @@ export function TickRangeSelector({
             key={preset.label}
             type="button"
             size="sm"
-            variant="outline"
-            className="whitespace-nowrap bg-secondary data-[state=on]:!border-pink data-[state=on]:!bg-background"
+            variant="ghost"
+            className="whitespace-nowrap"
             pressed={tickLower === preset.lower && tickUpper === preset.upper}
             disabled={preset.lower >= preset.upper}
             onClick={() => {

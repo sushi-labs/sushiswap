@@ -57,7 +57,7 @@ function PositionClaimCard({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <Card className="flex min-w-0 flex-col gap-4 p-5">
+      <Card variant="outline" className="flex min-w-0 flex-col gap-4 p-5">
         <div
           className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1"
           aria-busy={isLoading}

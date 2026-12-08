@@ -63,4 +63,23 @@ describe('CookieDialog', () => {
       expect(html).toContain('bg-perps-background/95')
     },
   )
+
+  it.each([
+    { segments: ['(networks)', '(evm)', '1', '(trade)', 'swap'], ghost: true },
+    { segments: ['(networks)', '(evm)', 'launch'], ghost: false },
+    { segments: ['(landing)'], ghost: false },
+  ])(
+    'scopes ghost cookie buttons to network pages ($segments)',
+    ({ segments, ghost }) => {
+      segmentsMock.mockReturnValueOnce(segments)
+
+      const html = renderToStaticMarkup(
+        <CookieDialog defaultOpen>
+          <button type="button">Manage cookies</button>
+        </CookieDialog>,
+      )
+
+      expect(html.includes('focus:bg-accent transition-all')).toBe(ghost)
+    },
+  )
 })

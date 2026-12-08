@@ -152,9 +152,10 @@ export function ConcentratedPositionsTable({
 
   return (
     <Card className="!bg-transparent !border-transparent">
-      <CardHeader className="!px-0 !py-2 !p-0">
+      <CardHeader className="!px-0 !py-2">
         <div className="flex justify-end">
           <DataTableSortMenu
+            buttonVariant="ghost"
             label="positions"
             options={SORT_OPTIONS}
             sorting={sorting}

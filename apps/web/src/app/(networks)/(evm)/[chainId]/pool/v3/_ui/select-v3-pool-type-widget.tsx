@@ -51,14 +51,18 @@ export const SelectV3PoolTypeWidget: FC<SelectV3PoolTypeWidgetProps> = ({
         >
           {({ checked }) => (
             <Toggle
+              variant="ghost"
               pressed={checked}
               asChild
               className={classNames(
-                '!h-full !w-full !p-0 !text-left !border-accent !justify-start bg-secondary data-[state=on]:!bg-background !rounded-2xl data-[state=on]:!border-pink',
+                '!h-full !w-full !p-0 !text-left !border-accent !justify-start !rounded-2xl data-[state=on]:!border-pink',
                 !isSmartPoolSupported && 'cursor-not-allowed',
               )}
             >
-              <Card className={!isSmartPoolSupported ? 'opacity-40 ' : ''}>
+              <Card
+                variant="outline"
+                className={!isSmartPoolSupported ? 'opacity-40 ' : ''}
+              >
                 <CardHeader>
                   <CardTitle>Liquidity Vault</CardTitle>
                   <CardDescription>Apply automated strategy</CardDescription>
@@ -70,11 +74,12 @@ export const SelectV3PoolTypeWidget: FC<SelectV3PoolTypeWidgetProps> = ({
         <RadioGroup.Option value={V3PoolType.MANUAL}>
           {({ checked }) => (
             <Toggle
+              variant="ghost"
               pressed={checked}
               asChild
-              className="!h-full !w-full !p-0 !text-left !border-accent !justify-start bg-secondary data-[state=on]:!bg-background !rounded-2xl data-[state=on]:!border-pink"
+              className="!h-full !w-full !p-0 !text-left !border-accent !justify-start !rounded-2xl data-[state=on]:!border-pink"
             >
-              <Card>
+              <Card variant="outline">
                 <CardHeader>
                   <CardTitle>Manual</CardTitle>
                   <CardDescription>Customize price range</CardDescription>

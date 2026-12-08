@@ -17,9 +17,10 @@ function BarChartTypes<C extends string>({
   setChart,
 }: BarChartTypesProps<C>) {
   return (
-    <ToggleGroup>
+    <ToggleGroup variant="ghost">
       {charts.map((chart) => (
         <Toggle
+          variant="ghost"
           size="sm"
           pressed={chart === selectedChart}
           onClick={() => setChart(chart)}

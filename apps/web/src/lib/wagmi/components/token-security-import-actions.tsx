@@ -6,6 +6,7 @@ import {
 } from '@sushiswap/telemetry'
 import { Button, classNames } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
+import { useSecondaryButtonVariant } from 'src/lib/ui/network-page-styles'
 import type { TokenSecurityImportState } from './token-security-import-state'
 import { useTokenSelectorTheme } from './token-selector/token-selector-theme'
 
@@ -53,6 +54,7 @@ export function TokenSecurityImportActions({
   telemetry,
 }: TokenSecurityImportActionsProps) {
   const theme = useTokenSelectorTheme()
+  const secondaryButtonVariant = useSecondaryButtonVariant()
   const isPerps = theme === 'perps'
   const hasScanActions =
     state === 'scanning' || (state === 'unavailable' && Boolean(onRetry))
@@ -132,7 +134,7 @@ export function TokenSecurityImportActions({
         size="xl"
         className="sm:order-1"
         onClick={onCancel}
-        variant={isPerps ? 'perps-secondary' : 'secondary'}
+        variant={isPerps ? 'perps-secondary' : secondaryButtonVariant}
       >
         Cancel
       </Button>

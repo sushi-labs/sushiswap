@@ -23,7 +23,7 @@ export const PoolRewards: FC<{ pool: RawV2Pool }> = ({ pool: rawPool }) => {
   )
 
   return (
-    <Card>
+    <Card variant="outline">
       <CardHeader>
         <CardTitle>Rewards</CardTitle>
         <CardDescription>

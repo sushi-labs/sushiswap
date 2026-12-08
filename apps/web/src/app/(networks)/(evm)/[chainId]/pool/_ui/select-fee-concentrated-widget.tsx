@@ -148,7 +148,7 @@ export const SelectFeeConcentratedWidget: FC<SelectFeeConcentratedWidget> =
                           asChild
                           icon={ChevronRightIcon}
                           size="sm"
-                          variant="secondary"
+                          variant="ghost"
                         >
                           <LinkInternal
                             href={`/${getChainById(token0.chainId).key}/pool/v3/add?chainId=${

@@ -99,7 +99,7 @@ export function PoolsTable(): ReactElement {
   // Show error state with retry button
   if (error && !isPending) {
     return (
-      <Card>
+      <Card variant="outline">
         <CardHeader>
           <CardTitle>Pools</CardTitle>
         </CardHeader>
@@ -147,11 +147,8 @@ function PoolsTableView({
   onSortingChange?: OnChangeFn<SortingState>
 }): ReactElement {
   return (
-    <Card
-      aria-busy={loading}
-      className="!bg-transparent md:!bg-secondary !border-transparent md:!border-accent"
-    >
-      <CardHeader className="!px-0 md:!px-6">
+    <Card aria-busy={loading} className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2">
         <div className="flex items-center justify-between gap-3">
           <CardTitle className="flex min-h-5 shrink-0 items-center gap-1">
             Pools
@@ -166,6 +163,7 @@ function PoolsTableView({
           {onSortingChange ? (
             <DataTableSortMenu
               label="pools"
+              buttonVariant="ghost"
               options={SORT_OPTIONS}
               sorting={sorting}
               onSortingChange={onSortingChange}

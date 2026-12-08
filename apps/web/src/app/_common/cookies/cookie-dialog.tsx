@@ -18,11 +18,16 @@ import {
   useEffect,
   useState,
 } from 'react'
+import {
+  useNetworkPageStyles,
+  usesNetworkPageStyles,
+} from 'src/lib/ui/network-page-styles'
 import { announceCookieChange } from './announce-cookie-change'
 import {
   alwaysEnabledCookieTypes,
   type CookieDialogVariant,
   type CookieType,
+  cookieDialogButtonVariants,
   cookieTypes,
   type ManageAction,
 } from './cookie-types'
@@ -39,11 +44,15 @@ function ThemedCookieContent({
   children: (variant: CookieDialogVariant) => ReactElement
 }): ReactElement {
   const segments = useSelectedLayoutSegments()
+  const networkPageStyles = useNetworkPageStyles()
   const variant: CookieDialogVariant = segments.some(
     (segment) => segment === 'perps' || segment === 'launchpad',
   )
     ? 'perps'
-    : 'default'
+    : networkPageStyles ||
+        (segments.includes('(networks)') && usesNetworkPageStyles(segments))
+      ? 'networks'
+      : 'default'
 
   return children(variant)
 }
@@ -116,13 +125,13 @@ function BaseCookieBanner({
           Accept all cookies
         </Button>
         <Button
-          variant={variant === 'perps' ? 'perps-secondary' : 'secondary'}
+          variant={cookieDialogButtonVariants[variant]}
           onClick={() => onAction('manage')}
         >
           Manage cookie preferences
         </Button>
         <Button
-          variant={variant === 'perps' ? 'perps-secondary' : 'secondary'}
+          variant={cookieDialogButtonVariants[variant]}
           onClick={() => onAction('reject')}
         >
           Reject all non-essential cookies

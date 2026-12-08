@@ -44,7 +44,11 @@ export function PoolRangeSkeleton({
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {['Min Price', 'Max Price'].map((label) => (
-              <Card key={label} className="!bg-muted shadow-none w-full">
+              <Card
+                key={label}
+                variant="outline"
+                className="!bg-muted shadow-none w-full"
+              >
                 <CardHeader>
                   <CardTitle>{label}</CardTitle>
                   <CardDescription>{priceUnit}</CardDescription>

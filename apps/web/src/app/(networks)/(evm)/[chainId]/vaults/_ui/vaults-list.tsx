@@ -49,6 +49,7 @@ export function VaultsList({
   if ((isError && !data) || !vaults.length) {
     return (
       <Card
+        variant="outline"
         className="px-4 py-8 text-center text-sm text-muted-foreground"
         role="status"
       >

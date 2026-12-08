@@ -58,7 +58,7 @@ export const Hero: FC = () => {
         single network.
       </span>
       <div className="flex justify-between flex-wrap gap-5">
-        <Card className="flex-1">
+        <Card variant="outline" className="flex-1">
           <CardHeader className="!p-5 !pb-3">
             <span className="font-medium text-sm text-muted-foreground">
               Claimable V3 Fees
@@ -76,7 +76,7 @@ export const Hero: FC = () => {
             )}
           </CardContent>
         </Card>
-        <Card className="flex-1">
+        <Card variant="outline" className="flex-1">
           <CardHeader className="!p-5 !pb-3">
             <span className="font-medium text-sm text-muted-foreground">
               Claimable Rewards

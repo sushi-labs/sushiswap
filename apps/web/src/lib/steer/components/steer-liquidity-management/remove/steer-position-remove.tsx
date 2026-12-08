@@ -229,7 +229,7 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
-              variant={value === '25' ? 'default' : 'secondary'}
+              variant={value === '25' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setValue('25')}
               testId="liquidity-25"
@@ -237,7 +237,7 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
               25%
             </Button>
             <Button
-              variant={value === '50' ? 'default' : 'secondary'}
+              variant={value === '50' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setValue('50')}
               testId="liquidity-50"
@@ -245,7 +245,7 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
               50%
             </Button>
             <Button
-              variant={value === '75' ? 'default' : 'secondary'}
+              variant={value === '75' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setValue('75')}
               testId="liquidity-75"
@@ -253,7 +253,7 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
               75%
             </Button>
             <Button
-              variant={value === '100' ? 'default' : 'secondary'}
+              variant={value === '100' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setValue('100')}
               testId="liquidity-max"
@@ -273,7 +273,7 @@ export const SteerPositionRemove: FC<SteerPositionRemoveProps> = ({
                 size="sm"
                 name="Settings"
                 icon={Cog6ToothIcon}
-                variant="secondary"
+                variant="ghost"
                 className="!rounded-xl"
               />
             </SettingsOverlay>

@@ -50,7 +50,11 @@ export function LiquidityAllocationCard({
   const showAllocation = !isValueLoading && total !== undefined && total > 0
 
   return (
-    <Card className="min-w-0 p-5 text-primary" aria-busy={isValueLoading}>
+    <Card
+      variant="outline"
+      className="min-w-0 p-5 text-primary"
+      aria-busy={isValueLoading}
+    >
       <h3 className="text-sm text-muted-foreground">{title}</h3>
       <div className="mt-2 break-words text-2xl font-medium sm:text-3xl">
         {isValueLoading ? (
@@ -67,7 +71,7 @@ export function LiquidityAllocationCard({
       <div
         aria-hidden="true"
         className={classNames(
-          'flex h-2 gap-px overflow-hidden rounded-sm',
+          'flex h-2 gap-0.5 overflow-hidden rounded-sm',
           !showAllocation && 'bg-muted',
           isValueLoading && 'animate-pulse',
         )}
@@ -78,7 +82,7 @@ export function LiquidityAllocationCard({
               <div
                 key={currency.id}
                 className={classNames(
-                  'rounded-sm',
+                  'rounded-full',
                   index === 0 ? 'bg-pink' : 'bg-blue',
                 )}
                 style={{

@@ -349,7 +349,7 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
   }
 
   return (
-    <Card className="min-w-0">
+    <Card variant="outline" className="min-w-0">
       <CardHeader>
         <CardTitle>Manage Liquidity</CardTitle>
       </CardHeader>
@@ -785,7 +785,7 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                                 disabled={removePercent === 100}
                                 onClick={() => setRemovePercent(100)}
                                 size="xs"
-                                variant="secondary"
+                                variant="ghost"
                               >
                                 Max
                               </Button>

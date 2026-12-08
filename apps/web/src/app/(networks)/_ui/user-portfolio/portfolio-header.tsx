@@ -37,6 +37,7 @@ import { SushiLiteIcon } from '@sushiswap/ui/icons/sushi-lite-icon'
 import { SwitchIcon } from '@sushiswap/ui/icons/switch-icon'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { SidebarView, useSidebar } from 'src/app/(networks)/_ui/sidebar'
+import { useSecondaryButtonVariant } from 'src/lib/ui/network-page-styles'
 import type { WalletConnection, WalletNamespace } from 'src/lib/wallet'
 import { DisconnectWalletButton } from 'src/lib/wallet/components/disconnect-wallet-button'
 import {
@@ -82,6 +83,7 @@ const ConnectedWalletInfo = ({
   wallet: WalletConnection | undefined
 }) => {
   const { setView, close } = useSidebar()
+  const secondaryButtonVariant = useSecondaryButtonVariant()
 
   const { data: ensName, isLoading: isENSNameLoading } = useEnsName({
     chainId: EvmChainId.ETHEREUM,
@@ -108,6 +110,7 @@ const ConnectedWalletInfo = ({
       <div className="flex min-w-0 flex-col items-start gap-3">
         <IconButton
           size="xs"
+          variant={secondaryButtonVariant}
           onClick={close}
           icon={ArrowLeftIcon}
           className="absolute -left-2 top-2 block sm:hidden"
@@ -360,6 +363,7 @@ const ConnectedWalletsPopover = ({
   stellar?: WalletConnection<StellarChainId>
 }) => {
   const { setView, close } = useSidebar()
+  const secondaryButtonVariant = useSecondaryButtonVariant()
 
   const { data: ensName } = useEnsName({
     chainId: EvmChainId.ETHEREUM,
@@ -389,6 +393,7 @@ const ConnectedWalletsPopover = ({
     <div className="relative flex w-full justify-between items-start">
       <IconButton
         size="xs"
+        variant={secondaryButtonVariant}
         onClick={close}
         icon={ArrowLeftIcon}
         className="absolute -left-2 top-2 block sm:hidden"

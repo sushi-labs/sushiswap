@@ -13,10 +13,11 @@ import {
   Switch,
 } from '@sushiswap/ui'
 import { useState } from 'react'
-import type {
-  CookieDialogVariant,
-  CookieType,
-  ManageAction,
+import {
+  type CookieDialogVariant,
+  type CookieType,
+  cookieDialogButtonVariants,
+  type ManageAction,
 } from './cookie-types'
 
 export function ManageCookieDialog({
@@ -36,7 +37,7 @@ export function ManageCookieDialog({
     <DialogContent
       onCloseAutoFocus={onCloseAutoFocus}
       hideClose
-      variant={variant}
+      variant={variant === 'perps' ? 'perps' : 'default'}
       className="!left-[unset] !top-[unset] !bottom-0 md:!right-0 !translate-x-[0%] md:!translate-x-[-50px] md:!translate-y-[-50px] space-y-4"
     >
       <DialogHeader>
@@ -140,7 +141,7 @@ export function ManageCookieDialog({
           Confirm
         </Button>
         <Button
-          variant={variant === 'perps' ? 'perps-secondary' : 'secondary'}
+          variant={cookieDialogButtonVariants[variant]}
           onClick={() => onAction({ type: 'reject' })}
         >
           Reject all non-essential cookies

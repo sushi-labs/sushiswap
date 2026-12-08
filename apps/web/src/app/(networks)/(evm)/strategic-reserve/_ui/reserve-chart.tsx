@@ -144,9 +144,10 @@ export function ReserveChart(): React.ReactElement {
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2 flex-wrap justify-between">
         <h3 className="text-lg font-semibold">Cumulative buybacks</h3>
-        <ToggleGroup>
+        <ToggleGroup variant="ghost">
           {TIMEFRAME_OPTIONS.map((time) => (
             <Toggle
+              variant="ghost"
               key={time}
               onClick={() => setTimeframe(time)}
               pressed={timeframe === time}

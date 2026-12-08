@@ -3,7 +3,7 @@
 import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/react/20/solid'
 import type { OnChangeFn, SortingState } from '@tanstack/react-table'
 import type { ReactNode } from 'react'
-import { Button } from '../button'
+import { Button, type ButtonProps } from '../button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +20,7 @@ interface DataTableSortMenuProps {
   onSortingChange: OnChangeFn<SortingState>
   label: string
   className?: string
+  buttonVariant?: ButtonProps['variant']
 }
 
 export function DataTableSortMenu({
@@ -28,6 +29,7 @@ export function DataTableSortMenu({
   onSortingChange,
   label,
   className,
+  buttonVariant = 'secondary',
 }: DataTableSortMenuProps): ReactNode {
   const defaultOption = options[0]
   if (!defaultOption) return null
@@ -43,7 +45,7 @@ export function DataTableSortMenu({
         <Button
           aria-label={`Sort ${label} by ${sortDescription}`}
           title={sortDescription}
-          variant="secondary"
+          variant={buttonVariant}
           size="sm"
           icon={isAscending ? ArrowUpIcon : ArrowDownIcon}
           iconProps={{ className: 'shrink-0' }}

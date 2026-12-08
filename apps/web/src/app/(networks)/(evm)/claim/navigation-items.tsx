@@ -1,33 +1,48 @@
-import { LinkInternal } from '@sushiswap/ui'
-import { PathnameButton } from 'src/app/_ui/pathname-button'
+'use client'
+
+import { buttonVariants, LinkInternal } from '@sushiswap/ui'
+import { usePathname } from 'next/navigation'
+import { isActivePathname } from 'src/app/_ui/pathname-button'
 
 export function NavigationItems() {
+  const pathname = usePathname()
+  const className = buttonVariants({
+    variant: 'ghost',
+    size: 'sm',
+    className: 'aria-[current=page]:bg-muted',
+  })
+
   return (
     <>
-      <LinkInternal shallow={true} scroll={false} href={`/claim`}>
-        <PathnameButton id="fees" pathname={`/claim`} asChild size="sm">
-          <span className="flex items-center gap-2">
-            <span>💰</span>{' '}
-            <span>
-              Fees <sup>v3</sup>
-            </span>
-          </span>
-        </PathnameButton>
+      <LinkInternal
+        id="fees"
+        className={className}
+        aria-current={isActivePathname(pathname, '/claim') ? 'page' : undefined}
+        testdata-id="fees-button"
+        shallow={true}
+        scroll={false}
+        href="/claim"
+      >
+        <span>💰</span>
+        <span>
+          Fees <sup>v3</sup>
+        </span>
       </LinkInternal>
-      <LinkInternal shallow={true} scroll={false} href={`/claim/rewards`}>
-        <PathnameButton
-          id="rewards"
-          pathname={`/claim/rewards`}
-          asChild
-          size="sm"
-        >
-          <span className="flex items-center gap-2">
-            <span>🍣</span>{' '}
-            <span>
-              Rewards <sup>v3</sup>
-            </span>
-          </span>
-        </PathnameButton>
+      <LinkInternal
+        id="rewards"
+        className={className}
+        aria-current={
+          isActivePathname(pathname, '/claim/rewards') ? 'page' : undefined
+        }
+        testdata-id="rewards-button"
+        shallow={true}
+        scroll={false}
+        href="/claim/rewards"
+      >
+        <span>🍣</span>
+        <span>
+          Rewards <sup>v3</sup>
+        </span>
       </LinkInternal>
     </>
   )

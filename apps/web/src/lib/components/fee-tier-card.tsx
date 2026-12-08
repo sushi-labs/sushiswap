@@ -38,16 +38,23 @@ export function FeeTierCard({
     </CardHeader>
   )
 
-  if (!onSelect) return <Card className="opacity-40">{content}</Card>
+  if (!onSelect) {
+    return (
+      <Card variant="outline" className="opacity-40">
+        {content}
+      </Card>
+    )
+  }
 
   return (
     <Toggle
+      variant="ghost"
       type="button"
       pressed={selected}
       disabled={disabled}
       onClick={onSelect}
       testdata-id={`fee-option-${fee}`}
-      className="!h-auto !w-auto !p-0 !text-left !rounded-2xl !justify-start items-stretch whitespace-normal !border-transparent bg-secondary data-[state=on]:!bg-background data-[state=on]:!border-pink"
+      className="!h-auto !w-auto !p-0 !text-left !rounded-2xl !justify-start items-stretch whitespace-normal border !border-transparent data-[state=on]:!border-pink"
     >
       <Card variant="outline" className="w-full text-left">
         {content}

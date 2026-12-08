@@ -19,6 +19,7 @@ import {
 } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { usePersistedSlippageError } from 'src/lib/hooks/use-persisted-slippage-error'
+import { useNetworkPageStyles } from 'src/lib/ui/network-page-styles'
 import { useDerivedStateSimpleSwap } from './derivedstate-simple-swap-provider'
 
 export const SimpleSwapErrorMessage: FC<{
@@ -26,6 +27,7 @@ export const SimpleSwapErrorMessage: FC<{
   error: Error | null
   isLoading: boolean
 }> = ({ isSuccess, error, isLoading }) => {
+  const networkPageStyles = useNetworkPageStyles()
   const {
     state: { slippageToleranceOptions },
   } = useDerivedStateSimpleSwap()
@@ -47,7 +49,7 @@ export const SimpleSwapErrorMessage: FC<{
               data-state={isLoading ? 'active' : 'inactive'}
               className="z-10 transition-all data-[state=inactive]:hidden data-[state=active]:block absolute inset-0 overflow-hidden p-4 before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_.5s_infinite] before:bg-gradient-to-r before:from-transparent dark:before:via-slate-50/10 before:via-gray-900/[0.07] before:to-transparent"
             />
-            <Card>
+            <Card variant={networkPageStyles ? 'outline' : undefined}>
               <CardHeader>
                 <CardTitle
                   className={classNames(
@@ -118,6 +120,7 @@ export const SimpleSwapErrorMessage: FC<{
               </CardContent>
               <div className="absolute right-2 top-2">
                 <IconButton
+                  variant={networkPageStyles ? 'ghost' : undefined}
                   icon={XMarkIcon}
                   name="minimize"
                   onClick={() => setShow(false)}

@@ -36,7 +36,7 @@ export function CrossChainSwapFeesHoverCard<
 }: CrossChainSwapFeesHoverCardProps<TChainId0, TChainId1>) {
   const content = useMemo(() => {
     return (
-      <Card>
+      <Card variant="outline">
         <CardContent className="!p-3 !gap-3">
           {feesBreakdown.gas.size > 0 ? (
             <div className="flex justify-between gap-6">

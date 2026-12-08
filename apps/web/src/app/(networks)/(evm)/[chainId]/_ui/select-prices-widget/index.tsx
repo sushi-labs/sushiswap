@@ -465,20 +465,18 @@ export const SelectPricesWidget: FC<SelectPricesWidget> = ({
       switchTokens ? (
         <div className="flex gap-1">
           <Toggle
-            variant="outline"
+            variant="ghost"
             onPressedChange={handleSwitchTokens}
             pressed={isSorted}
             size="sm"
-            className="bg-secondary data-[state=on]:!bg-background data-[state=on]:!border-pink"
           >
             {isSorted ? token0?.symbol : token1?.symbol}
           </Toggle>
           <Toggle
-            variant="outline"
+            variant="ghost"
             onPressedChange={handleSwitchTokens}
             pressed={!isSorted}
             size="sm"
-            className="bg-secondary data-[state=on]:!bg-background data-[state=on]:!border-pink"
           >
             {isSorted ? token1?.symbol : token0?.symbol}
           </Toggle>
@@ -606,8 +604,8 @@ export const SelectPricesWidget: FC<SelectPricesWidget> = ({
                     <Toggle
                       disabled={!feeAmount}
                       size="sm"
-                      variant="outline"
-                      className="whitespace-nowrap bg-secondary data-[state=on]:!bg-background data-[state=on]:!border-pink"
+                      variant="ghost"
+                      className="whitespace-nowrap"
                       onClick={
                         priceRange === value
                           ? () => {
@@ -627,7 +625,7 @@ export const SelectPricesWidget: FC<SelectPricesWidget> = ({
                 ))}
               </RadioGroup>
             </div>
-            <Card className="!bg-muted">
+            <Card variant="outline" className="!bg-muted">
               <CardHeader>
                 <CardDescription className="flex flex-col gap-3 !text-accent-foreground">
                   <div className="flex flex-wrap items-start justify-between gap-1 flex-col sm:flex-row sm:items-center">

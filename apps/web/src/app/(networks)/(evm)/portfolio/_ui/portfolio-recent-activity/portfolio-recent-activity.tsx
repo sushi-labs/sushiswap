@@ -23,10 +23,7 @@ export function PortfolioActivityTab({
   wallets,
 }: PortfolioRecentActivityProps): ReactNode {
   return (
-    <Card
-      variant="outline"
-      className="bg-background p-4 lg:bg-secondary lg:p-6"
-    >
+    <Card variant="outline" className="p-4 lg:p-6">
       <h2 className="mb-2 text-lg font-medium text-primary">Activity</h2>
       <ActivityHistory wallets={wallets} />
     </Card>
@@ -45,10 +42,7 @@ export function PortfolioRecentActivity({
   return (
     <section aria-labelledby={titleId}>
       <Dialog>
-        <Card
-          variant="outline"
-          className="bg-background p-4 lg:bg-secondary lg:px-6 lg:pt-5"
-        >
+        <Card variant="outline" className="p-4 lg:px-6 lg:pt-5">
           <div className="mb-2 flex min-h-9 items-center justify-between gap-2">
             <h2 id={titleId} className="text-lg font-medium text-primary">
               Recent activity

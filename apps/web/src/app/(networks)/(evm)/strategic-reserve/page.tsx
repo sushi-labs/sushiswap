@@ -9,7 +9,7 @@ export default async function Page() {
       maxWidth="7xl"
       className="flex flex-col gap-6 px-2 pb-8 sm:px-4 md:gap-8 md:pb-16"
     >
-      <Card>
+      <Card variant="outline">
         <CardContent className="pt-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-x-0 md:divide-x md:divide-accent">
             <div className="col-span-1 h-full">

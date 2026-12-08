@@ -27,7 +27,7 @@ export const SelectNetworkWidget: FC<SelectNetworkWidgetProps> = memo(
             selected={selectedNetwork}
             onSelect={onSelect}
           >
-            <Button variant="secondary" className="!font-medium">
+            <Button variant="ghost" className="!font-medium">
               <NetworkIcon chainId={selectedNetwork} width={16} height={16} />
               {getEvmChainById(selectedNetwork).name}
               <SelectIcon />

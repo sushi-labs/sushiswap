@@ -69,7 +69,7 @@ export function PortfolioValueChart({
   return (
     <Card
       variant="outline"
-      className="min-w-0 bg-background p-3.5 lg:bg-secondary sm:p-6"
+      className="min-w-0 p-3.5 sm:p-6"
       aria-busy={isLoading}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-2">
@@ -77,6 +77,7 @@ export function PortfolioValueChart({
           Portfolio value
         </h2>
         <ToggleGroup
+          variant="ghost"
           role="group"
           aria-label="Portfolio value time range"
           className="!gap-0"
@@ -84,6 +85,7 @@ export function PortfolioValueChart({
           {PERIODS.map((option) => (
             <Toggle
               key={option.range}
+              variant="ghost"
               type="button"
               size="xs"
               className="!px-2 sm:!px-3"

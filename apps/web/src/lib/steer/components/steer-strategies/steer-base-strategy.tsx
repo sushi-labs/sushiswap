@@ -71,7 +71,7 @@ export const SteerBaseStrategy: SteerStrategyComponent = ({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div>
-        <Card>
+        <Card variant="outline">
           <CardHeader>
             <CardTitle>Liquidity</CardTitle>
             <CardDescription>
@@ -128,7 +128,7 @@ export const SteerBaseStrategy: SteerStrategyComponent = ({
                       size="sm"
                       name="Settings"
                       icon={Cog6ToothIcon}
-                      variant="secondary"
+                      variant="ghost"
                     />
                   </SettingsOverlay>
                 </WidgetAction>
@@ -157,7 +157,7 @@ export const SteerBaseStrategy: SteerStrategyComponent = ({
         </Card>
       </div>
       <div>
-        <Card>
+        <Card variant="outline">
           <CardHeader>
             <CardTitle>{vault.strategy}</CardTitle>
             <CardDescription>{vault.description}</CardDescription>

@@ -13,6 +13,7 @@ import {
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { useState } from 'react'
 import { getNetworkName } from 'src/lib/network'
+import { useSecondaryButtonVariant } from 'src/lib/ui/network-page-styles'
 import { useChainIds } from 'src/lib/wallet/hooks/use-chain-ids'
 import type { EvmChainId } from 'sushi/evm'
 import type { StellarChainId } from 'sushi/stellar'
@@ -31,6 +32,9 @@ export function MobileNetworkSelector<
   TChainId extends EvmChainId | SvmChainId | StellarChainId,
 >({ networks, selectedNetwork, onSelect }: MobileNetworkSelector<TChainId>) {
   const theme = useTokenSelectorTheme()
+  const secondaryButtonVariant = useSecondaryButtonVariant()
+  const buttonVariant =
+    theme === 'perps' ? 'perps-secondary' : secondaryButtonVariant
   const [open, setOpen] = useState(false)
 
   const chainIds = useChainIds()
@@ -47,7 +51,7 @@ export function MobileNetworkSelector<
                 : 'border-transparent',
               'border !w-12 !h-12',
             )}
-            variant={theme === 'perps' ? 'perps-secondary' : 'secondary'}
+            variant={buttonVariant}
             onClick={() => onSelect(network)}
           >
             <Badge
@@ -67,7 +71,7 @@ export function MobileNetworkSelector<
         ))}
         <Button
           className="!w-12 !h-12"
-          variant={theme === 'perps' ? 'perps-secondary' : 'secondary'}
+          variant={buttonVariant}
           onClick={() => setOpen(true)}
         >
           +{networks.length - 4}
@@ -83,11 +87,7 @@ export function MobileNetworkSelector<
           )}
         >
           <DialogPrimitive.Close asChild className="absolute top-6 right-6">
-            <IconButton
-              icon={XMarkIcon}
-              name="Close"
-              variant={theme === 'perps' ? 'perps-secondary' : 'secondary'}
-            />
+            <IconButton icon={XMarkIcon} name="Close" variant={buttonVariant} />
           </DialogPrimitive.Close>
           <div className="flex flex-col gap-4 h-full">
             <DialogHeader>

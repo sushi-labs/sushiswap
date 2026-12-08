@@ -66,8 +66,8 @@ const MerklPoolRewardDistributionsCard: FC<
     (pool.chainId === EvmChainId.KATANA && isKatanaRewardCampaignsLoading)
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2">
         <CardTitle>Reward distributions</CardTitle>
         <CardDescription>
           Anyone can add distributions to this pool.{' '}

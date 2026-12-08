@@ -11,11 +11,14 @@ import {
   DialogTitle,
 } from '@sushiswap/ui'
 import Image from 'next/image'
+import { useSelectedLayoutSegments } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { usesNetworkPageStyles } from 'src/lib/ui/network-page-styles'
 import { useAppVersion } from './use-app-version'
 
 export const NewAppVersionDialog = () => {
   const [open, setOpen] = useState<null | boolean>(null)
+  const networkPageStyles = usesNetworkPageStyles(useSelectedLayoutSegments())
 
   const { data } = useAppVersion()
 
@@ -33,7 +36,7 @@ export const NewAppVersionDialog = () => {
             New Version Available!
           </DialogTitle>
         </DialogHeader>
-        <Card>
+        <Card variant={networkPageStyles ? 'outline' : undefined}>
           <div className="p-4 flex flex-col gap-4">
             <div className="relative w-full">
               <Image

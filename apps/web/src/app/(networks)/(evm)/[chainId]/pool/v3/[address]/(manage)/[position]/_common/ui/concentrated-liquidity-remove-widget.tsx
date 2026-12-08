@@ -368,7 +368,7 @@ export const ConcentratedLiquidityRemoveWidget: FC<
               </div>
               <div className="flex items-center gap-2">
                 <Button
-                  variant={value === '25' ? 'default' : 'secondary'}
+                  variant={value === '25' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => _onChange('25')}
                   testId="liquidity-25"
@@ -376,7 +376,7 @@ export const ConcentratedLiquidityRemoveWidget: FC<
                   25%
                 </Button>
                 <Button
-                  variant={value === '50' ? 'default' : 'secondary'}
+                  variant={value === '50' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => _onChange('50')}
                   testId="liquidity-50"
@@ -384,7 +384,7 @@ export const ConcentratedLiquidityRemoveWidget: FC<
                   50%
                 </Button>
                 <Button
-                  variant={value === '75' ? 'default' : 'secondary'}
+                  variant={value === '75' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => _onChange('75')}
                   testId="liquidity-75"
@@ -392,7 +392,7 @@ export const ConcentratedLiquidityRemoveWidget: FC<
                   75%
                 </Button>
                 <Button
-                  variant={value === '100' ? 'default' : 'secondary'}
+                  variant={value === '100' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => _onChange('100')}
                   testId="liquidity-max"

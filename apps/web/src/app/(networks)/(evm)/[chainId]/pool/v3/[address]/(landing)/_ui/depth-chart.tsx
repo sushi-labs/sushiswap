@@ -396,7 +396,7 @@ export function DepthChart({
       <div className="absolute right-4 top-4 z-10 flex gap-2">
         <Button
           size="sm"
-          variant="secondary"
+          variant="ghost"
           aria-label="Zoom in"
           disabled={visibleSteps <= 1}
           onClick={() =>
@@ -413,7 +413,7 @@ export function DepthChart({
         </Button>
         <Button
           size="sm"
-          variant="secondary"
+          variant="ghost"
           aria-label="Zoom out"
           disabled={visibleSteps >= maxSteps}
           onClick={() =>
@@ -430,7 +430,7 @@ export function DepthChart({
         </Button>
         <Button
           size="sm"
-          variant="secondary"
+          variant="ghost"
           aria-label="Reset zoom"
           disabled={visibleSteps === initialVisibleSteps}
           onClick={() => setVisibleSteps(initialVisibleSteps)}

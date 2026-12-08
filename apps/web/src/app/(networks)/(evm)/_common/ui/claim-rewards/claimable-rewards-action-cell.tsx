@@ -47,7 +47,7 @@ export function ClaimableRewardsActionCell({
             href={href}
             className={buttonVariants({
               size,
-              variant: 'secondary',
+              variant: 'ghost',
               className: 'w-full',
             })}
           >
@@ -55,7 +55,7 @@ export function ClaimableRewardsActionCell({
           </LinkInternal>
         </DialogClose>
       ) : (
-        <Button size={size} fullWidth variant="secondary" asChild>
+        <Button size={size} fullWidth variant="ghost" asChild>
           <a target="_blank" rel="noopener noreferrer" href={href}>
             View Positions
           </a>

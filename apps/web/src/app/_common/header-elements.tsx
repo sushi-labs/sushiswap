@@ -2,6 +2,7 @@ import { Bars3Icon } from '@heroicons/react/24/outline'
 import { isSmartPoolChainId } from '@sushiswap/graph-client/data-api'
 import {
   Button,
+  type ButtonProps,
   classNames,
   type NavigationElement,
   type NavigationElementDropdown,
@@ -124,11 +125,13 @@ export const SUPPORT_NAVIGATION_LINKS: NavigationElementDropdown['items'] = [
 interface HeaderElements {
   chainId?: ChainId
   includeOnramper?: boolean
+  menuButtonVariant?: ButtonProps['variant']
 }
 
 export const headerElements = ({
   chainId,
   includeOnramper = true,
+  menuButtonVariant = 'secondary',
 }: HeaderElements = {}): NavigationElement[] => {
   const isPoolChainId =
     chainId && POOL_SUPPORTED_NETWORKS.some((_chainId) => _chainId === chainId)
@@ -142,7 +145,7 @@ export const headerElements = ({
       item: (
         <NavigationMenuItem className={NavigationElementType.Custom}>
           <NavigationMenuPrimitive.Trigger asChild>
-            <Button variant="secondary" className="ml-1">
+            <Button variant={menuButtonVariant} className="ml-1">
               <Bars3Icon className="h-5 w-5" />
             </Button>
           </NavigationMenuPrimitive.Trigger>

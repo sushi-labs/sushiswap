@@ -85,7 +85,7 @@ export function V2PositionsTable({
 
   return (
     <Card className="!bg-transparent !border-transparent">
-      <CardHeader className="!px-0 !py-2 !p-0">
+      <CardHeader className="!px-0 !py-2">
         <div className="flex items-center justify-between gap-3">
           {canMigrate && positions && positions?.length > 0 ? (
             <LinkInternal
@@ -97,6 +97,7 @@ export function V2PositionsTable({
           ) : null}
 
           <DataTableSortMenu
+            buttonVariant="ghost"
             label="positions"
             options={SORT_OPTIONS}
             sorting={sorting}

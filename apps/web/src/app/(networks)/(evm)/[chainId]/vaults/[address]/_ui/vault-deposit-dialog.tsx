@@ -92,7 +92,7 @@ export function VaultDepositDialog({
               size="sm"
               name="Settings"
               icon={Cog6ToothIcon}
-              variant="secondary"
+              variant="ghost"
               className="ml-auto"
             />
           </SettingsOverlay>

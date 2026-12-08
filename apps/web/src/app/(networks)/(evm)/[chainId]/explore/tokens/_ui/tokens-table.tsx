@@ -117,9 +117,10 @@ export function TokensTable({
 
   return (
     <Card className="!bg-transparent !border-transparent">
-      <CardHeader className="!px-0 md:!px-6 !py-2 md:!py-0">
+      <CardHeader className="!px-0 !py-2">
         <div className="flex justify-end">
           <DataTableSortMenu
+            buttonVariant="ghost"
             label="tokens"
             options={SORT_OPTIONS}
             sorting={sorting}
@@ -160,7 +161,7 @@ function TokenMobileRow({
       onClick={onRowClick && (() => onRowClick(row.original))}
       className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
     >
-      <Card className="p-4">
+      <Card variant="outline" className="p-4">
         <div className="flex items-center justify-between gap-3">
           {flexRender(name.column.columnDef.cell, name.getContext())}
           <div className="w-20 shrink-0">

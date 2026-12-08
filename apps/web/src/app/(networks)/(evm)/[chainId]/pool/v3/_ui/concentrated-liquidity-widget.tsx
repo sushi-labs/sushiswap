@@ -214,7 +214,7 @@ export const ConcentratedLiquidityWidget: FC<ConcentratedLiquidityWidget> = (
                 size="sm"
                 name="Settings"
                 icon={Cog6ToothIcon}
-                variant="secondary"
+                variant="ghost"
                 className="absolute -top-3 right-0"
               />
             </SettingsOverlay>

@@ -188,8 +188,8 @@ export const BladePositionsTable: FC<BladePositionsTableProps> = ({
   }, [positions])
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2">
         <CardTitle>
           <div className="flex items-center justify-between">
             <span>

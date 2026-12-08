@@ -130,15 +130,10 @@ export const Zoom: FC<ZoomProps> = ({
         <div />
       )}
       <div className="flex gap-2">
-        <Button size="sm" variant="secondary" onClick={zoomIn} disabled={false}>
+        <Button size="sm" variant="ghost" onClick={zoomIn} disabled={false}>
           <MagnifyingGlassPlusIcon width={20} height={20} />
         </Button>
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={zoomOut}
-          disabled={false}
-        >
+        <Button size="sm" variant="ghost" onClick={zoomOut} disabled={false}>
           <MagnifyingGlassMinusIcon width={20} height={20} />
         </Button>
       </div>

@@ -20,7 +20,10 @@ export const SwapWidget: FC<SwapWidgetProps> = ({ token1 }) => {
       chainId={token1.chainId as SupportedChainId}
       token1={token1}
     >
-      <Card className="flex flex-col gap-4 !rounded-3xl p-4 lg:p-6">
+      <Card
+        variant="outline"
+        className="flex flex-col gap-4 !rounded-3xl p-4 lg:p-6"
+      >
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-semibold">Swap</h2>
           <SwapWidgetSettingsOverlay />

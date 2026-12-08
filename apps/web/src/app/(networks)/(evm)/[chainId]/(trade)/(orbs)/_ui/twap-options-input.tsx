@@ -56,6 +56,7 @@ const TwapPriceConfigHeader = ({
 
       {!isMarketPrice && (
         <IconButton
+          variant="ghost"
           icon={ArrowsUpDownIcon}
           onClick={onInvert}
           name={'Invert'}

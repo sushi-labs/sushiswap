@@ -45,7 +45,7 @@ export function SelectTokensWidget<TChainId extends TokenSelectorChainId>({
           >
             <Button
               type="button"
-              variant="secondary"
+              variant="ghost"
               color={!token && index === 1 ? 'blue' : 'default'}
               id={`token${index}-select-button`}
               testId={`token${index}-select`}

@@ -36,7 +36,7 @@ const PoolChartV2: FC<PoolChartV2Props> = ({ pool }) => {
   const [period, setPeriod] = useState<PoolChartPeriod>(PoolChartPeriod.Month)
 
   return (
-    <Card>
+    <Card variant="outline">
       <div className="px-6 pt-4 flex flex-wrap items-center justify-between gap-4">
         <PoolChartTypes
           charts={charts}

@@ -47,7 +47,7 @@ export const BladeAddSectionWidget: FC<BladeAddSectionWidgetProps> = ({
             size="sm"
             name="Settings"
             icon={Cog6ToothIcon}
-            variant="secondary"
+            variant="ghost"
           />
         </WidgetAction>
       </WidgetHeader>
@@ -71,7 +71,7 @@ export const BladeAddSectionWidget: FC<BladeAddSectionWidgetProps> = ({
                   <Button
                     onClick={() => onRemoveToken(index)}
                     icon={MinusCircleIcon}
-                    variant="secondary"
+                    variant="ghost"
                     size="sm"
                     className="!rounded-full"
                     type="button"

@@ -14,6 +14,7 @@ import {
   OverflowX,
 } from '@sushiswap/ui'
 import { NativeAddress } from 'src/lib/constants'
+import { useSecondaryButtonVariant } from 'src/lib/ui/network-page-styles'
 import { type EvmCurrency, isEvmChainId } from 'sushi/evm'
 import { isSvmChainId, type SvmCurrency } from 'sushi/svm'
 import type { TokenSelectorChainId } from '../config'
@@ -32,6 +33,7 @@ export function TokenSelectorChipBar<TChainId extends TokenSelectorChainId>({
   includeNative,
 }: TokenSelectorChipBar<TChainId>) {
   const theme = useTokenSelectorTheme()
+  const secondaryButtonVariant = useSecondaryButtonVariant()
   const tokens = useChipTokens({ chainId, includeNative })
 
   const isPinnable = (
@@ -69,7 +71,9 @@ export function TokenSelectorChipBar<TChainId extends TokenSelectorChainId>({
             >
               <Button
                 size="sm"
-                variant={theme === 'perps' ? 'perps-secondary' : 'secondary'}
+                variant={
+                  theme === 'perps' ? 'perps-secondary' : secondaryButtonVariant
+                }
                 className="group !h-auto !rounded-lg px-2 py-3 !w-[62px]"
                 key={token.id}
                 onClick={() => onSelect(token)}

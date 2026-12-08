@@ -101,7 +101,10 @@ export function MultiStepForm({
             hidden={index !== activeIndex}
             aria-label={ariaLabel ?? label}
           >
-            <Card className="divide-y divide-accent px-4 sm:px-6">
+            <Card
+              variant="outline"
+              className="divide-y divide-accent px-4 sm:px-6"
+            >
               {index === activeIndex &&
                 summaries.map((completed) => (
                   <div
@@ -111,7 +114,7 @@ export function MultiStepForm({
                     <div className="min-w-0 flex-1">{completed.summary}</div>
                     <Button
                       type="button"
-                      variant="secondary"
+                      variant="ghost"
                       size="sm"
                       aria-label={
                         completed.editLabel ?? `Edit ${completed.label}`

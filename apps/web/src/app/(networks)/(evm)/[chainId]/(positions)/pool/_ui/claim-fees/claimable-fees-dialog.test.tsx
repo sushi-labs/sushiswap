@@ -528,7 +528,12 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
       if (!link) throw new Error('Missing View Positions link')
       expect(link.getAttribute('href')).toBe(destination)
       expect([...link.classList]).toEqual(
-        expect.arrayContaining(['w-full', 'h-[36px]', 'px-3', 'bg-secondary']),
+        expect.arrayContaining([
+          'w-full',
+          'h-[36px]',
+          'px-3',
+          'transition-all',
+        ]),
       )
       expect(link.closest('button')).toBeNull()
       expect(link.querySelector('a, button')).toBeNull()

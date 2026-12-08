@@ -377,7 +377,7 @@ export const AddSectionReviewModalConcentrated: FC<
                   <IconButton
                     name="Settings"
                     icon={Cog6ToothIcon}
-                    variant="secondary"
+                    variant="ghost"
                     className="-mt-1"
                   />
                 </SettingsOverlay>

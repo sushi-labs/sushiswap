@@ -45,7 +45,7 @@ export const NewPosition: FC<NewPositionProps> = ({ address, chainId }) => {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-[1fr_40%] gap-4">
-      <Card className="col-span-1">
+      <Card variant="outline" className="col-span-1">
         <CardContent className="pt-6">
           <SelectPricesWidget
             chainId={chainId}
@@ -58,7 +58,7 @@ export const NewPosition: FC<NewPositionProps> = ({ address, chainId }) => {
           />
         </CardContent>
       </Card>
-      <Card className="col-span-1 h-fit">
+      <Card variant="outline" className="col-span-1 h-fit">
         <CardContent className="pt-6">
           <ConcentratedLiquidityWidget
             chainId={chainId}

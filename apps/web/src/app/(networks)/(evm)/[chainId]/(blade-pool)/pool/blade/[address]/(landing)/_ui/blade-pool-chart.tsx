@@ -32,7 +32,7 @@ const BladePoolChart: FC<BladePoolChartProps> = ({ pool }) => {
   const [period, setPeriod] = useState<PoolChartPeriod>(PoolChartPeriod.Month)
 
   return (
-    <Card>
+    <Card variant="outline">
       <div className="flex flex-wrap items-center justify-between gap-4 border-accent border-b px-6 py-4">
         <PoolChartTypes
           charts={charts}

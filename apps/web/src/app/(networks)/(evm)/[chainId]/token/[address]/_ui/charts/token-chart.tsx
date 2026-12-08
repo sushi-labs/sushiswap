@@ -29,11 +29,11 @@ export function TokenChart({
   const [selectedChartType, setSelectedChartType] = useState<ChartType>('Price')
 
   return (
-    <Card className="min-w-0 overflow-hidden">
+    <Card variant="outline" className="min-w-0 overflow-hidden">
       <div className="flex items-center px-4 pb-3 pt-4 sm:px-6">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="secondary" size="sm">
+            <Button variant="ghost" size="sm">
               {selectedChartType}
               <ChevronDownIcon aria-hidden="true" className="size-3.5" />
             </Button>

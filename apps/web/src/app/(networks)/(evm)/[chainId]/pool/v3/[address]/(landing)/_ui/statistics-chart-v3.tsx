@@ -47,7 +47,7 @@ export const StatisticsChartsV3: FC<Charts> = ({ address, chainId, pool }) => {
   }, [chart])
 
   return (
-    <Card className="self-start overflow-hidden">
+    <Card variant="outline" className="self-start overflow-hidden">
       <div className="px-6 pt-4 flex flex-wrap items-center justify-between gap-4">
         <PoolChartTypes
           charts={statisticsChart}

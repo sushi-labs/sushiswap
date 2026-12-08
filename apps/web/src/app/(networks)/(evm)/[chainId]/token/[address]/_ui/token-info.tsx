@@ -46,7 +46,7 @@ export function TokenInfo({ token, tokenInfo }: TokenInfoProps): ReactElement {
   ]
 
   return (
-    <Card>
+    <Card variant="outline">
       <CardHeader className="!p-4 sm:!p-6">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <h2 className="break-words text-lg font-semibold tracking-tight">

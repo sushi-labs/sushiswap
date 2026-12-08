@@ -76,7 +76,7 @@ export const AddSectionWidget: FC<AddSectionWidgetProps> = ({
               size="sm"
               name="Settings"
               icon={Cog6ToothIcon}
-              variant="secondary"
+              variant="ghost"
             />
           </SettingsOverlay>
         </WidgetAction>

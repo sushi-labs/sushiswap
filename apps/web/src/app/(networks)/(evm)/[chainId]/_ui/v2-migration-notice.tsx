@@ -29,6 +29,7 @@ export const V2MigrationNotice = ({ className }: { className?: string }) => {
       <div className="flex items-center justify-between">
         <p className="font-bold whitespace-nowrap">V2 Migration Notice</p>
         <IconButton
+          variant="ghost"
           icon={ChevronDownIcon}
           size="xs"
           name="Toggle Swap Details"

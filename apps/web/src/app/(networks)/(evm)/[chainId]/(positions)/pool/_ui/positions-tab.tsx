@@ -26,7 +26,7 @@ export const PositionsTab: FC<{
   if (!address) {
     return (
       <div className="mt-4 mb-8">
-        <Card className="!bg-transparent !border-transparent">
+        <Card variant="outline" className="!bg-transparent !border-transparent">
           <div className="flex flex-col justify-center gap-2 items-center min-h-[250px]">
             <p className="text-muted-foreground text-sm">
               Connect your wallet to view positions.

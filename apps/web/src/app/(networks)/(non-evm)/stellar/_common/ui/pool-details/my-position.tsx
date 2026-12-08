@@ -61,6 +61,7 @@ export function MyPosition({ pool }: MyPositionProps): ReactElement {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <Card
+        variant="outline"
         className="min-w-0 space-y-4 p-5 text-primary"
         aria-busy={isLoading}
       >

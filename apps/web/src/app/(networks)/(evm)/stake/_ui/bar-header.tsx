@@ -15,7 +15,7 @@ export const BarHeader = () => {
       <div>
         <LinkExternal href="https://www.sushi.com/blog/sushi-bar-faq">
           <Button
-            variant="secondary"
+            variant="ghost"
             asChild
             icon={ArrowTopRightOnSquareIcon}
             iconPosition="end"

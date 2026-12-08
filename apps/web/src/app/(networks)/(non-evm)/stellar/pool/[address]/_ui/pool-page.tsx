@@ -55,7 +55,7 @@ export function PoolPage({
     const errorMessage =
       poolError?.message || initializedError?.message || 'Unknown error'
     return (
-      <Card className="max-w-2xl">
+      <Card variant="outline" className="max-w-2xl">
         <CardHeader>
           <CardTitle>Error Loading Pool</CardTitle>
         </CardHeader>
@@ -86,7 +86,7 @@ export function PoolPage({
   // Pool data loaded but pool doesn't exist
   if (!pool) {
     return (
-      <Card className="max-w-2xl">
+      <Card variant="outline" className="max-w-2xl">
         <CardHeader>
           <CardTitle>Pool Not Found</CardTitle>
         </CardHeader>
@@ -97,7 +97,7 @@ export function PoolPage({
               removed.
             </p>
             <LinkInternal href="/stellar/explore/pools">
-              <Button className="w-full" size="lg" variant="secondary">
+              <Button className="w-full" size="lg" variant="ghost">
                 Browse All Pools
               </Button>
             </LinkInternal>
@@ -111,7 +111,7 @@ export function PoolPage({
   // Only show this if we explicitly know initialized === false (not undefined or error)
   if (initialized === false) {
     return (
-      <Card className="max-w-2xl">
+      <Card variant="outline" className="max-w-2xl">
         <CardHeader>
           <CardTitle>Pool Not Initialized</CardTitle>
         </CardHeader>

@@ -65,7 +65,7 @@ function ManageLiquiditySkeleton({
   isConnected: boolean
 }): ReactElement {
   return (
-    <Card className="min-w-0" aria-hidden="true">
+    <Card variant="outline" className="min-w-0" aria-hidden="true">
       <CardHeader>
         <CardTitle>Manage Liquidity</CardTitle>
       </CardHeader>
@@ -102,7 +102,7 @@ function ManageLiquiditySkeleton({
 function LiquidityFormSkeleton(): ReactElement {
   return (
     <>
-      <Card>
+      <Card variant="outline">
         <CardHeader>
           <div className="flex items-center justify-between gap-2">
             <SkeletonText className="max-w-20" />
@@ -136,7 +136,7 @@ function LiquidityFormSkeleton(): ReactElement {
           </div>
         </div>
       ))}
-      <Card className="min-w-0">
+      <Card variant="outline" className="min-w-0">
         <CardHeader>
           <CardTitle>Liquidity Distribution</CardTitle>
         </CardHeader>
@@ -154,7 +154,11 @@ function PoolPositionSkeleton({
   isConnected: boolean
 }): ReactElement {
   return (
-    <Card className="min-w-0 space-y-4 p-5 text-primary" aria-hidden="true">
+    <Card
+      variant="outline"
+      className="min-w-0 space-y-4 p-5 text-primary"
+      aria-hidden="true"
+    >
       <div className="space-y-2">
         <h3 className="text-sm text-muted-foreground">My Position</h3>
         <SkeletonText fontSize="2xl" className="max-w-44" />

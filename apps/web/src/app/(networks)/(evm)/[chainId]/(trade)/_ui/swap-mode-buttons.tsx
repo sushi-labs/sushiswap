@@ -3,6 +3,7 @@
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import {
   Button,
+  buttonVariants,
   classNames,
   HoverCard,
   HoverCardContent,
@@ -11,7 +12,7 @@ import {
 import Link from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
-import { PathnameButton } from 'src/app/_ui/pathname-button'
+import { isActivePathname, PathnameButton } from 'src/app/_ui/pathname-button'
 import { isLifiXSwapSupportedChainId, isSupportedChainId } from 'src/config'
 import { isNearIntentsChainId } from 'src/lib/swap/near-intents'
 import { isTwapSupportedChainId } from 'src/lib/swap/twap/supported-chain-ids'
@@ -58,20 +59,20 @@ const SwapModeButton = ({
 
   if (isSupported) {
     return (
-      <Link href={path} className={classNames('block', widthClassName)}>
-        <PathnameButton
-          pathname={path}
-          active={active}
-          size="default"
-          className={classNames(
+      <Link
+        href={path}
+        aria-current={active ? 'page' : undefined}
+        className={buttonVariants({
+          variant: 'ghost',
+          className: classNames(
             widthClassName,
             'justify-start',
             activeClassName,
             className,
-          )}
-        >
-          {children}
-        </PathnameButton>
+          ),
+        })}
+      >
+        {children}
       </Link>
     )
   }
@@ -82,6 +83,7 @@ const SwapModeButton = ({
         <PathnameButton
           pathname={path}
           active={active}
+          activeVariant="ghost"
           size="default"
           disabled
           className={classNames(
@@ -132,10 +134,8 @@ export const SwapModeButtons = ({
   const chain = getChainById(chainId)
   const basePath = `/${chain.key}`
 
-  function getActiveState(path: string): boolean | undefined {
-    return activePathname === undefined
-      ? undefined
-      : activePathname === path || activePathname === path.replace('%3A', ':')
+  function getActiveState(path: string): boolean {
+    return isActivePathname(pathname, path)
   }
 
   return (
@@ -158,7 +158,7 @@ export const SwapModeButtons = ({
             {twapSupported ? (
               <Button
                 size="default"
-                variant={'secondary'}
+                variant="ghost"
                 className={classNames(
                   'flex items-center gap-1',
                   isAdvancedPath(pathname) ? '!bg-background' : '!bg-muted',
@@ -171,7 +171,7 @@ export const SwapModeButtons = ({
               <span className="inline-flex">
                 <Button
                   size="default"
-                  variant={'secondary'}
+                  variant="ghost"
                   disabled
                   className={classNames(
                     'flex items-center gap-1',

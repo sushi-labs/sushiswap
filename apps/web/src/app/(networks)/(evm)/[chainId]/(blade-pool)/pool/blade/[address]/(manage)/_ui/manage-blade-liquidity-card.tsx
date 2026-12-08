@@ -29,7 +29,7 @@ export const ManageBladeLiquidityCard: FC<ManageBladeLiquidityCardProps> = ({
   tab = 'add',
 }) => {
   return (
-    <Card>
+    <Card variant="outline">
       <CardHeader>
         <CardTitle>Manage</CardTitle>
         <CardDescription>Manage your position</CardDescription>

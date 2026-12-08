@@ -46,7 +46,7 @@ function renderMobilePosition(
   row: Row<SteerAccountPositionExtended>,
 ): ReactNode {
   return (
-    <Card className="flex flex-col gap-3 p-4">
+    <Card variant="outline" className="flex flex-col gap-3 p-4">
       <div className="flex items-center justify-between gap-2">
         <Link href={getPositionHref(row.original)} className="min-w-0">
           <VaultPositionPool position={row.original} />
@@ -138,6 +138,7 @@ function ConnectedVaultsPortfolio({
       actions={
         data.length > 1 && (
           <DataTableSortMenu
+            buttonVariant="ghost"
             label="vault positions"
             options={SORT_OPTIONS}
             sorting={sorting}
@@ -176,10 +177,14 @@ function VaultsPortfolioCard({
   children: ReactNode
 }): ReactNode {
   return (
-    <Card className="!border-transparent !bg-transparent lg:!border-accent lg:!bg-secondary">
-      <CardHeader className="!flex-row items-center justify-between !space-y-0 !px-0 lg:!px-6">
-        <CardTitle className="!text-xl lg:!text-2xl">Your Portfolio</CardTitle>
-        {actions}
+    <Card className="!bg-transparent !border-transparent">
+      <CardHeader className="!px-0 !py-2">
+        <div className="flex items-center justify-between gap-2">
+          <CardTitle className="!text-xl lg:!text-2xl">
+            Your Portfolio
+          </CardTitle>
+          {actions}
+        </div>
       </CardHeader>
       {children}
     </Card>

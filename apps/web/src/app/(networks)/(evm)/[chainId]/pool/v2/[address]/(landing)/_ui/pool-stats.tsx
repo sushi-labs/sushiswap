@@ -16,7 +16,7 @@ interface PoolStats {
 
 export const PoolStats: FC<PoolStats> = ({ pool }) => {
   return (
-    <Card>
+    <Card variant="outline">
       <CardHeader>
         <CardTitle>Statistics</CardTitle>
       </CardHeader>

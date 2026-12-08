@@ -20,7 +20,7 @@ export const BarChartCard = () => {
   const [period, setPeriod] = useState<BarChartPeriod>(BarChartPeriod.Year)
 
   return (
-    <Card>
+    <Card variant="outline">
       <CardContent className="pt-6 !pb-3.5 !gap-2">
         <div className="flex flex-wrap gap-2 justify-between items-center">
           <BarChartTypes

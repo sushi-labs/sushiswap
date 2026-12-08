@@ -36,6 +36,7 @@ export const SteerPoolCard: FC<SteerPoolCardProps> = ({ pool, vault }) => {
       }`}
     >
       <Card
+        variant="outline"
         className={classNames(
           'max-w-[400px] hover:border-blue-300 hover:shadow-md',
         )}
@@ -43,7 +44,7 @@ export const SteerPoolCard: FC<SteerPoolCardProps> = ({ pool, vault }) => {
         <CardHeader className="pb-4">
           <CardTitle>{vault.strategy}</CardTitle>
           <CardDescription>{vault.description}</CardDescription>
-          <Button className="mt-2 border border-accent" variant="secondary">
+          <Button className="mt-2" variant="ghost">
             Deposit
           </Button>
         </CardHeader>

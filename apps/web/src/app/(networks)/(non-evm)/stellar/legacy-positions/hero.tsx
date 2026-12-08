@@ -24,7 +24,7 @@ export const Hero: FC = () => {
       <h1 className="text-2xl font-medium md:text-4xl">
         Migrate Legacy Positions
       </h1>
-      <Card>
+      <Card variant="outline">
         <CardContent className="px-4 pt-1 pb-2 md:px-6">
           <Accordion type="multiple">
             <AccordionItem value="item-1">

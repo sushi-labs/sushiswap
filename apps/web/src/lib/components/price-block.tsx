@@ -48,7 +48,7 @@ export function PriceBlock({
     if (typeof next === 'string') onUserInput(next)
   }
   return (
-    <Card className="!bg-muted shadow-none w-full">
+    <Card variant="outline" className="!bg-muted shadow-none w-full">
       <CardHeader>
         <CardTitle>{label}</CardTitle>
         <CardDescription>

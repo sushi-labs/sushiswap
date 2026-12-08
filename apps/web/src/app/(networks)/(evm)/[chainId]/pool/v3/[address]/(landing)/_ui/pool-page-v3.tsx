@@ -95,7 +95,7 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
             amount1={reserves?.[1]}
             isLoading={isReservesLoading}
           />
-          <Card>
+          <Card variant="outline">
             <CardHeader>
               <CardTitle>
                 <div className="flex flex-col justify-between md:flex-row gap-y-4">
