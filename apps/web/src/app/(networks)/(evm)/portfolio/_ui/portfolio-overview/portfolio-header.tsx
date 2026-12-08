@@ -5,6 +5,10 @@ import {
   ClipboardController,
   TabsList,
   TabsTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
 } from '@sushiswap/ui'
 import type { ReactElement, ReactNode } from 'react'
 import { shortenAddress } from 'sushi'
@@ -38,22 +42,33 @@ export function PortfolioHeader({
             {walletCount} connected wallets
           </p>
         ) : address ? (
-          <ClipboardController>
+          <ClipboardController hideTooltip>
             {({ isCopied, setCopied }) => (
-              <Button
-                size="xs"
-                variant="blank"
-                className="!px-0 text-muted-foreground"
-                aria-label={isCopied ? 'Address copied' : 'Copy wallet address'}
-                onClick={() => setCopied(address)}
-              >
-                {shortenAddress(address)}
-                {isCopied ? (
-                  <CheckIcon className="size-3.5" />
-                ) : (
-                  <DocumentDuplicateIcon className="size-3.5" />
-                )}
-              </Button>
+              <TooltipProvider delayDuration={0} disableHoverableContent>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      size="xs"
+                      variant="blank"
+                      className="!px-0 text-muted-foreground"
+                      aria-label={
+                        isCopied ? 'Address copied' : 'Copy wallet address'
+                      }
+                      onClick={() => setCopied(address)}
+                    >
+                      {shortenAddress(address)}
+                      {isCopied ? (
+                        <CheckIcon className="size-3.5" />
+                      ) : (
+                        <DocumentDuplicateIcon className="size-3.5" />
+                      )}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">
+                    {isCopied ? 'Copied!' : 'Copy'}
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
           </ClipboardController>
         ) : (
