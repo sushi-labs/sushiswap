@@ -41,7 +41,7 @@ export const REWARDS_AMOUNT_COLUMN: ColumnDef<ClaimableRewards, unknown> = {
 }
 
 export function createRewardsActionColumn(
-  onClaim?: (rewards: ClaimableRewards) => void,
+  onClaim: (rewards: ClaimableRewards) => void,
 ): ColumnDef<ClaimableRewards, unknown> {
   return {
     id: 'action',
@@ -62,5 +62,3 @@ export function createRewardsActionColumn(
     },
   }
 }
-
-export const REWARDS_ACTION_COLUMN = createRewardsActionColumn()

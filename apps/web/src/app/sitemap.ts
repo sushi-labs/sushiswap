@@ -13,7 +13,6 @@ const evmChainPaths = [
   '/take-profit',
   '/swap',
   '/stake',
-  '/claim',
   '/explore/pools',
   '/explore/smart-pools',
   '/explore/blade-pools',
