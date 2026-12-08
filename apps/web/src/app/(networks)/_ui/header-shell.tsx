@@ -28,9 +28,8 @@ export function HeaderShell({
     <>
       <div
         className={classNames(
-          'hidden lg:flex justify-between items-center px-1 h-14 flex-shrink-0 border-b-[0.5px]',
-          variant === 'default' && 'bg-background border-accent',
-          variant === 'transparent' && 'border-transparent',
+          'hidden lg:flex justify-between items-center px-1 h-14 flex-shrink-0',
+          variant === 'default' && 'bg-background',
         )}
       >
         <SushiNavigationDropdown className="!px-2">
@@ -39,9 +38,8 @@ export function HeaderShell({
       </div>
       <div
         className={classNames(
-          'flex lg:hidden justify-between items-center pl-4 border-b-[0.5px]',
-          variant === 'default' && 'bg-background border-accent',
-          variant === 'transparent' && 'border-transparent',
+          'flex lg:hidden justify-between items-center pl-4',
+          variant === 'default' && 'bg-background',
         )}
       >
         <SushiNavigationDropdown>
@@ -51,8 +49,7 @@ export function HeaderShell({
       <Navigation
         className={classNames(
           '!px-0  !z-[unset]',
-          variant === 'transparent' &&
-            '!bg-[unset] dark:!bg-[unset] !border-transparent dark:!border-transparent',
+          variant === 'transparent' && '!bg-[unset] dark:!bg-[unset]',
         )}
         hideSushiDropdown
         leftElements={headerElements({ chainId, includeOnramper })}

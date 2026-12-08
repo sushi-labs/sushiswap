@@ -114,7 +114,7 @@ const navigationContainerVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-background border-b-[0.5px] border-accent black:bg-background black:border-accent',
+          'bg-background black:bg-background black:border-accent black:border',
         transparent: '',
       },
     },
