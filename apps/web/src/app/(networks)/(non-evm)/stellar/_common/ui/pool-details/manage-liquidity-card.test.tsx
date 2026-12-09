@@ -25,7 +25,8 @@ const mocks = vi.hoisted(() => ({
   setTickUpper: vi.fn(),
 }))
 
-vi.mock('@sushiswap/ui', async () => {
+vi.mock('@sushiswap/ui', async (importOriginal) => {
+  const { Slider } = await importOriginal<typeof import('@sushiswap/ui')>()
   const { createContext, useContext } = await import('react')
   const TabsContext = createContext({
     value: 'add',
@@ -50,6 +51,7 @@ vi.mock('@sushiswap/ui', async () => {
     CardHeader: Container,
     CardTitle: Container,
     Separator: () => null,
+    Slider,
     TabsList: Container,
     Tabs: ({
       value,
@@ -274,6 +276,13 @@ beforeEach(() => {
   vi.clearAllMocks()
   vi.stubEnv('NODE_ENV', 'production')
   vi.stubEnv('NEXT_PUBLIC_APP_ENV', 'production')
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+    },
+  )
   mocks.country = 'US'
   mocks.positions = []
   container = document.createElement('div')
@@ -285,6 +294,7 @@ afterEach(() => {
   act(() => root.unmount())
   container.remove()
   vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
 })
 
 describe('ManageLiquidityCard region checks', () => {
@@ -345,13 +355,24 @@ describe('ManageLiquidityCard region checks', () => {
         await click('deHYB unavailable in your region')
         expect(mocks.remove).not.toHaveBeenCalled()
       } else {
+        const slider = container.querySelector(
+          '[role="slider"][aria-label="Remove percentage slider"]',
+        )
+        if (!slider) throw new Error('Missing remove percentage slider')
+        expect(slider.getAttribute('aria-valuenow')).toBe('100')
+        act(() => {
+          slider.dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }),
+          )
+        })
+        expect(slider.getAttribute('aria-valuenow')).toBe('99')
         expect(button('Remove Liquidity').disabled).toBe(false)
         await click('Remove Liquidity')
         expect(mocks.remove).toHaveBeenCalledWith(
           expect.objectContaining({
             token0: restricted,
             token1: usdc,
-            liquidity: 1000n,
+            liquidity: 990n,
           }),
         )
       }

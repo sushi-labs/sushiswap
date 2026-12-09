@@ -1,6 +1,6 @@
 'use client'
 
-import { Button } from '@sushiswap/ui'
+import { Button, Slider } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
 
 const percentageOptions = ['25', '50', '75', '100'] as const
@@ -35,15 +35,14 @@ export function LiquidityPercentageInput({
         </div>
       </div>
       <div className="px-1 pt-2 pb-3">
-        <input
-          aria-label="Liquidity to remove (%)"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          type="range"
-          min="0"
-          max="100"
+        <Slider
+          thumbAriaLabel="Liquidity to remove (%)"
+          value={[Number(value)]}
+          onValueChange={([percentage]) => onChange(String(percentage))}
+          min={0}
+          max={100}
+          step={1}
           disabled={disabled}
-          className="w-full h-1 rounded-lg appearance-none cursor-pointer range-lg bg-muted"
         />
       </div>
     </div>

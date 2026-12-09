@@ -22,14 +22,14 @@ import {
 
 const POSITION_PROTOCOLS = [
   {
-    value: 'v3',
-    protocol: SushiSwapProtocol.SUSHISWAP_V3,
-    supportsChain: isSushiSwapV3ChainId,
-  },
-  {
     value: 'v4',
     protocol: SushiSwapProtocol.SUSHISWAP_V4,
     supportsChain: isSushiSwapV4ChainId,
+  },
+  {
+    value: 'v3',
+    protocol: SushiSwapProtocol.SUSHISWAP_V3,
+    supportsChain: isSushiSwapV3ChainId,
   },
   {
     value: 'v2',

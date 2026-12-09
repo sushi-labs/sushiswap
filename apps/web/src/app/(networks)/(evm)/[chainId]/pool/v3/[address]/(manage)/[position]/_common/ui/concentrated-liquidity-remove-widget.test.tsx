@@ -140,12 +140,21 @@ function settlePercentage(): void {
 beforeEach(() => {
   vi.useFakeTimers()
   vi.clearAllMocks()
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  )
   mocks.simulate.mockReturnValue({ isSuccess: true, isError: false })
   container = document.createElement('div')
   root = createRoot(container)
 })
 afterEach(() => {
   act(() => root.unmount())
+  vi.unstubAllGlobals()
   vi.useRealTimers()
 })
 

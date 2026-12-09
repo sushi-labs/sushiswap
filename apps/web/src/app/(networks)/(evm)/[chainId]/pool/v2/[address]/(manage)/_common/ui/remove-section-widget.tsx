@@ -12,6 +12,7 @@ import {
   Message,
   SettingsModule,
   SettingsOverlay,
+  Slider,
   Widget,
   WidgetAction,
   WidgetDescription,
@@ -134,13 +135,15 @@ export const RemoveSectionWidget: FC<RemoveSectionWidgetProps> = ({
               </div>
             </div>
             <div className="px-1 pt-2 pb-3">
-              <input
-                value={percentage}
-                onChange={(e) => setPercentage(e.target.value)}
-                type="range"
-                min="1"
-                max="100"
-                className="w-full h-1 bg-secondary rounded-lg appearance-none cursor-pointer range-lg"
+              <Slider
+                value={[Math.max(1, Number(percentage))]}
+                onValueChange={([value]) => setPercentage(String(value))}
+                thumbAriaLabel="Liquidity to remove (%)"
+                min={1}
+                max={100}
+                step={1}
+                className="cursor-pointer"
+                trackClassName="!bg-secondary"
               />
             </div>
           </Card>

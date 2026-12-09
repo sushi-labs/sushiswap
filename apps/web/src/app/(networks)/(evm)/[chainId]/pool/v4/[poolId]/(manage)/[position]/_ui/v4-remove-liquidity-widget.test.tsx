@@ -159,6 +159,13 @@ function settlePercentage(): void {
 beforeEach(() => {
   vi.useFakeTimers()
   vi.clearAllMocks()
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+    },
+  )
   mocks.chainId = chainId
   mocks.simulate.mockReturnValue({
     isSuccess: true,
@@ -173,6 +180,7 @@ afterEach(() => {
   act(() => root.unmount())
   queryClient.clear()
   vi.useRealTimers()
+  vi.unstubAllGlobals()
 })
 
 it.each(['success', 'reverted'] as const)(

@@ -7,6 +7,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Slider,
   Tabs,
   TabsContent,
   TabsList,
@@ -791,26 +792,15 @@ export const ManageLiquidityCard: React.FC<ManageLiquidityCardProps> = ({
                               </Button>
                             </div>
                           </div>
-                          <input
-                            type="range"
-                            aria-label="Remove percentage slider"
+                          <Slider
+                            thumbAriaLabel="Remove percentage slider"
                             min={0}
                             max={100}
                             step={1}
-                            value={removePercent}
-                            onChange={(event) => {
-                              const value = Number(event.target.value)
-                              if (Number.isNaN(value)) {
-                                setRemovePercent(0)
-                                return
-                              }
-                              const clamped = Math.min(
-                                100,
-                                Math.max(0, Math.round(value)),
-                              )
-                              setRemovePercent(clamped)
-                            }}
-                            className="w-full cursor-pointer accent-pink"
+                            value={[removePercent]}
+                            onValueChange={([value]) => setRemovePercent(value)}
+                            className="cursor-pointer"
+                            trackClassName="!bg-accent"
                           />
                           <div className="grid grid-cols-2 gap-3 text-xs text-muted-foreground">
                             <div>
