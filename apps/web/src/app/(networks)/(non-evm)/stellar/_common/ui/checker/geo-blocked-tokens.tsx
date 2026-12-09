@@ -25,6 +25,17 @@ const STELLAR_RESTRICTED_TOKENS = [
       },
     ],
   },
+  {
+    tokenSymbol: 'deJQQQ',
+    tokenName: 'JQQQ deRWA',
+    deployments: [
+      {
+        chainId: StellarChainId.STELLAR,
+        contractAddress:
+          'CDCUIB6AD6LEXI7CG52GMLDSRTDY2JSKHTQBDY26NGGBPIZFZJPSTJBZ',
+      },
+    ],
+  },
 ]
 
 export type GeoBlockedTokensProps = ButtonProps & {
