@@ -16,6 +16,7 @@ import {
   type Row,
   type SortingState,
   type TableMeta,
+  type TableOptions,
   type TableState,
   type Updater,
   useReactTable,
@@ -43,6 +44,7 @@ export interface DataTableVirtualProps<TData, TValue> {
   testId?: string | ((value: TData, index: number) => string)
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
+  getRowId?: TableOptions<TData>['getRowId']
   loading: boolean
   linkFormatter?: (value: TData) => string
   linkScroll?: boolean
@@ -55,6 +57,8 @@ export interface DataTableVirtualProps<TData, TValue> {
   showColumnHeaders?: boolean
   meta?: TableMeta<TData>
   thClassName?: string
+  /** Classes for the `<table>`, e.g. `table-fixed` to hold column sizes as data changes. */
+  tableClassName?: string
   hideScrollbar?: boolean
   overscan?: number
   estimateSize?: number
@@ -66,6 +70,7 @@ export interface DataTableVirtualProps<TData, TValue> {
 export function useVirtualDataTable<TData, TValue>({
   columns,
   data,
+  getRowId,
   state,
   manualSorting,
   onSortingChange,
@@ -87,6 +92,7 @@ export function useVirtualDataTable<TData, TValue>({
 
   return useReactTable({
     data,
+    getRowId,
     columns,
     state: {
       rowSelection,
@@ -136,6 +142,7 @@ export function DataTableVirtualView<TData, TValue>({
   rowRenderer,
   showColumnHeaders = true,
   thClassName,
+  tableClassName,
   hideScrollbar = false,
   overscan = 20,
   estimateSize = 30,
@@ -181,7 +188,7 @@ export function DataTableVirtualView<TData, TValue>({
         hideScrollbar ? 'hide-scrollbar' : '',
       )}
     >
-      <Table hideScrollbar={hideScrollbar}>
+      <Table hideScrollbar={hideScrollbar} className={tableClassName}>
         {showColumnHeaders ? (
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

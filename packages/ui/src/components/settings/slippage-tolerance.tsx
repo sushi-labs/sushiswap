@@ -6,7 +6,7 @@ import {
   useSlippageTolerance,
 } from '@sushiswap/hooks'
 import classNames from 'classnames'
-import { type FC, useCallback, useEffect, useState } from 'react'
+import { type FC, useState } from 'react'
 
 import { DEFAULT_SLIPPAGE } from 'sushi/evm'
 import { Collapsible } from '../animation'
@@ -33,87 +33,78 @@ export const SlippageTolerance: FC<{
     title?: string
   }
   className?: string
-  showAutoSelector?: boolean
   theme?: 'default' | 'perps'
-}> = ({ options, className, showAutoSelector = true, theme = 'default' }) => {
+}> = ({ options, className, theme = 'default' }) => {
   const isPerps = theme === 'perps'
-  const defaultSlippage = options?.defaultValue ?? DEFAULT_SLIPPAGE
+  const { defaultValue = DEFAULT_SLIPPAGE, storageKey } = options ?? {}
+  const manualFallback =
+    defaultValue === 'AUTO' ? DEFAULT_SLIPPAGE : defaultValue
   const [slippageTolerance, setSlippageTolerance] = useSlippageTolerance(
-    options?.storageKey,
-    options?.defaultValue,
+    storageKey,
+    defaultValue,
   )
-  const [customValue, setCustomValue] = useState(
-    slippageTolerance === 'AUTO' ? defaultSlippage : slippageTolerance,
-  )
+  const isAuto = slippageTolerance === 'AUTO'
+  const [draft, setDraft] = useState<string>()
 
-  useEffect(() => {
-    if (slippageTolerance !== 'AUTO') {
-      setCustomValue(slippageTolerance)
+  function onChange(value: string) {
+    const validValue = normalizeSlippageTolerance(value)
+    setDraft(validValue === undefined ? value : undefined)
+    if (validValue !== undefined) {
+      setSlippageTolerance(validValue)
     }
-  }, [slippageTolerance])
+  }
 
-  const onChange = useCallback(
-    (value: string) => {
-      setCustomValue(value)
-      const validValue = normalizeSlippageTolerance(value)
-      if (validValue) {
-        setSlippageTolerance(validValue)
-      }
-    },
-    [setSlippageTolerance],
-  )
-
-  const isDangerous =
-    (!Number.isNaN(+slippageTolerance) && +slippageTolerance >= 5) ||
-    (!Number.isNaN(+slippageTolerance) &&
-      +slippageTolerance <= 0.05 &&
-      +slippageTolerance > 0)
+  const manualPercent = isAuto ? undefined : Number(slippageTolerance)
+  const warning =
+    manualPercent === undefined
+      ? undefined
+      : manualPercent <= 0.05
+        ? 'Your transaction may be reverted due to low slippage tolerance'
+        : manualPercent >= 5
+          ? 'Your transaction may be frontrun due to high slippage tolerance'
+          : undefined
 
   return (
     <HoverCard openDelay={0} closeDelay={0}>
       <div className={classNames(className, 'p-4 rounded-lg')}>
-        {showAutoSelector ? (
-          <>
-            <div className="flex justify-between items-center gap-4">
-              <div className="flex flex-col gap-2">
-                <Label className={classNames(isPerps && 'text-perps-muted')}>
-                  Automatic Slippage Tolerance
-                </Label>
-                <span
-                  className={typographyVariants({
-                    variant: 'muted',
-                    className: classNames(
-                      'text-sm',
-                      isPerps && '!text-perps-muted-50',
-                    ),
-                  })}
-                >
-                  Turn off automatic slippage tolerance <br /> to adjust the
-                  value.
-                </span>
-              </div>
-              <Switch
-                checked={slippageTolerance === 'AUTO'}
-                onCheckedChange={(checked) =>
-                  setSlippageTolerance(checked ? 'AUTO' : defaultSlippage)
-                }
-                className={classNames(
-                  isPerps &&
-                    'data-[state=checked]:!bg-perps-blue data-[state=unchecked]:!bg-white/[0.08] focus-visible:!ring-perps-blue',
-                )}
-                thumbClassName={classNames(
-                  isPerps && 'data-[state=unchecked]:!bg-perps-muted-50',
-                )}
-              />
-            </div>
-            <div
-              className={classNames(
-                'my-4 h-px w-full dark:bg-slate-200/5 bg-gray-900/5',
-                isPerps && '!bg-white/[0.06]',
-              )}
-            />
-          </>
-        ) : null}
+        <div className="flex justify-between items-center gap-4">
+          <div className="flex flex-col gap-2">
+            <Label className={classNames(isPerps && 'text-perps-muted')}>
+              Automatic Slippage Tolerance
+            </Label>
+            <span
+              className={typographyVariants({
+                variant: 'muted',
+                className: classNames(
+                  'text-sm',
+                  isPerps && '!text-perps-muted-50',
+                ),
+              })}
+            >
+              Turn off automatic slippage tolerance <br /> to adjust the value.
+            </span>
+          </div>
+          <Switch
+            checked={isAuto}
+            onCheckedChange={(checked) => {
+              setDraft(undefined)
+              setSlippageTolerance(checked ? 'AUTO' : manualFallback)
+            }}
+            className={classNames(
+              isPerps &&
+                'data-[state=checked]:!bg-perps-blue data-[state=unchecked]:!bg-white/[0.08] focus-visible:!ring-perps-blue',
+            )}
+            thumbClassName={classNames(
+              isPerps && 'data-[state=unchecked]:!bg-perps-muted-50',
+            )}
+          />
+        </div>
+        <div
+          className={classNames(
+            'my-4 h-px w-full dark:bg-slate-200/5 bg-gray-900/5',
+            isPerps && '!bg-white/[0.06]',
+          )}
+        />
         <div className="flex justify-between gap-[60px]">
           <div className="flex flex-col gap-2">
             <Label
@@ -162,27 +153,19 @@ export const SlippageTolerance: FC<{
                 </HoverCardContent>
               </HoverCardPrimitive.Portal>
             </Label>
-            <span className="text-sm text-red mb-2">
-              {+slippageTolerance <= 0.05 && +slippageTolerance >= 0
-                ? 'Your transaction may be reverted due to low slippage tolerance'
-                : isDangerous
-                  ? 'Your transaction may be frontrun due to high slippage tolerance'
-                  : undefined}
-            </span>
+            <span className="text-sm text-red mb-2">{warning}</span>
           </div>
           <span
             className={classNames(
-              isDangerous ? '!text-red' : 'dark:text-slate-400 text-gray-600',
-              isPerps && !isDangerous && '!text-perps-muted-50',
+              warning ? '!text-red' : 'dark:text-slate-400 text-gray-600',
+              isPerps && !warning && '!text-perps-muted-50',
               'text-sm font-semibold',
             )}
           >
-            {slippageTolerance === 'AUTO'
-              ? `${DEFAULT_SLIPPAGE}%`
-              : `${slippageTolerance}%`}
+            {isAuto ? 'Auto' : `${slippageTolerance}%`}
           </span>
         </div>
-        <Collapsible open={slippageTolerance !== 'AUTO'}>
+        <Collapsible open={!isAuto}>
           <div
             className={classNames(
               'flex gap-1 items-center border border-accent rounded-xl bg-secondary p-0.5',
@@ -219,20 +202,10 @@ export const SlippageTolerance: FC<{
             />
             <TextField
               type="number"
-              value={customValue}
+              value={draft ?? (isAuto ? '' : slippageTolerance)}
               onValueChange={onChange}
-              onBlur={() => {
-                if (!normalizeSlippageTolerance(customValue)) {
-                  setCustomValue(
-                    slippageTolerance === 'AUTO'
-                      ? DEFAULT_SLIPPAGE
-                      : slippageTolerance,
-                  )
-                }
-              }}
-              isError={Boolean(
-                customValue && !normalizeSlippageTolerance(customValue),
-              )}
+              onBlur={() => setDraft(undefined)}
+              isError={Boolean(draft)}
               placeholder="Custom"
               id="slippage-tolerance"
               maxDecimals={2}

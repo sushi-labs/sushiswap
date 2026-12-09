@@ -5,11 +5,18 @@ import type {
 import type { Amount, Fraction } from 'sushi'
 import type { EvmAddress, EvmChainId, EvmCurrency } from 'sushi/evm'
 
-export interface DirectPool {
+export const directPoolDeployments = ['sushiswap-v3', 'uniswap-v3'] as const
+export type DirectPoolDeployment = (typeof directPoolDeployments)[number]
+
+export interface DirectPoolDescriptor {
+  deployment: DirectPoolDeployment
   address: EvmAddress
-  quoteTokenAddress: EvmAddress
-  launchTokenAddress: EvmAddress
   feeTier: number
+}
+
+export type DirectPool = DirectPoolDescriptor & {
+  token0: EvmAddress
+  token1: EvmAddress
 }
 
 export type UseDirectPoolTradeParams = UseEvmTradeParams & {

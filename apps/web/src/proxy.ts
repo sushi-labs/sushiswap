@@ -29,6 +29,7 @@ export const config = {
     '/:chainId/pool/:path*',
     '/:chainId/token/:path*',
     '/:chainId/launchpad/:path*',
+    '/:chainId/terminal/:path*',
     '/:chainId/positions/:path*',
     '/:chainId/migrate',
     '/:chainId/rewards',
@@ -85,7 +86,7 @@ async function _proxy(req: NextRequest) {
   }
 
   const networkNameMatch = pathname.match(
-    /([\w-]+)(?=\/swap|\/limit|\/dca|\/stop-loss|\/take-profit|\/cross-chain-swap|\/explore|\/pool|\/token|\/launchpad|\/positions|\/rewards|\/migrate)/,
+    /([\w-]+)(?=\/swap|\/limit|\/dca|\/stop-loss|\/take-profit|\/cross-chain-swap|\/explore|\/pool|\/token|\/terminal|\/launchpad|\/positions|\/rewards|\/migrate)/,
   )
   if (networkNameMatch?.length) {
     let chain
@@ -104,6 +105,9 @@ async function _proxy(req: NextRequest) {
     const url = req.nextUrl.clone()
 
     const page = pathname.split('/')[2]
+
+    if (page === 'terminal' && networkNameMatch[0] === String(chain.chainId))
+      return NextResponse.next()
 
     if (page === 'explore') {
       const subPage = pathname.split('/')[3]

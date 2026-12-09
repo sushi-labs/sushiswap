@@ -4,8 +4,8 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid'
 import { SignalIcon } from '@heroicons/react/24/outline'
 import { Button, classNames, Dots, SkeletonBox, Switch } from '@sushiswap/ui'
 import { differenceInMinutes, differenceInSeconds, format } from 'date-fns'
-import ms from 'ms'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNow } from 'src/lib/hooks/use-now'
 import { getEvmChainById } from 'sushi/evm'
 import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import {
@@ -156,7 +156,7 @@ function TradeRow({
 export function TradeHistory({ token }: { token: TradeHistoryToken }) {
   const [includeSmallTrades, setIncludeSmallTrades] = useState(false)
   const [isTableScrolled, setIsTableScrolled] = useState(false)
-  const [now, setNow] = useState(0)
+  const now = useNow(0)
   const input = useMemo(
     () => ({
       chainId: token.chainId,
@@ -197,12 +197,6 @@ export function TradeHistory({ token }: { token: TradeHistoryToken }) {
 
     return () => observer.disconnect()
   }, [fetchNextPage, hasNextPage, isFetchingNextPage, loadMoreTarget])
-
-  useEffect(() => {
-    setNow(Date.now())
-    const timer = window.setInterval(() => setNow(Date.now()), ms('1s'))
-    return () => window.clearInterval(timer)
-  }, [])
 
   return (
     <div className="h-[560px]">

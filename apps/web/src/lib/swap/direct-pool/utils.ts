@@ -11,13 +11,28 @@ import {
   evmNativeAddress,
   isEvmWNativeSupported,
   type LaunchpadV2ChainId,
+  SUSHISWAP_V3_FACTORY_ADDRESS,
+  SUSHISWAP_V3_INIT_CODE_HASH,
   SUSHISWAP_V3_QUOTER,
-  type SushiSwapV3ChainId,
   UI_FEE_COLLECTOR_ADDRESS,
+  UNISWAP_V3_FACTORY_ADDRESS,
+  UNISWAP_V3_INIT_CODE_HASH,
 } from 'sushi/evm'
-import { encodeFunctionData, encodePacked, type Hex, parseAbi } from 'viem'
+import {
+  encodeAbiParameters,
+  encodeFunctionData,
+  encodePacked,
+  getCreate2Address,
+  type Hex,
+  isAddressEqual,
+  keccak256,
+  parseAbi,
+  parseAbiParameters,
+} from 'viem'
 import type {
   CreateDirectPoolTradeParams,
+  DirectPool,
+  DirectPoolDescriptor,
   UseDirectPoolTradeParams,
 } from './types'
 
@@ -38,21 +53,54 @@ export const directPoolQuoterAbi = parseAbi([
   'function quoteExactInputSingle((address tokenIn, address tokenOut, uint256 amountIn, uint24 fee, uint160 sqrtPriceLimitX96) params) view returns (uint256 amountOut, uint160 sqrtPriceX96After, uint32 initializedTicksCrossed, uint256 gasEstimate)',
 ])
 
+// Uniswap's published QuoterV2 deployments, keyed by the terminal chain.
+const uniswapQuoters = {
+  [EvmChainId.ARC]: '0x7DfD4F31be6814D2906BDE155c3e1B146EAc1468',
+  [EvmChainId.ROBINHOOD]: '0x33e885eD0Ec9bF04EcfB19341582aADCb4c8A9E7',
+} as const satisfies Record<LaunchpadV2ChainId, EvmAddress>
+
+const v3PoolSaltParameters = parseAbiParameters('address, address, uint24')
+
+export function sortDirectPoolTokens(
+  tokenA: EvmAddress,
+  tokenB: EvmAddress,
+): Pick<DirectPool, 'token0' | 'token1'> {
+  return tokenA.toLowerCase() < tokenB.toLowerCase()
+    ? { token0: tokenA, token1: tokenB }
+    : { token0: tokenB, token1: tokenA }
+}
+
 export function getDirectPoolQuoteContractParameters({
   amount,
   chainId,
-  feeTier,
+  pool,
   tokenIn,
   tokenOut,
 }: {
   amount: bigint
-  chainId: SushiSwapV3ChainId
-  feeTier: number
+  chainId: LaunchpadV2ChainId
+  pool: DirectPoolDescriptor
   tokenIn: EvmAddress
   tokenOut: EvmAddress
 }) {
+  const isUniswap = pool.deployment === 'uniswap-v3'
+  const factory = isUniswap
+    ? UNISWAP_V3_FACTORY_ADDRESS[chainId]
+    : SUSHISWAP_V3_FACTORY_ADDRESS[chainId]
+  const bytecodeHash = isUniswap
+    ? UNISWAP_V3_INIT_CODE_HASH[chainId]
+    : SUSHISWAP_V3_INIT_CODE_HASH[chainId]
+  // The quoter selects by pair and fee, while the swap targets pool.address.
+  const { token0, token1 } = sortDirectPoolTokens(tokenIn, tokenOut)
+  const salt = keccak256(
+    encodeAbiParameters(v3PoolSaltParameters, [token0, token1, pool.feeTier]),
+  )
+  const expectedPool = getCreate2Address({ from: factory, bytecodeHash, salt })
+  if (!isAddressEqual(expectedPool, pool.address))
+    throw new Error('Pool does not match its deployment')
+
   return {
-    address: SUSHISWAP_V3_QUOTER[chainId],
+    address: isUniswap ? uniswapQuoters[chainId] : SUSHISWAP_V3_QUOTER[chainId],
     abi: directPoolQuoterAbi,
     functionName: 'quoteExactInputSingle',
     args: [
@@ -60,7 +108,7 @@ export function getDirectPoolQuoteContractParameters({
         tokenIn,
         tokenOut,
         amountIn: amount,
-        fee: feeTier,
+        fee: pool.feeTier,
         sqrtPriceLimitX96: 0n,
       },
     ],
@@ -84,12 +132,15 @@ export function isDirectPoolPair({
   )
     return false
 
-  const from = fromToken.wrap().address.toLowerCase()
-  const to = toToken.wrap().address.toLowerCase()
-  const quote = directPool.quoteTokenAddress.toLowerCase()
-  const launch = directPool.launchTokenAddress.toLowerCase()
+  const { token0, token1 } = sortDirectPoolTokens(
+    fromToken.wrap().address,
+    toToken.wrap().address,
+  )
 
-  return (from === quote && to === launch) || (from === launch && to === quote)
+  return (
+    isAddressEqual(token0, directPool.token0) &&
+    isAddressEqual(token1, directPool.token1)
+  )
 }
 
 function getFeeBips(fee: number): bigint {

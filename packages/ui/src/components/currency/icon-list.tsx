@@ -13,12 +13,14 @@ export interface IconListProps {
   children: ReactNode
   iconWidth: number
   iconHeight: number
+  outline?: 'border' | 'ring'
 }
 
 export const IconList: FC<IconListProps> = ({
   children,
   iconWidth,
   iconHeight,
+  outline = 'border',
 }) => {
   return (
     <div className="flex items-center">
@@ -27,8 +29,16 @@ export const IconList: FC<IconListProps> = ({
           if (isValidElement<ComponentProps<typeof Icon>>(child)) {
             return (
               <div
-                className="rounded-full inline-flex z-10 border-2 ring-gray-50 dark:ring-slate-950"
-                style={{ marginLeft: index > 0 ? -iconWidth / 3 : 0 }}
+                className={classNames(
+                  'inline-flex rounded-full',
+                  outline === 'ring'
+                    ? ['ring-2 ring-background', index === 0 && 'z-10']
+                    : 'z-10 border-2 ring-gray-50 dark:ring-slate-950',
+                )}
+                style={{
+                  marginLeft:
+                    index > 0 ? (outline === 'ring' ? -8 : -iconWidth / 3) : 0,
+                }}
               >
                 {cloneElement(child, {
                   ...child.props,

@@ -13,6 +13,7 @@ import { useLocalStorage } from './use-local-storage'
 
 export enum SlippageToleranceStorageKey {
   Swap = 'slippage-swap',
+  TerminalSwap = 'slippage-terminal-swap',
   LaunchpadTokenSwap = 'slippage-launchpad-token-swap',
   AddLiquidity = 'slippage-add-liquidity',
   RemoveLiquidity = 'slippage-remove-liquidity',

@@ -7,9 +7,10 @@ import {
   IconButton,
 } from '@sushiswap/ui'
 import React, { useCallback, useMemo, useState } from 'react'
+import { evmCurrencyFromToken } from 'src/lib/currency-from-chain-id'
 import { useWallets } from 'src/lib/wallet/hooks/use-wallets'
 import { formatPercent, formatUSD, getChainById, getNativeAddress } from 'sushi'
-import { EvmNative, EvmToken, isEvmAddress, isEvmChainId } from 'sushi/evm'
+import { isEvmAddress, isEvmChainId } from 'sushi/evm'
 import {
   isStellarChainId,
   isStellarContractAddress,
@@ -35,16 +36,9 @@ interface PortfolioTokensListProps {
 }
 const getCurrency = (token: PortfolioWalletToken) => {
   if (isEvmChainId(token.chainId) && isEvmAddress(token.address)) {
-    if (token.address === getNativeAddress(token.chainId)) {
-      return EvmNative.fromChainId(token.chainId)
-    }
-
-    return new EvmToken({
-      chainId: token.chainId,
+    return evmCurrencyFromToken(token.chainId, {
+      ...token,
       address: token.address,
-      decimals: token.decimals,
-      symbol: token.symbol,
-      name: token.name,
     })
   } else if (isSvmChainId(token.chainId) && isSvmAddress(token.address)) {
     if (token.address === getNativeAddress(token.chainId)) {

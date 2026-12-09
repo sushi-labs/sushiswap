@@ -27,7 +27,7 @@ export const ReviewIntro: FC<{
         isSuccess={isSwapQuerySuccess}
         isLoading={isSwapQueryFetching}
       />
-      <div className="mt-4">
+      <div data-slot="swap-review-trigger" className="mt-4">
         {renderChildren({
           error: swapQueryError,
           isSuccess: isSwapQuerySuccess,

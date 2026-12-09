@@ -1,5 +1,8 @@
 import { Bars3Icon } from '@heroicons/react/24/outline'
-import { isSmartPoolChainId } from '@sushiswap/graph-client/data-api'
+import {
+  isSmartPoolChainId,
+  isTerminalChainId,
+} from '@sushiswap/graph-client/data-api'
 import {
   Button,
   classNames,
@@ -26,6 +29,7 @@ export const EXPLORE_NAVIGATION_LINKS = (
     chainId && POOL_SUPPORTED_NETWORKS.some((_chainId) => _chainId === chainId)
   const isVaultChainId = chainId && isSmartPoolChainId(chainId)
   const _isLaunchpadV2ChainId = chainId && isLaunchpadV2ChainId(chainId)
+  const _isTerminalChainId = chainId && isTerminalChainId(chainId)
 
   return [
     {
@@ -40,7 +44,7 @@ export const EXPLORE_NAVIGATION_LINKS = (
     },
     {
       title: 'Terminal',
-      href: `/${getChainById(_isLaunchpadV2ChainId ? chainId : ChainId.ROBINHOOD).key}/terminal`,
+      href: `/${getChainById(_isTerminalChainId ? chainId : ChainId.ROBINHOOD).key}/terminal`,
       description: 'Access the trading terminal.',
     },
     {
@@ -134,6 +138,7 @@ export const headerElements = ({
     chainId && POOL_SUPPORTED_NETWORKS.some((_chainId) => _chainId === chainId)
   const isVaultChainId = chainId && isSmartPoolChainId(chainId)
   const _isLaunchpadV2ChainId = chainId && isLaunchpadV2ChainId(chainId)
+  const _isTerminalChainId = chainId && isTerminalChainId(chainId)
   console.log(`todo: find new place for onramper ${includeOnramper}`)
   return [
     {
@@ -176,7 +181,7 @@ export const headerElements = ({
     },
     {
       title: 'Terminal',
-      href: `/${getChainById(_isLaunchpadV2ChainId ? chainId : ChainId.ROBINHOOD).key}/terminal`,
+      href: `/${getChainById(_isTerminalChainId ? chainId : ChainId.ROBINHOOD).key}/terminal`,
       show: 'desktop',
       type: NavigationElementType.Single,
     },

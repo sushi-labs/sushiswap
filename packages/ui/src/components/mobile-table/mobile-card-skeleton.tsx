@@ -1,31 +1,49 @@
 import classNames from 'classnames'
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { SkeletonCircle, SkeletonText } from '../skeleton'
 
-export function MobileCardSkeleton(): ReactElement {
+interface MobileCardSkeletonProps {
+  cells?: { id?: string; label?: string; placeholder?: ReactNode }[]
+}
+
+export function MobileCardSkeleton({
+  cells,
+}: MobileCardSkeletonProps = {}): ReactElement {
   return (
     <div
       className={classNames(
-        'rounded-lg items-center border text-xs flex-row justify-between border-accent bg-secondary p-4 flex gap-2',
+        'flex justify-between gap-2 border border-accent bg-secondary p-4 text-xs',
+        cells ? 'rounded-2xl' : 'items-center rounded-lg',
       )}
     >
-      <div className="grid grid-cols-3 gap-2 w-full">
-        {Array(3)
-          .fill(null)
-          .map((_, index) => {
-            return (
+      <div
+        className={classNames(
+          'grid w-full grid-cols-3',
+          cells ? 'gap-x-2' : 'gap-2',
+        )}
+      >
+        {cells
+          ? cells.slice(0, 3).map(({ id, label, placeholder }, index) => (
+              <div key={id ?? index} className="min-w-0 [&_.ml-auto]:ml-0">
+                <div className="text-muted-foreground">{label}</div>
+                {placeholder}
+              </div>
+            ))
+          : Array.from({ length: 3 }, (_, index) => (
               <div
                 key={index}
-                className="flex flex-col gap-1 col-span-1 max-w-[100px]"
+                className="col-span-1 flex max-w-[100px] flex-col gap-1"
               >
                 <SkeletonText />
                 <SkeletonText />
               </div>
-            )
-          })}
+            ))}
       </div>
 
-      <SkeletonCircle radius={32} />
+      <SkeletonCircle
+        radius={cells ? 26 : 32}
+        className={cells ? 'self-center' : undefined}
+      />
     </div>
   )
 }

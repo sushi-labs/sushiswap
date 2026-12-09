@@ -13,6 +13,7 @@ import {
   SettingsOverlay,
 } from '@sushiswap/ui'
 import { useCallback, useMemo, useState } from 'react'
+import { sortDirectPoolTokens } from 'src/lib/swap/direct-pool/utils'
 import { TokenSelector } from 'src/lib/wagmi/components/token-selector/token-selector'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { EdgeProvider } from 'src/providers/edge-config-provider'
@@ -104,9 +105,12 @@ export function SwapPanel({ token }: { token: LaunchpadTokenWithCurrencies }) {
           fee={LOW_LIQUIDITY_SWAP_FEE}
           slippageToleranceOptions={LAUNCHPAD_SLIPPAGE_TOLERANCE_OPTIONS}
           directPool={{
+            deployment: 'sushiswap-v3',
             address: token.pool.address,
-            quoteTokenAddress: token.quoteCurrency.address,
-            launchTokenAddress: token.currency.address,
+            ...sortDirectPoolTokens(
+              token.quoteCurrency.address,
+              token.currency.address,
+            ),
             feeTier: token.pool.feeTier,
           }}
         >

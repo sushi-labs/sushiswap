@@ -70,7 +70,7 @@ export function useDirectPoolTrade(
         getDirectPoolQuoteContractParameters({
           amount: amount.amount,
           chainId: supportedChainId,
-          feeTier: directPool.feeTier,
+          pool: directPool,
           tokenIn: fromToken.wrap().address,
           tokenOut: toToken.wrap().address,
         }),

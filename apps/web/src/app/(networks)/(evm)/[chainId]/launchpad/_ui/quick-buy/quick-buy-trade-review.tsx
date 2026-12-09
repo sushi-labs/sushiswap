@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from 'react'
 import { APPROVE_TAG_SWAP } from 'src/lib/constants'
+import { sortDirectPoolTokens } from 'src/lib/swap/direct-pool/utils'
 import { DialogType, useDialog } from 'src/lib/transaction-dialog'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { Success } from 'src/lib/wagmi/systems/checker/success'
@@ -58,9 +59,12 @@ export function QuickBuyTradeReview({
           fee={LAUNCHPAD_SWAP_FEE}
           slippageToleranceOptions={LAUNCHPAD_SLIPPAGE_TOLERANCE_OPTIONS}
           directPool={{
+            deployment: 'sushiswap-v3',
             address: token.pool.address,
-            quoteTokenAddress: token.pool.quoteToken.address,
-            launchTokenAddress: token.address,
+            ...sortDirectPoolTokens(
+              token.pool.quoteToken.address,
+              token.address,
+            ),
             feeTier: token.pool.feeTier,
           }}
         >

@@ -15,3 +15,7 @@ Copy `apps/web/.env.test` to `apps/web/.env.test.local` and paste your DRPC key 
 
 ### Running the test
 From the root of this repository, run `pnpm test-evm-app`
+
+## Terminal backlog
+
+- **Address labels** — Revisit as a shared feature. In the pool holders table, labels could help readers identify the pool contract, known burn addresses, and their connected wallet (“You”). Decide which other views should use labels and where label data should come from when scoping the feature.

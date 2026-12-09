@@ -19,6 +19,7 @@ import { MobileTableRowAction } from './mobile-table-row-action'
 export interface MobileTableProps<T> {
   columns: TableOptions<T>['columns']
   data: T[]
+  getRowId?: TableOptions<T>['getRowId']
   isLoading: boolean
   meta?: TableMeta<T>
   sorting: SortingState
@@ -40,6 +41,7 @@ export interface MobileTableProps<T> {
 export function MobileTable<T>({
   columns,
   data,
+  getRowId,
   isLoading,
   meta,
   sorting,
@@ -57,6 +59,7 @@ export function MobileTable<T>({
 }: MobileTableProps<T>): ReactNode {
   const table = useReactTable({
     data: data,
+    getRowId,
     columns: columns,
     meta,
     state: {

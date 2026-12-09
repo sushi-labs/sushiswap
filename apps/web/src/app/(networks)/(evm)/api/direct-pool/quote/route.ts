@@ -20,13 +20,13 @@ export async function GET(request: NextRequest): Promise<Response> {
   }
 
   try {
-    const { amount, chainId, feeTier, tokenIn, tokenOut } = result.data
+    const { amount, chainId, pool, tokenIn, tokenOut } = result.data
     const client = createPublicClient(publicClientConfig[chainId])
     const quote = await client.readContract(
       getDirectPoolQuoteContractParameters({
         amount: BigInt(amount),
         chainId,
-        feeTier,
+        pool,
         tokenIn,
         tokenOut,
       }),

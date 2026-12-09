@@ -23,6 +23,7 @@ import {
   getDirectPoolGasCost,
   getDirectPoolQuoteContractParameters,
   isDirectPoolPair,
+  sortDirectPoolTokens,
 } from './utils'
 
 const launchToken = new EvmToken({
@@ -36,9 +37,10 @@ const weth = EvmNative.fromChainId(EvmChainId.ROBINHOOD).wrap()
 const native = EvmNative.fromChainId(EvmChainId.ROBINHOOD)
 const recipient = '0x56d1670070C8f015c5c5ADF717b8B04012d353C2'
 const directPool: DirectPool = {
+  deployment: 'sushiswap-v3',
   address: '0x0da374E5fEFb5cCBCaBd2113Bd7700232fC5B84F',
-  quoteTokenAddress: weth.address,
-  launchTokenAddress: launchToken.address,
+  token0: weth.address,
+  token1: launchToken.address,
   feeTier: 10_000,
 }
 
@@ -101,7 +103,13 @@ function decodeCommands(data: Hex): {
 }
 
 describe('direct pool route', () => {
-  it('treats native ETH and WETH as the same quote asset', () => {
+  it('sorts token addresses in canonical order regardless of case', () => {
+    const token0 = '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    const token1 = '0xBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+    expect(sortDirectPoolTokens(token1, token0)).toEqual({ token0, token1 })
+  })
+
+  it('matches native ETH to the wrapped token in either direction', () => {
     expect(
       isDirectPoolPair({
         chainId: EvmChainId.ROBINHOOD,
@@ -120,7 +128,7 @@ describe('direct pool route', () => {
     ).toBe(true)
   })
 
-  it('rejects pairs that do not use the configured quote asset', () => {
+  it('rejects pairs that do not match the pool tokens', () => {
     const otherToken = new EvmToken({
       chainId: EvmChainId.ROBINHOOD,
       address: '0x4444444444444444444444444444444444444444',
@@ -296,9 +304,10 @@ describe('Arc direct pool swaps', () => {
     name: 'USDCAT',
   })
   const pool = {
+    deployment: 'sushiswap-v3',
     address: '0xcfff2b70c3c6159521440ff1d8d5d794d18c8975',
-    quoteTokenAddress: usdc.address,
-    launchTokenAddress: token.address,
+    token0: usdc.address,
+    token1: token.address,
     feeTier: 10_000,
   } as const
 
@@ -331,12 +340,45 @@ describe('Arc direct pool swaps', () => {
     expect(
       getDirectPoolQuoteContractParameters({
         chainId,
+        pool,
         amount: 100_000n,
-        feeTier: pool.feeTier,
         tokenIn: fromToken.address,
         tokenOut: toToken.address,
       }).address.toLowerCase(),
     ).toBe('0x475d8dab6decbbf89db860d2673f2472fa58e5f4')
+  })
+
+  it('uses the Uniswap V3 quoter for a Uniswap V3 deployment', () => {
+    const quote = getDirectPoolQuoteContractParameters({
+      chainId,
+      pool: {
+        deployment: 'uniswap-v3',
+        address: '0xD37E0B8cA5c36B35aF27Af35F66a8E13Ee131eb0',
+        feeTier: pool.feeTier,
+      },
+      amount: 100_000n,
+      tokenIn: usdc.address,
+      tokenOut: token.address,
+    })
+
+    expect(quote.address).toBe('0x7DfD4F31be6814D2906BDE155c3e1B146EAc1468')
+    expect(quote.functionName).toBe('quoteExactInputSingle')
+  })
+
+  it.each([
+    { ...pool, deployment: 'uniswap-v3' as const },
+    { ...pool, feeTier: 500 },
+    { ...pool, address: token.address },
+  ])('rejects a pool that does not match the quote', (pool) => {
+    expect(() =>
+      getDirectPoolQuoteContractParameters({
+        chainId,
+        pool,
+        amount: 100_000n,
+        tokenIn: usdc.address,
+        tokenOut: token.address,
+      }),
+    ).toThrow('Pool does not match its deployment')
   })
 
   it('rejects native USDC instead of treating 18-decimal units as ERC-20 units', () => {

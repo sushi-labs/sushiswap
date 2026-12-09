@@ -9,13 +9,16 @@ export const PortfolioWalletQuery = graphql(
   query PortfolioWallet(
     $evmAddress: EvmAddress
     $svmAddress: SvmAddress
+    $chainIds: [PortfolioChainId!]
     $stellarAddress: StellarAccountAddress
   ) {
     portfolioWallet(
       evmAddress: $evmAddress
       svmAddress: $svmAddress
+      chainIds: $chainIds
       stellarAddress: $stellarAddress
     ) {
+      status
       totalUSD
       amountUSD24Change
       percentageChange24h

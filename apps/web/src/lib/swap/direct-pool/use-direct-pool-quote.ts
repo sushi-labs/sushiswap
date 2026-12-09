@@ -72,7 +72,7 @@ export function useDirectPoolTradeQuote(
           tokenIn: fromToken.wrap().address,
           tokenOut: toToken.wrap().address,
           amount: amount.amount.toString(),
-          feeTier: directPool.feeTier,
+          pool: directPool,
         }),
       )
       if (!response.ok) {

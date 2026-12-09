@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, DialogTrigger } from '@sushiswap/ui'
+import { Button, type ButtonProps, DialogTrigger } from '@sushiswap/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
@@ -43,9 +43,11 @@ import { useIsSwapMaintenance } from './use-is-swap-maintenance'
 export function SimpleSwapTradeButton({
   TradeReviewDialog,
   variant = 'default',
+  size = 'xl',
 }: {
   TradeReviewDialog: SimpleSwapTradeReviewDialogComponent
   variant?: SimpleSwapTradeReviewDialogVariant
+  size?: ButtonProps['size']
 }) {
   return (
     <SimpleSwapTradeReviewDialog
@@ -57,6 +59,7 @@ export function SimpleSwapTradeButton({
           error={error}
           isSuccess={isSuccess}
           variant={variant}
+          size={size}
         />
       )}
     </SimpleSwapTradeReviewDialog>
@@ -67,12 +70,16 @@ interface SimpleSwapTradeButtonProps {
   error: Error | null
   isSuccess: boolean
   variant: SimpleSwapTradeReviewDialogVariant
+  size: ButtonProps['size']
+  connectLabel?: string
 }
 
 function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
   error,
   isSuccess,
   variant,
+  size,
+  connectLabel,
 }: SimpleSwapTradeButtonProps) {
   const { data: maintenance } = useIsSwapMaintenance()
   const { isSlippageError } = usePersistedSlippageError({ isSuccess, error })
@@ -124,27 +131,37 @@ function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
           guardWhen={maintenance}
           guardText="Maintenance in progress"
           variant={buttonVariant}
+          size={size}
         >
-          <Connect namespace={walletNamespace} variant={buttonVariant}>
-            <Network chainId={chainId} variant={buttonVariant}>
+          <Connect
+            namespace={walletNamespace}
+            label={connectLabel}
+            variant={buttonVariant}
+            size={size}
+          >
+            <Network chainId={chainId} variant={buttonVariant} size={size}>
               <StockTokenRegion
                 token0={token0}
                 token1={token1}
                 variant={buttonVariant}
+                size={size}
               >
                 <Amounts
                   chainId={chainId}
                   amount={swapAmount}
                   variant={buttonVariant}
+                  size={size}
                 >
                   <Slippage
                     text="Swap With High Slippage"
                     slippageTolerance={slippagePercent}
+                    size={size}
                   >
                     <ApproveERC20<EvmChainId | SvmChainId>
                       id="approve-erc20"
                       amount={swapAmount}
                       variant={buttonVariant}
+                      size={size}
                       contract={
                         isRedSnwapperChainId(chainId)
                           ? RED_SNWAPPER_ADDRESS[chainId]
@@ -157,10 +174,11 @@ function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
                           setSwapAmount={setSwapAmount}
                           onAccepted={() => setReviewOpen(true)}
                           variant={buttonVariant}
+                          size={size}
                         >
                           <DialogTrigger asChild>
                             <Button
-                              size="xl"
+                              size={size}
                               variant={buttonVariant}
                               disabled={Boolean(
                                 isSlippageError ||

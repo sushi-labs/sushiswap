@@ -1,5 +1,27 @@
-import { type EvmChainId, EvmNative, EvmToken, isEvmChainId } from 'sushi/evm'
+import {
+  type EvmChainId,
+  type EvmCurrency,
+  EvmNative,
+  EvmToken,
+  evmNativeAddress,
+  isEvmAddressEqual,
+  isEvmChainId,
+} from 'sushi/evm'
 import { isSvmChainId, type SvmChainId, SvmNative, SvmToken } from 'sushi/svm'
+
+export function evmCurrencyFromToken(
+  chainId: EvmChainId,
+  {
+    address,
+    decimals,
+    name,
+    symbol,
+  }: Pick<EvmToken, 'address' | 'decimals' | 'name' | 'symbol'>,
+): EvmCurrency {
+  return isEvmAddressEqual(address, evmNativeAddress)
+    ? EvmNative.fromChainId(chainId)
+    : new EvmToken({ chainId, address, decimals, name, symbol })
+}
 
 export function nativeFromChainId<TChainId extends EvmChainId | SvmChainId>(
   chainId: TChainId,

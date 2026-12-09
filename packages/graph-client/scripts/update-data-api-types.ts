@@ -11,6 +11,7 @@ const features: introspection['types']['ChainIdFeature']['enumValues'][] = [
   'PoolChainId',
   'TokenListChainId',
   'TrendingTokensChainId',
+  'TerminalChainId',
 ] as const
 
 const path = `./src/subgraphs/data-api/types`

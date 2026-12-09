@@ -2,6 +2,7 @@ import type { BladeChainId } from 'src/subgraphs/data-api/types/BladeChainId.js'
 import type { PoolChainId } from 'src/subgraphs/data-api/types/PoolChainId.js'
 import type { SmartPoolChainId } from 'src/subgraphs/data-api/types/SmartPoolChainId.js'
 import type { SushiSwapChainId } from 'src/subgraphs/data-api/types/SushiSwapChainId.js'
+import type { TerminalChainId } from 'src/subgraphs/data-api/types/TerminalChainId.js'
 import type { TokenListChainId } from 'src/subgraphs/data-api/types/TokenListChainId.js'
 import type { TrendingTokensChainId } from 'src/subgraphs/data-api/types/TrendingTokensChainId.js'
 import type { ChainId } from 'sushi'
@@ -47,5 +48,6 @@ export type Scalars = {
 
   TokenListChainId: TokenListChainId
   TrendingTokensChainId: TrendingTokensChainId
+  TerminalChainId: TerminalChainId
   LaunchpadChainId: LaunchpadV2ChainId
 }

@@ -7,12 +7,16 @@ import {
   EvmNative,
   EvmToken,
   RED_SNWAPPER_ADDRESS,
-  SUSHISWAP_V3_QUOTER,
   UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
-import { createPublicClient, defineChain, http, isHex, parseAbi } from 'viem'
+import { createPublicClient, defineChain, http, isHex } from 'viem'
 import { describe, expect, test } from 'vitest'
-import { applyOutputFee, encodeDirectPoolSwap, getBetterTrade } from './utils'
+import {
+  applyOutputFee,
+  encodeDirectPoolSwap,
+  getBetterTrade,
+  getDirectPoolQuoteContractParameters,
+} from './utils'
 
 const LIVE_TESTS_ENABLED = process.env.RUN_LIVE_DIRECT_POOL_TESTS === 'true'
 const CHAIN_ID = EvmChainId.ROBINHOOD
@@ -41,9 +45,6 @@ const client = createPublicClient({
   chain: robinhood,
   transport: http(),
 })
-const quoterAbi = parseAbi([
-  'function quoteExactInputSingle((address tokenIn, address tokenOut, uint256 amountIn, uint24 fee, uint160 sqrtPriceLimitX96) params) returns (uint256 amountOut, uint160 sqrtPriceX96After, uint32 initializedTicksCrossed, uint256 gasEstimate)',
-])
 
 function makeTrade(
   amountIn: bigint,
@@ -97,20 +98,19 @@ describe.skipIf(!LIVE_TESTS_ENABLED)(
         throw new Error('Aggregator returned invalid calldata')
       }
 
-      const directQuote = await client.readContract({
-        address: SUSHISWAP_V3_QUOTER[CHAIN_ID],
-        abi: quoterAbi,
-        functionName: 'quoteExactInputSingle',
-        args: [
-          {
-            tokenIn: NATIVE.wrap().address,
-            tokenOut: TOKEN.address,
-            amountIn: AMOUNT_IN,
-            fee: 10_000,
-            sqrtPriceLimitX96: 0n,
+      const directQuote = await client.readContract(
+        getDirectPoolQuoteContractParameters({
+          chainId: CHAIN_ID,
+          amount: AMOUNT_IN,
+          tokenIn: NATIVE.wrap().address,
+          tokenOut: TOKEN.address,
+          pool: {
+            deployment: 'sushiswap-v3',
+            address: POOL,
+            feeTier: 10_000,
           },
-        ],
-      })
+        }),
+      )
       const directAmountOut = directQuote[0]
       const aggregatorAmountOut = BigInt(aggregator.assumedAmountOut)
       const aggregatorTrade = makeTrade(

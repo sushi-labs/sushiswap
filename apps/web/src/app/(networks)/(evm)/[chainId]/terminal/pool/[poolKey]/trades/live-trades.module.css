@@ -1,0 +1,24 @@
+@media (prefers-reduced-motion: no-preference) {
+  .tape :is(tr, .mobileRow > div):has([data-new-trade="buy"]) {
+    --trade-highlight: rgb(var(--green) / 0.18);
+  }
+
+  .tape :is(tr, .mobileRow > div):has([data-new-trade="sell"]) {
+    --trade-highlight: rgb(var(--red) / 0.18);
+  }
+
+  .tape :is(tr, .mobileRow > div):has([data-new-trade]) {
+    animation: trade-arrival 1s ease-out;
+  }
+}
+
+@keyframes trade-arrival {
+  0%,
+  20% {
+    box-shadow: inset 0 0 0 100vmax var(--trade-highlight);
+  }
+
+  to {
+    box-shadow: inset 0 0 0 100vmax transparent;
+  }
+}

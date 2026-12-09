@@ -1,4 +1,5 @@
 export * from './mutations/index.js'
 export * from './queries/index.js'
 export * from './request-headers.js'
+export type { TerminalPoolKey } from './terminal-pool-key.js'
 export * from './types/index.js'
