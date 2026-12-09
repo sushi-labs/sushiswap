@@ -5,11 +5,13 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { EvmChainId } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { StatsChartProtocol } from './global-stats-charts'
 import { useTVLChart } from './tvl-chart'
 import { useVolumeChart } from './volume-chart'
 
 interface ChartRenderProps {
   option: {
+    series: { name: string; data: [number, number][] }[]
     tooltip: { formatter: (params: { data?: number[] }[]) => string }
   }
   onEvents: { globalout: () => void }
@@ -43,6 +45,7 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
 const newest = new Date(2026, 10, 16, 12).getTime()
 const older = new Date(2026, 10, 5, 12).getTime()
+const DEFAULT_PROTOCOLS = ['v2', 'v3'] as const
 const data: AnalyticsDayBuckets = {
   v2: [
     { id: 'v2-new', date: newest / 1000, liquidityUSD: 100, volumeUSD: 10 },
@@ -52,17 +55,26 @@ const data: AnalyticsDayBuckets = {
     { id: 'v3-new', date: newest / 1000, liquidityUSD: 200, volumeUSD: 20 },
     { id: 'v3-old', date: older / 1000, liquidityUSD: 180, volumeUSD: 25 },
   ],
+  v4: [],
   blade: [],
 }
 
 function Probe({
   useChart,
   chainId = EvmChainId.ETHEREUM,
+  dayBuckets = data,
+  protocols = DEFAULT_PROTOCOLS,
 }: {
   useChart: typeof useTVLChart
   chainId?: EvmChainId
+  dayBuckets?: AnalyticsDayBuckets
+  protocols?: readonly StatsChartProtocol[]
 }): React.ReactElement {
-  const chart = useChart({ data, chainId, showBlade: false })
+  const chart = useChart({
+    data: dayBuckets,
+    chainId,
+    protocols,
+  })
 
   return (
     <>
@@ -165,5 +177,51 @@ describe.each([
     expect(summaries()).toEqual(
       initial.map((summary) => summary?.replace('Ethereum', 'Polygon')),
     )
+  })
+
+  it('shows V4 history on the correct dates and includes it in chart totals', () => {
+    const middle = new Date(2026, 10, 12, 12).getTime()
+    const dayBuckets: AnalyticsDayBuckets = {
+      ...data,
+      v4: [
+        {
+          id: 'v4',
+          date: middle / 1000,
+          liquidityUSD: 50,
+          volumeUSD: 30,
+        },
+      ],
+    }
+    const isTVL = useChart === useTVLChart
+    act(() =>
+      root.render(
+        <Probe
+          useChart={useChart}
+          chainId={EvmChainId.ROBINHOOD}
+          dayBuckets={dayBuckets}
+          protocols={['v2', 'v3', 'v4']}
+        />,
+      ),
+    )
+
+    const { series, tooltip } = getChart().option
+    expect(series.find(({ name }) => name === 'v4')?.data).toEqual([
+      [older, 0],
+      [middle, isTVL ? 50 : 30],
+      [newest, isTVL ? 50 : 0],
+    ])
+    expect(summaries()[0]).toContain(isTVL ? '$350.00' : '$100.00')
+
+    act(() => tooltip.formatter(series.map(({ data }) => ({ data: data[1] }))))
+    expect(summaries()[0]).toContain(isTVL ? '$310.00' : '$30.00')
+
+    act(() =>
+      root.render(<Probe useChart={useChart} dayBuckets={dayBuckets} />),
+    )
+    expect(getChart().option.series.map(({ name }) => name)).toEqual([
+      'v2',
+      'v3',
+    ])
+    expect(summaries()[0]).toContain(isTVL ? '$300.00' : '$70.00')
   })
 })

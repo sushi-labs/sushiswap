@@ -19,12 +19,9 @@ import {
   classNames,
   Explainer,
   FormSection,
-  Label,
   LinkExternal,
   Message,
   SkeletonText,
-  TextField,
-  TextFieldDescription,
   Toggle,
   Tooltip,
   TooltipContent,
@@ -49,6 +46,7 @@ import {
   tickToPrice,
 } from 'sushi/evm'
 import { useConnection } from 'wagmi'
+import { PoolStartingPrice } from '../../pool/_ui/pool-starting-price'
 import {
   useConcentratedDerivedMintInfo,
   useConcentratedMintActionHandlers,
@@ -520,21 +518,12 @@ export const SelectPricesWidget: FC<SelectPricesWidget> = ({
           {isMounted && showStartPrice && (
             <div className="flex flex-col gap-3">
               {noLiquidity && (
-                <div className="flex flex-col gap-2">
-                  <Label>Start price</Label>
-                  <TextField
-                    variant="outline"
-                    value={startPriceTypedValue}
-                    onValueChange={onStartPriceInput}
-                    testdata-id="start-price-input"
-                    type="number"
-                    unit={`${token1?.symbol} per ${token0?.symbol}`}
-                  />
-                  <TextFieldDescription>
-                    Your pool needs a starting price somewhere between the min.
-                    and max. price
-                  </TextFieldDescription>
-                </div>
+                <PoolStartingPrice
+                  token0={token0}
+                  token1={token1}
+                  value={startPriceTypedValue}
+                  onValueChange={onStartPriceInput}
+                />
               )}
               {!noLiquidity && (
                 <LiquidityChartRangeInput

@@ -1,4 +1,8 @@
 import {
+  isSushiSwapV4ChainId,
+  SushiSwapV4ChainIds,
+} from '@sushiswap/graph-client/data-api'
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -21,23 +25,38 @@ export const CreatePoolDropdown = ({
   chainId: ChainId
   children: ReactNode
 }) => {
+  const v4Chain = getChainById(
+    isSushiSwapV4ChainId(chainId) ? chainId : SushiSwapV4ChainIds[0],
+  )
+
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="w-full rounded-full">
-        {children}
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
       <DropdownMenuContent className="!max-w-[300px]" align="end">
         <DropdownMenuGroup>
+          <DropdownMenuItem asChild>
+            <LinkInternal
+              href={`/${v4Chain.key}/pool/v4/add`}
+              className="flex flex-col !items-start gap-1 cursor-pointer"
+            >
+              <div className="flex items-center gap-1 font-medium leading-none">
+                V4 Pool
+              </div>
+              <p className="text-sm leading-snug text-muted-foreground">
+                Create a V4 concentrated liquidity pool.
+              </p>
+            </LinkInternal>
+          </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <LinkInternal
               href={`/${isSushiSwapV3ChainId(chainId) ? getChainById(chainId).key : 'ethereum'}/pool/v3/add`}
               className="flex flex-col !items-start gap-1 cursor-pointer"
             >
               <div className="flex items-center gap-1 font-medium leading-none">
-                V3 Position
+                V3 Pool
               </div>
               <p className="text-sm leading-snug text-muted-foreground">
-                Provide liquidity to a V3 liquidity pool.
+                Create a V3 concentrated liquidity pool.
               </p>
             </LinkInternal>
           </DropdownMenuItem>
@@ -47,10 +66,10 @@ export const CreatePoolDropdown = ({
               className="flex flex-col !items-start gap-1 cursor-pointer"
             >
               <div className="flex items-center gap-1 font-medium leading-none">
-                V2 Position
+                V2 Pool
               </div>
               <p className="text-sm leading-snug text-muted-foreground">
-                Provide liquidity to a V2 liquidity pool.
+                Create a V2 liquidity pool.
               </p>
             </LinkInternal>
           </DropdownMenuItem>

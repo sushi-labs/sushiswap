@@ -1,8 +1,10 @@
-import type {
-  GlobalSearchPool,
-  GlobalSearchToken,
+import {
+  type GlobalSearchPool,
+  type GlobalSearchToken,
+  isSushiSwapV4ChainId,
 } from '@sushiswap/graph-client/data-api'
 import { isSupportedChainId } from 'src/config'
+import { getPoolHref } from 'src/lib/pool/pool-href'
 import { getChainById, getNativeAddress, isAddressEqual } from 'sushi'
 import {
   isEvmAddress,
@@ -12,7 +14,7 @@ import {
 } from 'sushi/evm'
 import { isStellarContractAddress, StellarChainId } from 'sushi/stellar'
 import { isSvmAddress, isSvmChainId } from 'sushi/svm'
-import { zeroAddress } from 'viem'
+import { isHash, zeroAddress } from 'viem'
 import {
   getDefaultCurrency,
   getQuoteCurrency,
@@ -59,6 +61,12 @@ export function getGlobalSearchPoolHref(
   if (chainId === StellarChainId.STELLAR) {
     return protocol === 'SUSHISWAP_V3' && isStellarContractAddress(identifier)
       ? `/stellar/pool/${identifier.toUpperCase()}`
+      : undefined
+  }
+
+  if (protocol === 'SUSHISWAP_V4') {
+    return isSushiSwapV4ChainId(chainId) && isHash(identifier)
+      ? getPoolHref({ chainId, protocol, address: identifier })
       : undefined
   }
 

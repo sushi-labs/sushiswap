@@ -99,7 +99,9 @@ const COLUMNS = [
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    {ProtocolBadge[original.protocol as SushiSwapProtocol]}
+                    <ProtocolBadge
+                      protocol={original.protocol as SushiSwapProtocol}
+                    />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>Protocol version</p>

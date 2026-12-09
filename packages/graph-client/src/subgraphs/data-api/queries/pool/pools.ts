@@ -16,6 +16,7 @@ export const PoolsQuery = graphql(
         name
         address
         swapFee
+        isDynamicFee
         protocol
         token0Address
         token1Address

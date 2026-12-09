@@ -56,7 +56,7 @@ export const PoolNameCell: FC<{
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                {ProtocolBadge[pool.protocol]}
+                <ProtocolBadge protocol={pool.protocol} />
               </TooltipTrigger>
               <TooltipContent>
                 <p>Protocol version</p>

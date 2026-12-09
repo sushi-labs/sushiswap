@@ -4,32 +4,37 @@ import {
   getBladePoolBuckets,
   getV2PoolBuckets,
   getV3PoolBuckets,
+  getV4PoolBuckets,
+  isSushiSwapV4ChainId,
+  type V3PoolBuckets as PoolBuckets,
 } from '@sushiswap/graph-client/data-api'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import {
+  keepPreviousData,
+  type UseQueryResult,
+  useQuery,
+} from '@tanstack/react-query'
 import ms from 'ms'
 import {
-  type BladeChainId,
   type EvmAddress,
+  type EvmChainId,
   isBladeChainId,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
   SushiSwapProtocol,
-  type SushiSwapV2ChainId,
-  type SushiSwapV3ChainId,
 } from 'sushi/evm'
 
 interface UsePoolGraphDataParams {
   poolAddress: EvmAddress
-  chainId: SushiSwapV2ChainId | SushiSwapV3ChainId | BladeChainId
+  chainId: EvmChainId
   protocol: SushiSwapProtocol
   enabled?: boolean
 }
 
-const getPoolBuckets = async (
+async function getPoolBuckets(
   protocol: SushiSwapProtocol,
-  chainId: SushiSwapV2ChainId | SushiSwapV3ChainId | BladeChainId,
+  chainId: EvmChainId,
   poolAddress: EvmAddress,
-) => {
+): Promise<PoolBuckets> {
   if (
     protocol === SushiSwapProtocol.SUSHISWAP_V2 &&
     isSushiSwapV2ChainId(chainId)
@@ -50,6 +55,16 @@ const getPoolBuckets = async (
     })
   }
 
+  if (
+    protocol === SushiSwapProtocol.SUSHISWAP_V4 &&
+    isSushiSwapV4ChainId(chainId)
+  ) {
+    return getV4PoolBuckets({
+      chainId,
+      poolId: poolAddress,
+    })
+  }
+
   if (protocol === SushiSwapProtocol.BLADE && isBladeChainId(chainId)) {
     return getBladePoolBuckets({
       chainId,
@@ -63,17 +78,15 @@ const getPoolBuckets = async (
   }
 }
 
-export const usePoolGraphData = ({
+export function usePoolGraphData({
   poolAddress,
   chainId,
   protocol,
   enabled = true,
-}: UsePoolGraphDataParams) => {
+}: UsePoolGraphDataParams): UseQueryResult<PoolBuckets> {
   return useQuery({
-    queryKey: ['usePoolGraphData', { poolAddress, chainId }],
-    queryFn: async () => {
-      return getPoolBuckets(protocol, chainId, poolAddress)
-    },
+    queryKey: ['usePoolGraphData', { poolAddress, chainId, protocol }],
+    queryFn: () => getPoolBuckets(protocol, chainId, poolAddress),
     placeholderData: keepPreviousData,
     staleTime: 0,
     gcTime: ms('1h'),

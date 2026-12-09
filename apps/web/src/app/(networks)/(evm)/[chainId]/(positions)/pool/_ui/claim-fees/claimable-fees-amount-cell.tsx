@@ -16,6 +16,8 @@ export const ClaimableFeesAmountCell: FC<Row<ClaimableFees>> = ({
   original,
 }) => {
   const { card, trigger } = useMemo(() => {
+    const total =
+      original.totalFeesUSD === null ? '—' : formatUSD(original.totalFeesUSD)
     const card = (
       <div className="flex flex-col gap-5 p-5">
         <span className="text-muted-foreground font-medium text-xs">
@@ -51,9 +53,7 @@ export const ClaimableFeesAmountCell: FC<Row<ClaimableFees>> = ({
           </div>
           <div className="flex justify-between text-sm">
             <span className="font-medium">Total</span>
-            <span className="font-semibold">
-              {formatUSD(original.totalFeesUSD)}
-            </span>
+            <span className="font-semibold">{total}</span>
           </div>
         </div>
       </div>
@@ -69,7 +69,7 @@ export const ClaimableFeesAmountCell: FC<Row<ClaimableFees>> = ({
     const trigger = (
       <div className="flex gap-2 items-center w-fit">
         <span className="font-medium text-sm underline decoration-dotted underline-offset-2">
-          {formatUSD(original.totalFeesUSD)}
+          {total}
         </span>
         <div className="flex gap-0.5 items-center">
           {rewardTokens.map((token) => (

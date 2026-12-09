@@ -7,19 +7,11 @@ import {
   type SushiSwapV3ChainId,
   type SushiSwapV3FeeAmount,
   TICK_SPACINGS,
-  tickToPrice,
 } from 'sushi/evm'
-import computeSurroundingTicks from '../../functions'
+import { processActiveLiquidity } from '../cl/active-liquidity'
 import { useTicks } from './use-ticks'
 
-const PRICE_FIXED_DIGITS = 8
-
-export interface TickProcessed {
-  tick: number
-  liquidityActive: bigint
-  liquidityNet: bigint
-  price0: string
-}
+export type { TickProcessed } from '../cl/active-liquidity'
 
 const getActiveTick = (
   tickCurrent: number | undefined,
@@ -97,56 +89,13 @@ export const useConcentratedActiveLiquidity = ({
       }
     }
 
-    const _token0 = token0.wrap()
-    const _token1 = token1.wrap()
-
-    // find where the active tick would be to partition the array
-    // if the active tick is initialized, the pivot will be an element
-    // if not, take the previous tick as pivot
-    const pivot = ticks.findIndex(({ tickIdx }) => tickIdx > activeTick) - 1
-
-    if (pivot < 0) {
-      // consider setting a local error
-      console.error('TickData pivot not found')
-      return {
-        isLoading,
-        error,
-        activeTick,
-        data: undefined,
-      }
-    }
-
-    const activeTickProcessed: TickProcessed = {
-      liquidityActive: BigInt(pool?.liquidity.toString()) ?? 0n,
-      tick: activeTick,
-      liquidityNet:
-        Number(ticks[pivot].tickIdx) === activeTick
-          ? ticks[pivot].liquidityNet
-          : 0n,
-      price0: tickToPrice(_token0, _token1, activeTick).toString({
-        fixed: PRICE_FIXED_DIGITS,
-      }),
-    }
-
-    const subsequentTicks = computeSurroundingTicks(
-      _token0,
-      _token1,
-      activeTickProcessed,
+    const ticksProcessed = processActiveLiquidity({
+      token0: token0.wrap(),
+      token1: token1.wrap(),
+      activeTick,
+      liquidity: pool.liquidity,
       ticks,
-      pivot,
-      true,
-    )
-    const previousTicks = computeSurroundingTicks(
-      _token0,
-      _token1,
-      activeTickProcessed,
-      ticks,
-      pivot,
-      false,
-    )
-    const ticksProcessed = previousTicks
-      .concat(activeTickProcessed)
-      .concat(subsequentTicks)
+    })
 
     return {
       isLoading,

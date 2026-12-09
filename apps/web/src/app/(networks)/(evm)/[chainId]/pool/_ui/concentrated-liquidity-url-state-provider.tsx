@@ -1,15 +1,11 @@
 'use client'
 
-import { usePathname, useSearchParams } from 'next/navigation'
 import {
   createContext,
   type FC,
   type ReactNode,
-  useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
 } from 'react'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
 import {
@@ -27,6 +23,7 @@ import {
 import { type Address, isAddress } from 'viem'
 import * as z from 'zod'
 import { getFeeOptions, isFeeTierEnabled } from './fee-tier-config'
+import { usePoolFormSearchParams } from './use-pool-form-search-params'
 
 export const queryParamsSchema = z.object({
   fromCurrency: z.nullable(z.string()).transform((value) => value ?? 'NATIVE'),
@@ -101,27 +98,7 @@ export const ConcentratedLiquidityURLStateProvider: FC<
   supportedNetworks = SUSHISWAP_V3_SUPPORTED_CHAIN_IDS,
   requireExplicitSelections = false,
 }) => {
-  const pathname = usePathname()
-  const routeSearchParams = useSearchParams()!
-  const [searchParams, setSearchParams] =
-    useState<URLSearchParams>(routeSearchParams)
-
-  useEffect(() => {
-    setSearchParams(routeSearchParams)
-  }, [routeSearchParams])
-
-  const updateSearchParams = useCallback(
-    (params: URLSearchParams) => {
-      // Preserve Next's history state so form edits don't trigger navigation.
-      history.replaceState(
-        history.state,
-        '',
-        `${pathname}?${params}${window.location.hash}`,
-      )
-      setSearchParams(params)
-    },
-    [pathname],
-  )
+  const [searchParams, updateSearchParams] = usePoolFormSearchParams()
 
   const _chainId = supportedNetworks?.includes(chainId)
     ? chainId

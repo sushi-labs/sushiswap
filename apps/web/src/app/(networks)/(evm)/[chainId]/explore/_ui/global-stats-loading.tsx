@@ -4,6 +4,7 @@ import {
   type GlobalStatsChartCardProps,
   GlobalStatsChartsLayout,
 } from './global-stats-chart-card'
+import type { StatsChartProtocol } from './global-stats-charts'
 
 export { SkeletonChart }
 
@@ -11,13 +12,16 @@ function getLoadingChart({
   chainId,
   title,
   type,
+  protocols,
 }: {
   chainId: EvmChainId
   title: string
   type: 'area' | 'bar'
+  protocols: readonly StatsChartProtocol[]
 }): GlobalStatsChartCardProps {
   return {
     title,
+    protocols,
     timeframe: type === 'area' ? 'All' : '1M',
     summary: (
       <span aria-busy="true" className="flex flex-col gap-1">
@@ -34,8 +38,10 @@ function getLoadingChart({
 
 export function GlobalStatsLoading({
   chainId,
+  protocols,
 }: {
   chainId: EvmChainId
+  protocols: readonly StatsChartProtocol[]
 }): React.ReactElement {
   return (
     <GlobalStatsChartsLayout
@@ -46,11 +52,17 @@ export function GlobalStatsLoading({
             chainId,
             title: 'Total value locked',
             type: 'area',
+            protocols,
           }),
         },
         {
           value: 'volume',
-          ...getLoadingChart({ chainId, title: 'Trading volume', type: 'bar' }),
+          ...getLoadingChart({
+            chainId,
+            title: 'Trading volume',
+            type: 'bar',
+            protocols,
+          }),
         },
       ]}
     />

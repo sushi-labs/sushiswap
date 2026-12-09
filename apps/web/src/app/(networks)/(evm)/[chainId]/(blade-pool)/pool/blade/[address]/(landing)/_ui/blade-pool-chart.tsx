@@ -3,7 +3,6 @@
 import type { BladePool } from '@sushiswap/graph-client/data-api'
 import { Card } from '@sushiswap/ui'
 import { type FC, useState } from 'react'
-import { SushiSwapProtocol } from 'sushi/evm'
 import { PoolChartGraph } from '~evm/[chainId]/pool/_ui/pool-chart-graph'
 import {
   PoolChartPeriod,
@@ -45,12 +44,7 @@ const BladePoolChart: FC<BladePoolChartProps> = ({ pool }) => {
           setPeriod={setPeriod}
         />
       </div>
-      <PoolChartGraph
-        chart={chart}
-        period={period}
-        pool={pool}
-        protocol={SushiSwapProtocol.BLADE}
-      />
+      <PoolChartGraph chart={chart} period={period} pool={pool} />
     </Card>
   )
 }

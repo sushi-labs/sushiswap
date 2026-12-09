@@ -4,6 +4,7 @@ import { format } from 'd3'
 import { useTheme } from 'next-themes'
 import {
   type FC,
+  type ReactElement,
   type ReactNode,
   useCallback,
   useEffect,
@@ -12,10 +13,10 @@ import {
   useState,
 } from 'react'
 import { Bound } from 'src/lib/constants'
+import { formatTypedPriceNumber } from 'src/lib/pool/cl'
 import type { Price } from 'sushi'
 import {
   type EvmCurrency,
-  type EvmToken,
   getPriceRangeWithTokenRatio,
   type SushiSwapV3ChainId,
   SushiSwapV3FeeAmount,
@@ -23,7 +24,7 @@ import {
 import colors from 'tailwindcss/colors'
 import { Chart } from './chart'
 import { useDensityChartData } from './hooks'
-import type { HandleType, ZoomLevels } from './types'
+import type { ChartEntry, HandleType, ZoomLevels } from './types'
 
 const brushKeyToFieldKey: Record<HandleType, 'LOWER' | 'UPPER'> = {
   e: 'LOWER',
@@ -87,11 +88,64 @@ const InfoBox: FC<InfoBoxProps> = ({ message, icon }) => {
   )
 }
 
+interface RangeChartProps {
+  currencyA: EvmCurrency | undefined
+  currencyB: EvmCurrency | undefined
+  ticksAtLimit: { [_bound in Bound]?: boolean | undefined }
+  priceRange: number | undefined
+  price: number | undefined
+  priceLower?: Price<EvmCurrency, EvmCurrency>
+  priceUpper?: Price<EvmCurrency, EvmCurrency>
+  weightLockedCurrencyBase: number | undefined
+  onLeftRangeInput: (typedValue: string) => void
+  onRightRangeInput: (typedValue: string) => void
+  interactive: boolean
+  hideBrushes?: boolean
+  tokenToggle?: ReactNode
+}
+
+export function getZoomLevels(tickSpacing: number | undefined): ZoomLevels {
+  return ZOOM_LEVELS[
+    tickSpacing !== undefined && tickSpacing <= 10
+      ? SushiSwapV3FeeAmount.LOW
+      : SushiSwapV3FeeAmount.MEDIUM
+  ]
+}
+
 export function LiquidityChartRangeInput({
   chainId,
+  feeAmount,
+  ...props
+}: RangeChartProps & {
+  chainId: SushiSwapV3ChainId
+  feeAmount?: SushiSwapV3FeeAmount
+}): ReactElement {
+  const { currencyA, currencyB } = props
+  const densityData = useDensityChartData({
+    chainId,
+    token0: currencyA,
+    token1: currencyB,
+    feeAmount,
+  })
+
+  return (
+    <LiquidityChartRangeInputView
+      {...props}
+      densityData={densityData}
+      isSorted={Boolean(
+        currencyA &&
+          currencyB &&
+          currencyA.wrap().sortsBefore(currencyB.wrap()),
+      )}
+      zoomLevels={ZOOM_LEVELS[feeAmount ?? SushiSwapV3FeeAmount.MEDIUM]}
+      formatBrushPrice={(value) => value.toFixed(6)}
+    />
+  )
+}
+
+export function LiquidityChartRangeInputView({
   currencyA,
   currencyB,
-  feeAmount,
   ticksAtLimit,
   priceRange,
   price,
@@ -103,23 +157,20 @@ export function LiquidityChartRangeInput({
   interactive,
   hideBrushes = false,
   tokenToggle,
-}: {
-  chainId: SushiSwapV3ChainId
-  currencyA: EvmCurrency | undefined
-  currencyB: EvmCurrency | undefined
-  feeAmount?: SushiSwapV3FeeAmount
-  ticksAtLimit: { [_bound in Bound]?: boolean | undefined }
-  priceRange: number | undefined
-  price: number | undefined
-  priceLower?: Price<EvmToken, EvmToken>
-  priceUpper?: Price<EvmToken, EvmToken>
-  weightLockedCurrencyBase: number | undefined
-  onLeftRangeInput: (typedValue: string) => void
-  onRightRangeInput: (typedValue: string) => void
-  interactive: boolean
-  hideBrushes?: boolean
-  tokenToggle?: ReactNode
-}) {
+  densityData: { isLoading, error, data },
+  isSorted,
+  zoomLevels,
+  formatBrushPrice = formatTypedPriceNumber,
+}: RangeChartProps & {
+  densityData: {
+    isLoading: boolean
+    error: unknown
+    data: ChartEntry[] | undefined
+  }
+  isSorted: boolean
+  zoomLevels: ZoomLevels
+  formatBrushPrice?(value: number): string
+}): ReactElement {
   const { resolvedTheme } = useTheme()
   const isDarkMode = resolvedTheme === 'dark'
   const containerRef = useRef<HTMLDivElement>(null)
@@ -138,16 +189,6 @@ export function LiquidityChartRangeInput({
     return () => observer.disconnect()
   }, [])
 
-  const isSorted =
-    currencyA && currencyB && currencyA?.wrap().sortsBefore(currencyB?.wrap())
-
-  const { isLoading, error, data } = useDensityChartData({
-    chainId,
-    token0: currencyA,
-    token1: currencyB,
-    feeAmount,
-  })
-
   const onBrushDomainChangeEnded = useCallback(
     (domain: [number, number], mode: string | undefined) => {
       let leftRangeValue = Number(domain[0])
@@ -164,7 +205,7 @@ export function LiquidityChartRangeInput({
           mode === 'reset') &&
         leftRangeValue > 0
       ) {
-        onLeftRangeInput(leftRangeValue.toFixed(6))
+        onLeftRangeInput(formatBrushPrice(leftRangeValue))
       }
 
       if (
@@ -175,11 +216,17 @@ export function LiquidityChartRangeInput({
         // todo: remove this check. Upper bound for large numbers
         // sometimes fails to parse to tick.
         if (rightRangeValue < 1e35) {
-          onRightRangeInput(rightRangeValue.toFixed(6))
+          onRightRangeInput(formatBrushPrice(rightRangeValue))
         }
       }
     },
-    [isSorted, onLeftRangeInput, onRightRangeInput, ticksAtLimit],
+    [
+      isSorted,
+      onLeftRangeInput,
+      onRightRangeInput,
+      ticksAtLimit,
+      formatBrushPrice,
+    ],
   )
 
   interactive = interactive && Boolean(data?.length)
@@ -218,7 +265,7 @@ export function LiquidityChartRangeInput({
   )
 
   const isUninitialized =
-    !currencyA || !currencyB || (data === undefined && !isLoading)
+    !currencyA || !currencyB || (data === undefined && !isLoading && !error)
 
   /**
    * If user locked a desired token weight, we need to compute a correct price range when user is brushing.
@@ -235,13 +282,17 @@ export function LiquidityChartRangeInput({
         typeof weightLockedCurrencyBase !== 'number'
       )
         return undefined
-      return getPriceRangeWithTokenRatio(
-        price,
-        range[0],
-        range[1],
-        brushKeyToFieldKey[movingHandle],
-        weightLockedCurrencyBase,
-      )
+      try {
+        return getPriceRangeWithTokenRatio(
+          price,
+          range[0],
+          range[1],
+          brushKeyToFieldKey[movingHandle],
+          weightLockedCurrencyBase,
+        )
+      } catch {
+        return undefined
+      }
     },
     [price, weightLockedCurrencyBase],
   )
@@ -317,7 +368,7 @@ export function LiquidityChartRangeInput({
           brushDomain={brushDomain}
           onBrushDomainChange={onBrushDomainChangeEnded}
           getNewRangeWhenBrushing={getNewRangeWhenBrushing}
-          zoomLevels={ZOOM_LEVELS[feeAmount ?? SushiSwapV3FeeAmount.MEDIUM]}
+          zoomLevels={zoomLevels}
           isPriceRangeSet={priceRange !== undefined}
           hideBrushes={hideBrushes}
           tokenToggle={tokenToggle}

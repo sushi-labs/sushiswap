@@ -1,4 +1,5 @@
 import {
+  EvmChainId,
   EvmNative,
   Fee,
   isSushiSwapV2ChainId,
@@ -9,6 +10,7 @@ import { graphRequest } from '../api-mocks'
 import { chainId, transactionTimeout } from '../constants'
 import { expect, test } from '../fixtures'
 import { PoolPage } from '../helpers/pool'
+import type { NetworkMocks } from '../intercept-anvil'
 import {
   lpBalance,
   mintedPosition,
@@ -16,8 +18,24 @@ import {
   seedV2Pool,
   seedV3Position,
 } from './state'
+import { mockV4Positions, v4PositionsFixture } from './v4-positions-fixture'
 
 const NATIVE_TOKEN = EvmNative.fromChainId(chainId)
+
+function mockExplorePools(mocks: NetworkMocks): void {
+  mocks.add(async (request) => {
+    if (new URL(request.url).pathname !== '/api/graphql') return
+    const { operationName } = graphRequest.parse(await request.json())
+    if (operationName === 'SushiDayBuckets') {
+      return Response.json({
+        data: { sushiDayBuckets: { v2: [], v3: [], v4: [], blade: [] } },
+      })
+    }
+    if (operationName === 'Pools') {
+      return Response.json({ data: { pools: { count: 0, data: [] } } })
+    }
+  })
+}
 
 test('returns to the referring pool page after reloading in a fresh tab', async ({
   page,
@@ -37,25 +55,142 @@ test('returns to the referring pool page after reloading in a fresh tab', async 
   await expect(positionPage).toHaveURL(previousPage)
 })
 
-test('switches position types on the same chain and restores the selection on back', async ({
+test('opens V4 from Create Pool and switches position types on the same chain', async ({
   page,
+  mocks,
 }) => {
-  await page.goto('/polygon/pool/v4/add')
+  mockExplorePools(mocks)
+  mocks.add((request) => {
+    if (
+      request.method !== 'GET' ||
+      new URL(request.url).pathname !== `/price/v1/${EvmChainId.ROBINHOOD}`
+    )
+      return
+
+    return request.headers.get('accept')?.includes('application/octet-stream')
+      ? new Response(new Uint8Array(), {
+          headers: {
+            'Content-Type': 'application/octet-stream',
+            'Last-Updated': '0',
+          },
+        })
+      : Response.json({})
+  })
+  await page.goto('/robinhood/explore/pools')
+  await page.getByRole('button', { name: 'Create Pool', exact: true }).click()
+  await page.getByRole('menuitem', { name: /^V4 Pool/ }).click()
+  await expect(page).toHaveURL('/robinhood/pool/v4/add')
   const selector = page.getByRole('combobox', { name: 'Position type' })
   await expect(selector).toHaveText('V4')
+  await expect(
+    page.getByRole('button', { name: 'Select token 1' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Select token 2' }),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled()
+
+  const hookAddress = page.getByRole('textbox', {
+    name: 'Hook contract address',
+  })
+  await expect(hookAddress).toBeEmpty()
+  await hookAddress.fill('0x123')
+  await expect(hookAddress).toHaveAttribute('aria-invalid', 'true')
+  await hookAddress.clear()
+  await expect(hookAddress).toHaveAttribute('aria-invalid', 'false')
 
   for (const version of ['V2', 'V3', 'V4']) {
     await selector.click()
     await page.getByRole('option', { name: version, exact: true }).click()
-    await expect(page).toHaveURL(`/polygon/pool/${version.toLowerCase()}/add`, {
-      timeout: 60_000,
-    })
+    await expect(page).toHaveURL(
+      `/robinhood/pool/${version.toLowerCase()}/add`,
+      {
+        timeout: 60_000,
+      },
+    )
     await expect(selector).toHaveText(version)
   }
 
   await page.goBack()
-  await expect(page).toHaveURL('/polygon/pool/v3/add')
+  await expect(page).toHaveURL('/robinhood/pool/v3/add')
   await expect(selector).toHaveText('V3')
+})
+
+test('filters V4 positions and reviews fee claims from My Positions and management', async ({
+  page,
+  fork,
+  mocks,
+}) => {
+  mockV4Positions(mocks)
+  const { poolId, openId, closedId } = v4PositionsFixture
+  const claimReview = page.getByRole('dialog', {
+    name: 'Claim V4 Fees',
+    exact: true,
+  })
+
+  async function checkClaimAmounts(): Promise<void> {
+    await expect(claimReview.getByText('0.125', { exact: true })).toBeVisible()
+    await expect(claimReview.getByText('2.5', { exact: true })).toBeVisible()
+    await expect(claimReview.getByText('TV4', { exact: true })).toBeVisible()
+  }
+
+  await page.goto('/robinhood/pool')
+
+  const selector = page.getByRole('combobox', { name: 'Select a protocol' })
+  await selector.click()
+  await page.getByRole('option', { name: 'SushiSwap V4', exact: true }).click()
+  await expect(selector).toHaveText('SushiSwap V4')
+  await new PoolPage(page, EvmChainId.ROBINHOOD, fork).connect()
+
+  const openPosition = page.getByRole('link').filter({ hasText: `#${openId}` })
+  const closedPosition = page
+    .getByRole('link')
+    .filter({ hasText: `#${closedId}` })
+  await expect(openPosition).toBeVisible()
+  await expect(closedPosition).toBeHidden()
+
+  const hideClosed = page.getByRole('switch', { name: 'Hide closed' })
+  await hideClosed.click()
+  await expect(closedPosition).toBeVisible()
+  await hideClosed.click()
+  await expect(closedPosition).toBeHidden()
+
+  await openPosition.click()
+  await expect(page).toHaveURL(
+    `/robinhood/pool/v4/${poolId}/${openId}?from=positions`,
+  )
+  await expect(
+    page.getByRole('heading', { name: 'Manage Position' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Remove Liquidity', exact: true }),
+  ).toBeEnabled()
+  await page.getByRole('button', { name: 'Claim Fees', exact: true }).click()
+  await checkClaimAmounts()
+  await expect(
+    claimReview.getByRole('button', { name: 'Remove Liquidity' }),
+  ).toHaveCount(0)
+  await claimReview.getByRole('button', { name: 'Close' }).click()
+
+  await page.getByRole('link', { name: '← Back', exact: true }).click()
+  await expect(page).toHaveURL('/robinhood/pool?tab=v4')
+  await expect(selector).toHaveText('SushiSwap V4')
+  await expect(openPosition).toBeVisible()
+
+  await page.getByRole('button', { name: 'Claim Fees', exact: true }).click()
+  const claimableFees = page.getByRole('dialog', { name: 'Claimable Fees (1)' })
+  const switchNetwork = claimableFees.getByRole('button', {
+    name: 'Switch Network',
+    exact: true,
+  })
+  const claim = claimableFees.getByRole('button', {
+    name: 'Claim Fees',
+    exact: true,
+  })
+  await expect(switchNetwork.or(claim)).toBeVisible()
+  if (await switchNetwork.isVisible()) await switchNetwork.click()
+  await claim.click()
+  await checkClaimAmounts()
 })
 
 // Tests will only work for polygon atm
@@ -82,12 +217,12 @@ test.describe('V3', () => {
     })
     const units = `${fork.token.symbol} per ${NATIVE_TOKEN.symbol}`
     const nativeFirst = NATIVE_TOKEN.wrap().sortsBefore(fork.token)
-    for (const period of ['1D', '1W', '1M', '1Y', 'All Time']) {
+    for (const period of ['1D', '1W', '1M', '1Y', 'ALL']) {
       const button = controls.getByRole('button', { name: period, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       const chart = page.getByRole('img', {
-        name: `Pool price history in ${units}, ${period === 'All Time' ? 'all time' : period}`,
+        name: `Pool price history in ${units}, ${period === 'ALL' ? 'all time' : period}`,
         exact: true,
       })
       await expect(chart.locator('canvas')).toBeVisible()
@@ -175,19 +310,10 @@ test.describe('V2', () => {
     })
     const deposit = page.locator('[testdata-id=add-liquidity-token0-input]')
 
-    mocks.add(async (request) => {
-      if (new URL(request.url).pathname !== '/api/graphql') return
-      const { operationName } = graphRequest.parse(await request.json())
-      if (operationName === 'SushiDayBuckets')
-        return Response.json({
-          data: { sushiDayBuckets: { v2: [], v3: [], blade: [] } },
-        })
-      if (operationName === 'Pools')
-        return Response.json({ data: { pools: { count: 0, data: [] } } })
-    })
+    mockExplorePools(mocks)
 
     await page.goto(explorePools)
-    await expect(page.getByRole('heading', { name: 'Pools (0)' })).toBeVisible()
+    await expect(page.getByText('0 Pools', { exact: true })).toBeVisible()
     await createPool.click()
     await v2Position.click()
     await continueButton.click()

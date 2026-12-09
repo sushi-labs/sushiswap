@@ -10,7 +10,7 @@ import {
 import type { ReactElement, ReactNode } from 'react'
 
 interface FeeTierCardProps {
-  fee: number
+  fee: number | 'custom'
   description: string
   selected?: boolean
   disabled?: boolean
@@ -30,7 +30,7 @@ export function FeeTierCard({
     <CardHeader>
       <CardTitle>
         <span className="flex flex-wrap items-center gap-2">
-          <span>{fee / 10000}% Fees</span>
+          <span>{fee === 'custom' ? 'Custom' : `${fee / 10000}% Fees`}</span>
           {badge}
         </span>
       </CardTitle>

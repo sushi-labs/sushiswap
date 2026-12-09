@@ -31,7 +31,8 @@ import {
 import InfiniteScroll from 'react-infinite-scroll-component'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { usePoolsInfinite } from 'src/lib/hooks/api/use-pools-infinite'
-import { type EvmAddress, getEvmChainById, SushiSwapProtocol } from 'sushi/evm'
+import { getPoolHref } from 'src/lib/pool/pool-href'
+import type { EvmAddress } from 'sushi/evm'
 import { useCountState } from '../explore/count-provider'
 import {
   ACTION_COLUMN,
@@ -72,12 +73,6 @@ const SORT_OPTIONS = [
   { id: 'txCount1d', label: 'Transactions (24h)' },
   { id: 'totalApr1d', label: 'APR' },
 ] satisfies { id: NonNullable<GetPools['orderBy']>; label: string }[]
-
-function linkFormatter(row: Pools[number]): string {
-  return `/${getEvmChainById(row.chainId).key}/pool/${
-    row.protocol === SushiSwapProtocol.SUSHISWAP_V2 ? 'v2' : 'v3'
-  }/${row.address}`
-}
 
 interface PoolsTableProps {
   chainId: PoolChainId
@@ -193,7 +188,7 @@ export const PoolsTable: FC<PoolsTableProps> = ({
             state={state}
             onSortingChange={setSorting}
             loading={isLoading}
-            linkFormatter={linkFormatter}
+            linkFormatter={getPoolHref}
             rowRenderer={rowRenderer}
             columns={COLUMNS}
             data={data}
@@ -205,7 +200,7 @@ export const PoolsTable: FC<PoolsTableProps> = ({
             isLoading={isLoading}
             isExpandedOverride={true}
             hideExpand={true}
-            linkFormatter={linkFormatter}
+            linkFormatter={getPoolHref}
             onRowClick={onRowClick}
             getRowLabel={(pool) => `View ${pool.name} pool`}
             columns={MOBILE_COLUMNS}

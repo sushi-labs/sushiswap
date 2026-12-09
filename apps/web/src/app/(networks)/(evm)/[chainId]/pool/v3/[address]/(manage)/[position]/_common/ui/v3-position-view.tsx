@@ -1,6 +1,5 @@
 'use client'
 
-import { ArrowsRightLeftIcon } from '@heroicons/react/24/outline'
 import {
   Button,
   Card,
@@ -8,17 +7,14 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  FormattedNumber,
   LinkInternal,
   Separator,
-  SkeletonText,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from '@sushiswap/ui'
 import { type FC, useMemo, useState } from 'react'
-import { LiquidityAllocationCard } from 'src/lib/components/liquidity-allocation-card'
 import { Bound } from 'src/lib/constants'
 import {
   formatTickPrice,
@@ -46,6 +42,8 @@ import {
   ConcentratedLiquidityProvider,
   useConcentratedDerivedMintInfo,
 } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
+import { PositionManagementCards } from '~evm/[chainId]/pool/_ui/position-management-cards'
+import { PositionPriceHeading } from '~evm/[chainId]/pool/_ui/position-price-heading'
 import { getPositionPriceRange } from '~evm/[chainId]/pool/_ui/position-price-range-track'
 import { DistributionDataTable } from '../../../../_ui/distribution-data-table'
 import { KatanaStakingMessage } from '../../../../_ui/katana-staking-message'
@@ -237,102 +235,64 @@ const Component: FC<{
   return (
     <div>
       <div className="flex flex-col gap-6">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-6">
-          <Card
-            variant="outline"
-            className="min-w-0 self-start [container-type:inline-size]"
-          >
-            <CardContent className="!gap-4 !p-4 sm:!gap-5 sm:!p-6">
-              <V3PositionPriceChart
-                heading={
-                  <div className="flex min-w-0 flex-col items-start gap-1">
-                    <h2 className="text-sm text-muted-foreground">
-                      Current price
-                    </h2>
-                    {!isPreviousPosition &&
-                    currentPrice &&
-                    baseSymbol &&
-                    quoteSymbol ? (
-                      <Button
-                        type="button"
-                        variant="blank"
-                        size={null}
-                        title="Invert price"
-                        className="group max-w-full !whitespace-normal rounded text-left !text-xl !font-semibold tracking-tight sm:!text-2xl"
-                        onClick={() => setInvert((previous) => !previous)}
-                      >
-                        <span className="min-w-0 break-words">
-                          1 {baseSymbol} ={' '}
-                          <FormattedNumber
-                            number={currentPrice.toSignificant(6)}
-                          />{' '}
-                          {quoteSymbol}
-                        </span>
-                        <ArrowsRightLeftIcon
-                          aria-hidden="true"
-                          className="size-4 shrink-0 text-muted-foreground group-hover:text-pink"
-                        />
-                      </Button>
-                    ) : isLoading || isPreviousPosition ? (
-                      <SkeletonText
-                        fontSize="2xl"
-                        className="w-48 max-w-full"
-                      />
-                    ) : (
-                      <span className="text-2xl text-muted-foreground">—</span>
-                    )}
-                  </div>
-                }
-                chainId={chainId}
-                address={positionDetails?.address ?? poolAddress}
-                liquidity={displayedLiquidity}
-                isPositionLoading={
-                  isPositionDetailsLoading || isPreviousPosition
-                }
-                inverted={inverted}
-                baseSymbol={baseSymbol}
-                quoteSymbol={quoteSymbol}
-                currentPrice={currentPriceValue}
-                priceLower={lower.value}
-                priceUpper={upper.value}
-              />
-              <Separator />
-              <V3PositionPriceRange
-                baseSymbol={baseSymbol}
-                quoteSymbol={quoteSymbol}
-                currentPrice={
-                  isPreviousPosition ? undefined : currentPriceValue
-                }
-                lower={isPreviousPosition ? undefined : lower}
-                upper={isPreviousPosition ? undefined : upper}
-                range={range}
-                isClosed={displayedLiquidity === 0n}
-                isLoading={isLoading || isPreviousPosition}
-              />
-            </CardContent>
-          </Card>
-          <div className="flex min-w-0 flex-col gap-6">
-            <LiquidityAllocationCard
-              title="Position Value"
-              amount0={position?.amount0}
-              amount1={position?.amount1}
-              isLoading={isLoading}
-            />
-            <PositionFeesCard
+        <PositionManagementCards
+          priceChart={
+            <V3PositionPriceChart
+              heading={
+                <PositionPriceHeading
+                  baseSymbol={baseSymbol}
+                  quoteSymbol={quoteSymbol}
+                  currentPrice={
+                    isPreviousPosition
+                      ? undefined
+                      : currentPrice?.toSignificant(6)
+                  }
+                  isLoading={isLoading || isPreviousPosition}
+                  onInvert={() => setInvert((previous) => !previous)}
+                />
+              }
               chainId={chainId}
-              address={address}
-              position={position ?? undefined}
-              positionDetails={positionDetails}
-              token0={token0}
-              token1={token1}
-              isLoading={isLoading}
-              onFeesClaimed={() => void refetchPositionDetails()}
+              address={positionDetails?.address ?? poolAddress}
+              liquidity={displayedLiquidity}
+              isPositionLoading={isPositionDetailsLoading || isPreviousPosition}
+              inverted={inverted}
+              baseSymbol={baseSymbol}
+              quoteSymbol={quoteSymbol}
+              currentPrice={currentPriceValue}
+              priceLower={lower.value}
+              priceUpper={upper.value}
             />
-            {isMerklChainId(chainId) && (
-              <PositionRewardsCard chainId={chainId} tokenId={tokenId} />
-            )}
-          </div>
-        </div>
+          }
+          priceRange={
+            <V3PositionPriceRange
+              baseSymbol={baseSymbol}
+              quoteSymbol={quoteSymbol}
+              currentPrice={isPreviousPosition ? undefined : currentPriceValue}
+              lower={isPreviousPosition ? undefined : lower}
+              upper={isPreviousPosition ? undefined : upper}
+              range={range}
+              isClosed={displayedLiquidity === 0n}
+              isLoading={isLoading || isPreviousPosition}
+            />
+          }
+          amount0={position?.amount0}
+          amount1={position?.amount1}
+          isLoading={isLoading}
+        >
+          <PositionFeesCard
+            chainId={chainId}
+            address={address}
+            position={position ?? undefined}
+            positionDetails={positionDetails}
+            token0={token0}
+            token1={token1}
+            isLoading={isLoading}
+            onFeesClaimed={() => void refetchPositionDetails()}
+          />
+          {isMerklChainId(chainId) && (
+            <PositionRewardsCard chainId={chainId} tokenId={tokenId} />
+          )}
+        </PositionManagementCards>
         {isMerklChainId(chainId) ? (
           <>
             <div className="py-4">

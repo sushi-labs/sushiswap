@@ -18,26 +18,30 @@ export function isFeeTierEnabled(
   return !DISABLED_FEE_TIERS[chainId]?.includes(feeAmount)
 }
 
+export const BASE_FEE_TIERS = [
+  {
+    value: SushiSwapV3FeeAmount.LOWEST,
+    subtitle: 'Best for very stable pairs.',
+  },
+  {
+    value: SushiSwapV3FeeAmount.LOW,
+    subtitle: 'Best for less volatile pairs.',
+  },
+  {
+    value: SushiSwapV3FeeAmount.MEDIUM,
+    subtitle: 'Best for most pairs.',
+  },
+  {
+    value: SushiSwapV3FeeAmount.HIGH,
+    subtitle: 'Best for volatile pairs.',
+  },
+] as const
+
 export function getFeeOptions(
   chainId: SushiSwapV3ChainId,
 ): { value: SushiSwapV3FeeAmount; subtitle: string }[] {
   return [
-    {
-      value: SushiSwapV3FeeAmount.LOWEST,
-      subtitle: 'Best for very stable pairs.',
-    },
-    {
-      value: SushiSwapV3FeeAmount.LOW,
-      subtitle: 'Best for less volatile pairs.',
-    },
-    {
-      value: SushiSwapV3FeeAmount.MEDIUM,
-      subtitle: 'Best for most pairs.',
-    },
-    {
-      value: SushiSwapV3FeeAmount.HIGH,
-      subtitle: 'Best for volatile pairs.',
-    },
+    ...BASE_FEE_TIERS,
     ...(chainId === EvmChainId.KATANA
       ? [
           {

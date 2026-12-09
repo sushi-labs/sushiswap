@@ -2,7 +2,6 @@
 
 import {
   Button,
-  Card,
   CardContent,
   CardCurrencyAmountItem,
   CardFooter,
@@ -14,7 +13,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  SkeletonText,
 } from '@sushiswap/ui'
 import {
   type ComponentProps,
@@ -24,17 +22,19 @@ import {
   useState,
 } from 'react'
 import { useClaimableRewards } from 'src/lib/hooks/react-query/rewards/use-claimable-rewards'
-import { useAmountUsd } from 'src/lib/hooks/use-amount-usd'
 import { useConcentratedPositionOwner } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-position-owner'
 import { Checker } from 'src/lib/wagmi/systems/checker'
-import { Amount, formatUSD } from 'sushi'
+import { Amount } from 'sushi'
 import {
-  type EvmCurrency,
   getEvmChainById,
   type MerklChainId,
   type SushiSwapV3ChainId,
 } from 'sushi/evm'
 import { ClaimRewardsButton } from '~evm/_common/ui/claim-rewards/claim-rewards-button'
+import {
+  PositionClaimCard,
+  usePositionFeeValues,
+} from '~evm/[chainId]/pool/_ui/position-claim-card'
 import { ConcentratedLiquidityCollectWidget } from './concentrated-liquidity-collect-widget'
 
 interface PositionClaimCardProps {
@@ -45,7 +45,7 @@ interface PositionClaimCardProps {
   children(close: () => void): ReactNode
 }
 
-function PositionClaimCard({
+function PositionClaimCardDialog({
   kind,
   totalUsd,
   isLoading,
@@ -57,24 +57,16 @@ function PositionClaimCard({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <Card variant="outline" className="flex min-w-0 flex-col gap-4 p-5">
-        <div
-          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1"
-          aria-busy={isLoading}
-        >
-          <h3 className="text-sm text-muted-foreground">Unclaimed {kind}</h3>
-          {isLoading ? (
-            <SkeletonText className="w-24" fontSize="2xl" />
-          ) : (
-            <span className="text-2xl font-medium tabular-nums text-primary">
-              {totalUsd === undefined ? '—' : formatUSD(totalUsd)}
-            </span>
-          )}
-        </div>
-        <DialogTrigger asChild>
-          <Button fullWidth>{action}</Button>
-        </DialogTrigger>
-      </Card>
+      <PositionClaimCard
+        kind={kind}
+        totalUsd={totalUsd}
+        isLoading={isLoading}
+        action={
+          <DialogTrigger asChild>
+            <Button fullWidth>{action}</Button>
+          </DialogTrigger>
+        }
+      />
       <DialogContent className="max-h-[85dvh] overflow-y-auto !p-0">
         <DialogHeader className="px-6 pt-6 pr-14">
           <DialogTitle>{action}</DialogTitle>
@@ -84,12 +76,6 @@ function PositionClaimCard({
       </DialogContent>
     </Dialog>
   )
-}
-
-function useFeeUsd(amount: Amount<EvmCurrency> | undefined) {
-  const isZero = amount?.amount === 0n
-  const { data, isLoading } = useAmountUsd({ amount, enabled: !isZero })
-  return { value: isZero ? 0 : data, isLoading }
 }
 
 type PositionFeesCardProps = Omit<
@@ -108,32 +94,31 @@ export function PositionFeesCard({
       return [undefined, undefined]
     return [new Amount(token0, fees[0]), new Amount(token1, fees[1])]
   }, [token0, token1, fees])
-  const first = useFeeUsd(amounts[0])
-  const second = useFeeUsd(amounts[1])
+  const {
+    totalUsd,
+    fiatValuesAmounts,
+    isLoading: areFeesLoading,
+  } = usePositionFeeValues(amounts[0], amounts[1])
 
   return (
-    <PositionClaimCard
+    <PositionClaimCardDialog
       kind="Fees"
-      totalUsd={
-        first.value !== undefined && second.value !== undefined
-          ? first.value + second.value
-          : undefined
-      }
-      isLoading={isLoading || first.isLoading || second.isLoading}
+      totalUsd={totalUsd}
+      isLoading={isLoading || areFeesLoading}
       description="Collect the trading fees earned by this position."
     >
       {(close) => (
         <ConcentratedLiquidityCollectWidget
           {...widgetProps}
           amounts={amounts}
-          fiatValuesAmounts={[first.value, second.value]}
+          fiatValuesAmounts={fiatValuesAmounts}
           onFeesClaimed={() => {
             close()
             onFeesClaimed?.()
           }}
         />
       )}
-    </PositionClaimCard>
+    </PositionClaimCardDialog>
   )
 }
 
@@ -154,7 +139,7 @@ export function PositionRewardsCard({
   const isLoading = isOwnerLoading || isRewardsLoading
 
   return (
-    <PositionClaimCard
+    <PositionClaimCardDialog
       kind="Rewards"
       totalUsd={data ? (rewards?.totalRewardsUSD ?? 0) : undefined}
       isLoading={isLoading}
@@ -198,6 +183,6 @@ export function PositionRewardsCard({
           </CardFooter>
         </>
       )}
-    </PositionClaimCard>
+    </PositionClaimCardDialog>
   )
 }

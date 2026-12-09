@@ -1,5 +1,6 @@
 /** @vitest-environment jsdom */
 
+import type { V4Position } from '@sushiswap/graph-client/data-api'
 import {
   type ColumnDef,
   flexRender,
@@ -20,22 +21,30 @@ import {
   useState,
 } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import type { TxHashFor } from 'sushi'
+import type { Amount, TxHashFor } from 'sushi'
 import {
+  type EvmAddress,
   EvmChainId,
+  type EvmCurrency,
   EvmNative,
   getEvmChainById,
   NonfungiblePositionManager,
+  SUSHISWAP_V4_CL_POOL_MANAGER,
+  SUSHISWAP_V4_CL_POSITION_MANAGER,
   type SushiSwapV3ChainId,
 } from 'sushi/evm'
+import { zeroAddress } from 'viem'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   type ClaimableFees,
   ClaimableFeesDialog,
 } from './claimable-fees-dialog'
+import { getV4FeeSummary, type V4FeeSummary } from './claimable-v4-fees'
 
 const mocks = vi.hoisted(() => ({
   usePositions: vi.fn(),
+  v4Review: vi.fn(),
+  account: '0x0000000000000000000000000000000000000001',
   sendTransaction:
     vi.fn<
       (request: { chainId: EvmChainId }) => Promise<TxHashFor<EvmChainId>>
@@ -50,7 +59,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('wagmi', () => ({
   useConnection: () => ({
-    address: '0x0000000000000000000000000000000000000001',
+    address: mocks.account,
     isConnecting: false,
     chain: { id: EvmChainId.ETHEREUM },
   }),
@@ -109,6 +118,12 @@ vi.mock(
     useMultiChainPrices: () => ({ data: undefined, isLoading: false }),
   }),
 )
+vi.mock('~evm/[chainId]/pool/_ui/v4-claim-fees-dialog', () => ({
+  V4ClaimFeesDialogContent: (props: unknown) => {
+    mocks.v4Review(props)
+    return null
+  },
+}))
 vi.mock('src/lib/wagmi/systems/checker/connect', () => ({
   Connect: ({ children }: PropsWithChildren) => children,
 }))
@@ -299,6 +314,7 @@ vi.mock('@sushiswap/ui', async () => {
     DialogFooter: Wrapper,
     DialogHeader: Wrapper,
     DialogTitle: Wrapper,
+    Message: Wrapper,
     Dots: Wrapper,
     Currency: { Icon: () => null },
     Switch: () => null,
@@ -315,6 +331,49 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 const transactionHash =
   '0x1111111111111111111111111111111111111111111111111111111111111111'
 const successMessage = 'You successfully claimed fees from all your positions'
+const account = '0x0000000000000000000000000000000000000001'
+const v4ChainId = EvmChainId.ROBINHOOD
+const v4PoolId =
+  '0xabababababababababababababababababababababababababababababababab'
+
+function v4Position(
+  tokenId: bigint,
+  liquidity: bigint,
+  pendingFees: V4Position['pendingFees'],
+): V4Position {
+  const native = EvmNative.fromChainId(v4ChainId)
+  const wrapped = native.wrap()
+  return {
+    id: tokenId.toString(),
+    chainId: v4ChainId,
+    tokenId,
+    positionManager: SUSHISWAP_V4_CL_POSITION_MANAGER[v4ChainId],
+    holder: account,
+    tickLower: -100,
+    tickUpper: 100,
+    liquidity,
+    amount0: 0n,
+    amount1: 0n,
+    amountUSD: 0,
+    inRange: false,
+    createdAt: 0,
+    pendingFees,
+    pool: {
+      poolId: v4PoolId,
+      poolManager: SUSHISWAP_V4_CL_POOL_MANAGER[v4ChainId],
+      currency0: zeroAddress,
+      currency1: wrapped.address,
+      symbol0: native.symbol,
+      symbol1: wrapped.symbol,
+      decimals0: native.decimals,
+      decimals1: wrapped.decimals,
+      hooks: zeroAddress,
+      parameters: '0x0',
+      tickSpacing: 10,
+      fee: { __typename: 'TerminalStaticFee', rate: 500 },
+    },
+  }
+}
 
 function position(chainId: SushiSwapV3ChainId, fees = 1n) {
   const token = EvmNative.fromChainId(chainId).wrap()
@@ -345,6 +404,26 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
     act(() => root.render(<ClaimableFeesDialog />))
   }
 
+  function renderV4(
+    positions: V4Position[],
+    owner: EvmAddress = account,
+  ): V4FeeSummary {
+    const summary = getV4FeeSummary({
+      chainId: v4ChainId,
+      owner,
+      positions,
+      getPrice: () => 1,
+    })
+    act(() =>
+      root.render(
+        <ClaimableFeesDialog
+          v4={{ summary, isLoading: false, isError: false }}
+        />,
+      ),
+    )
+    return summary
+  }
+
   function click(label: string, parent: ParentNode = container): void {
     const button = Array.from(parent.querySelectorAll('button')).find(
       (element) => element.textContent === label,
@@ -353,7 +432,7 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
     act(() => button.click())
   }
 
-  function row(chainId: SushiSwapV3ChainId): Element {
+  function row(chainId: EvmChainId): Element {
     const element = container.querySelector(`[data-chain="${chainId}"]`)
     if (!element) throw new Error(`Missing row: ${chainId}`)
     return element
@@ -361,6 +440,7 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+    mocks.account = account
     mocks.sendTransaction.mockResolvedValue(transactionHash)
     mocks.waitForReceipt.mockResolvedValue({ status: 'success' })
     mocks.useReceipt.mockImplementation(
@@ -383,6 +463,81 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
     act(() => root.unmount())
     container.remove()
     vi.restoreAllMocks()
+  })
+
+  it('uses the V4 list and preserves the reviewed owner and fee amounts after refresh', () => {
+    const open = v4Position(1n, 10n, { amount0: 1n, amount1: 2n })
+    const closed = v4Position(2n, 0n, { amount0: 3n, amount1: 0n })
+    const noFees = v4Position(3n, 10n, { amount0: 0n, amount1: 0n })
+    renderV4([open, closed, noFees, open])
+    click('Claim Fees')
+
+    const v4Row = row(v4ChainId)
+    expect(v4Row.querySelector('a')?.getAttribute('href')).toBe(
+      '/robinhood/pool?tab=v4',
+    )
+    expect(mocks.usePositions).not.toHaveBeenCalled()
+    click('Claim Fees', v4Row)
+    expect(mocks.v4Review).toHaveBeenCalledOnce()
+    const review = mocks.v4Review.mock.lastCall?.[0]
+    expect(review).toMatchObject({
+      owner: account,
+      chainId: v4ChainId,
+      positions: [
+        { tokenId: 1n, poolId: v4PoolId },
+        { tokenId: 2n, poolId: v4PoolId },
+      ],
+    })
+    expect(
+      review.amounts.map((amount: Amount<EvmCurrency>) => [
+        amount.currency.isNative,
+        amount.amount,
+      ]),
+    ).toEqual([
+      [true, 4n],
+      [false, 2n],
+    ])
+
+    mocks.account = '0x0000000000000000000000000000000000000002'
+    renderV4([], '0x0000000000000000000000000000000000000002')
+
+    expect(container.querySelector('[data-chain]')).toBeNull()
+    expect(mocks.v4Review).toHaveBeenLastCalledWith(review)
+  })
+
+  it('shows an incomplete total and lets the user claim known fees', () => {
+    const known = v4Position(1n, 10n, {
+      amount0: 10n ** 18n,
+      amount1: 0n,
+    })
+    const unread = v4Position(2n, 10n, null)
+    const summary = renderV4([known, unread])
+
+    expect(summary.totalFeesUSD).toBeNull()
+    expect(summary.claim?.totalFeesUSD).toBe(1)
+    click('Claim Fees')
+    expect(container.textContent).toContain(
+      'Some position fees are unavailable',
+    )
+
+    click('Claim Fees', row(v4ChainId))
+    expect(mocks.v4Review).toHaveBeenCalledWith(
+      expect.objectContaining({
+        positions: [{ tokenId: 1n, poolId: v4PoolId }],
+        amounts: [expect.objectContaining({ amount: 10n ** 18n })],
+      }),
+    )
+  })
+
+  it('shows unavailable fees when every fee read fails', () => {
+    const summary = renderV4([v4Position(1n, 10n, null)])
+
+    expect(summary.totalFeesUSD).toBeNull()
+    expect(summary.claim).toBeUndefined()
+    click('Claim Fees')
+    expect(container.textContent).toContain('Couldn’t load claimable fees.')
+    expect(container.textContent).not.toContain('Claimable Fees (0)')
+    expect(container.querySelector('[data-chain]')).toBeNull()
   })
 
   it.each([

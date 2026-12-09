@@ -1,24 +1,7 @@
 'use client'
-import { Cog6ToothIcon } from '@heroicons/react/24/outline'
 import type { RawV3Pool } from '@sushiswap/graph-client/data-api'
 
-import { SlippageToleranceStorageKey, TTLStorageKey } from '@sushiswap/hooks'
-import {
-  Button,
-  Currency,
-  classNames,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  IconButton,
-  LinkExternal,
-  SettingsModule,
-  SettingsOverlay,
-  WidgetAction,
-} from '@sushiswap/ui'
+import { Button, Currency, classNames, LinkExternal } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { type FC, useState } from 'react'
 import { BackButton } from 'src/app/(networks)/_ui/back-button'
@@ -26,7 +9,6 @@ import { ProtocolBadge } from 'src/app/(networks)/(evm)/[chainId]/_ui/protocol-b
 import { useConcentratedPositionInfo } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-position-info'
 import { useConcentratedLiquidityPositionsFromTokenId } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-positions-from-token-id'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
-import { getDefaultTTL } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatPercent } from 'sushi'
 import {
@@ -37,6 +19,7 @@ import {
   unwrapEvmToken,
 } from 'sushi/evm'
 import { useConcentratedDerivedMintInfo } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
+import { PositionLiquidityDialog } from '~evm/[chainId]/pool/_ui/position-liquidity-dialog'
 import { ConcentratedLiquidityWidget } from '~evm/[chainId]/pool/v3/_ui/concentrated-liquidity-widget'
 import { ConcentratedLiquidityRemoveWidget } from './concentrated-liquidity-remove-widget'
 
@@ -176,120 +159,43 @@ export const PositionHeader: FC<PoolHeader> = ({
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-fit">
-          <Dialog
+          <PositionLiquidityDialog
+            action="add"
+            chainId={pool.chainId}
+            includeCustomTokens
+            description="Provide liquidity to earn fees & rewards."
             open={isAddLiquidityOpen}
             onOpenChange={setIsAddLiquidityOpen}
           >
-            <DialogTrigger asChild>
-              <Button className="!px-8 w-full md:w-fit">Add Liquidity</Button>
-            </DialogTrigger>
-            <DialogContent className="max-h-[80vh]" hideClose>
-              <DialogHeader className="relative">
-                <DialogTitle>Add Liquidity</DialogTitle>
-                <DialogDescription>
-                  Provide liquidity to earn fees & rewards.
-                </DialogDescription>
-                <WidgetAction>
-                  <SettingsOverlay
-                    options={{
-                      slippageTolerance: {
-                        storageKey: SlippageToleranceStorageKey.AddLiquidity,
-                        title: 'Add Liquidity Slippage',
-                      },
-                      transactionDeadline: {
-                        storageKey: TTLStorageKey.AddLiquidity,
-                        defaultValue: getDefaultTTL(pool.chainId).toString(),
-                      },
-                    }}
-                    modules={[
-                      SettingsModule.CustomTokens,
-                      SettingsModule.SlippageTolerance,
-                      SettingsModule.TransactionDeadline,
-                    ]}
-                  >
-                    <IconButton
-                      size="sm"
-                      name="Settings"
-                      icon={Cog6ToothIcon}
-                      variant="ghost"
-                      className="absolute -top-8 -right-6"
-                    />
-                  </SettingsOverlay>
-                </WidgetAction>
-              </DialogHeader>
-
-              <div className="flex flex-col gap-4 overflow-y-auto max-h-[calc(80vh-176px)] scroll">
-                <ConcentratedLiquidityWidget
-                  withTitleAndDescription={false}
-                  chainId={pool.chainId}
-                  account={address}
-                  token0={unwrapEvmToken(_token0)}
-                  token1={unwrapEvmToken(_token1)}
-                  feeAmount={positionDetails?.fee}
-                  tokensLoading={token0Loading || token1Loading}
-                  existingPosition={position ?? undefined}
-                  tokenId={tokenId}
-                  onPositionIncreased={() => setIsAddLiquidityOpen(false)}
-                />
-              </div>
-            </DialogContent>
-          </Dialog>
-          <Dialog
+            <ConcentratedLiquidityWidget
+              withTitleAndDescription={false}
+              chainId={pool.chainId}
+              account={address}
+              token0={unwrapEvmToken(_token0)}
+              token1={unwrapEvmToken(_token1)}
+              feeAmount={positionDetails?.fee}
+              tokensLoading={token0Loading || token1Loading}
+              existingPosition={position ?? undefined}
+              tokenId={tokenId}
+              onPositionIncreased={() => setIsAddLiquidityOpen(false)}
+            />
+          </PositionLiquidityDialog>
+          <PositionLiquidityDialog
+            action="remove"
+            chainId={pool.chainId}
             open={isRemoveLiquidityOpen}
             onOpenChange={setIsRemoveLiquidityOpen}
           >
-            <DialogTrigger asChild>
-              <Button variant="ghost" className="w-full md:w-fit">
-                Remove Liquidity
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-h-[90vh]" hideClose>
-              <DialogHeader className="relative">
-                <DialogTitle>Remove Liquidity</DialogTitle>
-                <DialogDescription>
-                  Remove liquidity from your position to reclaim your tokens.
-                </DialogDescription>
-                <WidgetAction>
-                  <SettingsOverlay
-                    options={{
-                      slippageTolerance: {
-                        storageKey: SlippageToleranceStorageKey.RemoveLiquidity,
-                        title: 'Remove Liquidity Slippage',
-                      },
-                      transactionDeadline: {
-                        storageKey: TTLStorageKey.RemoveLiquidity,
-                        defaultValue: getDefaultTTL(pool.chainId).toString(),
-                      },
-                    }}
-                    modules={[
-                      SettingsModule.SlippageTolerance,
-                      SettingsModule.TransactionDeadline,
-                    ]}
-                  >
-                    <IconButton
-                      size="sm"
-                      name="Settings"
-                      icon={Cog6ToothIcon}
-                      variant="ghost"
-                      className="absolute -top-8 -right-6"
-                    />
-                  </SettingsOverlay>
-                </WidgetAction>
-              </DialogHeader>
-
-              <div className="flex flex-col gap-4 overflow-y-auto max-h-[calc(90vh-176px)] scroll">
-                <ConcentratedLiquidityRemoveWidget
-                  token0={_token0}
-                  token1={_token1}
-                  account={address}
-                  chainId={pool.chainId}
-                  position={position ?? undefined}
-                  positionDetails={positionDetails}
-                  onPositionDecreased={() => setIsRemoveLiquidityOpen(false)}
-                />
-              </div>
-            </DialogContent>
-          </Dialog>
+            <ConcentratedLiquidityRemoveWidget
+              token0={_token0}
+              token1={_token1}
+              account={address}
+              chainId={pool.chainId}
+              position={position ?? undefined}
+              positionDetails={positionDetails}
+              onPositionDecreased={() => setIsRemoveLiquidityOpen(false)}
+            />
+          </PositionLiquidityDialog>
         </div>
       </div>
     </div>

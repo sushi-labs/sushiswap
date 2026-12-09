@@ -53,6 +53,7 @@ import {
   useSendTransaction,
 } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
+import { LiquidityPercentageInput } from '~evm/[chainId]/pool/_ui/liquidity-percentage-input'
 
 interface ConcentratedLiquidityRemoveWidget {
   token0: EvmCurrency | undefined
@@ -361,57 +362,7 @@ export const ConcentratedLiquidityRemoveWidget: FC<
     >
       <CardContent className="!p-0">
         <CardGroup>
-          <div className="p-3 pb-2 space-y-2 overflow-hidden bg-secondary rounded-2xl border border-accent">
-            <div className="flex justify-between gap-4">
-              <div>
-                <h1 className="py-1 text-3xl">{value}%</h1>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant={value === '25' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => _onChange('25')}
-                  testId="liquidity-25"
-                >
-                  25%
-                </Button>
-                <Button
-                  variant={value === '50' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => _onChange('50')}
-                  testId="liquidity-50"
-                >
-                  50%
-                </Button>
-                <Button
-                  variant={value === '75' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => _onChange('75')}
-                  testId="liquidity-75"
-                >
-                  75%
-                </Button>
-                <Button
-                  variant={value === '100' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => _onChange('100')}
-                  testId="liquidity-max"
-                >
-                  Max
-                </Button>
-              </div>
-            </div>
-            <div className="px-1 pt-2 pb-3">
-              <input
-                value={value}
-                onChange={(e) => _onChange(e.target.value)}
-                type="range"
-                min="1"
-                max="100"
-                className="w-full h-1 rounded-lg appearance-none cursor-pointer range-lg bg-muted"
-              />
-            </div>
-          </div>
+          <LiquidityPercentageInput value={value} onChange={_onChange} />
         </CardGroup>
         <div className="flex flex-col gap-4">
           <List className="!pt-0">

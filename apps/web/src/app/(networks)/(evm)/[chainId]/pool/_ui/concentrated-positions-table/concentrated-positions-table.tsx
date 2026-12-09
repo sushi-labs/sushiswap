@@ -1,25 +1,8 @@
 'use client'
 
 import { PlusIcon } from '@heroicons/react/20/solid'
-import {
-  Button,
-  Card,
-  CardHeader,
-  CardTitle,
-  DataTableSortMenu,
-  DataTableVirtual,
-  DialogTrigger,
-  LinkInternal,
-  MobileTable,
-  Slot,
-} from '@sushiswap/ui'
-import type {
-  ColumnDef,
-  Row,
-  SortingState,
-  TableState,
-} from '@tanstack/react-table'
-import { type ReactNode, useCallback, useMemo, useState } from 'react'
+import { Button, DialogTrigger, LinkInternal } from '@sushiswap/ui'
+import { type ReactNode, useMemo } from 'react'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
@@ -28,37 +11,14 @@ import {
   type EvmChainId,
   getEvmChainById,
   isSushiSwapV3ChainId,
+  SushiSwapProtocol,
+  unwrapEvmToken,
 } from 'sushi/evm'
 import { useConnection } from 'wagmi'
 import { ConcentratedLiquidityCollectAllDialog } from '~evm/_ui/concentrated-liquidity-collect-all-dialog'
-import {
-  NAME_COLUMN_V3,
-  POSITION_SIZE_CELL,
-  POSITION_UNCLAIMED_CELL,
-  PRICE_RANGE_COLUMN,
-} from './columns'
-
-const COLUMNS = [
-  NAME_COLUMN_V3,
-  PRICE_RANGE_COLUMN,
-  POSITION_SIZE_CELL,
-  POSITION_UNCLAIMED_CELL,
-] satisfies ColumnDef<ConcentratedLiquidityPositionWithV3Pool, unknown>[]
-
-const MOBILE_COLUMNS = [
-  NAME_COLUMN_V3,
-  { id: 'blank-1', header: () => null, cell: () => null },
-  { id: 'blank-2', header: () => null, cell: () => null },
-  POSITION_SIZE_CELL,
-  POSITION_UNCLAIMED_CELL,
-  { id: 'blank-3', header: () => null, cell: () => null },
-  PRICE_RANGE_COLUMN,
-] satisfies ColumnDef<ConcentratedLiquidityPositionWithV3Pool, unknown>[]
-
-const SORT_OPTIONS = [
-  { id: 'positionSize', label: 'Position Size' },
-  { id: 'unclaimed', label: 'Unclaimed fees' },
-]
+import type { ConcentratedPositionTableRow } from './columns'
+import { ConcentratedPositionsTableView } from './concentrated-positions-table-view'
+import { PriceRangeCell } from './price-range-cell'
 
 interface ConcentratedPositionsTableProps {
   chainId: EvmChainId
@@ -88,17 +48,13 @@ export function ConcentratedPositionsTable({
     return isSushiSwapV3ChainId(chainId) ? [chainId] : []
   }, [chainId])
 
-  const [sorting, setSorting] = useState<SortingState>([
-    { id: 'positionSize', desc: true },
-  ])
-
   const { data: positions, isInitialLoading } =
     useConcentratedLiquidityPositions({
       account: address,
       chainIds,
     })
 
-  const _positions = useMemo(() => {
+  const filteredPositions = useMemo(() => {
     const _tokenSymbols = tokenSymbols?.filter((el) => el !== '') || []
     return (positions || [])
       .filter((el) =>
@@ -120,51 +76,35 @@ export function ConcentratedPositionsTable({
       })
   }, [tokenSymbols, positions, hideClosedPositions, poolAddress])
 
-  const state = useMemo<Partial<TableState>>(
-    () => ({
-      sorting,
-      pagination: { pageIndex: 0, pageSize: Math.max(_positions.length, 1) },
-    }),
-    [_positions.length, sorting],
-  )
-
-  const linkFormatter = useCallback(
-    (row: ConcentratedLiquidityPositionWithV3Pool): string =>
-      `/${getEvmChainById(chainId).key}/pool/v3/${row.address}/${row.tokenId}`,
-    [chainId],
-  )
-
-  const rowRenderer = useCallback(
-    (row: Row<ConcentratedLiquidityPositionWithV3Pool>, rowNode: ReactNode) => {
-      if (onRowClick)
-        return (
-          <Slot
-            className="cursor-pointer"
-            onClick={() => onRowClick?.(row.original)}
-          >
-            {rowNode}
-          </Slot>
-        )
-      return rowNode
-    },
-    [onRowClick],
+  const chainKey = getEvmChainById(chainId).key
+  const rows = useMemo<ConcentratedPositionTableRow[]>(
+    () =>
+      filteredPositions.map((position) => ({
+        chainId: position.chainId,
+        protocol: SushiSwapProtocol.SUSHISWAP_V3,
+        token0: unwrapEvmToken(position.pool.token0),
+        token1: unwrapEvmToken(position.pool.token1),
+        tokenId: position.tokenId.toString(),
+        fee: position.fee,
+        href: `/${chainKey}/pool/v3/${position.address}/${position.tokenId}`,
+        range: <PriceRangeCell key={position.tokenId} position={position} />,
+        positionUSD: position.position.positionUSD,
+        feesUSD: position.position.unclaimedUSD,
+        onSelect: onRowClick && (() => onRowClick(position)),
+      })),
+    [chainKey, filteredPositions, onRowClick],
   )
 
   return (
-    <Card className="!bg-transparent !border-transparent">
-      <CardHeader className="!px-0 !py-2">
-        <div className="flex justify-end">
-          <DataTableSortMenu
-            buttonVariant="ghost"
-            label="positions"
-            options={SORT_OPTIONS}
-            sorting={sorting}
-            onSortingChange={setSorting}
-            className="md:hidden"
-          />
+    <ConcentratedPositionsTableView
+      rows={rows}
+      isLoading={isInitialLoading}
+      scrollMode="element"
+      actions={
+        <>
           {!hideCollectAllButton ? (
             <ConcentratedLiquidityCollectAllDialog
-              positions={_positions}
+              positions={filteredPositions}
               account={address}
               chainId={chainId}
             >
@@ -190,7 +130,7 @@ export function ConcentratedPositionsTable({
           {!hideNewSmartPositionButton ? (
             <LinkInternal
               shallow={true}
-              href={`/${getEvmChainById(chainId).key}/pool/v3/${poolAddress}/smart`}
+              href={`/${chainKey}/pool/v3/${poolAddress}/smart`}
               className="basis-full md:basis-[unset]"
             >
               <Button
@@ -207,7 +147,7 @@ export function ConcentratedPositionsTable({
           {!hideNewPositionButton ? (
             <LinkInternal
               shallow={true}
-              href={`/${getEvmChainById(chainId).key}/pool/v3/${poolAddress}/create`}
+              href={`/${chainKey}/pool/v3/${poolAddress}/create`}
               className="basis-full md:basis-[unset]"
             >
               <Button icon={PlusIcon} asChild size="sm" className="w-full">
@@ -216,37 +156,8 @@ export function ConcentratedPositionsTable({
             </LinkInternal>
           ) : null}
           {actions}
-        </div>
-      </CardHeader>
-      <div className="hidden md:block">
-        <DataTableVirtual
-          testId="concentrated-positions"
-          loading={isInitialLoading}
-          linkFormatter={linkFormatter}
-          rowRenderer={rowRenderer}
-          columns={COLUMNS}
-          data={_positions}
-          state={state}
-          onSortingChange={setSorting}
-          estimateSize={72}
-          trClassName="h-[72px]"
-        />
-      </div>
-      <div className="md:hidden">
-        <MobileTable
-          sorting={sorting}
-          isLoading={isInitialLoading}
-          isExpandedOverride={true}
-          hideExpand={true}
-          linkFormatter={linkFormatter}
-          onRowClick={onRowClick}
-          getRowLabel={(position) =>
-            `View ${position.pool.token0.symbol}/${position.pool.token1.symbol} position #${position.tokenId}`
-          }
-          columns={MOBILE_COLUMNS}
-          data={_positions}
-        />
-      </div>
-    </Card>
+        </>
+      }
+    />
   )
 }

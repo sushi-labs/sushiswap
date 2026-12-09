@@ -1,7 +1,9 @@
 'use client'
 
-import { Card, CardHeader, CardTitle, Tabs, TabsContent } from '@sushiswap/ui'
+import { isSushiSwapV4ChainId } from '@sushiswap/graph-client/data-api'
+import { Card, Tabs, TabsContent } from '@sushiswap/ui'
 import type { FC } from 'react'
+import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import {
@@ -12,6 +14,7 @@ import {
 } from 'sushi/evm'
 import { V2MigrationNotice } from '~evm/[chainId]/_ui/v2-migration-notice'
 import { ConcentratedPositionsTable } from '~evm/[chainId]/pool/_ui/concentrated-positions-table/concentrated-positions-table'
+import { V4ConcentratedPositionsTable } from '~evm/[chainId]/pool/_ui/concentrated-positions-table/v4-concentrated-positions-table'
 import { usePositionFilters } from './position-filters-provider'
 import { V2PositionsTable } from './v2-positions-table'
 
@@ -21,6 +24,7 @@ export const PositionsTab: FC<{
   const {
     state: { tab, hideClosedPositions },
   } = usePositionFilters()
+  const { tokenSymbols } = usePoolFilters()
   const address = useAccount('evm')
 
   if (!address) {
@@ -41,6 +45,16 @@ export const PositionsTab: FC<{
   return (
     <div className="flex flex-col mt-3 mb-8 gap-3">
       <Tabs value={tab} defaultValue={tab}>
+        {isSushiSwapV4ChainId(chainId) && (
+          <TabsContent value="v4">
+            <V4ConcentratedPositionsTable
+              chainId={chainId}
+              account={address}
+              hideClosedPositions={hideClosedPositions}
+              tokenSymbols={tokenSymbols}
+            />
+          </TabsContent>
+        )}
         <TabsContent value="v3">
           <ConcentratedPositionsTable
             chainId={chainId}

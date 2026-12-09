@@ -1,81 +1,34 @@
 'use client'
 
-import { SkeletonBox } from '@sushiswap/ui'
-import { type FC, useMemo } from 'react'
-import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
-import type { SushiSwapV3ChainId } from 'sushi/evm'
-import type { Address } from 'viem'
-import { useConcentratedDerivedMintInfo } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
+import type { V3Pool } from '@sushiswap/graph-client/data-api'
+import type { ReactElement } from 'react'
+import { useConcentratedLiquidityPool } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool'
 import { useDensityChartData } from '~evm/[chainId]/_ui/liquidity-chart-range-input/hooks'
-import { DepthChart } from './depth-chart'
+import { LiquidityDepthChart } from '~evm/[chainId]/pool/_ui/liquidity-depth-chart'
 
-interface LiquidityDepthWidget {
-  address: Address
-  chainId: SushiSwapV3ChainId
-}
-
-// ID has to be set (and unique) if there are multiple charts on the same page
-export const LiquidityDepthWidget: FC<LiquidityDepthWidget> = ({
-  address,
-  chainId,
-}) => {
-  const { data: poolStats, isLoading: isPoolStatsLoading } =
-    useConcentratedLiquidityPoolStats({ chainId, address })
-
-  const {
-    price,
-    invertPrice,
-    noLiquidity,
-    isLoading: isMintInfoLoading,
-  } = useConcentratedDerivedMintInfo({
-    account: undefined,
+export function LiquidityDepthWidget({ pool }: { pool: V3Pool }): ReactElement {
+  const { chainId, token0, token1, swapFee } = pool
+  const params = {
     chainId,
-    token0: poolStats?.token0,
-    token1: poolStats?.token1,
-    baseToken: poolStats?.token0,
-    feeAmount: poolStats?.feeAmount,
-    existingPosition: undefined,
-  })
-
-  const { isLoading: isDensityDataLoading, data } = useDensityChartData({
-    chainId,
-    token0: poolStats?.token0,
-    token1: poolStats?.token1,
-    feeAmount: poolStats?.feeAmount,
-  })
-
-  const current = useMemo(() => {
-    if (!price) return null
-
-    return Number.parseFloat(
-      (invertPrice ? price.invert() : price)?.toSignificant(8),
-    )
-  }, [invertPrice, price])
-
-  const isLoading =
-    isPoolStatsLoading ||
-    (Boolean(poolStats) && (isMintInfoLoading || isDensityDataLoading))
-
-  if (isLoading) {
-    return <SkeletonBox className="h-[380px] w-full" />
+    token0,
+    token1,
+    feeAmount: swapFee * 1_000_000,
   }
-
-  if (noLiquidity || !poolStats || !data || !current) {
-    return (
-      <div className="flex h-[380px] items-center justify-center text-sm text-muted-foreground">
-        Liquidity depth is unavailable for this pool.
-      </div>
-    )
-  }
+  const { data: livePool, isLoading: isPoolLoading } =
+    useConcentratedLiquidityPool(params)
+  const { data: series, isLoading: isDensityLoading } =
+    useDensityChartData(params)
+  const currentPrice = livePool
+    ? Number.parseFloat(livePool.priceOf(token0).toSignificant(8))
+    : undefined
 
   return (
-    <DepthChart
-      series={data}
-      currentPrice={current}
-      baseSymbol={poolStats.token0.symbol ?? 'Token 0'}
-      quoteSymbol={poolStats.token1.symbol ?? 'Token 1'}
-      token0Decimals={poolStats.token0.decimals}
-      token1Decimals={poolStats.token1.decimals}
+    <LiquidityDepthChart
+      isLoading={isPoolLoading || isDensityLoading}
+      series={series}
+      currentPrice={currentPrice}
+      token0={token0}
+      token1={token1}
     />
   )
 }

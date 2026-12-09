@@ -3,7 +3,6 @@
 import type { RawV2Pool } from '@sushiswap/graph-client/data-api'
 import { Card } from '@sushiswap/ui'
 import { type FC, useState } from 'react'
-import { SushiSwapProtocol } from 'sushi/evm'
 import { PoolChartGraph } from '~evm/[chainId]/pool/_ui/pool-chart-graph'
 import {
   PoolChartPeriod,
@@ -49,13 +48,7 @@ const PoolChartV2: FC<PoolChartV2Props> = ({ pool }) => {
           setPeriod={setPeriod}
         />
       </div>
-      <PoolChartGraph
-        chart={chart}
-        period={period}
-        pool={pool}
-        protocol={SushiSwapProtocol.SUSHISWAP_V2}
-        height={260}
-      />
+      <PoolChartGraph chart={chart} period={period} pool={pool} height={260} />
     </Card>
   )
 }

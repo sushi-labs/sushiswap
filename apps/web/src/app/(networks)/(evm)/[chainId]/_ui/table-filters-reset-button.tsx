@@ -2,25 +2,24 @@
 
 import { XMarkIcon } from '@heroicons/react/24/solid'
 import { Button } from '@sushiswap/ui'
-import { type FC, useCallback, useMemo, useState, useTransition } from 'react'
+import { type FC, useCallback, useState, useTransition } from 'react'
 import {
+  useAvailablePoolProtocols,
   usePoolFilters,
   useSetPoolFilters,
 } from 'src/app/(networks)/_ui/pools-filters-provider'
-import { POOL_TYPES } from './table-filters-pool-type'
 
 export const TableFiltersResetButton: FC = () => {
   const [isPending, startTransition] = useTransition()
   const { protocols, tokenSymbols, farmsOnly } = usePoolFilters()
+  const availableProtocols = useAvailablePoolProtocols()
   const setFilters = useSetPoolFilters()
 
-  const types = useMemo(
-    () => (protocols.length === POOL_TYPES.length ? [] : protocols),
-    [protocols],
-  )
-  const [show, setShow] = useState(
-    (types?.length ?? 0) + (tokenSymbols?.length ?? 0) > 0 || farmsOnly,
-  )
+  const hasFilters =
+    protocols.length !== availableProtocols.length ||
+    tokenSymbols.length > 0 ||
+    farmsOnly
+  const [show, setShow] = useState(hasFilters)
 
   const reset = useCallback(() => {
     setShow(false)
@@ -29,11 +28,7 @@ export const TableFiltersResetButton: FC = () => {
     })
   }, [setFilters])
 
-  if (
-    isPending
-      ? show
-      : (types?.length ?? 0) + (tokenSymbols?.length ?? 0) > 0 || farmsOnly
-  ) {
+  if (isPending ? show : hasFilters) {
     return (
       <Button
         onClick={reset}

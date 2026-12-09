@@ -38,14 +38,14 @@ export function useChartHover({
     (params: TooltipComponentFormatterCallbackParams) => {
       if (!Array.isArray(params)) return ''
 
-      const [v2, v3, blade] = params.map((point) => point.data)
-      if (!Array.isArray(v2) || !Array.isArray(v3)) return ''
+      const firstPoint = params[0]?.data
+      if (!Array.isArray(firstPoint)) return ''
 
-      const date = Number(v2[0])
-      const value =
-        Number(v2[1]) +
-        Number(v3[1]) +
-        (Array.isArray(blade) ? Number(blade[1]) : 0)
+      const date = Number(firstPoint[0])
+      const value = params.reduce(
+        (sum, { data }) => sum + (Array.isArray(data) ? Number(data[1]) : 0),
+        0,
+      )
 
       setHovered((previous) =>
         previous?.date === date && previous.value === value

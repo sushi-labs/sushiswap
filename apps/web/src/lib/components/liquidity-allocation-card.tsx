@@ -31,23 +31,39 @@ interface LiquidityAllocationCardProps {
   title: string
   amount0?: Amount<AllocationCurrency>
   amount1?: Amount<AllocationCurrency>
+  valuesUSD?: readonly [number, number]
+  totalUSD?: number
   isLoading?: boolean
+  unwrap?: boolean
 }
 
 export function LiquidityAllocationCard({
   title,
   amount0,
   amount1,
+  valuesUSD,
+  totalUSD,
   isLoading = false,
+  unwrap = true,
 }: LiquidityAllocationCardProps): ReactElement {
-  const first = useAllocationAsset({ amount: amount0 })
-  const second = useAllocationAsset({ amount: amount1 })
-  const total =
+  const first = useAllocationAsset({
+    amount: amount0,
+    valueUSD: valuesUSD?.[0],
+    unwrap,
+  })
+  const second = useAllocationAsset({
+    amount: amount1,
+    valueUSD: valuesUSD?.[1],
+    unwrap,
+  })
+  const allocationValue =
     first.value !== undefined && second.value !== undefined
       ? first.value + second.value
       : undefined
+  const total = totalUSD ?? allocationValue
   const isValueLoading = isLoading || first.isLoading || second.isLoading
-  const showAllocation = !isValueLoading && total !== undefined && total > 0
+  const showAllocation =
+    !isValueLoading && allocationValue !== undefined && allocationValue > 0
 
   return (
     <Card
@@ -86,7 +102,7 @@ export function LiquidityAllocationCard({
                   index === 0 ? 'bg-pink' : 'bg-blue',
                 )}
                 style={{
-                  width: `${(value / total) * 100}%`,
+                  width: `${(value / allocationValue) * 100}%`,
                   backgroundColor: color,
                 }}
               />
@@ -95,11 +111,19 @@ export function LiquidityAllocationCard({
       </div>
       {isLoading || amount0 || amount1 ? (
         <div className="mt-5">
-          <AllocationRow asset={first} total={total} isLoading={isLoading} />
+          <AllocationRow
+            asset={first}
+            total={allocationValue}
+            isLoading={isLoading}
+          />
           <div className="-mx-3 my-4">
             <Separator />
           </div>
-          <AllocationRow asset={second} total={total} isLoading={isLoading} />
+          <AllocationRow
+            asset={second}
+            total={allocationValue}
+            isLoading={isLoading}
+          />
         </div>
       ) : (
         <p className="mt-5 text-sm text-muted-foreground">

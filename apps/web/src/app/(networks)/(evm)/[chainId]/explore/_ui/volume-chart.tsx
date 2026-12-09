@@ -1,6 +1,5 @@
 'use client'
 
-import type { AnalyticsDayBuckets } from '@sushiswap/graph-client/data-api'
 import type { EChartsOption } from 'echarts'
 import { BarChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
@@ -10,24 +9,23 @@ import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { useTheme } from 'next-themes'
 import { useMemo, useState } from 'react'
 import { formatUSD } from 'sushi'
-import { type EvmChainId, getEvmChainById } from 'sushi/evm'
+import { getEvmChainById } from 'sushi/evm'
 import {
   getStatsChartAxes,
   getStatsChartTooltip,
   statsChartColors,
 } from '../../_ui/stats-chart-options'
+import { alignDayBuckets } from './align-day-buckets'
 import {
   GlobalStatsChartCard,
   type GlobalStatsChartCardProps,
 } from './global-stats-chart-card'
-import { type TimeframeOption, timeframeToMs } from './global-stats-charts'
+import {
+  type StatsChartProps,
+  type TimeframeOption,
+  timeframeToMs,
+} from './global-stats-charts'
 import { useChartHover } from './use-chart-hover'
-
-interface VolumeChart {
-  data: AnalyticsDayBuckets
-  chainId: EvmChainId
-  showBlade: boolean
-}
 
 echarts.use([CanvasRenderer, BarChart, TooltipComponent, GridComponent])
 
@@ -41,40 +39,26 @@ const TIMEFRAME_LABELS: Record<TimeframeOption, string> = {
 export function useVolumeChart({
   data,
   chainId,
-  showBlade,
-}: VolumeChart): GlobalStatsChartCardProps {
+  protocols,
+}: StatsChartProps): GlobalStatsChartCardProps {
   const [timeframe, setTimeframe] = useState<TimeframeOption>('1M')
   const { resolvedTheme } = useTheme()
   const periodLabel = `${getEvmChainById(chainId).name} · ${TIMEFRAME_LABELS[timeframe]}`
 
-  const [v2, v3, blade, totalVolume] = useMemo(() => {
-    const now = Date.now()
-    const xData = (
-      data.v2.length || data.v3.length
-        ? data.v2.length > data.v3.length
-          ? data.v2
-          : data.v3
-        : data.blade
+  const { series, totalVolume } = useMemo(() => {
+    const series = alignDayBuckets(
+      data,
+      protocols,
+      'volumeUSD',
+      Date.now() - timeframeToMs[timeframe],
     )
-      .map((data, index) => ({ date: data.date * 1000, index }))
-      .filter(({ date }) => now - date <= timeframeToMs[timeframe])
-
-    const v2 = xData
-      .map(({ date, index }) => [date, data.v2[index]?.volumeUSD ?? 0])
-      .reverse()
-    const v3 = xData
-      .map(({ date, index }) => [date, data.v3[index]?.volumeUSD ?? 0])
-      .reverse()
-    const blade = xData
-      .map(({ date, index }) => [date, data.blade[index]?.volumeUSD ?? 0])
-      .reverse()
-    const totalVolume = xData.reduce(
-      (sum, _, i) => sum + v2[i][1] + v3[i][1] + blade[i][1],
+    const totalVolume = series.reduce(
+      (sum, { points }) =>
+        points.reduce((total, [, value]) => total + value, sum),
       0,
     )
-
-    return [v2, v3, blade, totalVolume]
-  }, [data, timeframe])
+    return { series, totalVolume }
+  }, [data, protocols, timeframe])
 
   const { value, label, onMouseOver, onMouseLeave } = useChartHover({
     value: totalVolume,
@@ -87,52 +71,31 @@ export function useVolumeChart({
     return {
       animation: false,
       tooltip: getStatsChartTooltip(onMouseOver),
-      color: Object.values(statsChartColors),
+      color: protocols.map((protocol) => statsChartColors[protocol]),
       ...getStatsChartAxes({ resolvedTheme }),
-      series: [
-        {
-          name: 'v2',
+      series: series.map(({ protocol, points }, i) => {
+        const topRadius = i === series.length - 1 ? 2 : 0
+        const bottomRadius = i === 0 ? 2 : 0
+
+        return {
+          name: protocol,
           type: 'bar',
           stack: 'a',
-          data: v2,
+          data: points,
           itemStyle: {
-            color: statsChartColors.v2,
-            borderRadius: [0, 0, 2, 2],
+            color: statsChartColors[protocol],
+            borderRadius: [topRadius, topRadius, bottomRadius, bottomRadius],
           },
-        },
-        {
-          name: 'v3',
-          type: 'bar',
-          stack: 'a',
-          data: v3,
-          itemStyle: {
-            color: statsChartColors.v3,
-            borderRadius: [2, 2, 0, 0],
-          },
-        },
-        ...(showBlade
-          ? [
-              {
-                name: 'blade',
-                type: 'bar' as const,
-                stack: 'a',
-                data: blade,
-                itemStyle: {
-                  color: statsChartColors.blade,
-                  borderRadius: [2, 2, 0, 0],
-                },
-              },
-            ]
-          : []),
-      ],
+        }
+      }),
     }
-  }, [onMouseOver, resolvedTheme, v2, v3, blade, showBlade])
+  }, [onMouseOver, protocols, resolvedTheme, series])
 
   return {
     title: 'Trading volume',
     timeframe,
     onTimeframeChange: setTimeframe,
-    showBlade,
+    protocols,
     onDeselect: onMouseLeave,
     summary: (
       <>
@@ -144,6 +107,7 @@ export function useVolumeChart({
     ),
     children: (
       <ReactEchartsCore
+        key={protocols.join(',')}
         option={DEFAULT_OPTION}
         echarts={echarts}
         style={{ height: 200 }}
@@ -155,6 +119,6 @@ export function useVolumeChart({
   }
 }
 
-export function VolumeChart(props: VolumeChart): React.ReactElement {
+export function VolumeChart(props: StatsChartProps): React.ReactElement {
   return <GlobalStatsChartCard {...useVolumeChart(props)} />
 }

@@ -20,14 +20,16 @@ vi.mock('next/navigation', () => ({
 
 function Probe(): React.ReactNode {
   const {
-    state: { tab },
+    state: { tab, tabOptions },
     mutate: { setTab },
   } = usePositionFilters()
 
   return (
     <>
-      <output>{tab}</output>
-      {tab === 'v3' ? <div>Hide closed</div> : null}
+      <output data-options={tabOptions.map(({ value }) => value).join(',')}>
+        {tab}
+      </output>
+      {tab !== 'v2' ? <div>Hide closed</div> : null}
       <button type="button" onClick={() => setTab(tab === 'v3' ? 'v2' : 'v3')}>
         Switch protocol
       </button>
@@ -179,6 +181,42 @@ describe('PositionFiltersProvider', () => {
 
     expect(container.querySelector('output')?.textContent).toBe('v3')
     expect(localStorage.getItem('tab')).toBe(JSON.stringify('v3'))
+  })
+
+  it('supports a direct V4 selection on an indexed chain', async () => {
+    mocks.search = 'tab=v4'
+    localStorage.setItem('tab', JSON.stringify('v2'))
+    root = createRoot(container)
+    await act(async () => {
+      root?.render(
+        <PositionFiltersProvider chainId={EvmChainId.ROBINHOOD}>
+          <Probe />
+        </PositionFiltersProvider>,
+      )
+    })
+
+    const output = container.querySelector('output')
+    expect(output?.textContent).toBe('v4')
+    expect(output?.getAttribute('data-options')).toBe('v3,v4,v2')
+    expect(container.textContent).toContain('Hide closed')
+    expect(localStorage.getItem('tab')).toBe(JSON.stringify('v4'))
+  })
+
+  it('falls back when a saved V4 tab is unavailable on the current network', async () => {
+    localStorage.setItem('tab', JSON.stringify('v4'))
+    root = createRoot(container)
+    await act(async () => {
+      root?.render(
+        <PositionFiltersProvider chainId={EvmChainId.POLYGON}>
+          <Probe />
+        </PositionFiltersProvider>,
+      )
+    })
+
+    const output = container.querySelector('output')
+    expect(output?.textContent).toBe('v3')
+    expect(output?.getAttribute('data-options')).toBe('v3,v2')
+    expect(localStorage.getItem('tab')).toBe(JSON.stringify('v4'))
   })
 
   it.each([

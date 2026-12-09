@@ -15,6 +15,7 @@ import { type FC, useMemo } from 'react'
 import { PoolsFiltersProvider } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { TableFiltersNetwork } from 'src/app/(networks)/_ui/table-filters-network'
 import { TableFiltersSearchToken } from 'src/app/(networks)/_ui/table-filters-search-token'
+import { getPoolProtocols } from 'src/lib/pool/pool-protocols'
 import { EvmToken, getEvmChainById, type SerializedEvmToken } from 'sushi/evm'
 import { PoolsTable } from '~evm/[chainId]/_ui/pools-table'
 import { TableFiltersFarmsOnly } from '~evm/[chainId]/_ui/table-filters-farms-only'
@@ -40,6 +41,7 @@ export const TokenPage: FC<TokenPageProps> = ({
   tokenInfo,
 }) => {
   const token = useMemo(() => EvmToken.fromJSON(_token), [_token])
+  const availableProtocols = useMemo(() => getPoolProtocols(chainId), [chainId])
 
   const router = useRouter()
 
@@ -74,7 +76,10 @@ export const TokenPage: FC<TokenPageProps> = ({
         <TokenInfo token={token} tokenInfo={tokenInfo} />
         <Separator />
         <section>
-          <PoolsFiltersProvider url={false}>
+          <PoolsFiltersProvider
+            url={false}
+            availableProtocols={availableProtocols}
+          >
             <div className="flex flex-wrap gap-3 md:mb-4">
               <TableFiltersSearchToken />
               <TableFiltersPoolType />

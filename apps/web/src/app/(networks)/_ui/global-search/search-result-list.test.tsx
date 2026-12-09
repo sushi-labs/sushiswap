@@ -6,6 +6,7 @@ import type {
   GlobalSearchToken,
 } from '@sushiswap/graph-client/data-api'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { getGlobalSearchPoolHref } from 'src/lib/global-search/result-href'
 import { type EvmAddress, EvmChainId } from 'sushi/evm'
 import { expect, it, vi } from 'vitest'
 import { SearchResultList } from './search-result-list'
@@ -88,4 +89,21 @@ it('preserves mixed result order when a later page extends both ranked lists', (
       pools: [...initial.pools, poolAtRank(3)],
     }),
   ).toEqual([...initialRows, 'Token 3', 'Pool 3', 'Token 4'])
+})
+
+it('links indexed V4 pool IDs to the V4 detail page', () => {
+  const identifier = `0x${'1'.repeat(64)}`
+  const pool = {
+    chainId: EvmChainId.ROBINHOOD,
+    protocol: 'SUSHISWAP_V4',
+    identifier,
+  } as const
+
+  expect(getGlobalSearchPoolHref(pool)).toBe(`/robinhood/pool/v4/${identifier}`)
+  expect(
+    getGlobalSearchPoolHref({ ...pool, identifier: addressFor(1) }),
+  ).toBeUndefined()
+  expect(
+    getGlobalSearchPoolHref({ ...pool, chainId: EvmChainId.POLYGON }),
+  ).toBeUndefined()
 })

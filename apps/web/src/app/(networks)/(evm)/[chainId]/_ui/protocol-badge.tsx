@@ -29,12 +29,14 @@ type ProtocolBadgeProps = ComponentProps<'div'> & {
   size?: 'default' | 'lg'
 }
 
-function renderProtocolBadge({
+export function ProtocolBadge({
   protocol,
   size = 'default',
   className,
   ...props
-}: ProtocolBadgeProps): JSX.Element {
+}: ProtocolBadgeProps): JSX.Element | null {
+  if (!Object.hasOwn(protocols, protocol)) return null
+
   const badge = protocols[protocol]
 
   return (
@@ -53,22 +55,3 @@ function renderProtocolBadge({
     </div>
   )
 }
-
-function ProtocolBadgeComponent(props: ProtocolBadgeProps): JSX.Element {
-  return renderProtocolBadge(props)
-}
-
-export const ProtocolBadge = Object.assign(ProtocolBadgeComponent, {
-  [SushiSwapProtocol.SUSHISWAP_V2]: renderProtocolBadge({
-    protocol: SushiSwapProtocol.SUSHISWAP_V2,
-  }),
-  [SushiSwapProtocol.SUSHISWAP_V3]: renderProtocolBadge({
-    protocol: SushiSwapProtocol.SUSHISWAP_V3,
-  }),
-  [SushiSwapProtocol.SUSHISWAP_V4]: renderProtocolBadge({
-    protocol: SushiSwapProtocol.SUSHISWAP_V4,
-  }),
-  [SushiSwapProtocol.BLADE]: renderProtocolBadge({
-    protocol: SushiSwapProtocol.BLADE,
-  }),
-})

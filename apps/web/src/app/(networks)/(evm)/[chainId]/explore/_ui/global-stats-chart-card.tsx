@@ -11,16 +11,28 @@ import {
   ToggleGroup,
 } from '@sushiswap/ui'
 import { type ReactNode, useState } from 'react'
-import { TIMEFRAME_OPTIONS, type TimeframeOption } from './global-stats-charts'
+import { statsChartColors } from '../../_ui/stats-chart-options'
+import {
+  type StatsChartProtocol,
+  TIMEFRAME_OPTIONS,
+  type TimeframeOption,
+} from './global-stats-charts'
 
 export interface GlobalStatsChartCardProps {
   title: string
   summary: ReactNode
   timeframe: TimeframeOption
   onTimeframeChange?: (timeframe: TimeframeOption) => void
-  showBlade?: boolean
+  protocols: readonly StatsChartProtocol[]
   onDeselect?: () => void
   children: ReactNode
+}
+
+const protocolLabels: Record<StatsChartProtocol, string> = {
+  v2: 'V2',
+  v3: 'V3',
+  v4: 'V4',
+  blade: 'Blade',
 }
 
 function getChartParts({
@@ -28,7 +40,7 @@ function getChartParts({
   summary,
   timeframe,
   onTimeframeChange,
-  showBlade,
+  protocols,
 }: GlobalStatsChartCardProps): {
   heading: ReactNode
   timeframes: ReactNode
@@ -58,14 +70,13 @@ function getChartParts({
   )
   const legend = (
     <div className="flex gap-2 self-end text-xs font-medium text-muted-foreground">
-      {[
-        { name: 'V2', color: 'bg-[#A0A0A0]' },
-        { name: 'V3', color: 'bg-[#FA52A0]' },
-        ...(showBlade ? [{ name: 'Blade', color: 'bg-[#F23BF6]' }] : []),
-      ].map(({ name, color }) => (
-        <span key={name} className="flex items-center gap-1">
-          <span className={`rounded-full w-2 h-2 ${color}`} />
-          {name}
+      {protocols.map((protocol) => (
+        <span key={protocol} className="flex items-center gap-1">
+          <span
+            className="rounded-full w-2 h-2"
+            style={{ backgroundColor: statsChartColors[protocol] }}
+          />
+          {protocolLabels[protocol]}
         </span>
       ))}
     </div>

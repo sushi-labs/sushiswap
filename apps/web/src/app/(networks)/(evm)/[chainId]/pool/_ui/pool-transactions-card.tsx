@@ -26,6 +26,7 @@ interface PoolTransactionsCardProps<TTransaction> {
   columns: ColumnDef<TTransaction>[]
   transactions?: TTransaction[]
   isLoading: boolean
+  isError?: boolean
   filter: PoolTransactionFilter
   onFilterChange: (filter: PoolTransactionFilter) => void
   getTransactionUrl: (transaction: TTransaction) => string
@@ -35,6 +36,7 @@ export function PoolTransactionsCard<TTransaction>({
   columns,
   transactions = EMPTY_TRANSACTIONS,
   isLoading,
+  isError,
   filter,
   onFilterChange,
   getTransactionUrl,
@@ -60,32 +62,41 @@ export function PoolTransactionsCard<TTransaction>({
         </div>
       </CardHeader>
       <CardContent className="!px-0">
-        <ResponsiveDataTable
-          columns={columns}
-          data={transactions}
-          loading={isLoading}
-          scrollMode="window"
-          desktop={{
-            linkFormatter: getTransactionUrl,
-            externalLink: true,
-            estimateSize: 52,
-            skeletonRowCount: 10,
-          }}
-          mobile={{
-            isExpandedOverride: true,
-            hideExpand: true,
-            rowRenderer: (row, card) => (
-              <a
-                href={getTransactionUrl(row.original)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink"
-              >
-                {card}
-              </a>
-            ),
-          }}
-        />
+        {isError ? (
+          <p
+            role="status"
+            className="py-8 text-center text-sm text-muted-foreground"
+          >
+            Transactions are temporarily unavailable.
+          </p>
+        ) : (
+          <ResponsiveDataTable
+            columns={columns}
+            data={transactions}
+            loading={isLoading}
+            scrollMode="window"
+            desktop={{
+              linkFormatter: getTransactionUrl,
+              externalLink: true,
+              estimateSize: 52,
+              skeletonRowCount: 10,
+            }}
+            mobile={{
+              isExpandedOverride: true,
+              hideExpand: true,
+              rowRenderer: (row, card) => (
+                <a
+                  href={getTransactionUrl(row.original)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink"
+                >
+                  {card}
+                </a>
+              ),
+            }}
+          />
+        )}
       </CardContent>
     </Card>
   )

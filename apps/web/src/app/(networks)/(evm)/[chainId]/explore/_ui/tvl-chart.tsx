@@ -1,6 +1,5 @@
 'use client'
 
-import type { AnalyticsDayBuckets } from '@sushiswap/graph-client/data-api'
 import { useIsMounted } from '@sushiswap/hooks'
 import format from 'date-fns/format'
 import type { EChartsOption } from 'echarts'
@@ -12,80 +11,54 @@ import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { useTheme } from 'next-themes'
 import { useMemo, useState } from 'react'
 import { formatUSD } from 'sushi'
-import { type EvmChainId, getEvmChainById } from 'sushi/evm'
+import { getEvmChainById } from 'sushi/evm'
 import {
   getStatsChartAxes,
   getStatsChartTooltip,
   getStatsLineStyle,
   statsChartColors,
 } from '../../_ui/stats-chart-options'
+import { alignDayBuckets } from './align-day-buckets'
 import {
   GlobalStatsChartCard,
   type GlobalStatsChartCardProps,
 } from './global-stats-chart-card'
-import { type TimeframeOption, timeframeToMs } from './global-stats-charts'
+import {
+  type StatsChartProps,
+  type TimeframeOption,
+  timeframeToMs,
+} from './global-stats-charts'
 import { useChartHover } from './use-chart-hover'
-
-interface TVLChart {
-  data: AnalyticsDayBuckets
-  chainId: EvmChainId
-  showBlade: boolean
-}
 
 echarts.use([CanvasRenderer, LineChart, TooltipComponent, GridComponent])
 
 export function useTVLChart({
   data,
   chainId,
-  showBlade,
-}: TVLChart): GlobalStatsChartCardProps {
+  protocols,
+}: StatsChartProps): GlobalStatsChartCardProps {
   const [timeframe, setTimeframe] = useState<TimeframeOption>('All')
 
   const isMounted = useIsMounted()
 
   const { resolvedTheme } = useTheme()
 
-  const [v2, v3, blade, combinedTVL, currentDate] = useMemo(() => {
-    const xData = (
-      data.v2.length || data.v3.length
-        ? data.v2.length > data.v3.length
-          ? data.v2
-          : data.v3
-        : data.blade
+  const { series, combinedTVL } = useMemo(() => {
+    const series = alignDayBuckets(
+      data,
+      protocols,
+      'liquidityUSD',
+      Date.now() - timeframeToMs[timeframe],
     )
-      .map((data) => data.date * 1000)
-      .filter((date) => Date.now() - date <= timeframeToMs[timeframe])
-
-    const v2 = xData
-      .map((xData, i) => [xData, data.v2[i]?.liquidityUSD ?? 0])
-      .reverse()
-    const v3 = xData
-      .map((xData, i) => [xData, data.v3[i]?.liquidityUSD ?? 0])
-      .reverse()
-    const blade = xData
-      .map((xData, i) => [xData, data.blade[i]?.liquidityUSD ?? 0])
-      .reverse()
-
-    const v2TVL = v2[v2.length - 1]?.[1] ?? 0
-    const v3TVL = v3[v3.length - 1]?.[1] ?? 0
-    const bladeTVL = blade[blade.length - 1]?.[1] ?? 0
-    const combinedTVL = v2TVL + v3TVL + bladeTVL
-
-    const currentDate = xData[0]
-
-    return [v2, v3, blade, combinedTVL, currentDate]
-  }, [data, timeframe])
-
-  const zIndex = useMemo(() => {
-    const v2Sum = v2.reduce((sum, [_, value]) => sum + value, 0)
-    const v3Sum = v3.reduce((sum, [_, value]) => sum + value, 0)
-
-    if (v2Sum < v3Sum) {
-      return { v2: 2, v3: 1 }
-    } else {
-      return { v2: 1, v3: 2 }
-    }
-  }, [v2, v3])
+    const combinedTVL = series.reduce(
+      (sum, { points }) => sum + (points.at(-1)?.[1] ?? 0),
+      0,
+    )
+    return { series, combinedTVL }
+  }, [data, protocols, timeframe])
+  const firstSeries = series[0]?.points
+  const firstDate = firstSeries?.[0]?.[0]
+  const currentDate = firstSeries?.at(-1)?.[0]
 
   const { value, label, onMouseOver, onMouseLeave } = useChartHover({
     value: combinedTVL,
@@ -98,62 +71,38 @@ export function useTVLChart({
   })
 
   const DEFAULT_OPTION = useMemo<EChartsOption>(() => {
+    const zOrder = series
+      .map(({ protocol, points }) => ({
+        protocol,
+        total: points.reduce((sum, [, value]) => sum + value, 0),
+      }))
+      .sort((a, b) => b.total - a.total)
+      .map(({ protocol }) => protocol)
+
     return {
       animation: false,
       tooltip: getStatsChartTooltip(onMouseOver),
-      color: Object.values(statsChartColors),
+      color: protocols.map((protocol) => statsChartColors[protocol]),
       ...getStatsChartAxes({
         resolvedTheme,
-        min: v2[0]?.[0],
+        min: firstDate,
         max: currentDate,
       }),
-      series: [
-        {
-          name: 'v2',
-          type: 'line',
-          stack: 'v2',
-          ...getStatsLineStyle(statsChartColors.v2),
-          data: v2,
-          z: zIndex.v2,
-        },
-        {
-          name: 'v3',
-          type: 'line',
-          stack: 'v3',
-          ...getStatsLineStyle(statsChartColors.v3),
-          data: v3,
-          z: zIndex.v3,
-        },
-        ...(showBlade
-          ? [
-              {
-                name: 'blade',
-                type: 'line' as const,
-                stack: 'blade',
-                ...getStatsLineStyle(statsChartColors.blade),
-                data: blade,
-                z: 3,
-              },
-            ]
-          : []),
-      ],
+      series: series.map(({ protocol, points }) => ({
+        name: protocol,
+        type: 'line',
+        ...getStatsLineStyle(statsChartColors[protocol]),
+        data: points,
+        z: zOrder.indexOf(protocol) + 1,
+      })),
     }
-  }, [
-    onMouseOver,
-    v2,
-    v3,
-    blade,
-    zIndex,
-    resolvedTheme,
-    showBlade,
-    currentDate,
-  ])
+  }, [onMouseOver, series, protocols, resolvedTheme, firstDate, currentDate])
 
   return {
     title: 'Total value locked',
     timeframe,
     onTimeframeChange: setTimeframe,
-    showBlade,
+    protocols,
     onDeselect: onMouseLeave,
     summary: (
       <>
@@ -165,6 +114,7 @@ export function useTVLChart({
     ),
     children: (
       <ReactEchartsCore
+        key={protocols.join(',')}
         option={DEFAULT_OPTION}
         echarts={echarts}
         style={{ height: 200 }}
@@ -176,6 +126,6 @@ export function useTVLChart({
   }
 }
 
-export function TVLChart(props: TVLChart): React.ReactElement {
+export function TVLChart(props: StatsChartProps): React.ReactElement {
   return <GlobalStatsChartCard {...useTVLChart(props)} />
 }

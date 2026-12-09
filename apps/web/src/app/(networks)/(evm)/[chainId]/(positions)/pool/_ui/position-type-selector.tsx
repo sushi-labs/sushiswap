@@ -33,7 +33,7 @@ export const PositionTypeSelector = () => {
       <SelectContent>
         {tabOptions.map((option) => (
           <SelectItem key={option.value} value={option.value}>
-            {option.children}
+            {option.label}
           </SelectItem>
         ))}
       </SelectContent>

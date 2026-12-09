@@ -1,14 +1,13 @@
 import { useMemo } from 'react'
-import {
-  type TickProcessed,
-  useConcentratedActiveLiquidity,
-} from 'src/lib/pool/v3'
+import { getDensityChartData } from 'src/lib/pool/cl/active-liquidity'
+import { useConcentratedActiveLiquidity } from 'src/lib/pool/v3'
 import type {
   EvmCurrency,
   SushiSwapV3ChainId,
   SushiSwapV3FeeAmount,
 } from 'sushi/evm'
-import type { ChartEntry } from './types'
+
+export { getDensityChartData } from 'src/lib/pool/cl/active-liquidity'
 
 interface UseDensityChartData {
   chainId: SushiSwapV3ChainId
@@ -16,28 +15,6 @@ interface UseDensityChartData {
   token1: EvmCurrency | undefined
   feeAmount: SushiSwapV3FeeAmount | undefined
   enabled?: boolean
-}
-
-export function getDensityChartData(
-  data: TickProcessed[],
-  inverted = false,
-): ChartEntry[] {
-  const series = data.flatMap(({ liquidityActive, liquidityNet, price0 }) => {
-    // Each step describes the interval to its right. With inverse prices that
-    // interval lies below the tick, before its liquidity change is applied.
-    const liquidity = inverted
-      ? liquidityActive - liquidityNet
-      : liquidityActive
-    return liquidity >= 0n
-      ? [
-          {
-            activeLiquidity: Number(liquidity),
-            price0: Number.parseFloat(price0),
-          },
-        ]
-      : []
-  })
-  return inverted ? series.reverse() : series
 }
 
 export function useDensityChartData({
@@ -57,14 +34,14 @@ export function useDensityChartData({
 
   return useMemo(() => {
     const data = activeLiquidity.data
-    if (!data) return activeLiquidity
+    if (!data) return { ...activeLiquidity, data: undefined }
 
     const inverted = Boolean(
-      token0 && token1 && token1.wrap().sortsBefore(token0.wrap()),
+      token0 && token1?.wrap().sortsBefore(token0.wrap()),
     )
     return {
       ...activeLiquidity,
-      data: getDensityChartData(data, inverted),
+      data: data ? getDensityChartData(data, inverted) : undefined,
     }
   }, [activeLiquidity, token0, token1])
 }

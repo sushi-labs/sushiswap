@@ -1,7 +1,5 @@
 'use client'
 
-import { Button, FormattedNumber } from '@sushiswap/ui'
-import type { Row } from '@tanstack/react-table'
 import { type ReactNode, useState } from 'react'
 import { Bound } from 'src/lib/constants'
 import {
@@ -11,20 +9,20 @@ import {
 import { usePriceInverter } from 'src/lib/hooks/use-price-inverter'
 import { useIsTickAtLimit } from 'src/lib/pool/v3'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
-import {
-  getPositionPriceRange,
-  PositionPriceRangeTrack,
-} from '../position-price-range-track'
+import { getPositionPriceRange } from '../position-price-range-track'
+import { PositionRangeCell } from './position-range-cell'
 
 export function PriceRangeCell({
-  original,
-}: Row<ConcentratedLiquidityPositionWithV3Pool>): ReactNode {
+  position,
+}: {
+  position: ConcentratedLiquidityPositionWithV3Pool
+}): ReactNode {
   const [manuallyInverted, setManuallyInverted] = useState(false)
-  const { fee, liquidity, pool, tickLower, tickUpper } = original
+  const { fee, liquidity, pool, tickLower, tickUpper } = position
   const { tickCurrent, token0, token1 } = pool
   const validRange = tickLower < tickUpper
   const pricesFromPosition = getPriceOrderingFromPositionForUI(
-    validRange ? original.position.position : undefined,
+    validRange ? position.position.position : undefined,
   )
 
   const { priceLower, priceUpper, base } = usePriceInverter({
@@ -52,61 +50,32 @@ export function PriceRangeCell({
     inverted,
     isFullRange,
   })
-  const isClosed = liquidity === 0n
-  const status =
-    range.status === 'invalid'
-      ? 'Invalid range'
-      : isClosed
-        ? 'Closed position'
-        : range.status === 'in-range'
-          ? 'In range'
-          : 'Out of range'
-
   return (
-    <Button
-      type="button"
-      variant="blank"
-      size={null}
-      title="Invert price quote"
-      className="max-w-full flex-col !items-start !gap-1 !whitespace-normal rounded-md text-left"
-      onClick={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        setManuallyInverted((prev) => !prev)
-      }}
-    >
-      <span className="sr-only">Invert price quote. {status}. </span>
-      <span className="text-sm font-semibold tabular-nums text-primary">
-        {validRange ? (
-          <>
-            <FormattedNumber
-              number={formatTickPrice({
-                price: priceLower,
-                atLimit: displayTickAtLimit,
-                direction: Bound.LOWER,
-              })}
-            />{' '}
-            –{' '}
-            <FormattedNumber
-              number={formatTickPrice({
-                price: priceUpper,
-                atLimit: displayTickAtLimit,
-                direction: Bound.UPPER,
-              })}
-            />{' '}
-            {currencyQuote.symbol}
-          </>
-        ) : (
-          '—'
-        )}
-      </span>
-      <span className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 md:flex-nowrap">
-        <PositionPriceRangeTrack range={range} isClosed={isClosed} size="sm" />
-        <span className="text-xs font-normal tabular-nums text-muted-foreground md:whitespace-nowrap">
-          Current: <FormattedNumber number={currentPrice.toSignificant(6)} />{' '}
-          {currencyQuote.symbol} per {currencyBase.symbol}
-        </span>
-      </span>
-    </Button>
+    <PositionRangeCell
+      range={range}
+      isClosed={liquidity === 0n}
+      lower={
+        validRange
+          ? formatTickPrice({
+              price: priceLower,
+              atLimit: displayTickAtLimit,
+              direction: Bound.LOWER,
+            })
+          : undefined
+      }
+      upper={
+        validRange
+          ? formatTickPrice({
+              price: priceUpper,
+              atLimit: displayTickAtLimit,
+              direction: Bound.UPPER,
+            })
+          : undefined
+      }
+      current={currentPrice.toSignificant(6)}
+      baseSymbol={currencyBase.symbol}
+      quoteSymbol={currencyQuote.symbol}
+      onInvert={() => setManuallyInverted((previous) => !previous)}
+    />
   )
 }

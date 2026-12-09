@@ -1,5 +1,6 @@
 'use client'
 
+import { isSushiSwapV4ChainId } from '@sushiswap/graph-client/data-api'
 import {
   Button,
   FormSection,
@@ -17,13 +18,12 @@ import {
   getEvmChainById,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
-  // isSushiSwapV4ChainId,
 } from 'sushi/evm'
 
 const positionTypes = [
-  { value: 'v2', supportsChain: isSushiSwapV2ChainId },
+  { value: 'v4', supportsChain: isSushiSwapV4ChainId },
   { value: 'v3', supportsChain: isSushiSwapV3ChainId },
-  // { value: 'v4', supportsChain: isSushiSwapV4ChainId },
+  { value: 'v2', supportsChain: isSushiSwapV2ChainId },
 ] as const
 
 interface SelectPositionTypeProps {

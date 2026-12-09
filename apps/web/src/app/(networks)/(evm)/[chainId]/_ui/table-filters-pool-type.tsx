@@ -17,62 +17,59 @@ import {
   PopoverContent,
   PopoverPrimitive,
   PopoverTrigger,
-  Separator,
 } from '@sushiswap/ui'
 import { CheckIcon } from '@sushiswap/ui/icons/check-icon'
 import React, { type FC, useCallback, useState, useTransition } from 'react'
 import {
+  type PoolFilterProtocol,
+  useAvailablePoolProtocols,
   usePoolFilters,
   useSetPoolFilters,
 } from 'src/app/(networks)/_ui/pools-filters-provider'
-import { PROTOCOL_MAP, type SushiSwapCmsProtocol } from 'src/lib/constants'
+import { PROTOCOL_MAP } from 'src/lib/constants'
 import { SushiSwapProtocol } from 'sushi/evm'
 
-export const POOL_TYPES = [
-  SushiSwapProtocol.SUSHISWAP_V3,
-  SushiSwapProtocol.SUSHISWAP_V2,
-]
-
 const POOL_DESCRIPTIONS = {
+  [SushiSwapProtocol.SUSHISWAP_V4]:
+    'Concentrated liquidity pools with configurable fees and support for native tokens.',
   [SushiSwapProtocol.SUSHISWAP_V3]:
     'A pool type known as concentrated liquidity, which maximizes capital efficiency by providing the liquidity in a pre-defined range around the current price of the pair. If a user’s position moves out of range, it will not be capturing fees and will need to adjust their range or wait for the price to return to it.',
   [SushiSwapProtocol.SUSHISWAP_V2]:
     'The traditional pool type with a fixed fee of .30% that utilizes a constant product formula to ensure a 50/50 composition of each asset in the pool.',
 }
 
-const isAllThenNone = (protocols: SushiSwapCmsProtocol[]) =>
-  protocols.length === POOL_TYPES.length ? [] : protocols
-
 export const TableFiltersPoolType: FC = () => {
   const [pending, startTransition] = useTransition()
   const [open, setOpen] = useState(false)
   const { protocols } = usePoolFilters()
+  const availableProtocols = useAvailablePoolProtocols()
   const setFilters = useSetPoolFilters()
-  const [peekedProtocol, setPeekedProtocol] =
-    React.useState<SushiSwapCmsProtocol>(POOL_TYPES[0])
-  const [localValue, setValues] = useState<SushiSwapCmsProtocol[]>(
-    isAllThenNone(protocols),
-  )
+  const [peekedProtocol, setPeekedProtocol] = useState<PoolFilterProtocol>()
+  const [localValue, setValues] = useState<PoolFilterProtocol[]>([])
+  const previewProtocol = peekedProtocol ?? availableProtocols[0]
 
-  const values = pending ? localValue : isAllThenNone(protocols)
+  const selectedProtocols = pending ? localValue : protocols
+  const values =
+    selectedProtocols.length === availableProtocols.length
+      ? []
+      : selectedProtocols
 
   const protocolHandler = useCallback(
-    (item: SushiSwapCmsProtocol) => {
-      let _newValues: SushiSwapCmsProtocol[]
-      if (values?.includes(item)) {
-        _newValues = isAllThenNone(values.filter((el) => el !== item))
-      } else {
-        _newValues = isAllThenNone([...(values ?? []), item])
-      }
-      setValues(_newValues)
+    (item: PoolFilterProtocol) => {
+      const nextValues = values.includes(item)
+        ? values.filter((protocol) => protocol !== item)
+        : [...values, item]
+      setValues(nextValues)
 
       startTransition(() => {
-        setFilters((prev) => {
-          return { ...prev, protocols: _newValues }
-        })
+        setFilters((prev) => ({
+          ...prev,
+          protocols:
+            nextValues.length === availableProtocols.length ? [] : nextValues,
+        }))
       })
     },
-    [setFilters, values],
+    [availableProtocols.length, setFilters, values],
   )
 
   return (
@@ -88,15 +85,15 @@ export const TableFiltersPoolType: FC = () => {
           iconPosition="end"
           className="!text-muted-foreground"
         >
-          {values?.length > 0 ? (
+          {values.length > 0 ? (
             <div className="flex gap-1">
-              {POOL_TYPES.filter((option) => values.includes(option)).map(
-                (option) => (
+              {availableProtocols
+                .filter((option) => values.includes(option))
+                .map((option) => (
                   <Chip variant="secondary" key={option}>
                     {PROTOCOL_MAP[option]}
                   </Chip>
-                ),
-              )}
+                ))}
             </div>
           ) : (
             <span>All types</span>
@@ -105,34 +102,34 @@ export const TableFiltersPoolType: FC = () => {
       </PopoverTrigger>
       <PopoverContent align="start" className="!w-[unset] !p-0 !bg-background">
         <HoverCard>
-          <PopoverPrimitive.Portal>
-            <HoverCardContent
-              side="left"
-              align="start"
-              forceMount
-              className="hidden md:block w-[240px]"
-            >
-              <div className="flex flex-col gap-2">
-                <Label>{PROTOCOL_MAP[peekedProtocol]}</Label>
-                <div className="text-sm text-muted-foreground">
-                  {POOL_DESCRIPTIONS[peekedProtocol]}
+          {previewProtocol && (
+            <PopoverPrimitive.Portal>
+              <HoverCardContent
+                side="left"
+                align="start"
+                forceMount
+                className="hidden md:block w-[240px]"
+              >
+                <div className="flex flex-col gap-2">
+                  <Label>{PROTOCOL_MAP[previewProtocol]}</Label>
+                  <div className="text-sm text-muted-foreground">
+                    {POOL_DESCRIPTIONS[previewProtocol]}
+                  </div>
                 </div>
-              </div>
-            </HoverCardContent>
-          </PopoverPrimitive.Portal>
+              </HoverCardContent>
+            </PopoverPrimitive.Portal>
+          )}
           <Command className="flex items-center gap-1">
             <CommandList>
               <HoverCardTrigger />
               <CommandGroup>
-                {POOL_TYPES.map((el) => (
+                {availableProtocols.map((protocol) => (
                   <ProtocolItem
                     selected={values}
-                    key={el}
-                    protocol={el}
-                    onPeek={(protocol) => setPeekedProtocol(protocol)}
-                    onSelect={() =>
-                      protocolHandler(el.toUpperCase() as SushiSwapCmsProtocol)
-                    }
+                    key={protocol}
+                    protocol={protocol}
+                    onPeek={setPeekedProtocol}
+                    onSelect={() => protocolHandler(protocol)}
                   />
                 ))}
               </CommandGroup>
@@ -145,10 +142,10 @@ export const TableFiltersPoolType: FC = () => {
 }
 
 interface ProtocolItemProps {
-  protocol: SushiSwapCmsProtocol
+  protocol: PoolFilterProtocol
   onSelect: () => void
-  selected: SushiSwapCmsProtocol[]
-  onPeek: (model: SushiSwapCmsProtocol) => void
+  selected: PoolFilterProtocol[]
+  onPeek: (protocol: PoolFilterProtocol) => void
 }
 
 const ProtocolItem: FC<ProtocolItemProps> = ({

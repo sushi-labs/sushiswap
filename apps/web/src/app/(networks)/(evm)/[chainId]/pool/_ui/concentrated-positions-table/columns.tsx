@@ -1,32 +1,36 @@
 import { SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import type { ColumnDef } from '@tanstack/react-table'
-import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
+import type { ReactNode } from 'react'
 import { formatUSD } from 'sushi'
-import { PoolNameCellV3 } from './pool-name-cell-v3'
-import { PriceRangeCell } from './price-range-cell'
+import { SushiSwapProtocol } from 'sushi/evm'
+import { PoolNameCell, type PoolNameCellProps } from './pool-name-cell'
 
-export const PRICE_RANGE_COLUMN: ColumnDef<
-  ConcentratedLiquidityPositionWithV3Pool,
-  unknown
-> = {
-  id: 'priceRange',
-  header: 'Price range',
-  cell: (props) => <PriceRangeCell {...props.row} />,
-  meta: {
-    disableLink: true,
-    body: {
-      skeleton: <SkeletonText fontSize="lg" />,
-    },
-  },
+export interface ConcentratedPositionTableRow
+  extends Omit<PoolNameCellProps, 'positionId'> {
+  tokenId: string
+  href: string
+  range: ReactNode
+  positionUSD: number | undefined
+  feesUSD: number | undefined
+  isFeesLoading?: boolean
+  onSelect?(): void
 }
 
-export const NAME_COLUMN_V3: ColumnDef<
-  ConcentratedLiquidityPositionWithV3Pool,
-  unknown
-> = {
+const skeleton = { body: { skeleton: <SkeletonText fontSize="lg" /> } }
+
+const nameColumn: ColumnDef<ConcentratedPositionTableRow> = {
   id: 'name',
   header: 'Name',
-  cell: (props) => <PoolNameCellV3 {...props.row} />,
+  cell: ({ row }) => (
+    <PoolNameCell
+      {...row.original}
+      positionId={
+        row.original.protocol === SushiSwapProtocol.SUSHISWAP_V4
+          ? row.original.tokenId
+          : undefined
+      }
+    />
+  ),
   meta: {
     body: {
       skeleton: (
@@ -45,32 +49,49 @@ export const NAME_COLUMN_V3: ColumnDef<
   },
 }
 
-export const POSITION_SIZE_CELL: ColumnDef<
-  ConcentratedLiquidityPositionWithV3Pool,
-  unknown
-> = {
-  id: 'positionSize',
-  accessorFn: (row) => +row.position.positionUSD,
-  header: 'Position value',
-  cell: (props) => formatUSD(props.row.original.position.positionUSD),
-  meta: {
-    body: {
-      skeleton: <SkeletonText fontSize="lg" />,
-    },
-  },
+const priceRangeColumn: ColumnDef<ConcentratedPositionTableRow> = {
+  id: 'priceRange',
+  header: 'Price range',
+  cell: ({ row }) => row.original.range,
+  meta: { ...skeleton, disableLink: true },
 }
 
-export const POSITION_UNCLAIMED_CELL: ColumnDef<
-  ConcentratedLiquidityPositionWithV3Pool,
-  unknown
-> = {
-  id: 'unclaimed',
-  accessorFn: (row) => +row.position.unclaimedUSD,
-  header: 'Unclaimed fees',
-  cell: (props) => formatUSD(props.row.original.position.unclaimedUSD),
-  meta: {
-    body: {
-      skeleton: <SkeletonText fontSize="lg" />,
-    },
-  },
+const positionValueColumn: ColumnDef<ConcentratedPositionTableRow> = {
+  id: 'positionSize',
+  accessorFn: (row) => row.positionUSD,
+  header: 'Position value',
+  cell: ({ row }) =>
+    row.original.positionUSD === undefined
+      ? '—'
+      : formatUSD(row.original.positionUSD),
+  meta: skeleton,
 }
+
+const unclaimedFeesColumn: ColumnDef<ConcentratedPositionTableRow> = {
+  id: 'unclaimed',
+  accessorFn: (row) => row.feesUSD,
+  header: 'Unclaimed fees',
+  cell: ({ row }) => {
+    const { feesUSD, isFeesLoading } = row.original
+    if (feesUSD !== undefined) return formatUSD(feesUSD)
+    return isFeesLoading ? <SkeletonText fontSize="lg" /> : '—'
+  },
+  meta: skeleton,
+}
+
+export const columns = [
+  nameColumn,
+  priceRangeColumn,
+  positionValueColumn,
+  unclaimedFeesColumn,
+]
+
+export const mobileColumns = [
+  nameColumn,
+  { id: 'blank-1', cell: () => null },
+  { id: 'blank-2', cell: () => null },
+  positionValueColumn,
+  unclaimedFeesColumn,
+  { id: 'blank-3', cell: () => null },
+  priceRangeColumn,
+]

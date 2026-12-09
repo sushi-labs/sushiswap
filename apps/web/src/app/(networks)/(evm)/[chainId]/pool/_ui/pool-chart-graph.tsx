@@ -4,8 +4,10 @@ import type {
   BladePool,
   RawV2Pool,
   RawV3Pool,
+  RawV4Pool,
   V2Pool,
   V3Pool,
+  V4Pool,
 } from '@sushiswap/graph-client/data-api'
 import { CardContent, SkeletonBox } from '@sushiswap/ui'
 import format from 'date-fns/format'
@@ -33,18 +35,24 @@ import { PoolChartType } from './pool-chart-types'
 interface PoolChartProps {
   chart: PoolChartType.Volume | PoolChartType.Fees | PoolChartType.TVL
   period: PoolChartPeriod
-  pool: RawV2Pool | V2Pool | RawV3Pool | V3Pool | BladePool
-  protocol: SushiSwapProtocol
+  pool: RawV2Pool | V2Pool | RawV3Pool | V3Pool | RawV4Pool | V4Pool | BladePool
   height?: number
 }
 
-type ChartPoint = [timestamp: number, value: number]
+type ChartPoint = [timestamp: number, value: number, fees: number]
 
 const bucketFields = {
   [PoolChartType.Volume]: 'volumeUSD',
   [PoolChartType.Fees]: 'feesUSD',
   [PoolChartType.TVL]: 'liquidityUSD',
 } as const
+
+const protocolColors = {
+  [SushiSwapProtocol.SUSHISWAP_V2]: statsChartColors.v2,
+  [SushiSwapProtocol.SUSHISWAP_V3]: statsChartColors.v3,
+  [SushiSwapProtocol.SUSHISWAP_V4]: statsChartColors.v4,
+  [SushiSwapProtocol.BLADE]: statsChartColors.blade,
+}
 
 // Keep the time cutoff stable while hover updates the chart header.
 function getChartPoints(
@@ -61,6 +69,7 @@ function getChartPoints(
     .map<ChartPoint>((bucket) => [
       bucket.date * 1000,
       bucket[bucketFields[chart]],
+      bucket.feesUSD,
     ])
     .reverse()
 }
@@ -77,9 +86,9 @@ export function PoolChartGraph({
   chart,
   period,
   pool,
-  protocol,
   height = 400,
 }: PoolChartProps): React.ReactElement {
+  const protocol = 'protocol' in pool ? pool.protocol : SushiSwapProtocol.BLADE
   const {
     data: buckets,
     isInitialLoading: isLoading,
@@ -100,12 +109,7 @@ export function PoolChartGraph({
 
   const [hovered, setHovered] = useState<ChartPoint>()
   const onMouseLeave = useCallback(() => setHovered(undefined), [])
-  const color =
-    protocol === SushiSwapProtocol.SUSHISWAP_V3
-      ? statsChartColors.v3
-      : protocol === SushiSwapProtocol.BLADE
-        ? statsChartColors.blade
-        : statsChartColors.v2
+  const color = protocolColors[protocol]
 
   const option = useMemo<EChartsOption>(
     () => ({
@@ -173,9 +177,9 @@ export function PoolChartGraph({
               <span className="text-2xl sm:text-3xl text-primary">
                 {formatUSD(value)}
               </span>
-              {chart === PoolChartType.Volume && 'swapFee' in pool && (
+              {chart === PoolChartType.Volume && point && 'swapFee' in pool && (
                 <span className="text-xs text-muted-foreground">
-                  · {formatUSD(value * Number(pool.swapFee))} earned
+                  · {formatUSD(point[2])} earned
                 </span>
               )}
             </div>

@@ -1,5 +1,8 @@
 'use client'
-import type { PoolChainId } from '@sushiswap/graph-client/data-api'
+import {
+  isSushiSwapV4ChainId,
+  type PoolChainId,
+} from '@sushiswap/graph-client/data-api'
 import { useIsMounted, useLocalStorage } from '@sushiswap/hooks'
 import { useSearchParams } from 'next/navigation'
 import {
@@ -10,38 +13,49 @@ import {
   useMemo,
   useState,
 } from 'react'
+import { PROTOCOL_MAP } from 'src/lib/constants'
 import {
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
   SushiSwapProtocol,
 } from 'sushi/evm'
 
-const createItems = (chainId: PoolChainId) => {
-  return [
-    {
-      id: 'sushiswap-v3' as const,
-      value: 'v3' as const,
-      protocol: SushiSwapProtocol.SUSHISWAP_V3,
-      disabled: !isSushiSwapV3ChainId(chainId),
-      children: <span>SushiSwap V3</span>,
-    },
-    {
-      id: 'sushiswap-v2' as const,
-      value: 'v2' as const,
-      protocol: SushiSwapProtocol.SUSHISWAP_V2,
-      disabled: !isSushiSwapV2ChainId(chainId),
-      children: <span>SushiSwap V2</span>,
-    },
-  ] as const
+const POSITION_PROTOCOLS = [
+  {
+    value: 'v3',
+    protocol: SushiSwapProtocol.SUSHISWAP_V3,
+    supportsChain: isSushiSwapV3ChainId,
+  },
+  {
+    value: 'v4',
+    protocol: SushiSwapProtocol.SUSHISWAP_V4,
+    supportsChain: isSushiSwapV4ChainId,
+  },
+  {
+    value: 'v2',
+    protocol: SushiSwapProtocol.SUSHISWAP_V2,
+    supportsChain: isSushiSwapV2ChainId,
+  },
+] as const
+
+export type PositionTabType = (typeof POSITION_PROTOCOLS)[number]['value']
+
+interface PositionTabOption {
+  value: PositionTabType
+  label: string
 }
 
-export type PositionTabType = ReturnType<typeof createItems>[number]['value']
+function getTabOptions(chainId: PoolChainId): PositionTabOption[] {
+  return POSITION_PROTOCOLS.filter(({ supportsChain }) =>
+    supportsChain(chainId),
+  ).map(({ value, protocol }) => ({ value, label: PROTOCOL_MAP[protocol] }))
+}
 
 interface State {
   state: {
     tab: PositionTabType
     hideClosedPositions: boolean
-    tabOptions: ReturnType<typeof createItems>
+    tabOptions: PositionTabOption[]
   }
   mutate: {
     setTab: (tab: PositionTabType) => void
@@ -62,19 +76,16 @@ const PositionFiltersProvider: FC<PositionFiltersProviderProps> = ({
   children,
   chainId,
 }) => {
-  const tabOptions = useMemo(() => createItems(chainId), [chainId])
+  const tabOptions = useMemo(() => getTabOptions(chainId), [chainId])
   const searchParams = useSearchParams()
   const urlTabOption = tabOptions.find(
-    (item) => item.value === searchParams.get('tab') && !item.disabled,
+    (item) => item.value === searchParams.get('tab'),
   )
 
-  // Find the first non-disabled tab as default
-  const defaultTab = useMemo(() => {
-    if (urlTabOption) return urlTabOption.value
-    const firstAvailable = tabOptions.find((item) => !item.disabled)
-    return firstAvailable?.value || 'v3'
-  }, [tabOptions, urlTabOption])
-  const [tab, setTab] = useLocalStorage<PositionTabType>('tab', defaultTab)
+  const defaultTab = urlTabOption?.value ?? tabOptions[0]?.value ?? 'v3'
+  const [savedTab, setTab] = useLocalStorage<PositionTabType>('tab', defaultTab)
+  const tab =
+    tabOptions.find((item) => item.value === savedTab)?.value ?? defaultTab
 
   // An explicit URL selection takes precedence over the saved preference.
   // Synchronize URL/network changes so the dropdown remains free to change tabs.

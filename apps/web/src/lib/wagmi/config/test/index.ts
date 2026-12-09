@@ -1,5 +1,5 @@
 import { mock } from '@wagmi/connectors'
-import type { Config } from '@wagmi/core'
+import { type Config, createConnector } from '@wagmi/core'
 import { isPrivyE2eEnabled } from 'src/lib/wallet/privy/privy-e2e-mode'
 import {
   hasPrivyEvmReconnectIntent,
@@ -7,7 +7,13 @@ import {
   privyEvmConnector,
 } from 'src/lib/wallet/privy/privy-evm-connector'
 import type { EvmChainId } from 'sushi/evm'
-import { type HttpTransport, http } from 'viem'
+import {
+  type EIP1193Parameters,
+  type EIP1193RequestOptions,
+  type HttpTransport,
+  http,
+  type WalletRpcSchema,
+} from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
 import { createConfig } from 'wagmi'
 import {
@@ -27,7 +33,7 @@ const testWalletIndex = Number(
 
 export const createTestConfig = () => {
   const storage = createConnectorRestoringStorage()
-  const mockConnector = mock({
+  const mockConnectorFactory = mock({
     accounts: [
       accounts.map((x) => privateKeyToAccount(x.privateKey))[testWalletIndex]
         .address,
@@ -35,6 +41,35 @@ export const createTestConfig = () => {
     features: {
       reconnect: true,
     },
+  })
+
+  const mockConnector = createConnector((config) => {
+    const connector = mockConnectorFactory(config)
+    return {
+      ...connector,
+      async getProvider(parameters) {
+        const provider = await connector.getProvider.call(this, parameters)
+        const chain =
+          config.chains.find(({ id }) => id === parameters?.chainId) ??
+          config.chains[0]
+        // A fork-backed swap can return its hash after the mock's 10s default.
+        const transport = http(chain.rpcUrls.default.http[0], {
+          timeout: 60_000,
+          retryCount: 0,
+        })({ chain })
+        return {
+          ...provider,
+          request(
+            args: EIP1193Parameters<WalletRpcSchema>,
+            options?: EIP1193RequestOptions,
+          ): Promise<unknown> {
+            if (args.method === 'eth_sendTransaction')
+              return transport.request(args, options)
+            return provider.request(args, options)
+          },
+        }
+      },
+    }
   })
 
   const config: Config = createConfig({

@@ -19,20 +19,30 @@ interface AllocationAsset {
 export function useAllocationAsset({
   amount,
   currency: token = amount?.currency,
+  valueUSD,
+  unwrap = true,
 }: {
   amount?: Amount<AllocationCurrency>
   currency?: AllocationCurrency
+  valueUSD?: number
+  unwrap?: boolean
 }): AllocationAsset {
   const currency =
-    token instanceof EvmToken && token.chainId !== EvmChainId.ARC
+    unwrap && token instanceof EvmToken && token.chainId !== EvmChainId.ARC
       ? unwrapEvmToken(token)
       : token
   const color = useCurrencyIconColor(currency)
   const isZero = amount?.amount === 0n
   const { data, isLoading } = useAmountUsd({
     amount,
-    enabled: Boolean(amount) && !isZero,
+    enabled: valueUSD === undefined && Boolean(amount) && !isZero,
   })
 
-  return { amount, currency, color, value: isZero ? 0 : data, isLoading }
+  return {
+    amount,
+    currency,
+    color,
+    value: valueUSD ?? (isZero ? 0 : data),
+    isLoading,
+  }
 }

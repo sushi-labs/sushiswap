@@ -43,11 +43,7 @@ export const LiquidityHero = ({ chainId }: { chainId: ChainId }) => {
             </Button>
           </LinkInternal>
           <CreatePoolDropdown chainId={chainId}>
-            <Button
-              asChild
-              variant="ghost"
-              className="!w-full md:w-fit md:!px-8"
-            >
+            <Button variant="ghost" className="!w-full md:w-fit md:!px-8">
               Create Pool
             </Button>
           </CreatePoolDropdown>

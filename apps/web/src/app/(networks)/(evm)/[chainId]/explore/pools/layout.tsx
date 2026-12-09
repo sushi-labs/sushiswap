@@ -6,6 +6,7 @@ import type React from 'react'
 import { Suspense } from 'react'
 import { PoolsFiltersProvider } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { POOL_SUPPORTED_NETWORKS } from 'src/config'
+import { getPoolProtocols } from 'src/lib/pool/pool-protocols'
 import { isEvmChainId } from 'sushi/evm'
 import { getStaticChainParams } from '~evm/[chainId]/get-static-chain-params'
 import { LiquidityHero } from '../../_ui/liquidity-hero'
@@ -47,7 +48,11 @@ export default async function ExploreLayout(props: {
             <GlobalStatsCharts chainId={chainId} />
           </Container>
           <section className="flex flex-col flex-1">
-            <PoolsFiltersProvider>{children}</PoolsFiltersProvider>
+            <PoolsFiltersProvider
+              availableProtocols={getPoolProtocols(chainId)}
+            >
+              {children}
+            </PoolsFiltersProvider>
           </section>
         </main>
       </Suspense>

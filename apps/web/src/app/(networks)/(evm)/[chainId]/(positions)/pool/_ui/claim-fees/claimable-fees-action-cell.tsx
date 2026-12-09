@@ -28,7 +28,7 @@ export function ClaimableFeesActionCell({
       </Connect>
       <DialogClose asChild>
         <LinkInternal
-          href={`/${getEvmChainById(original.chainId).key}/pool?tab=v3`}
+          href={`/${getEvmChainById(original.chainId).key}/pool?tab=${original.protocol}`}
           className={buttonVariants({
             size: 'sm',
             variant: 'ghost',

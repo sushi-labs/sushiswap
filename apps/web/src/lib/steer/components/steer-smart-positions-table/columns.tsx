@@ -57,7 +57,7 @@ export const STEER_NAME_COLUMN: ColumnDef<
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  {ProtocolBadge[SushiSwapProtocol.SUSHISWAP_V3]}
+                  <ProtocolBadge protocol={SushiSwapProtocol.SUSHISWAP_V3} />
                 </TooltipTrigger>
                 <TooltipContent>
                   <p>Protocol version</p>

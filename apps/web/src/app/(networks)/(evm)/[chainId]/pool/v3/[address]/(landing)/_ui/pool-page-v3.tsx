@@ -3,40 +3,29 @@
 import { hydrateV3Pool, type RawV3Pool } from '@sushiswap/graph-client/data-api'
 import {
   Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardLabel,
-  CardTitle,
   Container,
-  classNames,
   LinkInternal,
   Message,
   Separator,
-  SkeletonText,
 } from '@sushiswap/ui'
-import { type FC, useMemo } from 'react'
+import { type ReactElement, useMemo } from 'react'
 import { LiquidityAllocationCard } from 'src/lib/components/liquidity-allocation-card'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
 import { useRewardCampaigns } from 'src/lib/hooks/react-query/rewards/use-reward-campaigns'
 import { useConcentratedLiquidityPoolReserves } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool-reserves'
-import { formatUSD } from 'sushi'
 import { getEvmChainById, isMerklChainId } from 'sushi/evm'
-import { ConcentratedLiquidityProvider } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
+import { PoolStatisticsCharts } from '~evm/[chainId]/pool/_ui/pool-statistics-charts'
+import { PoolStatsCard } from '~evm/[chainId]/pool/_ui/pool-stats-card'
 import { KatanaStakingMessage } from '../../_ui/katana-staking-message'
+import { LiquidityDepthWidget } from './liquidity-depth-widget'
 import { PoolRewardDistributionsCard } from './pool-reward-distributions-card'
 import { PoolTransactionsV3 } from './pool-transactions-v3'
-import { StatisticsChartsV3 } from './statistics-chart-v3'
 
-const PoolPageV3: FC<{ pool: RawV3Pool }> = ({ pool }) => {
-  return (
-    <ConcentratedLiquidityProvider>
-      <Pool pool={pool} />
-    </ConcentratedLiquidityProvider>
-  )
-}
-
-const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
+export function PoolPageV3({
+  pool: rawPool,
+}: {
+  pool: RawV3Pool
+}): ReactElement {
   const pool = useMemo(() => hydrateV3Pool(rawPool), [rawPool])
 
   const { chainId, address } = pool
@@ -87,7 +76,10 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
         </Message>
       )}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_45%]">
-        <StatisticsChartsV3 address={address} chainId={chainId} pool={pool} />
+        <PoolStatisticsCharts
+          pool={pool}
+          depthChart={<LiquidityDepthWidget pool={pool} />}
+        />
         <div className="flex flex-col gap-6">
           <LiquidityAllocationCard
             title="Pool Liquidity"
@@ -95,61 +87,7 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
             amount1={reserves?.[1]}
             isLoading={isReservesLoading}
           />
-          <Card variant="outline">
-            <CardHeader>
-              <CardTitle>
-                <div className="flex flex-col justify-between md:flex-row gap-y-4">
-                  Statistics
-                </div>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 gap-3">
-                <div>
-                  <CardLabel>Volume (24h)</CardLabel>
-                  {poolStats ? (
-                    <div className="text-xl font-semibold">
-                      {formatUSD(poolStats.volumeUSD1d ?? 0)}{' '}
-                      <span
-                        className={classNames(
-                          'text-xs',
-                          poolStats['volumeUSD1dChange'] > 0
-                            ? 'text-green'
-                            : 'text-red',
-                        )}
-                      >
-                        ({poolStats['volumeUSD1dChange'].toFixed(2)}
-                        %)
-                      </span>
-                    </div>
-                  ) : (
-                    <SkeletonText />
-                  )}
-                </div>
-                <div>
-                  <CardLabel>Fees (24h)</CardLabel>
-                  {poolStats ? (
-                    <div className="text-xl font-semibold">
-                      {formatUSD(poolStats.feesUSD1d ?? 0)}{' '}
-                      <span
-                        className={classNames(
-                          'text-xs',
-                          poolStats['feesUSD1dChange'] > 0
-                            ? 'text-green'
-                            : 'text-red',
-                        )}
-                      >
-                        ({poolStats['feesUSD1dChange'].toFixed(2)}
-                        %)
-                      </span>
-                    </div>
-                  ) : (
-                    <SkeletonText />
-                  )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <PoolStatsCard stats={poolStats} />
         </div>
       </div>
       <div className="py-4">
@@ -165,5 +103,3 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
     </Container>
   )
 }
-
-export { PoolPageV3 }

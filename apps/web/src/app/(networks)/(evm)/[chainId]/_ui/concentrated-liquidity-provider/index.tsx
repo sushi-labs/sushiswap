@@ -11,11 +11,11 @@ import {
 } from 'react'
 import { Bound, Field } from 'src/lib/constants'
 import { getTickToPrice, tryParseTick } from 'src/lib/functions'
+import type { RangeTick } from 'src/lib/pool/cl'
 import { useConcentratedLiquidityPool } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool'
 import { Amount, Price, withoutScientificNotation } from 'sushi'
 import {
   type EvmCurrency,
-  EvmNative,
   type EvmToken,
   encodeSqrtRatioX96,
   getPriceRangeWithTokenRatio,
@@ -33,14 +33,25 @@ import {
   type ConcentratedLiquidityState,
   concentratedLiquidityReducer,
   initialConcentratedLiquidityState,
+  type RangePreset,
 } from './state'
 
 type Api = {
-  onFieldAInput(typedValue: string, noLiquidity: boolean | undefined): void
-  onFieldBInput(typedValue: string, noLiquidity: boolean | undefined): void
+  onFieldAInput(typedValue: string, noLiquidity?: boolean): void
+  onFieldBInput(typedValue: string, noLiquidity?: boolean): void
   onLeftRangeInput(typedValue: string): void
   onRightRangeInput(typedValue: string): void
-  onStartPriceInput(typedValue: string): void
+  onStartPriceInput(
+    typedValue: string,
+    currencies?: readonly [base: string, quote: string],
+  ): void
+  setRangeBound(pair: string, bound: Bound, tick: RangeTick | undefined): void
+  setRange(
+    pair: string,
+    lower: RangeTick | undefined,
+    upper: RangeTick | undefined,
+    preset?: RangePreset,
+  ): void
   resetMintState(): void
   setFullRange(): void
   setWeightLockedCurrencyBase(value: number | undefined): void
@@ -63,10 +74,7 @@ export const ConcentratedLiquidityProvider: FC<{ children: ReactNode }> = ({
   )
 
   const api = useMemo(() => {
-    const onFieldAInput = (
-      typedValue: string,
-      noLiquidity: boolean | undefined,
-    ) =>
+    const onFieldAInput = (typedValue: string, noLiquidity?: boolean) =>
       dispatch({
         type: 'typeInput',
         field: Field.CURRENCY_A,
@@ -74,10 +82,7 @@ export const ConcentratedLiquidityProvider: FC<{ children: ReactNode }> = ({
         noLiquidity: noLiquidity === true,
       })
 
-    const onFieldBInput = (
-      typedValue: string,
-      noLiquidity: boolean | undefined,
-    ) =>
+    const onFieldBInput = (typedValue: string, noLiquidity?: boolean) =>
       dispatch({
         type: 'typeInput',
         field: Field.CURRENCY_B,
@@ -105,8 +110,21 @@ export const ConcentratedLiquidityProvider: FC<{ children: ReactNode }> = ({
       // }
     }
 
-    const onStartPriceInput = (typedValue: string) =>
-      dispatch({ type: 'typeStartPriceInput', typedValue })
+    const onStartPriceInput: Api['onStartPriceInput'] = (
+      typedValue,
+      currencies,
+    ) => dispatch({ type: 'typeStartPriceInput', typedValue, currencies })
+    const setRangeBound = (
+      pair: string,
+      bound: Bound,
+      tick: RangeTick | undefined,
+    ) => dispatch({ type: 'setRangeBound', pair, bound, tick })
+    const setRange = (
+      pair: string,
+      lower: RangeTick | undefined,
+      upper: RangeTick | undefined,
+      preset?: RangePreset,
+    ) => dispatch({ type: 'setRange', pair, lower, upper, preset })
     const resetMintState = () => dispatch({ type: 'resetMintState' })
     const setFullRange = () => dispatch({ type: 'setFullRange' })
     const setWeightLockedCurrencyBase = (value: number | undefined) =>
@@ -122,6 +140,8 @@ export const ConcentratedLiquidityProvider: FC<{ children: ReactNode }> = ({
       onLeftRangeInput,
       onRightRangeInput,
       onStartPriceInput,
+      setRangeBound,
+      setRange,
       setWeightLockedCurrencyBase,
       setIndependentRangeField,
     }

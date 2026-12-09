@@ -22,6 +22,12 @@ export const AnalyticsDayBucketsQuery = graphql(
       volumeUSD
       liquidityUSD
     }
+    v4 {
+      id
+      date
+      volumeUSD
+      liquidityUSD
+    }
     blade {
       id
       date
@@ -57,18 +63,17 @@ export async function getAnalyticsDayBuckets(
       const sixMonthsAgo = new Date()
       sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6)
       const sixMonthsAgoTimestamp = Math.floor(sixMonthsAgo.getTime() / 1000)
+      const { v2, v3, v4, blade } = result.sushiDayBuckets
+
+      function isRecentBucket(bucket: { date: number }): boolean {
+        return bucket.date >= sixMonthsAgoTimestamp
+      }
 
       return {
-        v2: result.sushiDayBuckets.v2.filter(
-          (bucket) => bucket.date >= sixMonthsAgoTimestamp,
-        ),
-        v3: result.sushiDayBuckets.v3.filter(
-          (bucket) => bucket.date >= sixMonthsAgoTimestamp,
-        ),
-        blade:
-          result.sushiDayBuckets.blade?.filter(
-            (bucket) => bucket.date >= sixMonthsAgoTimestamp,
-          ) ?? [],
+        v2: v2.filter(isRecentBucket),
+        v3: v3.filter(isRecentBucket),
+        v4: v4?.filter(isRecentBucket) ?? [],
+        blade: blade?.filter(isRecentBucket) ?? [],
       }
     }
   } catch {
@@ -77,6 +82,7 @@ export async function getAnalyticsDayBuckets(
   return {
     v2: [],
     v3: [],
+    v4: [],
     blade: [],
   }
 }

@@ -1,17 +1,7 @@
 'use client'
 
 import { createErrorToast, createToast } from '@sushiswap/notifications'
-import {
-  Button,
-  Currency,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Dots,
-  Switch,
-} from '@sushiswap/ui'
+import { Button, Dots, Switch } from '@sushiswap/ui'
 import { useQueryClient } from '@tanstack/react-query'
 import type React from 'react'
 import {
@@ -39,7 +29,6 @@ import {
   EvmChainId,
   type EvmCurrency,
   EvmNative,
-  getEvmChainById,
   isSushiSwapV3ChainId,
   NonfungiblePositionManager,
   SUSHISWAP_V3_POSITION_MANAGER,
@@ -54,6 +43,7 @@ import {
   useWaitForTransactionReceipt,
 } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
+import { ClaimFeesReview } from './claim-fees-review'
 
 interface ConcentratedLiquidityCollectAllDialog {
   positions: ConcentratedLiquidityPositionWithV3Pool[]
@@ -183,10 +173,6 @@ export const ConcentratedLiquidityCollectAllDialogContent: FC<
     amounts: aggregatedAmounts,
   })
 
-  const totalFeeValue = useMemo(() => {
-    return feeValues.reduce((sum, value) => sum + value, 0)
-  }, [feeValues])
-
   const prepare = useMemo(() => {
     if (!isSushiSwapV3ChainId(chainId)) return
 
@@ -291,55 +277,14 @@ export const ConcentratedLiquidityCollectAllDialogContent: FC<
             {typeof children === 'function'
               ? children({ amounts: aggregatedAmounts })
               : children}
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Claim V3 Fees</DialogTitle>
-                <DialogDescription>
-                  On {getEvmChainById(chainId).name}
-                </DialogDescription>
-              </DialogHeader>
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-secondary border border-accent">
-                  <span className="font-semibold text-sm text-primary">
-                    Total Value
-                  </span>
-                  <span className="font-semibold text-sm text-primary">
-                    ${totalFeeValue.toFixed(2)}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-3 p-4 rounded-2xl bg-secondary border border-accent">
-                  <span className="text-xs text-muted-foreground">
-                    You'll receive collected fees:
-                  </span>
-                  <div className="flex flex-col gap-4">
-                    {aggregatedAmounts.map((amount, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center justify-between"
-                      >
-                        <div className="flex items-center gap-2">
-                          <Currency.Icon
-                            currency={amount.currency}
-                            width={18}
-                            height={18}
-                          />
-                          <span className="text-sm text-muted-foreground font-medium">
-                            {amount.currency.symbol}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm text-primary font-semibold">
-                            {amount.toSignificant(6)}
-                          </span>
-                          <span className="text-sm text-muted-foreground">
-                            ${feeValues[i].toFixed(1)}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                {hasNativeToken && chainId !== EvmChainId.ARC && (
+            <ClaimFeesReview
+              chainId={chainId}
+              version="V3"
+              amounts={aggregatedAmounts}
+              feeValues={feeValues}
+              options={
+                hasNativeToken &&
+                chainId !== EvmChainId.ARC && (
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm text-muted-foreground">
                       Receive {nativeToken?.wrap().symbol} instead of{' '}
@@ -350,28 +295,27 @@ export const ConcentratedLiquidityCollectAllDialogContent: FC<
                       onCheckedChange={setReceiveWrapped}
                     />
                   </div>
+                )
+              }
+            >
+              <Button
+                fullWidth
+                size="xl"
+                loading={!send || isWritePending}
+                onClick={() => send?.(confirm)}
+                disabled={isSimulationError}
+                testId="confirm-claim-fees"
+                type="button"
+              >
+                {isSimulationError ? (
+                  'Shoot! Something went wrong :('
+                ) : isWritePending ? (
+                  <Dots>Confirm Claim</Dots>
+                ) : (
+                  'Claim'
                 )}
-              </div>
-              <DialogFooter>
-                <Button
-                  fullWidth
-                  size="xl"
-                  loading={!send || isWritePending}
-                  onClick={() => send?.(confirm)}
-                  disabled={isSimulationError}
-                  testId="confirm-claim-fees"
-                  type="button"
-                >
-                  {isSimulationError ? (
-                    'Shoot! Something went wrong :('
-                  ) : isWritePending ? (
-                    <Dots>Confirm Claim</Dots>
-                  ) : (
-                    'Claim'
-                  )}
-                </Button>
-              </DialogFooter>
-            </DialogContent>
+              </Button>
+            </ClaimFeesReview>
           </>
         )}
       </DialogReview>
