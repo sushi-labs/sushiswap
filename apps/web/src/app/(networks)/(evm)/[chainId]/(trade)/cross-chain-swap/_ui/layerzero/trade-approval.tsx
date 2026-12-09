@@ -32,22 +32,27 @@ export function LayerZeroTradeApproval({
         Token approval unavailable
       </Button>
     )
-  if (!approvals.data)
-    return (
-      <Button fullWidth size="xl" disabled>
-        <Dots>Checking token approval</Dots>
-      </Button>
-    )
+  const checkingApproval = (
+    <Button fullWidth size="xl" disabled>
+      <Dots>Checking token approval</Dots>
+    </Button>
+  )
+  if (!approvals.data) return checkingApproval
   return (
     <ApproveERC20Multiple
       id="approve-erc20"
       amounts={approvals.data}
       fullWidth
       size="xl"
+      {...(approvals.isPlaceholderData ? { disabled: true } : {})}
     >
-      <ApprovedTransfer quote={quote} sourceNetworkFee={sourceNetworkFee}>
-        {children}
-      </ApprovedTransfer>
+      {approvals.isPlaceholderData ? (
+        checkingApproval
+      ) : (
+        <ApprovedTransfer quote={quote} sourceNetworkFee={sourceNetworkFee}>
+          {children}
+        </ApprovedTransfer>
+      )}
     </ApproveERC20Multiple>
   )
 }

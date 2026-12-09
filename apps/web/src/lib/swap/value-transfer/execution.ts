@@ -87,13 +87,12 @@ function canonicalValue(value: unknown): unknown {
 }
 
 function assertReviewedStepsAreUnchanged(
-  trade: ValueTransferTrade,
+  reviewedSteps: readonly ValueTransferUserStep[],
   steps: readonly ValueTransferUserStep[],
 ): void {
-  if (!trade.quote.userSteps?.length) return
   // Allow the API to omit satisfied approvals or add an allowance reset. The
   // actual transfer and signed order must retain the reviewed execution bounds.
-  const original = trade.quote.userSteps.filter(
+  const original = reviewedSteps.filter(
     (step) => !isValueTransferApproval(step),
   )
   const executable = steps.filter((step) => !isValueTransferApproval(step))
@@ -177,27 +176,17 @@ function assertOrderMatchesTrade(
     Number(message.endTime) * 1000 <= Date.now()
   )
     throw new Error('The signature does not match the reviewed transfer')
-
-  const original = trade.quote.userSteps?.find(
-    (candidate) => candidate.type === 'SIGNATURE',
-  )
-  if (
-    original?.type === 'SIGNATURE' &&
-    (original.signature.typedData.domain.verifyingContract.toLowerCase() !==
-      domain.verifyingContract.toLowerCase() ||
-      original.signature.typedData.message.srcEid !== message.srcEid ||
-      original.signature.typedData.message.dstEid !== message.dstEid)
-  )
-    throw new Error('The signature route changed. Review a new quote.')
 }
 
 export function validateValueTransferUserSteps(
   trade: ValueTransferTrade,
   steps: readonly ValueTransferUserStep[],
   metadata: ValueTransferMetadataResponse,
+  reviewedSteps?: readonly ValueTransferUserStep[],
 ): void {
   assertValueTransferQuoteIsCurrent(trade)
-  assertReviewedStepsAreUnchanged(trade, steps)
+  if (reviewedSteps?.length)
+    assertReviewedStepsAreUnchanged(reviewedSteps, steps)
   if (steps.length === 0 || steps.every(isValueTransferApproval)) {
     throw new Error('The transfer has no executable bridge step')
   }

@@ -147,14 +147,15 @@ describe('Value Transfer execution bounds', () => {
   it('pins reviewed calldata and full typed-data order when rebuilding user steps', () => {
     for (const aori of [false, true]) {
       const trade = makeExecutionTrade(aori)
-      const steps = structuredClone(trade.quote.userSteps ?? [])
+      const reviewedSteps = trade.quote.userSteps ?? []
+      const steps = structuredClone(reviewedSteps)
       const step = steps[1]
       if (step?.type === 'TRANSACTION' && step.chainType === 'EVM')
         step.transaction.encoded.data = '0x1234'
       if (step?.type === 'SIGNATURE')
         step.signature.typedData.message.startTime = '1'
       expect(() =>
-        validateValueTransferUserSteps(trade, steps, metadata),
+        validateValueTransferUserSteps(trade, steps, metadata, reviewedSteps),
       ).toThrow('changed')
     }
   })

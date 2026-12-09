@@ -32,14 +32,17 @@ const { mountedChecker, unmountedChecker } = vi.hoisted(() => ({
   unmountedChecker: vi.fn(),
 }))
 vi.mock('src/lib/wagmi/systems/checker/approve-erc20-multiple', () => ({
-  ApproveERC20Multiple: ({ children }: PropsWithChildren) => {
+  ApproveERC20Multiple: ({
+    children,
+    disabled,
+  }: PropsWithChildren<{ disabled?: boolean }>) => {
     useEffect(() => {
       mountedChecker()
       return () => {
         unmountedChecker()
       }
     }, [])
-    return children
+    return <div data-checker-disabled={disabled || undefined}>{children}</div>
   },
 }))
 vi.mock('@sushiswap/ui', () => ({
@@ -245,7 +248,7 @@ describe('Value Transfer approval discovery', () => {
     )
   }
 
-  async function render(quote: ValueTransferTrade): Promise<void> {
+  async function renderQuote(quote: ValueTransferTrade): Promise<void> {
     await act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
@@ -253,15 +256,30 @@ describe('Value Transfer approval discovery', () => {
         </QueryClientProvider>,
       )
     })
+  }
+
+  async function waitForApproval(): Promise<void> {
     await act(async () => {
       await vi.waitFor(() => {
-        expect(result.isPending).toBe(false)
+        expect(result.isFetching).toBe(false)
       })
     })
   }
 
+  async function render(quote: ValueTransferTrade): Promise<void> {
+    await renderQuote(quote)
+    await waitForApproval()
+  }
+
   beforeEach(() => {
     fetchMock.mockReset()
+    fetchMock.mockImplementation(async (path: string) =>
+      Response.json(
+        path.endsWith('metadata')
+          ? metadata
+          : { userSteps: makeExecutionTrade().quote.userSteps },
+      ),
+    )
     mountedChecker.mockClear()
     unmountedChecker.mockClear()
     vi.stubGlobal('fetch', fetchMock)
@@ -280,15 +298,8 @@ describe('Value Transfer approval discovery', () => {
     vi.unstubAllGlobals()
   })
 
-  it('builds omitted user steps and reuses validated metadata across quote refreshes', async () => {
+  it('builds approval steps even when the quote includes different steps', async () => {
     const quote = makeExecutionTrade()
-    fetchMock.mockImplementation(async (path: string) => ({
-      ok: true,
-      json: async () =>
-        path.endsWith('metadata')
-          ? metadata
-          : { userSteps: quote.quote.userSteps },
-    }))
     await render({ ...quote, quote: { ...quote.quote, userSteps: undefined } })
     expect(result.isSuccess).toBe(true)
     expect(result.data).toHaveLength(1)
@@ -299,27 +310,57 @@ describe('Value Transfer approval discovery', () => {
         body: JSON.stringify({ quoteId: quote.quote.id }),
       }),
     )
-    await render({ ...quote, quote: { ...quote.quote, id: 'new-quote' } })
+    await render({
+      ...quote,
+      quote: {
+        ...quote.quote,
+        id: 'new-quote',
+        userSteps: quote.quote.userSteps?.slice(1),
+      },
+    })
     expect(result.isSuccess).toBe(true)
+    expect(result.data).toHaveLength(1)
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/cross-chain/value-transfer/build-user-steps',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({ quoteId: 'new-quote' }),
+      }),
+    )
     expect(
       fetchMock.mock.calls.filter(([path]) => path.endsWith('metadata')),
     ).toHaveLength(1)
   })
 
   it('keeps the approval checker mounted when a refreshed quote validates with cached metadata', async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => metadata })
     const quote = makeExecutionTrade()
     await render(quote)
     expect(mountedChecker).toHaveBeenCalledOnce()
     expect(unmountedChecker).not.toHaveBeenCalled()
-    await render({ ...quote, quote: { ...quote.quote, id: 'refreshed-quote' } })
+    const build = Promise.withResolvers<Response>()
+    fetchMock.mockImplementationOnce(() => build.promise)
+    await renderQuote({
+      ...quote,
+      quote: { ...quote.quote, id: 'refreshed-quote' },
+    })
+    expect(
+      container.querySelector('[data-checker-disabled="true"]'),
+    ).not.toBeNull()
+    expect(container.textContent).not.toContain('Ready to review')
+    expect(mountedChecker).toHaveBeenCalledOnce()
+    expect(unmountedChecker).not.toHaveBeenCalled()
+    await act(async () => {
+      build.resolve(Response.json({ userSteps: quote.quote.userSteps }))
+    })
+    await waitForApproval()
     expect(result.isSuccess).toBe(true)
+    expect(container.querySelector('[data-checker-disabled]')).toBeNull()
+    expect(container.textContent).toContain('Ready to review')
     expect(mountedChecker).toHaveBeenCalledOnce()
     expect(unmountedChecker).not.toHaveBeenCalled()
   })
 
   it('refreshes stale deployment metadata without dropping an existing approval checker', async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => metadata })
     const quote = makeExecutionTrade()
     await render(quote)
     queryClient.setQueryData(['value-transfer-metadata'], metadata, {
@@ -332,11 +373,12 @@ describe('Value Transfer approval discovery', () => {
     expect(result.isSuccess).toBe(true)
     expect(mountedChecker).toHaveBeenCalledOnce()
     expect(unmountedChecker).not.toHaveBeenCalled()
-    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(
+      fetchMock.mock.calls.filter(([path]) => path.endsWith('metadata')),
+    ).toHaveLength(2)
   })
 
   it('does not carry cached approval controls onto a changed invalid token', async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => metadata })
     const quote = makeExecutionTrade()
     await render(quote)
     await render({
@@ -350,8 +392,13 @@ describe('Value Transfer approval discovery', () => {
   })
 
   it('fails closed if metadata cannot validate the returned spender', async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({}) })
-    await render(makeExecutionTrade())
+    const quote = makeExecutionTrade()
+    fetchMock.mockImplementation(async (path: string) =>
+      Response.json(
+        path.endsWith('metadata') ? {} : { userSteps: quote.quote.userSteps },
+      ),
+    )
+    await render(quote)
     expect(result.isError).toBe(true)
     expect(result.data).toBeUndefined()
     expect(result.error?.message).toContain(
