@@ -31,7 +31,11 @@ export function installApiMocks(mocks: NetworkMocks, fork: Fork): void {
     SUSHI[chainId],
     fork.token,
   ]
-  const browseNetworks = [EvmChainId.BASE, EvmChainId.ETHEREUM] as const
+  const browseNetworks = [
+    EvmChainId.BASE,
+    EvmChainId.ETHEREUM,
+    EvmChainId.KATANA,
+  ] as const
 
   function tokenFixture(requestedChainId: unknown): {
     native: EvmNative

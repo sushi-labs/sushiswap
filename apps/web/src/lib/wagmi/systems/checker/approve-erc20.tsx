@@ -35,11 +35,13 @@ interface ApproveERC20Props<TChainId extends EvmChainId | SvmChainId>
   amount: Amount<CurrencyFor<TChainId>> | undefined
   contract: AddressFor<TChainId> | undefined
   enabled?: boolean
+  defaultApproveMax?: boolean
 }
 
-function ApproveERC20<TChainId extends EvmChainId | SvmChainId>(
-  props: ApproveERC20Props<TChainId>,
-) {
+function ApproveERC20<TChainId extends EvmChainId | SvmChainId>({
+  defaultApproveMax,
+  ...props
+}: ApproveERC20Props<TChainId>) {
   if (props.amount && isSvmChainId(props.amount.currency.chainId)) {
     return <>{props.children}</>
   }
@@ -48,7 +50,7 @@ function ApproveERC20<TChainId extends EvmChainId | SvmChainId>(
 
   return (
     <RevokeApproveERC20 {..._props} id={`revoke-${_props.id}`}>
-      <_ApproveERC20 {..._props} />
+      <_ApproveERC20 {..._props} defaultApproveMax={defaultApproveMax} />
     </RevokeApproveERC20>
   )
 }
@@ -62,11 +64,12 @@ function _ApproveERC20({
   fullWidth = true,
   size = 'xl',
   enabled = true,
+  defaultApproveMax = true,
   appearance,
   ...props
 }: ApproveERC20Props<EvmChainId>) {
   const isPerps = appearance === 'perps'
-  const [max, setMax] = useState(true)
+  const [max, setMax] = useState(defaultApproveMax)
   const [state, { write }] = useTokenApproval({
     amount,
     spender: contract,

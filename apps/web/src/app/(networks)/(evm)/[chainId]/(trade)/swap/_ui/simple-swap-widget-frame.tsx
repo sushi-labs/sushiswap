@@ -13,29 +13,33 @@ interface SimpleSwapWidgetFrameProps {
   children: ReactNode
   chainId?: ChainId
   loading?: boolean
+  mode?: 'swap' | 'limit'
 }
 
 export function SimpleSwapWidgetFrame({
   children,
   chainId: chainIdProp,
   loading,
+  mode = 'swap',
 }: SimpleSwapWidgetFrameProps) {
   const { chainId: chainIdParam } = useParams<{ chainId?: string }>()
   const chainId = chainIdProp ?? Number(chainIdParam)
-  const swapPathname = isEvmChainId(chainId)
-    ? `/${getChainById(chainId).key}/swap`
+  const activePathname = isEvmChainId(chainId)
+    ? `/${getChainById(chainId).key}/${mode}`
     : undefined
 
   return (
     <div className="flex flex-col gap-4">
-      <SwapWidgetCard loading={loading}>
+      <SwapWidgetCard loading={loading} hideHistory={mode === 'limit'}>
         <div className="flex items-center self-end w-full py-2 gap-1">
-          <SwapModeButtons chainId={chainId} activePathname={swapPathname} />
-          <SimpleSwapSettingsOverlay />
+          <SwapModeButtons chainId={chainId} activePathname={activePathname} />
+          {mode === 'swap' ? <SimpleSwapSettingsOverlay /> : null}
         </div>
         {children}
       </SwapWidgetCard>
-      {isEvmChainId(chainId) ? <SimpleSwapBanner chainId={chainId} /> : null}
+      {mode === 'swap' && isEvmChainId(chainId) ? (
+        <SimpleSwapBanner chainId={chainId} />
+      ) : null}
     </div>
   )
 }

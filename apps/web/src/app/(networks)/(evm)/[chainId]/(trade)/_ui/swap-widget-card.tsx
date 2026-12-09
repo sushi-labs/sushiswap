@@ -9,13 +9,17 @@ import { ActivityHistoryDialogContent } from '~evm/portfolio/_ui/portfolio-recen
 export function SwapWidgetCard({
   children,
   loading = false,
-}: PropsWithChildren<{ loading?: boolean }>): ReactElement {
+  hideHistory = false,
+}: PropsWithChildren<{
+  loading?: boolean
+  hideHistory?: boolean
+}>): ReactElement {
   return (
     <div className="flex flex-col">
       <div className="flex flex-col gap-4 rounded-3xl border border-accent bg-secondary px-4 pt-4 pb-8 md:px-12 md:pt-6 md:pb-9">
         {children}
       </div>
-      {!loading && <SwapHistoryDialog />}
+      {!loading && !hideHistory && <SwapHistoryDialog />}
     </div>
   )
 }

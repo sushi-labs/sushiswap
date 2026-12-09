@@ -19,12 +19,14 @@ export function TradeAmounts({
   amountOut,
   amountInUSD,
   amountOutUSD,
+  amountOutLabel = 'Estimated received',
   isLoading = false,
 }: {
   amountIn: ReviewAmount
   amountOut: ReviewAmount
   amountInUSD?: string | number
   amountOutUSD?: string | number
+  amountOutLabel?: string
   isLoading?: boolean
 }): ReactElement {
   return (
@@ -49,7 +51,7 @@ export function TradeAmounts({
         <List.KeyValue
           title={
             <div className="text-muted-foreground whitespace-nowrap">
-              Estimated received
+              {amountOutLabel}
             </div>
           }
           fontWeight="normal"

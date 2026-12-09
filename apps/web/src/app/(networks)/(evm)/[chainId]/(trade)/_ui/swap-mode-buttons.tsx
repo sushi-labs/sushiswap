@@ -14,30 +14,29 @@ import { useParams, usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { isActivePathname, PathnameButton } from 'src/app/_ui/pathname-button'
 import { isLifiXSwapSupportedChainId, isSupportedChainId } from 'src/config'
+import { isCowLimitChainId } from 'src/lib/swap/cow/chains'
 import { isNearIntentsChainId } from 'src/lib/swap/near-intents'
 import { isTwapSupportedChainId } from 'src/lib/swap/twap/supported-chain-ids'
 import { type ChainId, getChainById } from 'sushi'
 import { isStellarChainId } from 'sushi/stellar'
 
-const ADVANCED_SEGMENTS = ['limit', 'dca', 'stop-loss', 'take-profit'] as const
-
-const ADVANCED_LABELS: Record<(typeof ADVANCED_SEGMENTS)[number], string> = {
-  limit: 'Limit',
-  dca: 'DCA',
-  'stop-loss': 'Stop Loss',
-  'take-profit': 'Take Profit',
-}
-
-function isAdvancedPath(pathname: string): boolean {
-  return ADVANCED_SEGMENTS.some((seg) => pathname.includes(`/${seg}`))
-}
-
-function getAdvancedTriggerLabel(pathname: string): string {
-  for (const seg of ADVANCED_SEGMENTS) {
-    if (pathname.includes(`/${seg}`)) return ADVANCED_LABELS[seg]
-  }
-  return 'Advanced'
-}
+const ADVANCED_MODES: readonly {
+  segment: string
+  label: string
+  protocol: 'cow' | 'twap'
+  hideWhenUnsupported?: boolean
+}[] = [
+  { segment: 'limit', label: 'Limit', protocol: 'cow' },
+  {
+    segment: 'limit-legacy',
+    label: 'Limit (Legacy)',
+    protocol: 'twap',
+    hideWhenUnsupported: true,
+  },
+  { segment: 'dca', label: 'DCA', protocol: 'twap' },
+  { segment: 'stop-loss', label: 'Stop Loss', protocol: 'twap' },
+  { segment: 'take-profit', label: 'Take Profit', protocol: 'twap' },
+]
 
 const SwapModeButton = ({
   isSupported,
@@ -106,6 +105,7 @@ const SwapModeButton = ({
 function isSwapModeChainId(chainId: number): chainId is ChainId {
   return (
     isSupportedChainId(chainId) ||
+    isCowLimitChainId(chainId) ||
     isStellarChainId(chainId) ||
     isLifiXSwapSupportedChainId(chainId) ||
     isNearIntentsChainId(chainId)
@@ -128,15 +128,33 @@ export const SwapModeButtons = ({
     return null
   }
 
-  // const supportsCrossChain =
-  //   isLifiXSwapSupportedChainId(chainId) || isNearIntentsChainId(chainId)
-  const twapSupported = isTwapSupportedChainId(chainId)
+  const supportedProtocols = {
+    cow: isCowLimitChainId(chainId),
+    twap: isTwapSupportedChainId(chainId),
+  }
+  const advancedSupported = ADVANCED_MODES.some(
+    ({ protocol }) => supportedProtocols[protocol],
+  )
   const chain = getChainById(chainId)
   const basePath = `/${chain.key}`
-
-  function getActiveState(path: string): boolean {
-    return isActivePathname(pathname, path)
-  }
+  const activeSegment = pathname.split('/')[2]
+  const activeAdvancedMode = ADVANCED_MODES.find(
+    ({ segment }) => segment === activeSegment,
+  )
+  const advancedTrigger = (
+    <Button
+      size="default"
+      variant="ghost"
+      disabled={!advancedSupported}
+      className={classNames(
+        'flex items-center gap-1',
+        activeAdvancedMode ? '!bg-background' : '!bg-muted',
+      )}
+    >
+      {activeAdvancedMode?.label ?? 'Advanced'}
+      <ChevronDownIcon className="w-4 h-4" />
+    </Button>
+  )
 
   return (
     <div className="flex items-center justify-between w-full">
@@ -148,101 +166,49 @@ export const SwapModeButtons = ({
         <SwapModeButton
           isSupported={isSupportedChainId(chainId) || isStellarChainId(chainId)}
           path={`${basePath}/swap`}
-          active={getActiveState(`${basePath}/swap`)}
+          active={isActivePathname(pathname, `${basePath}/swap`)}
         >
           Swap
         </SwapModeButton>
 
         <HoverCard openDelay={150} closeDelay={100}>
           <HoverCardTrigger asChild>
-            {twapSupported ? (
-              <Button
-                size="default"
-                variant="ghost"
-                className={classNames(
-                  'flex items-center gap-1',
-                  isAdvancedPath(pathname) ? '!bg-background' : '!bg-muted',
-                )}
-              >
-                {getAdvancedTriggerLabel(pathname)}
-                <ChevronDownIcon className="w-4 h-4" />
-              </Button>
+            {advancedSupported ? (
+              advancedTrigger
             ) : (
-              <span className="inline-flex">
-                <Button
-                  size="default"
-                  variant="ghost"
-                  disabled
-                  className={classNames(
-                    'flex items-center gap-1',
-                    isAdvancedPath(pathname) ? '!bg-background' : '!bg-muted',
-                  )}
-                >
-                  {getAdvancedTriggerLabel(pathname)}
-                  <ChevronDownIcon className="w-4 h-4" />
-                </Button>
-              </span>
+              <span className="inline-flex">{advancedTrigger}</span>
             )}
           </HoverCardTrigger>
-          {twapSupported ? (
+          {advancedSupported ? (
             <HoverCardContent
               sideOffset={4}
               className="!p-2 text-left"
               align="start"
             >
               <div className="flex flex-col gap-0.5">
-                <SwapModeButton
-                  isSupported={twapSupported}
-                  path={`${basePath}/limit`}
-                  active={getActiveState(`${basePath}/limit`)}
-                  className={classNames(
-                    getActiveState(`${basePath}/limit`)
-                      ? ''
-                      : '!bg-transparent hover:!bg-muted',
-                  )}
-                  fullWidth
-                >
-                  Limit
-                </SwapModeButton>
-                <SwapModeButton
-                  isSupported={twapSupported}
-                  path={`${basePath}/dca`}
-                  active={getActiveState(`${basePath}/dca`)}
-                  className={classNames(
-                    getActiveState(`${basePath}/dca`)
-                      ? ''
-                      : '!bg-transparent hover:!bg-muted',
-                  )}
-                  fullWidth
-                >
-                  DCA
-                </SwapModeButton>
-                <SwapModeButton
-                  isSupported={twapSupported}
-                  path={`${basePath}/stop-loss`}
-                  active={getActiveState(`${basePath}/stop-loss`)}
-                  className={classNames(
-                    getActiveState(`${basePath}/stop-loss`)
-                      ? ''
-                      : '!bg-transparent hover:!bg-muted',
-                  )}
-                  fullWidth
-                >
-                  Stop Loss
-                </SwapModeButton>
-                <SwapModeButton
-                  isSupported={twapSupported}
-                  path={`${basePath}/take-profit`}
-                  active={getActiveState(`${basePath}/take-profit`)}
-                  className={classNames(
-                    getActiveState(`${basePath}/take-profit`)
-                      ? ''
-                      : '!bg-transparent hover:!bg-muted',
-                  )}
-                  fullWidth
-                >
-                  Take Profit
-                </SwapModeButton>
+                {ADVANCED_MODES.map(
+                  ({ segment, label, protocol, hideWhenUnsupported }) => {
+                    const isSupported = supportedProtocols[protocol]
+                    if (hideWhenUnsupported && !isSupported) return null
+
+                    const path = `${basePath}/${segment}`
+                    const active = isActivePathname(pathname, path)
+                    return (
+                      <SwapModeButton
+                        key={segment}
+                        isSupported={isSupported}
+                        path={path}
+                        active={active}
+                        className={
+                          active ? undefined : '!bg-transparent hover:!bg-muted'
+                        }
+                        fullWidth
+                      >
+                        {label}
+                      </SwapModeButton>
+                    )
+                  },
+                )}
               </div>
             </HoverCardContent>
           ) : (
@@ -251,46 +217,6 @@ export const SwapModeButtons = ({
             </HoverCardContent>
           )}
         </HoverCard>
-
-        {/* <HoverCard>
-          <SwapModeButton
-            isSupported={supportsCrossChain}
-            path={`${basePath}/cross-chain-swap`}
-            active={getActiveState(`${basePath}/cross-chain-swap`)}
-          >
-            <HoverCardTrigger asChild>
-              <span className="saturate-200 flex items-center gap-2 bg-gradient-to-r from-blue to-pink bg-clip-text text-transparent">
-                <ShuffleIcon
-                  width={20}
-                  height={20}
-                  className="text-blue hidden md:block"
-                />
-                Cross-Chain
-              </span>
-            </HoverCardTrigger>
-          </SwapModeButton>
-          {supportsCrossChain ? (
-            <HoverCardContent className="!p-0 max-w-[320px]">
-              <CardHeader>
-                <CardTitle>Cross-Chain Swap</CardTitle>
-                <CardDescription>
-                  Swap tokens natively across 15 chains including Ethereum,
-                  Arbitrum, Optimism, Polygon, Base and more!
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <a
-                  target="_blank"
-                  className="text-sm text-blue hover:underline"
-                  href="https://www.sushi.com/blog/sushixswap-v2"
-                  rel="noreferrer"
-                >
-                  Learn more.
-                </a>
-              </CardContent>
-            </HoverCardContent>
-          ) : null}
-        </HoverCard> */}
       </div>
     </div>
   )

@@ -10,6 +10,32 @@ async function request(path: string): Promise<Response> {
   return proxy(new NextRequest(`http://localhost:3000${path}`))
 }
 
+describe('legacy limit order routes', () => {
+  it.each([
+    [undefined, '/ethereum/limit-legacy'],
+    [747474, '/katana/limit-legacy'],
+  ])(
+    'redirects legacy orders using the existing chain preference (%s)',
+    async (chainId, destination) => {
+      const req = new NextRequest('http://localhost:3000/limit-legacy')
+      if (chainId !== undefined) {
+        req.cookies.set('wagmi.store', JSON.stringify({ state: { chainId } }))
+      }
+      const response = await proxy(req)
+      expect(response.headers.get('location')).toBe(
+        `http://localhost:3000${destination}`,
+      )
+    },
+  )
+
+  it('rewrites chain keys and preserves token parameters', async () => {
+    const response = await request('/base/limit-legacy?token0=NATIVE')
+    expect(response.headers.get('x-middleware-rewrite')).toBe(
+      'http://localhost:3000/8453/limit-legacy?token0=NATIVE',
+    )
+  })
+})
+
 describe('vaults URL rewrites', () => {
   it.each([
     ['ethereum', '1'],
