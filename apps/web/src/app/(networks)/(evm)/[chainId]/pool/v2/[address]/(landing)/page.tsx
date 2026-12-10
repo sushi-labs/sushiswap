@@ -1,26 +1,50 @@
+import type { RawV2Pool } from '@sushiswap/graph-client/data-api'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { isSushiSwapV2ChainId } from 'sushi/evm'
 import { isAddress } from 'viem'
+import { getPoolMetadata } from '../../../_lib/pool-metadata'
 import { getCachedV2Pool } from '../_lib/get-cached-v2-pool'
 import { PoolPageV2 } from './_ui/pool-page-v2'
 
-export default async function PoolPage(props: {
+type PoolPageProps = {
   params: Promise<{ chainId: string; address: string }>
-}) {
-  const params = await props.params
-  const { chainId: _chainId, address } = params
+}
 
+async function getPool(
+  params: PoolPageProps['params'],
+): Promise<RawV2Pool | null> {
+  const { chainId: _chainId, address } = await params
   const chainId = +_chainId
 
   if (
     !isSushiSwapV2ChainId(chainId) ||
     !isAddress(address, { strict: false })
   ) {
-    return notFound()
+    return null
   }
 
-  const pool = (await getCachedV2Pool({ chainId, address }))!
+  return getCachedV2Pool({ chainId, address })
+}
+
+export async function generateMetadata({
+  params,
+}: PoolPageProps): Promise<Metadata> {
+  const pool = await getPool(params)
+  if (!pool) return {}
+
+  return getPoolMetadata({
+    chainId: pool.chainId,
+    address: pool.address,
+    version: 'v2',
+    poolName: `${pool.token0.symbol}/${pool.token1.symbol}`,
+  })
+}
+
+export default async function PoolPage({ params }: PoolPageProps) {
+  const pool = await getPool(params)
+  if (!pool) return notFound()
 
   return <PoolPageV2 pool={pool} />
 }

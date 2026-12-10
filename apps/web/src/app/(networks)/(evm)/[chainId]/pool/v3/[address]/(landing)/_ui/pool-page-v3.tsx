@@ -1,10 +1,6 @@
 'use client'
 
-import {
-  hydrateV3Pool,
-  type RawV3Pool,
-  type V3Pool,
-} from '@sushiswap/graph-client/data-api'
+import { hydrateV3Pool, type RawV3Pool } from '@sushiswap/graph-client/data-api'
 import {
   Button,
   Card,
@@ -20,7 +16,6 @@ import {
   LinkInternal,
   Message,
   Separator,
-  SkeletonText,
 } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
@@ -34,6 +29,39 @@ import { KatanaStakingMessage } from '../../_ui/katana-staking-message'
 import { PoolRewardDistributionsCard } from './pool-reward-distributions-card'
 import { PoolTransactionsV3 } from './pool-transactions-v3'
 import { StatisticsChartsV3 } from './statistics-chart-v3'
+
+function formatPoolUSD(value: number | undefined): string {
+  return value !== undefined && Number.isFinite(value) ? formatUSD(value) : '—'
+}
+
+function PoolDailyStat({
+  label,
+  value,
+  change,
+}: {
+  label: string
+  value: number
+  change: number
+}) {
+  return (
+    <div>
+      <CardLabel>{label}</CardLabel>
+      <div className="text-xl font-semibold">
+        {formatPoolUSD(value)}
+        {Number.isFinite(value) && Number.isFinite(change) && (
+          <span
+            className={classNames(
+              'ml-1 text-xs',
+              change > 0 ? 'text-green' : 'text-red',
+            )}
+          >
+            ({change.toFixed(2)}%)
+          </span>
+        )}
+      </div>
+    </div>
+  )
+}
 
 const PoolPageV3: FC<{ pool: RawV3Pool }> = ({ pool }) => {
   return (
@@ -52,6 +80,15 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
     chainId,
     address,
   })
+  const liquidityUSD =
+    poolStats && Number.isFinite(poolStats.liquidityUSD)
+      ? poolStats.liquidityUSD
+      : pool.liquidityUSD
+  const volumeStats =
+    poolStats && Number.isFinite(poolStats.volumeUSD1d) ? poolStats : pool
+  const feeStats =
+    poolStats && Number.isFinite(poolStats.feesUSD1d) ? poolStats : pool
+
   const { data: rewardsData, isLoading: rewardsLoading } = useRewardCampaigns({
     pool: address,
     chainId,
@@ -63,7 +100,10 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
       pool,
       chainId,
     })
-  const fiatValues = useTokenAmountDollarValues({ chainId, amounts: reserves })
+  const [reserve0USD, reserve1USD] = useTokenAmountDollarValues({
+    chainId,
+    amounts: reserves,
+  })
 
   return (
     <Container maxWidth="5xl" className="flex flex-col gap-4 px-4">
@@ -97,9 +137,7 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
           <Card>
             <CardHeader>
               <CardTitle>Pool Liquidity</CardTitle>
-              <CardDescription>
-                {formatUSD(fiatValues[0] + fiatValues[1])}
-              </CardDescription>
+              <CardDescription>{formatPoolUSD(liquidityUSD)}</CardDescription>
             </CardHeader>
             <CardContent>
               <CardGroup>
@@ -107,12 +145,12 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
                 <CardCurrencyAmountItem
                   isLoading={isReservesLoading}
                   amount={reserves?.[0]}
-                  fiatValue={formatUSD(fiatValues[0])}
+                  fiatValue={formatPoolUSD(reserve0USD)}
                 />
                 <CardCurrencyAmountItem
                   isLoading={isReservesLoading}
                   amount={reserves?.[1]}
-                  fiatValue={formatUSD(fiatValues[1])}
+                  fiatValue={formatPoolUSD(reserve1USD)}
                 />
               </CardGroup>
             </CardContent>
@@ -127,48 +165,16 @@ const Pool: FC<{ pool: RawV3Pool }> = ({ pool: rawPool }) => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 gap-3">
-                <div>
-                  <CardLabel>Volume (24h)</CardLabel>
-                  {poolStats ? (
-                    <div className="text-xl font-semibold">
-                      {formatUSD(poolStats.volumeUSD1d ?? 0)}{' '}
-                      <span
-                        className={classNames(
-                          'text-xs',
-                          poolStats['volumeUSD1dChange'] > 0
-                            ? 'text-green'
-                            : 'text-red',
-                        )}
-                      >
-                        ({poolStats['volumeUSD1dChange'].toFixed(2)}
-                        %)
-                      </span>
-                    </div>
-                  ) : (
-                    <SkeletonText />
-                  )}
-                </div>
-                <div>
-                  <CardLabel>Fees (24h)</CardLabel>
-                  {poolStats ? (
-                    <div className="text-xl font-semibold">
-                      {formatUSD(poolStats.feesUSD1d ?? 0)}{' '}
-                      <span
-                        className={classNames(
-                          'text-xs',
-                          poolStats['feesUSD1dChange'] > 0
-                            ? 'text-green'
-                            : 'text-red',
-                        )}
-                      >
-                        ({poolStats['feesUSD1dChange'].toFixed(2)}
-                        %)
-                      </span>
-                    </div>
-                  ) : (
-                    <SkeletonText />
-                  )}
-                </div>
+                <PoolDailyStat
+                  label="Volume (24h)"
+                  value={volumeStats.volumeUSD1d}
+                  change={volumeStats.volumeUSD1dChange}
+                />
+                <PoolDailyStat
+                  label="Fees (24h)"
+                  value={feeStats.feesUSD1d}
+                  change={feeStats.feesUSD1dChange}
+                />
               </div>
             </CardContent>
           </Card>

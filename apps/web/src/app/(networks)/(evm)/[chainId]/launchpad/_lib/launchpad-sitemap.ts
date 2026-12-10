@@ -7,12 +7,20 @@ import {
   type LaunchpadV2ChainId,
 } from 'sushi/evm'
 import { getLaunchpadProvidersForFilter } from './launchpad-provider'
-import { getLaunchpadCreateUrl, getLaunchpadTokenUrl } from './launchpad-seo'
+import {
+  getLaunchpadCreateUrl,
+  getLaunchpadTokenUrl,
+  getLaunchpadUrl,
+  LAUNCHPAD_INDEXING_METRICS,
+  type LaunchpadIndexingMetric,
+  meetsLaunchpadIndexingThreshold,
+} from './launchpad-seo'
 
 const SITEMAP_REVALIDATE_SECONDS = 60 * 60
 const TOKENS_PER_PAGE = 100
-/** Well under the 50k per-sitemap limit, and a stop for a runaway cursor. */
+/** Well under the 50k per-sitemap limit, and a bound on each metric scan. */
 const MAX_TOKENS = 10_000
+const MAX_PAGES = Math.ceil(MAX_TOKENS / TOKENS_PER_PAGE)
 
 interface LaunchpadSitemapToken {
   lastModified: string
@@ -20,23 +28,32 @@ interface LaunchpadSitemapToken {
 }
 
 const getCachedLaunchpadSitemapTokens = unstable_cache(
-  async (chainId: LaunchpadV2ChainId): Promise<LaunchpadSitemapToken[]> => {
+  async (
+    chainId: LaunchpadV2ChainId,
+    metric: LaunchpadIndexingMetric,
+  ): Promise<LaunchpadSitemapToken[]> => {
     const entries: LaunchpadSitemapToken[] = []
     let after: string | undefined
 
-    while (entries.length < MAX_TOKENS) {
+    for (let page = 0; page < MAX_PAGES; page++) {
       const connection = await getLaunchpadTokens({
         input: {
           chainId,
           providers: getLaunchpadProvidersForFilter('all'),
           first: TOKENS_PER_PAGE,
           after,
-          sortBy: 'CREATED_AT',
+          sortBy: metric,
           sortDirection: 'DESC',
         },
       })
 
       for (const { node } of connection.edges) {
+        const meetsThreshold = meetsLaunchpadIndexingThreshold(node, metric)
+        // Each query is sorted descending by this metric. Skip leading nulls,
+        // then stop when the sorted values fall below the indexing threshold.
+        if (meetsThreshold === false) return entries
+        if (meetsThreshold === null) continue
+
         entries.push({
           lastModified:
             node.metrics?.asOf || node.metadata.updatedAt || node.createdAt,
@@ -44,13 +61,12 @@ const getCachedLaunchpadSitemapTokens = unstable_cache(
         })
       }
 
-      if (!connection.pageInfo.hasNextPage || !connection.pageInfo.endCursor) {
-        break
-      }
-      after = connection.pageInfo.endCursor
+      const { hasNextPage, endCursor } = connection.pageInfo
+      if (!hasNextPage || !endCursor || endCursor === after) break
+      after = endCursor
     }
 
-    return entries.slice(0, MAX_TOKENS)
+    return entries
   },
   ['launchpad-sitemap-tokens'],
   { revalidate: SITEMAP_REVALIDATE_SECONDS },
@@ -74,10 +90,9 @@ export async function getLaunchpadSitemapEntries(
   const chainId = getLaunchpadChainIdByKey(networkKey)
   if (!chainId) return []
 
-  const discoverUrl = `https://www.sushi.com/${networkKey}/launchpad`
   const entries: MetadataRoute.Sitemap = [
     {
-      url: discoverUrl,
+      url: getLaunchpadUrl(chainId),
       lastModified: new Date(),
       changeFrequency: 'hourly',
       priority: 0.8,
@@ -90,19 +105,27 @@ export async function getLaunchpadSitemapEntries(
     },
   ]
 
-  try {
-    const tokens = await getCachedLaunchpadSitemapTokens(chainId)
-    return [
-      ...entries,
-      ...tokens.map((token) => ({
+  const queries = await Promise.allSettled(
+    LAUNCHPAD_INDEXING_METRICS.map((metric) =>
+      getCachedLaunchpadSitemapTokens(chainId, metric),
+    ),
+  )
+  const tokens = new Map<string, LaunchpadSitemapToken>()
+  for (const result of queries) {
+    if (result.status === 'fulfilled') {
+      for (const token of result.value) tokens.set(token.url, token)
+    }
+  }
+
+  return [
+    ...entries,
+    ...Array.from(tokens.values())
+      .slice(0, MAX_TOKENS)
+      .map((token) => ({
         url: token.url,
         lastModified: new Date(token.lastModified),
         changeFrequency: 'hourly' as const,
         priority: 0.5,
       })),
-    ]
-  } catch {
-    // A data-api outage should not take the whole network sitemap down.
-    return entries
-  }
+  ]
 }
