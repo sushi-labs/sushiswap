@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 const textFieldVariants = cva(
-  'truncate appearance-none black:text-primary black:bg-muted black:placeholder:text-[#A9A9A9] w-full !ring-0 !outline-none',
+  'truncate appearance-none black:text-primary placeholder:text-muted-foreground black:bg-muted black:placeholder:text-[#A9A9A9] w-full !ring-0 !outline-none',
   {
     variants: {
       size: {

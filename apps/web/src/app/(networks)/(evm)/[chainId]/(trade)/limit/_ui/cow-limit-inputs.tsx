@@ -2,6 +2,7 @@
 
 import type { CowLimitChainId } from 'src/lib/swap/cow/chains'
 import { CurrencyInput } from 'src/lib/wagmi/components/web3-input/currency'
+import { SwapInputLabel } from '../../_ui/swap-input-label'
 import { useDerivedStateSimpleSwap } from '../../swap/_ui/derivedstate-simple-swap-provider'
 import { SimpleSwapSwitchTokensButton } from '../../swap/_ui/simple-swap-switch-tokens-button'
 import { CowEditOptions } from './cow-edit-options'
@@ -41,7 +42,13 @@ export function CowLimitInputs({
         chainId={chainId}
         onSelect={editing ? undefined : setToken0}
         currencyLoading={isToken0Loading}
-        label={editing ? 'Remaining sell amount' : 'Sell'}
+        label={
+          editing ? (
+            'Remaining sell amount'
+          ) : (
+            <SwapInputLabel type="SELL" chainId={chainId} />
+          )
+        }
       />
       {!editing && <SimpleSwapSwitchTokensButton />}
       <CurrencyInput
@@ -55,7 +62,7 @@ export function CowLimitInputs({
         onSelect={editing ? undefined : setToken1}
         currencyLoading={isToken1Loading}
         disableMaxButton
-        label="Minimum receive"
+        label={<SwapInputLabel type="BUY" chainId={chainId} />}
       />
       <CowLimitPriceField pricing={pricing} />
       <CowExpirySelect value={expiry} onChange={setExpiry} editing={editing} />

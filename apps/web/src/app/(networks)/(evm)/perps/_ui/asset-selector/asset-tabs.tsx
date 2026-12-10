@@ -85,23 +85,24 @@ export const AssetTabs = () => {
         }}
       >
         {TABS.map((tab, idx) => (
-          <TabsTrigger
-            variant="perps"
-            key={tab.value}
-            value={tab.value}
-            className="w-fit !px-1.5 !text-xs capitalize !bg-transparent !border-transparent"
-          >
-            {<span className="mr-1">{tab.icon}</span>}
-            {tab.value}
-            {'isNew' in tab && tab.isNew ? (
-              <Chip variant="perps-green" className="!px-1 !text-[10px] ml-1">
-                New
-              </Chip>
-            ) : null}
+          <div key={tab.value} className="flex items-center">
+            <TabsTrigger
+              variant="perps"
+              value={tab.value}
+              className="w-fit !px-1.5 !py-0.5 !text-xs capitalize !bg-transparent !border-transparent"
+            >
+              {<span className="mr-1">{tab.icon}</span>}
+              {tab.value}
+              {'isNew' in tab && tab.isNew ? (
+                <Chip variant="perps-green" className="!px-1 !text-[10px] ml-1">
+                  New
+                </Chip>
+              ) : null}
+            </TabsTrigger>
             {idx !== TABS.length - 1 ? (
-              <span className="h-[10px] w-px bg-perps-muted-20 ml-3" />
+              <span className="h-[10px] w-px bg-perps-muted-20 mx-1.5" />
             ) : null}
-          </TabsTrigger>
+          </div>
         ))}
       </TabsList>
       <div

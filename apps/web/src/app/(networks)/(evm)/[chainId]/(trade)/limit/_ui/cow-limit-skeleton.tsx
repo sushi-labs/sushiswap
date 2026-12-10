@@ -1,6 +1,7 @@
 import { Container, SkeletonBox } from '@sushiswap/ui'
 import { SwitchArrowsIcon } from '@sushiswap/ui/icons/switch-arrows-icon'
 import { CurrencyInputSkeleton } from 'src/lib/wagmi/components/web3-input/currency/currency-input-skeleton'
+import { SwapInputLabel } from '../../_ui/swap-input-label'
 import { SimpleSwapWidgetFrame } from '../../swap/_ui/simple-swap-widget-frame'
 
 export function CowLimitSkeleton(): React.JSX.Element {
@@ -8,7 +9,7 @@ export function CowLimitSkeleton(): React.JSX.Element {
     <Container maxWidth="xl" className="relative">
       <SimpleSwapWidgetFrame mode="limit" loading>
         <CurrencyInputSkeleton
-          label="Sell"
+          label={<SwapInputLabel type="INPUT" chainId={1} />}
           className="border border-accent p-4 bg-muted rounded-2xl"
         />
         <div className="mt-[-28px] mb-[-28px] flex justify-center">
@@ -17,7 +18,7 @@ export function CowLimitSkeleton(): React.JSX.Element {
           </div>
         </div>
         <CurrencyInputSkeleton
-          label="Minimum receive"
+          label={<SwapInputLabel type="OUTPUT" chainId={1} />}
           className="border border-accent p-4 bg-muted rounded-2xl"
         />
         <SkeletonBox className="h-36 w-full !rounded-2xl" />

@@ -139,17 +139,18 @@ export const SpotAssets = () => {
         }}
       >
         {TABS.map((tab, idx) => (
-          <TabsTrigger
-            variant="perps"
-            key={tab}
-            value={tab}
-            className="flex-1 !px-1.5 !max-w-fit !text-xs capitalize !bg-transparent !border-transparent"
-          >
-            {tab}
+          <div key={tab} className="flex items-center">
+            <TabsTrigger
+              variant="perps"
+              value={tab}
+              className="flex-1 !px-1.5 !py-0.5 !max-w-fit !text-xs !bg-transparent !border-transparent"
+            >
+              {tab}
+            </TabsTrigger>
             {idx !== TABS.length - 1 ? (
-              <span className="h-[10px] w-px bg-perps-muted-20 ml-3" />
+              <span className="h-[10px] w-px bg-perps-muted-20 mx-1.5" />
             ) : null}
-          </TabsTrigger>
+          </div>
         ))}
       </TabsList>
       <TabsContent
