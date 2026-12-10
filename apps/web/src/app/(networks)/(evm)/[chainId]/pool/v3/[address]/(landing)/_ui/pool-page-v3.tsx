@@ -34,6 +34,15 @@ export function PoolPageV3({
     chainId,
     address,
   })
+  const liquidityUSD =
+    poolStats && Number.isFinite(poolStats.liquidityUSD)
+      ? poolStats.liquidityUSD
+      : pool.liquidityUSD
+  const volumeStats =
+    poolStats && Number.isFinite(poolStats.volumeUSD1d) ? poolStats : pool
+  const feeStats =
+    poolStats && Number.isFinite(poolStats.feesUSD1d) ? poolStats : pool
+
   const { data: rewardsData, isLoading: rewardsLoading } = useRewardCampaigns({
     pool: address,
     chainId,
@@ -85,9 +94,17 @@ export function PoolPageV3({
             title="Pool Liquidity"
             amount0={reserves?.[0]}
             amount1={reserves?.[1]}
+            totalUSD={Number.isFinite(liquidityUSD) ? liquidityUSD : null}
             isLoading={isReservesLoading}
           />
-          <PoolStatsCard stats={poolStats} />
+          <PoolStatsCard
+            stats={{
+              volumeUSD1d: volumeStats.volumeUSD1d,
+              volumeUSD1dChange: volumeStats.volumeUSD1dChange,
+              feesUSD1d: feeStats.feesUSD1d,
+              feesUSD1dChange: feeStats.feesUSD1dChange,
+            }}
+          />
         </div>
       </div>
       <div className="py-4">

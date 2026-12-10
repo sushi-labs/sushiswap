@@ -38,6 +38,40 @@ const POOLS_FUN_URL = 'https://pools.fun'
 const POOLS_FUN_ORGANIZATION_ID = `${POOLS_FUN_URL}/#organization`
 const LAUNCHPAD_REVALIDATE_SECONDS = 60
 
+export const LAUNCHPAD_INDEXING_METRICS = ['VOLUME_24H', 'CURRENT_TVL'] as const
+export type LaunchpadIndexingMetric =
+  (typeof LAUNCHPAD_INDEXING_METRICS)[number]
+
+const LAUNCHPAD_INDEXING_THRESHOLDS_USD: Record<
+  LaunchpadIndexingMetric,
+  number
+> = {
+  VOLUME_24H: 1_000,
+  CURRENT_TVL: 10_000,
+}
+
+/** Returns null when the token has no usable value for the requested metric. */
+export function meetsLaunchpadIndexingThreshold(
+  token: Pick<LaunchpadToken, 'metrics'>,
+  metric: LaunchpadIndexingMetric,
+): boolean | null {
+  const value =
+    metric === 'VOLUME_24H'
+      ? token.metrics?.volumeUsd.h24
+      : token.metrics?.currentTvlUsd
+  return typeof value === 'number' && Number.isFinite(value)
+    ? value >= LAUNCHPAD_INDEXING_THRESHOLDS_USD[metric]
+    : null
+}
+
+export function isLaunchpadTokenIndexable(
+  token: Pick<LaunchpadToken, 'metrics'>,
+): boolean {
+  return LAUNCHPAD_INDEXING_METRICS.some(
+    (metric) => meetsLaunchpadIndexingThreshold(token, metric) === true,
+  )
+}
+
 const getCachedLaunchpadTokens = unstable_cache(
   async (chainId: LaunchpadV2ChainId) =>
     getLaunchpadTokens({

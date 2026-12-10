@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s | Sushi 🍣',
   },
   description:
-    'A Decentralised Finance (DeFi) app with features such as swap, cross chain swap, streaming, vesting, and permissionless market making for liquidity providers.',
+    'Swap, trade perps and launch tokens on Sushi, a multi-chain DEX.',
   icons: {
     apple: '/apple-touch-icon.png?v=1',
     icon: '/favicon-32x32.png?v=1',

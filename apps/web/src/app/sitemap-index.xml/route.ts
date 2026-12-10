@@ -1,11 +1,15 @@
-import { CHAIN_IDS } from 'src/config'
-import { getNetworkKey } from 'src/lib/network'
+import { SITEMAP_CHAIN_IDS_BY_KEY } from '../_common/chain-sitemap'
 
 const sitemapFiles = [
+  '/sitemap.xml',
   '/academy/sitemap.xml',
   '/blog/sitemap.xml',
   '/faq/sitemap.xml',
-  ...CHAIN_IDS.map(getNetworkKey).map((key) => `/sitemap/${key}.xml`),
+  ...Array.from(
+    SITEMAP_CHAIN_IDS_BY_KEY.keys(),
+    (key) => `/sitemap/${key}.xml`,
+  ),
+  '/stellar/sitemap.xml',
   '/legal/sitemap.xml',
 ]
 

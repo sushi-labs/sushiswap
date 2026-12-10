@@ -21,28 +21,40 @@ function PoolStat({
   label,
   value,
   change,
+  isLoading,
 }: {
   label: string
   value: number | undefined
   change: number | undefined
+  isLoading: boolean
 }): ReactElement {
+  const formattedValue =
+    value !== undefined && Number.isFinite(value) ? formatUSD(value) : undefined
+
   return (
     <div>
       <CardLabel>{label}</CardLabel>
-      {value !== undefined && change !== undefined ? (
-        <div className="text-xl font-semibold">
-          {formatUSD(value)}{' '}
-          <span
-            className={classNames(
-              'text-xs',
-              change > 0 ? 'text-green' : 'text-red',
-            )}
-          >
-            ({change.toFixed(2)}%)
-          </span>
-        </div>
-      ) : (
+      {isLoading ? (
         <SkeletonText />
+      ) : (
+        <div className="text-xl font-semibold">
+          {formattedValue ?? '—'}
+          {formattedValue !== undefined &&
+            change !== undefined &&
+            Number.isFinite(change) && (
+              <>
+                {' '}
+                <span
+                  className={classNames(
+                    'text-xs',
+                    change > 0 ? 'text-green' : 'text-red',
+                  )}
+                >
+                  ({change.toFixed(2)}%)
+                </span>
+              </>
+            )}
+        </div>
       )}
     </div>
   )
@@ -68,11 +80,13 @@ export function PoolStatsCard({
             label="Volume (24h)"
             value={stats?.volumeUSD1d}
             change={stats?.volumeUSD1dChange}
+            isLoading={!stats}
           />
           <PoolStat
             label="Fees (24h)"
             value={stats?.feesUSD1d}
             change={stats?.feesUSD1dChange}
+            isLoading={!stats}
           />
         </div>
       </CardContent>

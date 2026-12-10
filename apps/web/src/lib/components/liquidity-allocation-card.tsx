@@ -32,7 +32,7 @@ interface LiquidityAllocationCardProps {
   amount0?: Amount<AllocationCurrency>
   amount1?: Amount<AllocationCurrency>
   valuesUSD?: readonly [number, number]
-  totalUSD?: number
+  totalUSD?: number | null
   isLoading?: boolean
   unwrap?: boolean
 }
@@ -60,7 +60,7 @@ export function LiquidityAllocationCard({
     first.value !== undefined && second.value !== undefined
       ? first.value + second.value
       : undefined
-  const total = totalUSD ?? allocationValue
+  const total = totalUSD === undefined ? allocationValue : totalUSD
   const isValueLoading = isLoading || first.isLoading || second.isLoading
   const showAllocation =
     !isValueLoading && allocationValue !== undefined && allocationValue > 0
@@ -73,12 +73,12 @@ export function LiquidityAllocationCard({
     >
       <h3 className="text-sm text-muted-foreground">{title}</h3>
       <div className="mt-2 break-words text-2xl font-medium sm:text-3xl">
-        {isValueLoading ? (
+        {isValueLoading && totalUSD === undefined ? (
           <SkeletonText fontSize="2xl" className="max-w-44" />
-        ) : total === undefined ? (
-          '—'
-        ) : (
+        ) : typeof total === 'number' && Number.isFinite(total) ? (
           totalFormatter.format(total)
+        ) : (
+          '—'
         )}
       </div>
       <div className="mb-2 mt-4 text-xs text-muted-foreground">
