@@ -69,11 +69,19 @@ test('retired Aptos is absent from the header and swap network selectors', async
     await expect(
       page.getByRole('button', { name: 'Aptos', exact: true }),
     ).toHaveCount(0)
+    await expect(
+      page.locator(`[testdata-id=network-selector-${EvmChainId.BASE}]`),
+    ).toBeVisible()
     await page.getByRole('button', { name: 'More networks' }).click()
     const search = page.getByPlaceholder('Search network', { exact: true })
     await search.fill('Base')
     await expect(
       page.locator(`[testdata-id=network-selector-more-${EvmChainId.BASE}]`),
+    ).toHaveCount(0)
+
+    await search.fill('Plasma')
+    await expect(
+      page.locator(`[testdata-id=network-selector-more-${EvmChainId.PLASMA}]`),
     ).toBeVisible()
 
     await search.fill('Aptos')
@@ -98,11 +106,7 @@ test('selecting a network and token switches swap modes on the same page', async
   ).toBeDisabled()
 
   await page.locator('#swap-to').click()
-  await page.getByRole('button', { name: 'More networks' }).click()
-  await page.getByPlaceholder('Search network', { exact: true }).fill('Base')
-  await page
-    .locator(`[testdata-id=network-selector-more-${destination}]`)
-    .click()
+  await page.locator(`[testdata-id=network-selector-${destination}]`).click()
   await expect(page.getByRole('dialog')).toBeVisible()
   expect(page.url()).toBe(initialUrl)
   await page.screenshot({ path: testInfo.outputPath('network-selector.png') })

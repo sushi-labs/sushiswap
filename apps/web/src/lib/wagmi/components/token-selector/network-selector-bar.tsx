@@ -39,7 +39,6 @@ export function NetworkSelectorBar<TChainId extends ChainId>({
   const [visibleCount, setVisibleCount] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
   const moreButtonRef = useRef<HTMLButtonElement>(null)
-  const hasOverflow = networks.length > visibleCount
   const hasAllButton = Boolean(onSelectAll)
 
   useLayoutEffect(() => {
@@ -84,6 +83,11 @@ export function NetworkSelectorBar<TChainId extends ChainId>({
   ) {
     visibleNetworks[visibleNetworks.length - 1] = selectedNetwork
   }
+
+  const overflowNetworks = networks.filter(
+    (network) => !visibleNetworks.includes(network),
+  )
+  const hasOverflow = overflowNetworks.length > 0
 
   return (
     <div
@@ -155,7 +159,7 @@ export function NetworkSelectorBar<TChainId extends ChainId>({
             <CommandList className="scroll">
               <CommandEmpty>No network found.</CommandEmpty>
               <CommandGroup>
-                {networks.map((network) => (
+                {overflowNetworks.map((network) => (
                   <CommandItem
                     key={network}
                     value={`${getNetworkName(network)}__${network}`}

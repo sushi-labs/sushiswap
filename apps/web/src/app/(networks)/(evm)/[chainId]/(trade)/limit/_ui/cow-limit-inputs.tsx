@@ -1,6 +1,7 @@
 'use client'
 
 import type { CowLimitChainId } from 'src/lib/swap/cow/chains'
+import { SwapTokenSelectorContext } from 'src/lib/swap/swap-token-selector-context'
 import { CurrencyInput } from 'src/lib/wagmi/components/web3-input/currency'
 import { SwapInputLabel } from '../../_ui/swap-input-label'
 import { useDerivedStateSimpleSwap } from '../../swap/_ui/derivedstate-simple-swap-provider'
@@ -8,6 +9,7 @@ import { SimpleSwapSwitchTokensButton } from '../../swap/_ui/simple-swap-switch-
 import { CowEditOptions } from './cow-edit-options'
 import { CowExpirySelect } from './cow-expiry-select'
 import { CowLimitPriceField } from './cow-limit-price-field'
+import { CowLimitTokenSelector } from './cow-limit-token-selector'
 import type { CowLimitDraft } from './use-cow-limit-draft'
 import type { CowLimitPricing } from './use-cow-limit-price'
 
@@ -31,7 +33,7 @@ export function CowLimitInputs({
   const { editing, expiry, setExpiry } = draft
 
   return (
-    <>
+    <SwapTokenSelectorContext.Provider value={CowLimitTokenSelector}>
       <CurrencyInput
         id="cow-sell"
         type="INPUT"
@@ -69,6 +71,6 @@ export function CowLimitInputs({
       {editing && (
         <CowEditOptions editing={editing} onStopEditing={draft.stopEditing} />
       )}
-    </>
+    </SwapTokenSelectorContext.Provider>
   )
 }

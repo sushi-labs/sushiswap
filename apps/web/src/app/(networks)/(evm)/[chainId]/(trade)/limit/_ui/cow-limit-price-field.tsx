@@ -86,7 +86,7 @@ export function CowLimitPriceField({
         <div className="flex items-center gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-secondary px-2 py-1">
             {quoteToken && (
-              <div className="flex shrink-0 items-center gap-1.5 font-medium">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <Currency.Icon
                   currency={quoteToken}
                   width={20}
@@ -106,7 +106,7 @@ export function CowLimitPriceField({
               onValueChange={setPrice}
               disabled={!base || !quoteToken}
               placeholder="0.0"
-              className="p-0 py-1 !text-2xl font-medium text-right"
+              className="p-0 py-1 !text-2xl text-right"
               wrapperClassName="min-w-0"
             />
           </div>
