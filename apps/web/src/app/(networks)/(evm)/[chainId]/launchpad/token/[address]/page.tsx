@@ -19,6 +19,7 @@ import {
   getLaunchpadTokenForSeo,
   getLaunchpadTokenJsonLd,
   getLaunchpadTokenUrl,
+  isLaunchpadTokenIndexable,
   serializeLaunchpadJsonLd,
 } from '../../_lib/launchpad-seo'
 import { TokenDetailPage } from './_ui/token-detail-page'
@@ -70,7 +71,7 @@ export async function generateMetadata({
   if (!result) return {}
 
   const token = await getLaunchpadTokenForSeo(result.chainId, result.address)
-  if (!token) return {}
+  if (!token) return { robots: { index: false, follow: true } }
   const url = getLaunchpadTokenUrl(token)
   const title = `${token.name} (${token.symbol})`
   const description = getLaunchpadTokenDescription(token)
@@ -88,6 +89,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
+    robots: { index: isLaunchpadTokenIndexable(token), follow: true },
     openGraph: {
       type: 'website',
       url,

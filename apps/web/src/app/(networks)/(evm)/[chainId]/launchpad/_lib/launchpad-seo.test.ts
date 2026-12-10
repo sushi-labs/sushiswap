@@ -8,6 +8,7 @@ import {
   getLaunchpadTokenEmbedLogoUrl,
   getLaunchpadTokenJsonLd,
   getLaunchpadTokenLogoUrl,
+  isLaunchpadTokenIndexable,
   serializeLaunchpadJsonLd,
 } from './launchpad-seo'
 
@@ -88,6 +89,37 @@ const poolsFunToken: LaunchpadToken = {
   name: 'Pools.fun Test Token',
   symbol: 'PFTEST',
 }
+
+describe('launchpad token indexing', () => {
+  it.each([
+    { volume: 1_000, liquidity: null, expected: true },
+    { volume: null, liquidity: 10_000, expected: true },
+    { volume: 999, liquidity: 9_999, expected: false },
+    {
+      volume: Number.NaN,
+      liquidity: Number.POSITIVE_INFINITY,
+      expected: false,
+    },
+  ])(
+    'returns $expected with 24h volume $volume and liquidity $liquidity',
+    ({ volume, liquidity, expected }) => {
+      if (!token.metrics) throw new Error('Expected fixture metrics')
+      expect(
+        isLaunchpadTokenIndexable({
+          metrics: {
+            ...token.metrics,
+            volumeUsd: { ...token.metrics.volumeUsd, h24: volume },
+            currentTvlUsd: liquidity,
+          },
+        }),
+      ).toBe(expected)
+    },
+  )
+
+  it('excludes tokens with no market metrics', () => {
+    expect(isLaunchpadTokenIndexable({ metrics: null })).toBe(false)
+  })
+})
 
 describe('launchpad JSON-LD', () => {
   it('uses the extensionless CDN public ID for token logos', () => {

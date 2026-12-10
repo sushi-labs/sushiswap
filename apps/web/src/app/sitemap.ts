@@ -1,32 +1,13 @@
 import type { MetadataRoute } from 'next'
-import { CHAIN_IDS } from 'src/config'
-import { getNetworkKey } from 'src/lib/network'
+import { notFound } from 'next/navigation'
+import {
+  getChainSitemapEntries,
+  SITEMAP_CHAIN_IDS_BY_KEY,
+} from './_common/chain-sitemap'
 import { getLaunchpadSitemapEntries } from './(networks)/(evm)/[chainId]/launchpad/_lib/launchpad-sitemap'
 
-const evmChainPaths = [
-  '/migrate',
-  '/pool',
-  '/cross-chain-swap',
-  '/dca',
-  '/limit',
-  '/stop-loss',
-  '/take-profit',
-  '/swap',
-  '/stake',
-  '/claim',
-  '/explore/pools',
-  '/explore/smart-pools',
-  '/explore/blade-pools',
-  '/pool/incentivize',
-  '/pool/v2/add',
-  '/pool/v3/add',
-  '/pool/v3/fees',
-]
-
-export async function generateSitemaps() {
-  return CHAIN_IDS.map((chainId) => ({
-    id: getNetworkKey(chainId),
-  }))
+export function generateSitemaps(): { id: string }[] {
+  return Array.from(SITEMAP_CHAIN_IDS_BY_KEY.keys(), (id) => ({ id }))
 }
 
 export default async function sitemap({
@@ -37,14 +18,11 @@ export default async function sitemap({
   id: Promise<string>
 }): Promise<MetadataRoute.Sitemap> {
   const networkKey = await id
-  const chainPaths = evmChainPaths.map(
-    (path) =>
-      ({
-        url: `https://www.sushi.com/${networkKey}${path}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly',
-      }) as const,
-  )
+  const chainId = SITEMAP_CHAIN_IDS_BY_KEY.get(networkKey)
+  if (chainId === undefined) notFound()
 
-  return [...chainPaths, ...(await getLaunchpadSitemapEntries(networkKey))]
+  return [
+    ...getChainSitemapEntries(chainId),
+    ...(await getLaunchpadSitemapEntries(networkKey)),
+  ]
 }

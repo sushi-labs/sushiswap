@@ -1,8 +1,11 @@
-import { Container, Message } from '@sushiswap/ui'
+import type { BladePool } from '@sushiswap/graph-client/data-api'
+import { Container } from '@sushiswap/ui'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getCachedBladePool } from 'src/lib/pool/blade'
+import { getCachedBladePool, getPoolName } from 'src/lib/pool/blade'
 import { isBladeChainId, isEvmAddress } from 'sushi/evm'
 import { BladeSunsetNotice } from '~evm/[chainId]/_ui/blade-sunset-notice'
+import { getPoolMetadata } from '~evm/[chainId]/pool/_lib/pool-metadata'
 import { BladeAssetsTable } from './_ui/blade-assets-table'
 import { BladeHighlights } from './_ui/blade-highlights'
 import { BladePoolPairsChart } from './_ui/blade-pair-chart'
@@ -10,22 +13,40 @@ import { BladePoolChart } from './_ui/blade-pool-chart'
 import { BladePoolHero } from './_ui/blade-pool-hero'
 import { BladePoolSourcesChart } from './_ui/blade-pool-sources-chart'
 
-export default async function PoolPage(props: {
+type PoolPageProps = {
   params: Promise<{ chainId: string; address: string }>
-}) {
-  const params = await props.params
-  const { chainId: _chainId, address } = params
+}
+
+async function getPool(
+  params: PoolPageProps['params'],
+): Promise<BladePool | null> {
+  const { chainId: _chainId, address } = await params
   const chainId = +_chainId
 
   if (!isBladeChainId(chainId) || !isEvmAddress(address)) {
-    return notFound()
+    return null
   }
 
-  const pool = await getCachedBladePool(chainId, address)
+  return getCachedBladePool(chainId, address)
+}
 
-  if (!pool) {
-    return notFound()
-  }
+export async function generateMetadata({
+  params,
+}: PoolPageProps): Promise<Metadata> {
+  const pool = await getPool(params)
+  if (!pool) return {}
+
+  return getPoolMetadata({
+    chainId: pool.chainId,
+    address: pool.address,
+    version: 'blade',
+    poolName: getPoolName(pool, { showStableTypes: false }),
+  })
+}
+
+export default async function PoolPage({ params }: PoolPageProps) {
+  const pool = await getPool(params)
+  if (!pool) return notFound()
 
   return (
     <Container maxWidth="7xl" className="flex flex-col px-4">

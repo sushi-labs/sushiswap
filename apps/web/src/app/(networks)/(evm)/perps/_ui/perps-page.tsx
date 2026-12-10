@@ -10,9 +10,5 @@ export const PerpsPage = () => {
 
   if (!isMounted) return <Splash />
 
-  return (
-    <main className="bg-perps-background">
-      {isLg ? <DesktopLayout /> : <MobileLayout />}
-    </main>
-  )
+  return isLg ? <DesktopLayout /> : <MobileLayout />
 }

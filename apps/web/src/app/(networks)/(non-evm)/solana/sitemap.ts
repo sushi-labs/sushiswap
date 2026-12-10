@@ -1,14 +1,7 @@
 import type { MetadataRoute } from 'next'
-
-const solanaChainPaths = ['/swap']
+import { getChainSitemapEntries } from 'src/app/_common/chain-sitemap'
+import { SvmChainId } from 'sushi/svm'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return solanaChainPaths.map(
-    (path) =>
-      ({
-        url: `https://www.sushi.com/solana/${path}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly',
-      }) as const,
-  )
+  return getChainSitemapEntries(SvmChainId.SOLANA)
 }
