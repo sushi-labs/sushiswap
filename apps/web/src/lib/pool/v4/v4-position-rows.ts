@@ -55,12 +55,14 @@ export function getV4PositionCurrencies({
 
 export function getV4PositionHref(
   position: V4Position,
-  fromMyPositions: boolean,
+  fromMyPositions: boolean | 'all',
 ): string {
   const href = getPoolHref({
     chainId: position.chainId,
     protocol: SushiSwapProtocol.SUSHISWAP_V4,
     address: position.pool.poolId,
   })
-  return `${href}/${position.tokenId}${fromMyPositions ? '?from=positions' : ''}`
+  const detail = `${href}/${position.tokenId}`
+  if (fromMyPositions === 'all') return `${detail}?from=all-positions`
+  return fromMyPositions ? `${detail}?from=positions` : detail
 }

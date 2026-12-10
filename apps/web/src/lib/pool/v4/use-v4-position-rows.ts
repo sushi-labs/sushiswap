@@ -32,6 +32,28 @@ interface UseV4PositionRowsResult {
   refetch: ReturnType<typeof useV4Positions>['refetch']
 }
 
+export function getV4PositionRows(
+  positions: readonly V4Position[],
+  filters: V4PositionFilters & { fromAllPositions?: boolean },
+  getPrice: ((address: EvmAddress) => number | undefined) | undefined,
+  isPricesLoading: boolean,
+): V4PositionTableRow[] {
+  return filterV4Positions(positions, filters).map((position) => {
+    const [token0, token1] = getV4PositionCurrencies(position)
+    return {
+      position,
+      token0,
+      token1,
+      feesUSD: getV4PositionFeesUsd(position, getPrice),
+      isFeesLoading: Boolean(position.pendingFees && isPricesLoading),
+      href: getV4PositionHref(
+        position,
+        filters.fromAllPositions ? 'all' : !filters.poolId,
+      ),
+    }
+  })
+}
+
 export function useV4PositionRows({
   chainId,
   account,
@@ -57,21 +79,12 @@ export function useV4PositionRows({
   })
   const rows = useMemo(
     () =>
-      filterV4Positions(positions ?? [], {
-        poolId,
-        tokenSymbols,
-        hideClosedPositions,
-      }).map((position): V4PositionTableRow => {
-        const [token0, token1] = getV4PositionCurrencies(position)
-        return {
-          position,
-          token0,
-          token1,
-          feesUSD: getV4PositionFeesUsd(position, prices?.get),
-          isFeesLoading: Boolean(position.pendingFees && isPricesLoading),
-          href: getV4PositionHref(position, !poolId),
-        }
-      }),
+      getV4PositionRows(
+        positions ?? [],
+        { poolId, tokenSymbols, hideClosedPositions },
+        prices?.get,
+        isPricesLoading,
+      ),
     [
       positions,
       poolId,

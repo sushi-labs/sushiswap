@@ -21,17 +21,21 @@ import {
   useState,
 } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
+import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
 import type { Amount, TxHashFor } from 'sushi'
 import {
   type EvmAddress,
   EvmChainId,
   type EvmCurrency,
   EvmNative,
+  EvmToken,
   getEvmChainById,
   NonfungiblePositionManager,
+  Position,
   SUSHISWAP_V4_CL_POOL_MANAGER,
   SUSHISWAP_V4_CL_POSITION_MANAGER,
   type SushiSwapV3ChainId,
+  SushiSwapV3Pool,
 } from 'sushi/evm'
 import { zeroAddress } from 'viem'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -131,11 +135,18 @@ vi.mock('src/lib/wagmi/systems/checker/network', () => ({
   Network: ({ children }: PropsWithChildren) => children,
 }))
 vi.mock('./claimable-fees-chain-cell', () => ({
-  ClaimableFeesChainCell: ({ original }: Row<ClaimableFees>) =>
-    original.chainId,
+  ClaimableFeesChainCell: ({
+    original,
+    showProtocol,
+  }: Row<ClaimableFees> & { showProtocol?: boolean }) => (
+    <span>
+      {original.chainId} {showProtocol ? original.protocol.toUpperCase() : ''}
+    </span>
+  ),
 }))
 vi.mock('./claimable-fees-amount-cell', () => ({
-  ClaimableFeesAmountCell: () => null,
+  ClaimableFeesAmountCell: ({ original }: Row<ClaimableFees>) =>
+    original.totalFeesUSD,
 }))
 vi.mock('@sushiswap/ui/icons/check-mark-icon', () => ({
   CheckMarkIcon: () => null,
@@ -180,7 +191,7 @@ vi.mock('@sushiswap/ui', async () => {
   }: {
     data: ClaimableFees[]
     columns: ColumnDef<ClaimableFees, unknown>[]
-    rowRenderer?: (row: Row<ClaimableFees>) => ReactNode
+    rowRenderer?: (row: Row<ClaimableFees>, content: ReactNode) => ReactNode
   }): ReactNode {
     const table = useReactTable({
       data,
@@ -188,19 +199,24 @@ vi.mock('@sushiswap/ui', async () => {
       getCoreRowModel: getCoreRowModel(),
       autoResetPageIndex: false,
     })
-    return table.getRowModel().rows.map((row) => (
-      <div key={row.id} data-chain={row.original.chainId}>
-        {rowRenderer
-          ? rowRenderer(row)
-          : row
-              .getVisibleCells()
-              .map((cell) => (
-                <div key={cell.id}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </div>
-              ))}
-      </div>
-    ))
+    return table.getRowModel().rows.map((row) => {
+      const content = row
+        .getVisibleCells()
+        .map((cell) => (
+          <div key={cell.id}>
+            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+          </div>
+        ))
+      return (
+        <div
+          key={row.id}
+          data-chain={row.original.chainId}
+          data-protocol={row.original.protocol}
+        >
+          {rowRenderer ? rowRenderer(row, content) : content}
+        </div>
+      )
+    })
   }
 
   return {
@@ -375,15 +391,50 @@ function v4Position(
   }
 }
 
-function position(chainId: SushiSwapV3ChainId, fees = 1n) {
-  const token = EvmNative.fromChainId(chainId).wrap()
+function position(
+  chainId: SushiSwapV3ChainId,
+  fees = 1n,
+): ConcentratedLiquidityPositionWithV3Pool {
+  const pool = new SushiSwapV3Pool(
+    EvmNative.fromChainId(chainId).wrap(),
+    new EvmToken({
+      chainId,
+      address: account,
+      decimals: 18,
+      name: 'Test Token',
+      symbol: 'TEST',
+    }),
+    3000,
+    2n ** 96n,
+    1n,
+    0,
+  )
+  const liquidity = new Position({
+    pool,
+    tickLower: -60,
+    tickUpper: 60,
+    liquidity: 1n,
+  })
   return {
+    id: '1',
+    address: SushiSwapV3Pool.getAddress(pool.token0, pool.token1, pool.fee),
     chainId,
     tokenId: 1n,
+    nonce: 0n,
+    operator: zeroAddress,
+    fee: pool.fee,
     fees: [fees, 0n],
-    token0: token,
-    token1: token,
-    pool: { token0: token, token1: token },
+    token0: pool.token0,
+    token1: pool.token1,
+    liquidity: liquidity.liquidity,
+    tickLower: liquidity.tickLower,
+    tickUpper: liquidity.tickUpper,
+    feeGrowthInside0LastX128: 0n,
+    feeGrowthInside1LastX128: 0n,
+    tokensOwed0: fees,
+    tokensOwed1: 0n,
+    pool,
+    position: { position: liquidity, positionUSD: 0, unclaimedUSD: 0 },
   }
 }
 
@@ -503,6 +554,52 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
 
     expect(container.querySelector('[data-chain]')).toBeNull()
     expect(mocks.v4Review).toHaveBeenLastCalledWith(review)
+  })
+
+  it('uses supplied V3 and V4 claims for the same network', () => {
+    const getV3Price = vi.fn(() => 0.4)
+    const summary = getV4FeeSummary({
+      chainId: v4ChainId,
+      owner: account,
+      positions: [v4Position(1n, 10n, { amount0: 1n, amount1: 0n })],
+      getPrice: () => 1,
+    })
+    act(() =>
+      root.render(
+        <ClaimableFeesDialog
+          v3={{
+            positions: [position(v4ChainId, 10n ** 18n)],
+            getPrice: getV3Price,
+            isLoading: false,
+            isError: false,
+          }}
+          v4={{ summary, isLoading: false, isError: false }}
+        />,
+      ),
+    )
+    click('Claim Fees')
+
+    const v3Row = container.querySelector('[data-protocol="v3"]')
+    const v4Row = container.querySelector('[data-protocol="v4"]')
+    if (!v3Row || !v4Row) throw new Error('Missing claim rows')
+    expect(v3Row.textContent).toContain('V3')
+    expect(v3Row.textContent).toContain('0.4')
+    expect(v4Row.textContent).toContain('V4')
+    expect(v3Row.querySelector('a')?.getAttribute('href')).toBe(
+      '/robinhood/pool?tab=v3',
+    )
+    expect(v4Row.querySelector('a')?.getAttribute('href')).toBe(
+      '/robinhood/pool?tab=v4',
+    )
+    expect(mocks.usePositions).not.toHaveBeenCalled()
+    expect(getV3Price).toHaveBeenCalledOnce()
+
+    click('Claim Fees', v3Row)
+    expect(container.textContent).toContain('Claim V3 Fees')
+    const review = container.querySelectorAll('[role="dialog"]')[1]
+    click('Dismiss', review)
+    click('Claim Fees', v4Row)
+    expect(mocks.v4Review).toHaveBeenCalledOnce()
   })
 
   it('shows an incomplete total and lets the user claim known fees', () => {

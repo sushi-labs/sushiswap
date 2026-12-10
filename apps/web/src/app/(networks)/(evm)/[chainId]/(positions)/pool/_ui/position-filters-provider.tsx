@@ -38,7 +38,9 @@ const POSITION_PROTOCOLS = [
   },
 ] as const
 
-export type PositionTabType = (typeof POSITION_PROTOCOLS)[number]['value']
+export type PositionTabType =
+  | 'all'
+  | (typeof POSITION_PROTOCOLS)[number]['value']
 
 interface PositionTabOption {
   value: PositionTabType
@@ -46,9 +48,11 @@ interface PositionTabOption {
 }
 
 function getTabOptions(chainId: PoolChainId): PositionTabOption[] {
-  return POSITION_PROTOCOLS.filter(({ supportsChain }) =>
+  const options = POSITION_PROTOCOLS.filter(({ supportsChain }) =>
     supportsChain(chainId),
   ).map(({ value, protocol }) => ({ value, label: PROTOCOL_MAP[protocol] }))
+
+  return options.length ? [{ value: 'all', label: 'All' }, ...options] : options
 }
 
 interface State {
@@ -82,7 +86,10 @@ const PositionFiltersProvider: FC<PositionFiltersProviderProps> = ({
     (item) => item.value === searchParams.get('tab'),
   )
 
-  const defaultTab = urlTabOption?.value ?? tabOptions[0]?.value ?? 'v3'
+  const defaultTab =
+    urlTabOption?.value ??
+    tabOptions.find(({ value }) => value !== 'all')?.value ??
+    'v3'
   const [savedTab, setTab] = useLocalStorage<PositionTabType>('tab', defaultTab)
   const tab =
     tabOptions.find((item) => item.value === savedTab)?.value ?? defaultTab

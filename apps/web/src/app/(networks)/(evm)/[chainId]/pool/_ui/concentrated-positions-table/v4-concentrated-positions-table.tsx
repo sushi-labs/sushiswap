@@ -53,6 +53,39 @@ function V4RangeCell({
   )
 }
 
+export function getV4ConcentratedPositionRow({
+  position,
+  token0,
+  token1,
+  feesUSD,
+  isFeesLoading,
+  href,
+}: V4PositionTableRow): ConcentratedPositionTableRow {
+  return {
+    chainId: position.chainId,
+    protocol: SushiSwapProtocol.SUSHISWAP_V4,
+    token0,
+    token1,
+    tokenId: position.tokenId.toString(),
+    fee:
+      position.pool.fee.__typename === 'TerminalStaticFee'
+        ? position.pool.fee.rate
+        : 'dynamic',
+    href,
+    range: (
+      <V4RangeCell
+        key={position.tokenId.toString()}
+        position={position}
+        token0={token0}
+        token1={token1}
+      />
+    ),
+    positionUSD: position.amountUSD ?? undefined,
+    feesUSD: feesUSD ?? undefined,
+    isFeesLoading,
+  }
+}
+
 interface V4ConcentratedPositionsTableProps {
   chainId: SushiSwapV4ChainId
   account: EvmAddress | undefined
@@ -86,35 +119,7 @@ export function V4ConcentratedPositionsTable({
     tokenSymbols,
     poolId,
   })
-  const rows = useMemo<ConcentratedPositionTableRow[]>(
-    () =>
-      v4Rows.map(
-        ({ position, token0, token1, feesUSD, isFeesLoading, href }) => ({
-          chainId: position.chainId,
-          protocol: SushiSwapProtocol.SUSHISWAP_V4,
-          token0,
-          token1,
-          tokenId: position.tokenId.toString(),
-          fee:
-            position.pool.fee.__typename === 'TerminalStaticFee'
-              ? position.pool.fee.rate
-              : 'dynamic',
-          href,
-          range: (
-            <V4RangeCell
-              key={position.tokenId.toString()}
-              position={position}
-              token0={token0}
-              token1={token1}
-            />
-          ),
-          positionUSD: position.amountUSD ?? undefined,
-          feesUSD: feesUSD ?? undefined,
-          isFeesLoading,
-        }),
-      ),
-    [v4Rows],
-  )
+  const rows = useMemo(() => v4Rows.map(getV4ConcentratedPositionRow), [v4Rows])
 
   const tableLoading = isLoading || isRestoringWallet
   let fallback: ReactNode

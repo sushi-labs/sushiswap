@@ -93,8 +93,10 @@ export function ConcentratedPositionsTableView({
             hideExpand: true,
             columns: mobileColumns,
             onRowClick: (row) => row.onSelect?.(),
-            getRowLabel: (row) =>
-              `View ${row.token0.symbol}/${row.token1.symbol} position #${row.tokenId}`,
+            getRowLabel: ({ token0, token1, tokenId }) => {
+              const position = `View ${token0.symbol}/${token1.symbol} position`
+              return tokenId ? `${position} #${tokenId}` : position
+            },
           }}
         />
       )}

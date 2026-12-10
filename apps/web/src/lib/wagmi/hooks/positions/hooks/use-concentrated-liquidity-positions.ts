@@ -73,6 +73,7 @@ export const useConcentratedLiquidityPositions = ({
     data: positions,
     isError: isPositionsError,
     isLoading: isPositionsInitialLoading,
+    refetch,
   } = useQuery({
     queryKey: [
       'useConcentratedLiquidityPositions',
@@ -220,5 +221,6 @@ export const useConcentratedLiquidityPositions = ({
     data: positions,
     isError: isPositionsError || isPriceError,
     isInitialLoading: isPositionsInitialLoading || isPriceInitialLoading,
+    refetch,
   }
 }

@@ -5,24 +5,30 @@ import { ClaimableFeesAmountCell } from './claimable-fees-amount-cell'
 import { ClaimableFeesChainCell } from './claimable-fees-chain-cell'
 import type { ClaimableFees } from './claimable-fees-dialog'
 
-export const FEES_CHAIN_COLUMN: ColumnDef<ClaimableFees, unknown> = {
-  id: 'chain',
-  header: 'Chain',
-  cell: (props) => <ClaimableFeesChainCell {...props.row} />,
-  size: 300,
-  meta: {
-    body: {
-      skeleton: (
-        <div className="flex gap-2 items-center w-full">
-          <SkeletonCircle radius={18} />
-          <div className="w-28">
-            <SkeletonText fontSize="sm" />
+export function createFeesChainColumn(
+  showProtocol: boolean,
+): ColumnDef<ClaimableFees, unknown> {
+  return {
+    id: 'chain',
+    header: 'Chain',
+    cell: ({ row }) => (
+      <ClaimableFeesChainCell {...row} showProtocol={showProtocol} />
+    ),
+    size: 300,
+    meta: {
+      body: {
+        skeleton: (
+          <div className="flex gap-2 items-center w-full">
+            <SkeletonCircle radius={18} />
+            <div className="w-28">
+              <SkeletonText fontSize="sm" />
+            </div>
           </div>
-        </div>
-      ),
-      className: 'md:!h-[72px]',
+        ),
+        className: 'md:!h-[72px]',
+      },
     },
-  },
+  }
 }
 
 export const FEES_AMOUNT_COLUMN: ColumnDef<ClaimableFees, unknown> = {

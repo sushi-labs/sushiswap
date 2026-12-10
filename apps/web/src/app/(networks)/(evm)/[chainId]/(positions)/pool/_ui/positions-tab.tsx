@@ -15,6 +15,7 @@ import {
 import { V2MigrationNotice } from '~evm/[chainId]/_ui/v2-migration-notice'
 import { ConcentratedPositionsTable } from '~evm/[chainId]/pool/_ui/concentrated-positions-table/concentrated-positions-table'
 import { V4ConcentratedPositionsTable } from '~evm/[chainId]/pool/_ui/concentrated-positions-table/v4-concentrated-positions-table'
+import { AllPositionsTable } from './all-positions-table'
 import { usePositionFilters } from './position-filters-provider'
 import { V2PositionsTable } from './v2-positions-table'
 
@@ -45,6 +46,9 @@ export const PositionsTab: FC<{
   return (
     <div className="flex flex-col mt-3 mb-8 gap-3">
       <Tabs value={tab} defaultValue={tab}>
+        <TabsContent value="all">
+          <AllPositionsTable chainId={chainId} />
+        </TabsContent>
         {isSushiSwapV4ChainId(chainId) && (
           <TabsContent value="v4">
             <V4ConcentratedPositionsTable

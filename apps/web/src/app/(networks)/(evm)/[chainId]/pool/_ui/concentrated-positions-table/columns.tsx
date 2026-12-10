@@ -7,7 +7,7 @@ import { PoolNameCell, type PoolNameCellProps } from './pool-name-cell'
 
 export interface ConcentratedPositionTableRow
   extends Omit<PoolNameCellProps, 'positionId'> {
-  tokenId: string
+  tokenId?: string
   href: string
   range: ReactNode
   positionUSD: number | undefined

@@ -16,9 +16,11 @@ export function V4ManagePoolHeader({
   poolId: Hex
 }): ReactElement {
   const searchParams = useSearchParams()
+  const from = searchParams.get('from')
+  const positionsTab = from === 'all-positions' ? 'all' : 'v4'
   const backUrl =
-    searchParams.get('from') === 'positions'
-      ? `/${getEvmChainById(pool.chainId).key}/pool?tab=v4`
+    from === 'positions' || from === 'all-positions'
+      ? `/${getEvmChainById(pool.chainId).key}/pool?tab=${positionsTab}`
       : getPoolHref(pool)
 
   return (

@@ -136,7 +136,7 @@ export function PortfolioWalletTokens() {
           placeholder="Search tokens"
           icon={MagnifyingGlassIcon}
           wrapperClassName="min-w-0"
-          className="!bg-muted !border-0 !rounded-lg !font-normal text-base placeholder:text-muted-foreground"
+          className="!bg-transparent !border-0 !rounded-lg !font-normal text-base placeholder:text-muted-foreground"
           onChange={(event) => setSearch(event.target.value)}
           value={search}
         />
@@ -144,6 +144,7 @@ export function PortfolioWalletTokens() {
           options={['All', ...uniqueChainIds]}
           selectedChainId={selectedChainId}
           onSelectChainId={setSelectedChainId}
+          triggerClassName="!rounded-full !bg-transparent hover:!bg-muted"
         />
       </div>
 

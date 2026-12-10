@@ -31,6 +31,52 @@ interface ConcentratedPositionsTableProps {
   actions?: ReactNode
 }
 
+export function filterV3Positions(
+  positions: readonly ConcentratedLiquidityPositionWithV3Pool[],
+  {
+    tokenSymbols,
+    hideClosedPositions,
+    poolAddress,
+  }: {
+    tokenSymbols: readonly string[]
+    hideClosedPositions: boolean
+    poolAddress?: string
+  },
+): ConcentratedLiquidityPositionWithV3Pool[] {
+  const symbols = new Set(
+    tokenSymbols.map((symbol) => symbol.trim().toLowerCase()).filter(Boolean),
+  )
+  const selectedPoolAddress = poolAddress?.toLowerCase()
+  return positions.filter(
+    ({ address, liquidity, pool }) =>
+      (!hideClosedPositions || liquidity !== 0n) &&
+      (!selectedPoolAddress || address.toLowerCase() === selectedPoolAddress) &&
+      (!symbols.size ||
+        symbols.has(pool.token0.symbol.toLowerCase()) ||
+        symbols.has(pool.token1.symbol.toLowerCase())),
+  )
+}
+
+export function getV3PositionTableRow(
+  position: ConcentratedLiquidityPositionWithV3Pool,
+  onRowClick?: ConcentratedPositionsTableProps['onRowClick'],
+): ConcentratedPositionTableRow {
+  const chainKey = getEvmChainById(position.chainId).key
+  return {
+    chainId: position.chainId,
+    protocol: SushiSwapProtocol.SUSHISWAP_V3,
+    token0: unwrapEvmToken(position.pool.token0),
+    token1: unwrapEvmToken(position.pool.token1),
+    tokenId: position.tokenId.toString(),
+    fee: position.fee,
+    href: `/${chainKey}/pool/v3/${position.address}/${position.tokenId}`,
+    range: <PriceRangeCell key={position.tokenId} position={position} />,
+    positionUSD: position.position.positionUSD,
+    feesUSD: position.position.unclaimedUSD,
+    onSelect: onRowClick && (() => onRowClick(position)),
+  }
+}
+
 export function ConcentratedPositionsTable({
   chainId,
   onRowClick,
@@ -54,45 +100,23 @@ export function ConcentratedPositionsTable({
       chainIds,
     })
 
-  const filteredPositions = useMemo(() => {
-    const _tokenSymbols = tokenSymbols?.filter((el) => el !== '') || []
-    return (positions || [])
-      .filter((el) =>
-        _tokenSymbols.length > 0
-          ? _tokenSymbols.some((symbol) => {
-              return [el.pool?.token0.symbol, el.pool?.token1.symbol].includes(
-                symbol.toUpperCase(),
-              )
-            })
-          : true,
-      )
-      .filter((el) => {
-        return (
-          (hideClosedPositions ? el.liquidity !== 0n : true) &&
-          (poolAddress
-            ? el.address.toLowerCase() === poolAddress.toLowerCase()
-            : true)
-        )
-      })
-  }, [tokenSymbols, positions, hideClosedPositions, poolAddress])
+  const filteredPositions = useMemo(
+    () =>
+      filterV3Positions(positions ?? [], {
+        tokenSymbols,
+        hideClosedPositions,
+        poolAddress,
+      }),
+    [positions, tokenSymbols, hideClosedPositions, poolAddress],
+  )
 
   const chainKey = getEvmChainById(chainId).key
-  const rows = useMemo<ConcentratedPositionTableRow[]>(
+  const rows = useMemo(
     () =>
-      filteredPositions.map((position) => ({
-        chainId: position.chainId,
-        protocol: SushiSwapProtocol.SUSHISWAP_V3,
-        token0: unwrapEvmToken(position.pool.token0),
-        token1: unwrapEvmToken(position.pool.token1),
-        tokenId: position.tokenId.toString(),
-        fee: position.fee,
-        href: `/${chainKey}/pool/v3/${position.address}/${position.tokenId}`,
-        range: <PriceRangeCell key={position.tokenId} position={position} />,
-        positionUSD: position.position.positionUSD,
-        feesUSD: position.position.unclaimedUSD,
-        onSelect: onRowClick && (() => onRowClick(position)),
-      })),
-    [chainKey, filteredPositions, onRowClick],
+      filteredPositions.map((position) =>
+        getV3PositionTableRow(position, onRowClick),
+      ),
+    [filteredPositions, onRowClick],
   )
 
   return (
