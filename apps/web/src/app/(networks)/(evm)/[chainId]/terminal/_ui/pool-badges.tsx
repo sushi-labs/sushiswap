@@ -10,7 +10,9 @@ const pillClassName =
 export function PoolBadges({
   pool,
 }: {
-  pool: Pick<TerminalDefinition, '__typename' | 'dex' | 'fee'>
+  pool: Pick<TerminalDefinition, '__typename' | 'dex'> & {
+    fee: Parameters<typeof poolFeeLabel>[0]
+  }
 }): ReactElement {
   return (
     <>

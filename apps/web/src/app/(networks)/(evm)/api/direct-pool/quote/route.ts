@@ -3,7 +3,7 @@ import {
   type DirectPoolQuoteResponse,
   directPoolQuoteInputSchema,
 } from 'src/lib/swap/direct-pool/api'
-import { getDirectPoolQuoteContractParameters } from 'src/lib/swap/direct-pool/utils'
+import { quoteDirectPool } from 'src/lib/swap/direct-pool/quote-pool'
 import { publicClientConfig } from 'src/lib/wagmi/config/viem'
 import { createPublicClient } from 'viem'
 
@@ -20,20 +20,12 @@ export async function GET(request: NextRequest): Promise<Response> {
   }
 
   try {
-    const { amount, chainId, pool, tokenIn, tokenOut } = result.data
-    const client = createPublicClient(publicClientConfig[chainId])
-    const quote = await client.readContract(
-      getDirectPoolQuoteContractParameters({
-        amount: BigInt(amount),
-        chainId,
-        pool,
-        tokenIn,
-        tokenOut,
-      }),
-    )
+    const { amount, ...route } = result.data
+    const client = createPublicClient(publicClientConfig[route.chainId])
+    const quote = await quoteDirectPool(client, route, BigInt(amount))
     const response: DirectPoolQuoteResponse = {
-      amountOut: quote[0].toString(),
-      gasEstimate: quote[3].toString(),
+      amountOut: quote.amountOut.toString(),
+      gasEstimate: quote.gasEstimate.toString(),
     }
 
     return Response.json(response, {

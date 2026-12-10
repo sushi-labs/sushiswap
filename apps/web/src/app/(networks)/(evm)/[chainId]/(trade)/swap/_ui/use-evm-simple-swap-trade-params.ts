@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import type { SupportedChainId } from 'src/config'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
+import { resolveDirectPool } from 'src/lib/swap/direct-pool/resolve-pool'
 import type { UseDirectPoolTradeParams } from 'src/lib/swap/direct-pool/types'
 import { useCarbonOffset } from 'src/lib/swap/use-carbon-offset'
 import { ZERO } from 'sushi'
@@ -20,11 +21,12 @@ export function useEvmSimpleSwapTradeParams(
   const evmChainId = isEvmChainId(state.chainId) ? state.chainId : undefined
   const { data: gasPrice } = useGasPrice({ chainId: evmChainId })
 
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    const { token0: fromToken, token1: toToken } = state
+    return {
       chainId: evmChainId,
-      fromToken: state.token0,
-      toToken: state.token1,
+      fromToken,
+      toToken,
       amount: state.swapAmount,
       slippagePercentage: slippagePercent.toString({ fixed: 2 }),
       gasPrice,
@@ -32,8 +34,12 @@ export function useEvmSimpleSwapTradeParams(
       recipient: state.recipient,
       enabled: Boolean(enabled && state.swapAmount?.gt(ZERO)),
       carbonOffset,
-      directPool: state.directPool,
-    }),
-    [state, slippagePercent, gasPrice, carbonOffset, enabled, evmChainId],
-  )
+      directPool: resolveDirectPool({
+        chainId: evmChainId,
+        fromToken,
+        toToken,
+        directPool: state.directPool,
+      }),
+    }
+  }, [state, slippagePercent, gasPrice, carbonOffset, enabled, evmChainId])
 }

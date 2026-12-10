@@ -44,7 +44,7 @@ export function HolderInsights(): ReactNode {
         />
         <Insight
           label={
-            <span title="Early buyers still holding at least 95% of what they bought, out of the first 100 distinct buyers or fewer">
+            <span title="Of the first 100 distinct buyers (or fewer), how many still hold at least 95% of their first buy">
               Snipers
             </span>
           }

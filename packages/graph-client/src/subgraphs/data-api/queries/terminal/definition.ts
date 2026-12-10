@@ -17,9 +17,25 @@ const query = graphql(`
         ... on TerminalUniswapV3Pool {
           address
         }
+        ... on TerminalUniswapV4Pool {
+          manager
+          protocolPoolId
+          tickSpacing
+          hooks
+        }
+        ... on TerminalPancakeSwapInfinityPool {
+          manager
+          protocolPoolId
+          tickSpacing
+          hooks
+          parameters
+        }
         fee {
           ... on TerminalStaticFee {
             rate
+          }
+          ... on TerminalDynamicFee {
+            baseRate
           }
         }
         token0 {

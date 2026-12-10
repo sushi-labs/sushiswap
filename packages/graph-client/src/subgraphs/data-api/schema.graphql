@@ -1894,11 +1894,48 @@ pool manager position's natural key, whether or not it is a token.
 """
 scalar TerminalPositionId
 
+"""
+A currency a registered pool trades. The fields below `decimals` are read
+only when selected, once per token for a whole page of pools.
+"""
 type TerminalToken {
+  chainId: TerminalChainId!
   address: EvmAddress!
   name: String!
   symbol: String!
   decimals: Int!
+  """
+  The token's supply as its chain's token ledger derives it. Null for the
+  native currency, until the chain's ledger is live, and for a token the
+  ledger cannot derive: an excluded emitter or an untrusted token.
+  """
+  supply: TerminalSupply
+  """
+  The token's checks. A token looked up through `token` is checked when read.
+  One embedded in a pool reads what is stored and starts no check: the fields
+  of a token never looked up are null there, and `firstBuyers` always is.
+  """
+  security: TerminalTokenSecurity!
+  """
+  The token lists the token is on, such as an issuer's own list of the tokens
+  it issued. Refreshed every ten minutes.
+  """
+  lists: [TerminalTokenList!]!
+  """
+  The launchpad that launched the token, from the launchpad factory's own
+  event; null for a token no indexed launchpad launched. A launch too recent
+  to be verified is served as observed.
+  """
+  launchpad: TerminalTokenLaunchpad
+  """
+  The token's holders, largest balance first, live as of the chain's token
+  ledger's live block. Null until the chain's token ledger is live, for an
+  address that never emitted a Transfer, and for a token whose balances do
+  not follow its Transfer events. Pages follow current balances, so a holder
+  whose balance changes between pages may be skipped or repeated. Each token
+  selecting them costs a ranked read of its own.
+  """
+  holders(first: Int = 50, after: String): TerminalTokenHolders
 }
 
 type TerminalQueries {
@@ -1970,14 +2007,6 @@ type TerminalQueries {
   """
   positionChanges(input: TerminalPositionChangesInput!): TerminalPositionChangeConnection!
   """
-  A token's holders on a chain, largest balance first, live as of the chain's
-  token ledger's live block. Null until the chain's token ledger is live, and
-  for a token whose balances do not follow its Transfer events. Pages follow current
-  balances, so a holder whose balance changes between pages may be skipped or
-  repeated.
-  """
-  tokenHolders(input: TerminalTokenHoldersInput!): TerminalTokenHolders
-  """
   The tokens a wallet holds on a chain with their live balances, in a stable
   order. Tokens whose balances do not follow their Transfer events are left
   out. Null until the chain's token ledger is live.
@@ -1985,16 +2014,10 @@ type TerminalQueries {
   walletHoldings(input: TerminalWalletHoldingsInput!): TerminalWalletHoldingConnection
   market(pool: TerminalPoolKey!): TerminalMarket!
   """
-  The token's supply as its chain's token ledger derives it. Null for a native
-  currency or unregistered token, until the chain's ledger is live, and for a
-  token the ledger cannot derive: an excluded emitter or an untrusted token.
+  A currency by its address, with everything Terminal knows of it; null for
+  an address no registered pool trades.
   """
-  supply(chainId: TerminalChainId!, token: EvmAddress!): TerminalSupply
-  """
-  A registered ERC-20 token's checks, run on demand.
-  Every field is null for an address that is not a registered ERC-20 token.
-  """
-  tokenSecurity(chainId: TerminalChainId!, token: EvmAddress!): TerminalTokenSecurity!
+  token(chainId: TerminalChainId!, address: EvmAddress!): TerminalToken
   """Verification scopes ordered by key ascending; after is a scope key."""
   coverage(chainId: TerminalChainId!, after: ID, first: Int = 100): TerminalCoverageConnection!
 }
@@ -2436,13 +2459,6 @@ type TerminalMarket {
   streamCursor: String!
 }
 
-input TerminalTokenHoldersInput {
-  chainId: TerminalChainId!
-  token: EvmAddress!
-  first: Int = 50
-  after: String
-}
-
 type TerminalTokenHolders {
   """Holders with a positive balance."""
   holderCount: Int!
@@ -2450,7 +2466,11 @@ type TerminalTokenHolders {
   supply: BigInt!
   """The balance of 0x000000000000000000000000000000000000dEaD."""
   burned: BigInt!
-  """The ten largest balances summed, excluding the burn address and indexed pool liquidity."""
+  """
+  The ten largest balances summed, leaving out the burn address and the
+  pooled liquidity Terminal's protocols hold. Divide by supply for the top 10
+  holders' share.
+  """
   top10Balance: BigInt!
   """
   The highest block live balances include; a block live capture missed stays
@@ -2515,18 +2535,219 @@ type TerminalSupply {
 }
 
 type TerminalTokenSecurity {
-  """Whether Sourcify holds verified source. Null if it has not answered."""
+  """
+  Whether Sourcify holds the contract's verified source; null until it
+  answers. A contract verified only on a block explorer reads false. Verified
+  stays verified; false is checked again on a read an hour later.
+  """
   verified: Boolean
-  """Unix seconds of the latest check attempt, including one that failed."""
+  "Unix seconds of the latest check attempt, including one that failed."
   checkedAt: Int
-  """Null for an address that is not a registered ERC-20 token."""
+  """
+  The token's first buyers, counted from its trades whether or not Sourcify
+  answers; null for the native currency and on a token embedded in a pool.
+  """
   firstBuyers: TerminalFirstBuyers
+  """
+  Whether holders can sell the token, from simulated trades on its deepest
+  pools, real holders' sells and its contract. Checked when selected on a
+  token looked up through `token`: a token never checked is checked before the read returns if that takes under
+  ten seconds, and is null until it is, or while another read checks it; a
+  check due again runs behind the read, which serves the stored one. An
+  answer written by hand is served as written and never checked. Null for an
+  address that is not a registered ERC-20 token.
+  """
+  honeypot: TerminalHoneypot
+}
+
+type TerminalTokenList {
+  "A stable identifier, e.g. `robinhood-stocks`."
+  id: String!
+  "What people call the list, e.g. `Robinhood stock tokens`."
+  name: String!
+  "A link for this token at the list's keeper; null where none is known."
+  url: String
+}
+
+type TerminalTokenLaunchpad {
+  "A stable identifier shared by its versions and chains, e.g. `sushi`."
+  id: String!
+  "What people call the launchpad, e.g. `Sushi Launchpad`."
+  name: String!
+  "A link for this token at the launchpad; null where none is known."
+  url: String
+  """
+  The launchpad version that launched the token, e.g. `v2.1`; null when the
+  factory ran an implementation Terminal does not know.
+  """
+  version: String
+  "Who launched the token, as the launch event names them."
+  creator: EvmAddress!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+  "Unix seconds of the launch block."
+  timestamp: Int!
+}
+
+type TerminalHoneypot {
+  status: TerminalHoneypotStatus!
+  "Everything the check found against the token, in name order."
+  reasons: [TerminalHoneypotReason!]!
+  """
+  The highest share of value lost beyond the pool's own fee, hook takes
+  included: on a buy, on a sell (fresh wallets', real holders' and routers'),
+  and on a plain transfer. Null where none was measured.
+  """
+  buyTax: Float
+  sellTax: Float
+  transferTax: Float
+  "Real holders whose simulated sells ran, and of them those that failed."
+  holdersChecked: Int!
+  holdersBlocked: Int!
+  "Distinct buyers and sellers among the token's latest 1,000 trades."
+  buyers: Int!
+  sellers: Int!
+  "What the contract's code or verified ABI lets someone change."
+  powers: [TerminalTokenPower!]!
+  "How the token delegates to other code; null for none."
+  proxy: TerminalProxyKind
+  """
+  Who vouches for the token, where its own findings come from their rules,
+  written from a review of the token contract, rather than from inspecting
+  and simulating the token: `reasons` and `powers` then hold what the rules
+  state, and only pools with hooks were simulated. Null for a token checked
+  in full.
+  """
+  rulesSource: TerminalTokenRulesSource
+  "The block the check simulated at; null on a row written by hand without one."
+  blockNumber: BigInt
+  "Unix seconds of the check, or as written by hand."
+  checkedAt: Int!
+  """
+  Whether three checks in a row found nothing that can change how the token
+  trades: it is then checked monthly.
+  """
+  settled: Boolean!
+  """
+  Why this answer was written by hand, for a token whose check misleads;
+  every field above is then as written, and the token is no longer checked.
+  Null for a checked token.
+  """
+  override: String
+}
+
+enum TerminalTokenRulesSource {
+  "A token list the token is on, which the token's `lists` name."
+  LIST
+  "The launchpad version that launched the token, which the token's `launchpad` names."
+  LAUNCHPAD
+}
+
+"""
+SAFE: every check ran and passed. CAUTION: sells work today, but something
+can stop or tax them later, or a check did not run. HONEYPOT: holders cannot
+sell, or a buy, sell or transfer loses more than half beyond the pool's fee.
+UNKNOWN: no pool could be checked, or every pool was drained.
+"""
+enum TerminalHoneypotStatus {
+  SAFE
+  CAUTION
+  HONEYPOT
+  UNKNOWN
+}
+
+enum TerminalHoneypotReason {
+  "A fresh wallet's sell failed an hour or more after its buy."
+  SELL_BLOCKED
+  "A wallet that received the token by transfer could not sell it."
+  RECIPIENT_BLOCKED
+  "A router or Permit2 could not move a holder's tokens to the pool."
+  ROUTER_BLOCKED
+  "Three or more, or over a fifth, of the real holders sampled could not sell."
+  HOLDERS_BLOCKED
+  "A buy, sell or transfer lost more than half beyond the pool's fee."
+  HIGH_TAX
+  """
+  Sells failed only right after the buy: a cooldown or anti-bot guard, or on
+  Robinhood, where a simulation cannot move the block number, any failure
+  real holders do not share.
+  """
+  SELL_DELAYED
+  "A fresh wallet could not transfer the token."
+  TRANSFER_BLOCKED
+  "One or two of the real holders sampled could not sell."
+  SOME_HOLDERS_BLOCKED
+  "A larger buy, or its sell, failed: a transaction or wallet limit."
+  SIZE_LIMITED
+  "A trade's outcome changed with the gas given to it."
+  GAS_DEPENDENT
+  "A trade used over two million gas."
+  HIGH_GAS
+  "Someone can pause, block wallets, set taxes or limits, or edit balances."
+  OWNER_POWERS
+  "The token's code can be replaced."
+  UPGRADEABLE
+  "The token runs code from addresses outside a known proxy pattern."
+  DELEGATES
+  "A transfer reads stored settings, which someone may change."
+  TRANSFER_READS_SETTINGS
+  "A transfer calls other contracts."
+  TRANSFER_CALLS_CONTRACTS
+  "Many recent buyers and hardly any sellers."
+  NO_SELLERS
+  "The contract could not be inspected."
+  CONTRACT_UNREAD
+  """
+  A check did not run: the market's, a pool's, or a fresh wallet's full sell
+  an hour or more after its buy.
+  """
+  CHECKS_INCOMPLETE
+  "No checked pool let a fresh wallet buy."
+  BUY_BLOCKED
+  """
+  Every pool holding the token has almost none of the other currency left:
+  its liquidity was pulled, or moved to a pool not indexed.
+  """
+  NO_LIQUIDITY
+  "No pool with liquidity on both sides could be funded."
+  NO_POOL
+  "The simulations failed."
+  SIMULATION_FAILED
+}
+
+enum TerminalTokenPower {
+  PAUSE
+  BLACKLIST
+  FEES
+  LIMITS
+  BALANCES
+  UPGRADE
+  MINT
+  EXEMPTIONS
+}
+
+enum TerminalProxyKind {
+  EIP1967
+  EIP1822
+  BEACON
+  MINIMAL
+  DELEGATION
+  DIAMOND
 }
 
 type TerminalFirstBuyers {
-  """The number of distinct early buyers across the token's earliest pools, capped at 100."""
+  """
+  The token's first buyers, up to 100: the distinct transaction senders of
+  its first buys across its earliest pools, from its very first trade,
+  creator included, counting trades not yet verified.
+  """
   count: Int!
-  """How many still hold at least 95% of what they bought. Null while ledger data is unavailable."""
+  """
+  How many of them still hold at least their first buy, as GMGN counts it: a
+  live balance of at least 95% of it, a margin for transfer taxes, so buying
+  more and selling some still holds. Null while the ledger cannot serve the
+  token.
+  """
   holding: Int
 }
 

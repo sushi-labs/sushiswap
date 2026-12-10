@@ -1,6 +1,6 @@
 import type { UseQueryResult } from '@tanstack/react-query'
 import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query'
-import { getBetterTrade } from './utils'
+import { getBetterTrade } from './trade-result'
 
 export type CombinedEvmTradeQueryResult = Pick<
   UseQueryResult<UseEvmTradeReturn, Error>,

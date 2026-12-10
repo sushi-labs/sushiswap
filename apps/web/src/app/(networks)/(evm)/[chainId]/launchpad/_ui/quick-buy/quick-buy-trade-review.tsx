@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from 'react'
 import { APPROVE_TAG_SWAP } from 'src/lib/constants'
-import { sortDirectPoolTokens } from 'src/lib/swap/direct-pool/utils'
+import { sortDirectPoolTokens } from 'src/lib/swap/direct-pool/protocols/v3'
 import { DialogType, useDialog } from 'src/lib/transaction-dialog'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { Success } from 'src/lib/wagmi/systems/checker/success'

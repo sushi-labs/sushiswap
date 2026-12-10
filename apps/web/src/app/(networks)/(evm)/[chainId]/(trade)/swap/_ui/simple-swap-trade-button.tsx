@@ -71,7 +71,6 @@ interface SimpleSwapTradeButtonProps {
   isSuccess: boolean
   variant: SimpleSwapTradeReviewDialogVariant
   size: ButtonProps['size']
-  connectLabel?: string
 }
 
 function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
@@ -79,7 +78,6 @@ function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
   isSuccess,
   variant,
   size,
-  connectLabel,
 }: SimpleSwapTradeButtonProps) {
   const { data: maintenance } = useIsSwapMaintenance()
   const { isSlippageError } = usePersistedSlippageError({ isSuccess, error })
@@ -135,7 +133,6 @@ function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
         >
           <Connect
             namespace={walletNamespace}
-            label={connectLabel}
             variant={buttonVariant}
             size={size}
           >

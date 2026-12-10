@@ -2,21 +2,30 @@ import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query/trade/types'
 import { tradeValidator02 } from 'src/lib/hooks/react-query/trade/validator02'
 import { Amount, Percent, Price } from 'sushi'
 import {
+  type EvmAddress,
   EvmChainId,
   type EvmCurrency,
   EvmNative,
   EvmToken,
+  evmNativeAddress,
   RED_SNWAPPER_ADDRESS,
+  SUSHISWAP_V4_CL_POOL_MANAGER,
   UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
-import { createPublicClient, defineChain, http, isHex } from 'viem'
-import { describe, expect, test } from 'vitest'
 import {
-  applyOutputFee,
-  encodeDirectPoolSwap,
-  getBetterTrade,
-  getDirectPoolQuoteContractParameters,
-} from './utils'
+  createPublicClient,
+  decodeAbiParameters,
+  defineChain,
+  http,
+  isHex,
+  zeroAddress,
+} from 'viem'
+import { describe, expect, test } from 'vitest'
+import { encodeDirectPoolSwap } from './encode-swap'
+import { getDirectPoolQuoteContractParameters } from './protocols/v3'
+import { quoteDirectPool } from './quote-pool'
+import { applyOutputFee, getBetterTrade } from './trade-result'
+import type { SingletonPoolDescriptor } from './types'
 
 const LIVE_TESTS_ENABLED = process.env.RUN_LIVE_DIRECT_POOL_TESTS === 'true'
 const CHAIN_ID = EvmChainId.ROBINHOOD
@@ -154,3 +163,72 @@ describe.skipIf(!LIVE_TESTS_ENABLED)(
     }, 30_000)
   },
 )
+
+describe.skipIf(!LIVE_TESTS_ENABLED)('singleton pools on Robinhood', () => {
+  const cases: {
+    pool: SingletonPoolDescriptor
+    token: EvmAddress
+  }[] = [
+    {
+      pool: {
+        deployment: 'uniswap-v4',
+        manager: '0x8366a39cc670b4001a1121b8f6a443a643e40951',
+        poolId:
+          '0x387bf619da4d3fb62bb276482693dba1b9b3520f573cabdfe033384a24125982',
+        feeTier: 500,
+        tickSpacing: 10,
+        hooks: zeroAddress,
+      },
+      token: '0x5fc5360d0400a0fd4f2af552add042d716f1d168',
+    },
+    {
+      pool: {
+        deployment: 'sushiswap-v4',
+        manager: SUSHISWAP_V4_CL_POOL_MANAGER[CHAIN_ID],
+        poolId:
+          '0xb65941db45f75aa4459849be5aad2e937f27265bd2ceaf109bb30a3006a2f25e',
+        feeTier: 10_000,
+        parameters:
+          '0x0000000000000000000000000000000000000000000000000000000000c80000',
+        hooks: zeroAddress,
+      },
+      token: '0x40a8cfcb557dfa1c5cde598de1cd831a32ab8ca8',
+    },
+  ]
+
+  test.each(cases)(
+    'quotes and simulates a native buy via $pool.deployment',
+    async ({ pool, token }) => {
+      const amount = 1_000_000_000_000n
+      const singleton = {
+        chainId: CHAIN_ID,
+        pool,
+        tokenIn: evmNativeAddress,
+        tokenOut: token,
+      } as const
+      const quote = await quoteDirectPool(client, singleton, amount)
+      expect(quote.amountOut).toBeGreaterThan(0n)
+      const minAmountOut = (applyOutputFee(quote.amountOut, FEE) * 98n) / 100n
+      const encoded = encodeDirectPoolSwap({
+        singleton,
+        amountIn: amount,
+        amountOut: quote.amountOut,
+        amountOutMin: minAmountOut,
+        fee: FEE,
+        recipient: SENDER,
+      })
+      const result = await client.call({
+        account: SENDER,
+        to: RED_SNWAPPER_ADDRESS[CHAIN_ID],
+        ...encoded,
+      })
+      expect(result.data).toBeDefined()
+      const [amountOut] = decodeAbiParameters(
+        [{ type: 'uint256' }],
+        result.data ?? '0x',
+      )
+      expect(amountOut).toBeGreaterThanOrEqual(minAmountOut)
+    },
+    30_000,
+  )
+})

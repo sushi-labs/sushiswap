@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react'
 import { isSupportedChainId, type SupportedChainId } from 'src/config'
-import type { DirectPool } from 'src/lib/swap/direct-pool'
+import type { DirectPoolHint } from 'src/lib/swap/direct-pool'
 import { useUnifiedSwap } from 'src/lib/swap/unified-swap-context'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
@@ -51,7 +51,7 @@ interface State<TChainId extends SupportedChainId = SupportedChainId> {
     recipient: AddressFor<TChainId> | undefined
     tokenTax: Percent | false | undefined
     fee: number | undefined
-    directPool: DirectPool | undefined
+    directPool: DirectPoolHint | undefined
     slippageToleranceOptions: SlippageToleranceOptions | undefined
   }
   isLoading: boolean
@@ -71,7 +71,7 @@ interface DerivedStateSimpleSwapProviderProps<
   initialSwapAmount?: string
   persistToUrl?: boolean
   fee?: number
-  directPool?: DirectPool
+  directPool?: DirectPoolHint
   slippageToleranceOptions?: SlippageToleranceOptions
 }
 

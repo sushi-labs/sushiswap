@@ -54,8 +54,8 @@ export function MarketOrder({
 }) {
   const {
     state: {
-      token0,
-      token1,
+      token0: fromToken,
+      token1: toToken,
       swapAmount,
       swapAmountString,
       slippageToleranceOptions,
@@ -63,30 +63,30 @@ export function MarketOrder({
     mutate: { switchTokens, setSwapAmount },
   } = useDerivedStateSimpleSwap<LaunchpadV2ChainId>()
 
-  const { data: quote } = useSimpleSwapTradeQuote()
-  const { data: balance } = useAmountBalance(token0)
+  const { data: tradeQuote } = useSimpleSwapTradeQuote()
+  const { data: balance } = useAmountBalance(fromToken)
   const [slippage] = useSlippageTolerance(
     slippageToleranceOptions?.storageKey,
     slippageToleranceOptions?.defaultValue,
   )
   const slippageLabel = slippage === 'AUTO' ? 'Auto' : `${slippage}%`
   const buying =
-    token1?.wrap().address.toLowerCase() === baseAddress.toLowerCase() ||
-    (token1?.type === 'native' &&
+    toToken?.wrap().address.toLowerCase() === baseAddress.toLowerCase() ||
+    (toToken?.type === 'native' &&
       baseAddress.toLowerCase() === evmNativeAddress.toLowerCase())
   const presets = buying
     ? buyPresets(quotePriceUsd)
-    : sellPresets(token0, balance)
+    : sellPresets(fromToken, balance)
 
   const quotedRate =
-    quote?.amountIn &&
-    quote.amountOut &&
-    quote.amountIn.currency.id === token0?.id &&
-    quote.amountOut.currency.id === token1?.id &&
-    quote.amountIn.amount === swapAmount?.amount
+    tradeQuote?.amountIn &&
+    tradeQuote.amountOut &&
+    tradeQuote.amountIn.currency.id === fromToken?.id &&
+    tradeQuote.amountOut.currency.id === toToken?.id &&
+    tradeQuote.amountIn.amount === swapAmount?.amount
       ? exchangeRate(
-          Number(quote.amountOut.toString()),
-          Number(quote.amountIn.toString()),
+          Number(tradeQuote.amountOut.toString()),
+          Number(tradeQuote.amountIn.toString()),
         )
       : null
 
@@ -158,7 +158,8 @@ export function MarketOrder({
         </Tabs>
         {balance ? (
           <span className="max-w-full truncate rounded-full border border-accent bg-muted px-2 py-1 text-xs tabular-nums text-muted-foreground">
-            Balance {formatAmount(Number(balance.toString()))} {token0?.symbol}
+            Balance {formatAmount(Number(balance.toString()))}{' '}
+            {fromToken?.symbol}
           </span>
         ) : null}
       </div>
@@ -181,9 +182,9 @@ export function MarketOrder({
               value={swapAmountString}
               onValueChange={setSwapAmount}
             />
-            {token0 ? (
+            {fromToken ? (
               <Currency.Icon
-                currency={token0}
+                currency={fromToken}
                 width={18}
                 height={18}
                 disableLink
@@ -219,8 +220,8 @@ export function MarketOrder({
           <span className="sr-only">
             {quotedRate === null ? 'Market rate: ' : 'Quoted rate: '}
           </span>
-          {rate !== null && token0 && token1
-            ? `1 ${token0.symbol} = ${formatAmount(rate)} ${token1.symbol}`
+          {rate !== null && fromToken && toToken
+            ? `1 ${fromToken.symbol} = ${formatAmount(rate)} ${toToken.symbol}`
             : '—'}
         </p>
         <div>

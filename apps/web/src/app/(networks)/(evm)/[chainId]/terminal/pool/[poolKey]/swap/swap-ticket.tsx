@@ -6,7 +6,6 @@ import type {
 import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
 import { type ReactNode, useMemo } from 'react'
 import { evmCurrencyFromToken } from 'src/lib/currency-from-chain-id'
-import type { DirectPool } from 'src/lib/swap/direct-pool/types'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { EdgeProvider } from 'src/providers/edge-config-provider'
 import type { EvmCurrency, LaunchpadV2ChainId } from 'sushi/evm'
@@ -33,7 +32,7 @@ interface SwapTicketProps {
   def: TerminalDefinition
   chainId: LaunchpadV2ChainId
   initialAmount?: string
-  /** Pays with this instead of the pool's quote token, routed by the aggregator. */
+  /** Pays with this instead of the pool's quote token. */
   payCurrency?: EvmCurrency
 }
 
@@ -83,41 +82,24 @@ function SwapTicketForm({
     () => evmCurrencyFromToken(chainId, quote.token),
     [chainId, quote.token],
   )
-  const to = useMemo(
+  const toToken = useMemo(
     () => evmCurrencyFromToken(chainId, base.token),
     [chainId, base.token],
   )
-  const from = payCurrency ?? quoteCurrency
-  // The direct pool route only applies when paying with the pool's own quote.
-  const paysQuote = sameCurrency(from, quoteCurrency)
-  const pool = def
-  const { deployment } = pool
-
-  const directPool: DirectPool | undefined =
-    paysQuote &&
-    pool.__typename === 'TerminalUniswapV3Pool' &&
-    'rate' in pool.fee &&
-    (deployment === 'sushiswap-v3' || deployment === 'uniswap-v3')
-      ? {
-          address: pool.address,
-          deployment,
-          feeTier: pool.fee.rate,
-          token0: pool.token0.address,
-          token1: pool.token1.address,
-        }
-      : undefined
+  const fromToken = payCurrency ?? quoteCurrency
+  const paysQuote = sameCurrency(fromToken, quoteCurrency)
 
   return (
     <EdgeProvider config={defaultSwapEdgeConfig}>
       <CheckerProvider>
         <DerivedstateSimpleSwapProvider
-          key={from.id}
+          key={fromToken.id}
           chainId={chainId}
-          token0={from}
-          token1={to}
+          token0={fromToken}
+          token1={toToken}
           initialSwapAmount={initialAmount}
           persistToUrl={false}
-          directPool={directPool}
+          directPool={def}
           slippageToleranceOptions={slippageToleranceOptions}
         >
           <EvmSimpleSwapTradeQuoteProvider>

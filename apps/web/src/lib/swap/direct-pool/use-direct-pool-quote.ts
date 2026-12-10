@@ -6,9 +6,9 @@ import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query'
 import { ZERO } from 'sushi'
 import { stringify } from 'viem'
 import { directPoolQuoteResponseSchema, getDirectPoolQuoteUrl } from './api'
+import { createDirectPoolTrade } from './trade-result'
 import type { UseDirectPoolTradeParams } from './types'
 import { useDirectPoolContext } from './use-direct-pool-context'
-import { createDirectPoolTrade } from './utils'
 
 export function useDirectPoolTradeQuote(
   params: UseDirectPoolTradeParams | undefined,
@@ -28,7 +28,6 @@ export function useDirectPoolTradeQuote(
   }
   const {
     amount,
-    chainId,
     directPool,
     enabled,
     fee = EVM_UI_FEE_DECIMAL,
@@ -37,15 +36,13 @@ export function useDirectPoolTradeQuote(
     slippagePercentage,
     toToken,
   } = variables
-  const { effectiveFee, eligible, nativePrice, supportedChainId } =
-    useDirectPoolContext(variables, fee)
+  const { effectiveFee, nativePrice } = useDirectPoolContext(variables, fee)
 
   return useQuery({
     queryKey: [
       'directPoolQuote',
       {
         amount,
-        chainId,
         directPool,
         effectiveFee,
         fromToken,
@@ -56,23 +53,14 @@ export function useDirectPoolTradeQuote(
       },
     ],
     queryFn: async (): Promise<UseEvmTradeReturn> => {
-      if (
-        !amount ||
-        !directPool ||
-        !fromToken ||
-        !supportedChainId ||
-        !toToken
-      ) {
+      if (!amount || !directPool || !fromToken || !toToken) {
         throw new Error('Missing direct pool quote parameters')
       }
 
       const response = await fetch(
         getDirectPoolQuoteUrl({
-          chainId: supportedChainId,
-          tokenIn: fromToken.wrap().address,
-          tokenOut: toToken.wrap().address,
+          ...directPool,
           amount: amount.amount.toString(),
-          pool: directPool,
         }),
       )
       if (!response.ok) {
@@ -82,7 +70,7 @@ export function useDirectPoolTradeQuote(
       const quote = directPoolQuoteResponseSchema.parse(await response.json())
       return createDirectPoolTrade({
         amount,
-        chainId: supportedChainId,
+        chainId: directPool.chainId,
         effectiveFee,
         estimatedGas: BigInt(quote.gasEstimate),
         fromToken,
@@ -93,9 +81,7 @@ export function useDirectPoolTradeQuote(
         toToken,
       })
     },
-    enabled: Boolean(
-      enabled && eligible && amount?.gt(ZERO) && supportedChainId,
-    ),
+    enabled: Boolean(enabled && directPool && amount?.gt(ZERO)),
     gcTime: 0,
     refetchInterval: 2500,
     refetchOnWindowFocus: true,

@@ -29,6 +29,8 @@ export function protocolLabel(pool: PoolProtocol): string {
 }
 
 /** LP fee as a percentage; hook-managed pools report no fixed rate. */
-export function poolFeeLabel(fee: TerminalDefinition['fee']): string {
+export function poolFeeLabel(
+  fee: { rate: number } | { __typename?: 'TerminalDynamicFee' },
+): string {
   return 'rate' in fee ? `${fee.rate / 10_000}%` : 'Dynamic fee'
 }

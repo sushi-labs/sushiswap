@@ -15,16 +15,18 @@ import {
   parseAbi,
 } from 'viem'
 import { describe, expect, it } from 'vitest'
-import type { DirectPool } from './types'
+import { encodeDirectPoolSwap } from './encode-swap'
+import {
+  getDirectPoolQuoteContractParameters,
+  sortDirectPoolTokens,
+} from './protocols/v3'
+import { isDirectPoolPair } from './resolve-pool'
 import {
   applyOutputFee,
-  encodeDirectPoolSwap,
   getBetterTrade,
   getDirectPoolGasCost,
-  getDirectPoolQuoteContractParameters,
-  isDirectPoolPair,
-  sortDirectPoolTokens,
-} from './utils'
+} from './trade-result'
+import type { DirectPool } from './types'
 
 const launchToken = new EvmToken({
   chainId: EvmChainId.ROBINHOOD,

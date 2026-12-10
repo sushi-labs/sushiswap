@@ -13,7 +13,7 @@ import {
   SettingsOverlay,
 } from '@sushiswap/ui'
 import { useCallback, useMemo, useState } from 'react'
-import { sortDirectPoolTokens } from 'src/lib/swap/direct-pool/utils'
+import { sortDirectPoolTokens } from 'src/lib/swap/direct-pool/protocols/v3'
 import { TokenSelector } from 'src/lib/wagmi/components/token-selector/token-selector'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { EdgeProvider } from 'src/providers/edge-config-provider'
