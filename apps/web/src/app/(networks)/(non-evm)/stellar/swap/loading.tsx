@@ -5,7 +5,7 @@ import { SimpleSwapWidgetSkeleton } from '~evm/[chainId]/(trade)/swap/_ui/simple
 
 export default function StellarSwapLoading(): ReactElement {
   return (
-    <Container maxWidth="xl">
+    <Container maxWidth={null} className="swap-widget max-w-[32.5rem]">
       <SimpleSwapWidgetSkeleton chainId={StellarChainId.STELLAR} />
     </Container>
   )

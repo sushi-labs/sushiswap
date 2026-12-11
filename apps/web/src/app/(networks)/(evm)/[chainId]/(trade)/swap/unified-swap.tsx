@@ -31,7 +31,7 @@ export function UnifiedSwap({
   chainId: UnifiedSwapChainId
 }): ReactElement {
   return (
-    <Container maxWidth="xl">
+    <Container maxWidth={null} className="swap-widget max-w-[32.5rem]">
       <Suspense fallback={<SimpleSwapWidgetSkeleton chainId={chainId} />}>
         <ConfiguredSwap chainId={chainId} />
       </Suspense>

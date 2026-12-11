@@ -16,7 +16,7 @@ export function SwapWidgetCard({
 }>): ReactElement {
   return (
     <div className="flex flex-col">
-      <div className="flex flex-col gap-4 rounded-3xl border border-accent bg-secondary px-4 pt-4 pb-8 md:px-12 md:pt-6 md:pb-9">
+      <div className="flex flex-col gap-4 rounded-3xl border border-accent bg-secondary px-4 pt-4 pb-8 md:px-12 md:pt-6 md:pb-9 [.swap-widget_&]:px-4 [.swap-widget_&]:pt-3 [.swap-widget_&]:pb-7 md:[.swap-widget_&]:px-8 md:[.swap-widget_&]:pt-5">
         {children}
       </div>
       {!loading && !hideHistory && <SwapHistoryDialog />}

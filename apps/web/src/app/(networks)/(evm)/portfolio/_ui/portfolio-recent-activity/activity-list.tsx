@@ -7,9 +7,9 @@ function ActivitySkeleton(): ReactNode {
   return (
     <div className="flex flex-col divide-y divide-accent" role="status">
       <span className="sr-only">Loading portfolio activity</span>
-      {['first', 'second', 'third'].map((row) => (
+      {new Array(10).fill(null).map((_, index) => (
         <div
-          key={row}
+          key={index}
           className="flex min-h-14 items-center gap-3 py-2"
           aria-hidden="true"
         >

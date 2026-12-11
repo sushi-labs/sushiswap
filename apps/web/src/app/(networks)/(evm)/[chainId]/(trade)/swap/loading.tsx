@@ -9,7 +9,7 @@ export default function SimpleSwapLoading(): ReactElement {
   const chainId = useSwapPageChainId()
 
   return (
-    <Container maxWidth="xl">
+    <Container maxWidth={null} className="swap-widget max-w-[32.5rem]">
       <SimpleSwapWidgetSkeleton chainId={chainId} />
     </Container>
   )
