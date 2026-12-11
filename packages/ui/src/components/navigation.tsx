@@ -101,10 +101,12 @@ const LEGAL_NAVIGATION_LINKS = [
   },
 ]
 
-const SOCIAL_NAVIGATION_LINKS = [
+export const SUSHI_TELEGRAM_URL = 'https://sushi.com/telegram'
+
+export const SOCIAL_NAVIGATION_LINKS = [
   { title: 'X', href: 'https://sushi.com/twitter', icon: XIcon },
   { title: 'Discord', href: 'https://sushi.com/discord', icon: DiscordIcon },
-  { title: 'Telegram', href: 'https://sushi.com/telegram', icon: TelegramIcon },
+  { title: 'Telegram', href: SUSHI_TELEGRAM_URL, icon: TelegramIcon },
   { title: 'GitHub', href: 'https://sushi.com/github', icon: GithubIcon },
 ]
 

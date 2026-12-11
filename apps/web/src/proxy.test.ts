@@ -10,6 +10,18 @@ async function request(path: string): Promise<Response> {
   return proxy(new NextRequest(`http://localhost:3000${path}`))
 }
 
+describe('landing page routing', () => {
+  it('serves the main site root without redirecting to swap', async () => {
+    const response = await unstable_getResponseFromNextConfig({
+      url: 'https://sushi.com/',
+      headers: { host: 'sushi.com' },
+      nextConfig,
+    })
+
+    expect(response.headers.has('location')).toBe(false)
+  })
+})
+
 describe('legacy limit order routes', () => {
   it.each([
     [undefined, '/ethereum/limit-legacy'],

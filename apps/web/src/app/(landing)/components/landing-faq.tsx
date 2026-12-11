@@ -1,0 +1,87 @@
+import { Minus, Plus } from 'lucide-react'
+import type { ReactElement } from 'react'
+import type { FAQPage, WithContext } from 'schema-dts'
+
+const faqs = [
+  {
+    question: 'What is Sushi?',
+    answer:
+      'Sushi is a decentralized exchange and DEX aggregator. Swap and bridge tokens across 30+ chains, trade perps powered by Hyperliquid, and provide liquidity from your own wallet.',
+  },
+  {
+    question: 'Which chains does Sushi support?',
+    answer:
+      'Sushi supports Ethereum, Arbitrum, Base, Solana, Stellar, and other networks. Available chains vary by product. Open the network selector in Swap to see the available options.',
+  },
+  {
+    question: 'Is Sushi non-custodial?',
+    answer:
+      'Yes. Sushi connects to your wallet so you can approve transactions yourself. Your wallet provider manages access to your wallet.',
+  },
+  {
+    question: 'How do cross-chain swaps work?',
+    answer:
+      'Choose the tokens and networks you want to swap between. Sushi quotes a route that can combine swaps and bridging. Review the quote, then confirm in your wallet to receive the output token on the destination chain.',
+  },
+  {
+    question: 'What are the fees?',
+    answer:
+      'Swap fees depend on the route and network. Cross-chain swaps may also include bridge fees. Review the fee details in your swap quote before confirming. Perps have separate trading fees.',
+  },
+  {
+    question: 'Is Sushi safe?',
+    answer:
+      'Using Sushi involves smart contract, bridge, and market risks. Verify that you are on the official Sushi site and check token addresses, approvals, and transaction details before signing.',
+  },
+  {
+    question: 'How do perps work on Sushi?',
+    answer:
+      'Sushi Perps uses Hyperliquid to let you take long or short positions with leverage on perpetual futures. Positions can incur funding payments, and losses can lead to liquidation.',
+  },
+]
+
+const jsonLd: WithContext<FAQPage> = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+}
+
+export function LandingFaq(): ReactElement {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+      <div className="border-t border-accent">
+        {faqs.map(({ question, answer }, index) => (
+          <details
+            key={question}
+            name="landing-faq"
+            open={index === 0}
+            className="group/faq border-b border-accent"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium [&::-webkit-details-marker]:hidden">
+              {question}
+              <Plus
+                aria-hidden="true"
+                className="size-5 shrink-0 group-open/faq:hidden"
+              />
+              <Minus
+                aria-hidden="true"
+                className="hidden size-5 shrink-0 group-open/faq:block"
+              />
+            </summary>
+            <p className="pb-4 text-sm text-muted-foreground">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </>
+  )
+}

@@ -1,26 +1,23 @@
-import { classNames } from '@sushiswap/ui'
-import type React from 'react'
-import { WalletProvider } from 'src/providers/wallet-provider'
-import { BalanceProvider } from '~evm/_common/ui/balance-provider/balance-provider'
-import { PriceProvider } from '~evm/_common/ui/price-provider/price-provider/price-provider'
+import type { ReactElement, ReactNode } from 'react'
+import { NetworkProviders } from 'src/app/_common/network-providers'
+import { SanctionedAddressDialog } from 'src/lib/wagmi/components/sanctioned-address-dialog'
+import { Providers as EvmProviders } from '~evm/providers'
 import { Header } from './header'
 
 export default function LandingLayout({
   children,
 }: {
-  children: React.ReactNode
-}) {
+  children: ReactNode
+}): ReactElement {
   return (
-    <WalletProvider>
-      <PriceProvider>
-        <BalanceProvider>
-          {/* A CurrencyInput component is used on the landing page */}
-          <div className={classNames('flex flex-col flex-1')}>
-            <Header />
-            <div className="flex flex-col flex-1">{children}</div>
-          </div>
-        </BalanceProvider>
-      </PriceProvider>
-    </WalletProvider>
+    <NetworkProviders>
+      <EvmProviders>
+        <SanctionedAddressDialog />
+        <header className="h-14 shrink-0">
+          <Header />
+        </header>
+        {children}
+      </EvmProviders>
+    </NetworkProviders>
   )
 }

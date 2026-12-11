@@ -129,6 +129,7 @@ export function UnifiedSwapRuntime({
 
   useEffect(() => {
     if (
+      pathname === '/' ||
       window.location.pathname !== pathname ||
       new URLSearchParams(window.location.search).toString() !==
         searchParams.toString()
