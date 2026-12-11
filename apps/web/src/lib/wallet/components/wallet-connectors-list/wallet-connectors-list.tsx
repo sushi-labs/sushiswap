@@ -30,6 +30,7 @@ export default function ConnectorsList(props: ConnectorsListProps) {
   } else {
     const {
       namespace,
+      externalOnly,
       onConnect,
       onSelectMultiNamespaceWallet,
       showOtherWallets,
@@ -38,6 +39,7 @@ export default function ConnectorsList(props: ConnectorsListProps) {
     return (
       <WalletConnectorsList
         namespace={namespace}
+        externalOnly={externalOnly}
         onConnect={onConnect}
         onSelectMultiNamespaceWallet={onSelectMultiNamespaceWallet}
         showOtherWallets={showOtherWallets}
@@ -72,6 +74,7 @@ function NamespaceConnectorsList({
 
 type WalletConnectorsListProps = {
   namespace?: WalletNamespace
+  externalOnly?: boolean
   onConnect?: () => void
   onSelectMultiNamespaceWallet?: (wallets: WalletWithState[]) => void
   showOtherWallets?: boolean
@@ -85,6 +88,7 @@ type WalletOption =
 const WalletConnectorsList = withWalletsRegistry(
   ({
     namespace,
+    externalOnly = false,
     onConnect,
     onSelectMultiNamespaceWallet,
     showOtherWallets = false,
@@ -103,12 +107,18 @@ const WalletConnectorsList = withWalletsRegistry(
     }, [showOtherWallets])
 
     const options: WalletOption[] = useMemo(() => {
-      const sortedWallets = [...wallets].sort((a, b) => {
-        const priority = (wallet: WalletWithState) =>
-          wallet.isRecent ? 0 : wallet.isInstalled ? 1 : 2
+      const sortedWallets = wallets
+        .filter(
+          (wallet) =>
+            !externalOnly ||
+            (!wallet.loginMethod && wallet.adapterId !== EvmAdapterId.Privy),
+        )
+        .sort((a, b) => {
+          const priority = (wallet: WalletWithState) =>
+            wallet.isRecent ? 0 : wallet.isInstalled ? 1 : 2
 
-        return priority(a) - priority(b)
-      })
+          return priority(a) - priority(b)
+        })
 
       if (namespace) {
         return sortedWallets
@@ -152,7 +162,7 @@ const WalletConnectorsList = withWalletsRegistry(
           ? { type: 'single', wallet: wallets[0] }
           : { type: 'multi', wallets: wallets }
       })
-    }, [wallets, namespace])
+    }, [wallets, namespace, externalOnly])
 
     const groups: Record<'wallet' | 'login', WalletOption[]> = {
       wallet: [],

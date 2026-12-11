@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
-import { act } from 'react'
+import { act, type ComponentType, type PropsWithChildren } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { Amount } from 'sushi'
 import {
@@ -27,6 +27,8 @@ const mocks = vi.hoisted(() => ({
   quote: vi.fn(),
   balance: vi.fn(),
   setSwapAmount: vi.fn(),
+  terminalWallet: vi.fn(),
+  connect: vi.fn(),
 }))
 vi.mock('@sushiswap/ui', async (importOriginal) => {
   const ui = await importOriginal<typeof import('@sushiswap/ui')>()
@@ -43,7 +45,18 @@ vi.mock(
   }),
 )
 vi.mock('~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-button', () => ({
-  SimpleSwapTradeButton: () => null,
+  SimpleSwapTradeButton: ({
+    ConnectionCheck,
+  }: {
+    ConnectionCheck: ComponentType<PropsWithChildren>
+  }) => (
+    <ConnectionCheck>
+      <button type="button">Review</button>
+    </ConnectionCheck>
+  ),
+}))
+vi.mock('../../../_lib/terminal-wallet-provider', () => ({
+  useTerminalWallet: mocks.terminalWallet,
 }))
 vi.mock(
   '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-review-dialog/evm-simple-swap-trade-review-dialog',
@@ -67,6 +80,8 @@ beforeEach(() => {
   mocks.quote.mockReturnValue({})
   mocks.balance.mockReturnValue({})
   mocks.setSwapAmount.mockClear()
+  mocks.connect.mockClear()
+  mocks.terminalWallet.mockReturnValue({ ready: true, connect: mocks.connect })
   container = document.createElement('div')
   document.body.append(container)
   root = createRoot(container)
@@ -125,6 +140,22 @@ it('shows the market exchange rate before a quote on both sides', () => {
   expect(container.textContent).toContain(
     'Market rate: 1 TOKEN = 0.0000000004167 ETH',
   )
+})
+
+it('requires the Terminal wallet before showing the review button', () => {
+  renderOrder()
+  const connect = Array.from(container.querySelectorAll('button')).find(
+    (button) => button.textContent === 'Connect Terminal Wallet',
+  )
+  expect(connect).toBeDefined()
+  expect(container.textContent).not.toContain('Review')
+  act(() => connect?.click())
+  expect(mocks.connect).toHaveBeenCalledOnce()
+
+  mocks.terminalWallet.mockReturnValue({ address: token.address })
+  renderOrder()
+  expect(container.textContent).toContain('Review')
+  expect(container.textContent).not.toContain('Connect Terminal Wallet')
 })
 
 function sellPresetButtons(): HTMLButtonElement[] {

@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, type ButtonProps, DialogTrigger } from '@sushiswap/ui'
-import { useEffect, useMemo, useState } from 'react'
+import { type ComponentType, useEffect, useMemo, useState } from 'react'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
 import type { SupportedChainId } from 'src/config'
@@ -12,7 +12,10 @@ import { warningSeverity } from 'src/lib/swap/warning-severity'
 import { DialogType, useDialog } from 'src/lib/transaction-dialog'
 import { Amounts } from 'src/lib/wagmi/systems/checker/amounts'
 import { ApproveERC20 } from 'src/lib/wagmi/systems/checker/approve-erc20'
-import { Connect } from 'src/lib/wagmi/systems/checker/connect'
+import {
+  Connect,
+  type ConnectProps,
+} from 'src/lib/wagmi/systems/checker/connect'
 import { Guard } from 'src/lib/wagmi/systems/checker/guard'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
 import { PartialRoute } from 'src/lib/wagmi/systems/checker/partial-route'
@@ -42,10 +45,12 @@ import { useIsSwapMaintenance } from './use-is-swap-maintenance'
 
 export function SimpleSwapTradeButton({
   TradeReviewDialog,
+  ConnectionCheck = Connect,
   variant = 'default',
   size = 'xl',
 }: {
   TradeReviewDialog: SimpleSwapTradeReviewDialogComponent
+  ConnectionCheck?: ComponentType<ConnectProps>
   variant?: SimpleSwapTradeReviewDialogVariant
   size?: ButtonProps['size']
 }) {
@@ -56,6 +61,7 @@ export function SimpleSwapTradeButton({
     >
       {({ error, isSuccess }) => (
         <_SimpleSwapTradeButton
+          ConnectionCheck={ConnectionCheck}
           error={error}
           isSuccess={isSuccess}
           variant={variant}
@@ -67,6 +73,7 @@ export function SimpleSwapTradeButton({
 }
 
 interface SimpleSwapTradeButtonProps {
+  ConnectionCheck: ComponentType<ConnectProps>
   error: Error | null
   isSuccess: boolean
   variant: SimpleSwapTradeReviewDialogVariant
@@ -74,6 +81,7 @@ interface SimpleSwapTradeButtonProps {
 }
 
 function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
+  ConnectionCheck,
   error,
   isSuccess,
   variant,
@@ -131,7 +139,7 @@ function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
           variant={buttonVariant}
           size={size}
         >
-          <Connect
+          <ConnectionCheck
             namespace={walletNamespace}
             variant={buttonVariant}
             size={size}
@@ -207,7 +215,7 @@ function _SimpleSwapTradeButton<TChainId extends SupportedChainId>({
                 </Amounts>
               </StockTokenRegion>
             </Network>
-          </Connect>
+          </ConnectionCheck>
         </Guard>
       </div>
       {showSlippageWarning && <SlippageWarning className="mt-4" />}

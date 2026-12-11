@@ -9,6 +9,7 @@ type PrivyNamespace = 'evm' | 'svm'
 
 const EVM_ROUTE = '/ethereum/swap'
 const SVM_ROUTE = '/solana/swap'
+const TERMINAL_PORTFOLIO_ROUTE = '/robinhood/terminal/portfolio'
 const PRIVY_EVM_CONNECTOR_ID = 'io.privy.wallet'
 const PRIVY_SVM_RECONNECT_STORAGE_KEY = 'sushi:privy-svm-reconnect'
 
@@ -113,6 +114,38 @@ async function expectSvmReconnectState(page: Page): Promise<void> {
 }
 
 test.describe('live Privy authentication', () => {
+  test('can retry Terminal wallet connection after dismissing Privy', async ({
+    page,
+  }) => {
+    await page.goto(TERMINAL_PORTFOLIO_ROUTE)
+
+    const connect = page.locator('main').getByRole('button', {
+      name: 'Connect',
+      exact: true,
+      includeHidden: true,
+    })
+    const closeModal = page.getByRole('button', {
+      name: 'close modal',
+      exact: true,
+    })
+
+    await connect.click()
+    await expect(closeModal).toBeVisible()
+    await expect(connect).toBeDisabled()
+
+    await closeModal.click()
+    await expect(connect).toBeEnabled({ timeout: 5_000 })
+    await expect(closeModal).toBeHidden({ timeout: 5_000 })
+    await expect(
+      page.getByText('Could not connect your terminal wallet.', {
+        exact: true,
+      }),
+    ).toHaveCount(0)
+
+    await connect.click()
+    await expect(closeModal).toBeVisible()
+  })
+
   test('logs in, connects, and reconnects the EVM embedded wallet', async ({
     page,
   }) => {

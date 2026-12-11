@@ -22,6 +22,11 @@ if (process.env.NEXT_PUBLIC_APP_ENV !== 'test') {
         method: 'POST',
         advancedOptions: { checkLevel: 'basic' },
       },
+      {
+        path: '/api/terminal-rpc/*',
+        method: 'POST',
+        advancedOptions: { checkLevel: 'basic' },
+      },
     ],
   })
 }
@@ -40,6 +45,7 @@ const ignoreUrls = [
   'https://cdn.sushi.com',
   'lb.drpc.live',
   '/api/rpc/',
+  '/api/terminal-rpc/',
   'api.sushi.com/quote',
   '/_next/static',
   '/_next/data',

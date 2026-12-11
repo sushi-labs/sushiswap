@@ -1,5 +1,5 @@
-import type { ReplacementReason } from 'viem'
-import { describe, expect, it } from 'vitest'
+import type { Hash, ReplacementReason } from 'viem'
+import { describe, expect, it, vi } from 'vitest'
 import {
   TransactionReceiptRevertedError,
   TransactionReplacedError,
@@ -7,8 +7,14 @@ import {
 } from './wait-for-successful-receipt'
 
 interface ReplacementParameters {
-  onReplaced(replacement: { reason: ReplacementReason }): void
+  onReplaced(replacement: {
+    reason: ReplacementReason
+    transaction: { hash: Hash }
+  }): void
 }
+
+const hash = '0xabc'
+const replacementHash = '0xdef'
 
 describe('waitForSuccessfulReceipt', () => {
   it('returns a successful receipt', async () => {
@@ -37,19 +43,27 @@ describe('waitForSuccessfulReceipt', () => {
   })
 
   it('accepts a repriced transaction with the same intent', async () => {
-    const receipt = { status: 'success', transactionHash: '0xabc' } as const
+    const onReplacementHash = vi.fn()
+    const receipt = {
+      status: 'success',
+      transactionHash: replacementHash,
+    } as const
     const client = {
       waitForTransactionReceipt: async ({
         onReplaced,
       }: ReplacementParameters) => {
-        onReplaced({ reason: 'repriced' })
+        onReplaced({
+          reason: 'repriced',
+          transaction: { hash: replacementHash },
+        })
         return receipt
       },
     }
 
     await expect(
-      waitForSuccessfulReceipt(client, receipt.transactionHash),
+      waitForSuccessfulReceipt(client, hash, { onReplacementHash }),
     ).resolves.toBe(receipt)
+    expect(onReplacementHash).toHaveBeenCalledExactlyOnceWith(replacementHash)
   })
 
   it.each(['cancelled', 'replaced'] as const)(
@@ -63,7 +77,7 @@ describe('waitForSuccessfulReceipt', () => {
         waitForTransactionReceipt: async ({
           onReplaced,
         }: ReplacementParameters) => {
-          onReplaced({ reason })
+          onReplaced({ reason, transaction: { hash: replacementHash } })
           return receipt
         },
       }

@@ -14,6 +14,7 @@
       ],
       "outputs": [".next/**", "!.next/cache/**"],
       "dependsOn": ["^build"],
+      "passThroughEnv": ["PRIVY_APP_SECRET", "SERVO_API_KEY"],
       "env": [
         "NEXT_PUBLIC_APP_ENV",
         "NEXT_PUBLIC_API_BASE_URL",
@@ -35,7 +36,7 @@
       "dependsOn": ["^build"],
       "cache": false,
       "persistent": true,
-      "passThroughEnv": ["DRPC_ID"],
+      "passThroughEnv": ["DRPC_ID", "PRIVY_APP_SECRET", "SERVO_API_KEY"],
       "inputs": [
         "$TURBO_DEFAULT$",
         ".env.development.local",

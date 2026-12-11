@@ -141,6 +141,18 @@ describe('Other Wallets navigation', () => {
     expect(walletNames()).toEqual(['Wallet 0'])
   })
 
+  it('offers only external EVM wallets when selecting a funding wallet', () => {
+    state.wallets = [
+      createWallet(0),
+      createWallet(1, { name: 'Email', loginMethod: 'email' }),
+      createWallet(2, { name: 'X', loginMethod: 'twitter' }),
+      createWallet(3, { namespace: 'svm' }),
+    ]
+    act(() => root.render(<ConnectorsList namespace="evm" externalOnly />))
+
+    expect(walletNames()).toEqual(['Wallet 0'])
+  })
+
   it.each([0, 4])('does not show an empty submenu for %i wallets', (count) => {
     state.wallets = Array.from({ length: count }, (_, index) =>
       createWallet(index),

@@ -6,6 +6,7 @@ import { setPrivySvmReconnect } from '../privy-storage'
 import type { WalletLoginMethod } from '../types'
 import { privyRuntimeStore } from './privy-runtime-store'
 import type {
+  PrivyEvmWallet,
   PrivyLoginWalletChainType,
   PrivyRuntimeReadySnapshot,
   PrivyRuntimeSnapshot,
@@ -13,6 +14,12 @@ import type {
 import { waitForValue } from './wait-for-value'
 
 const RUNTIME_TIMEOUT_MS = 30_000
+const serverSnapshot: PrivyRuntimeSnapshot = {
+  hostMounted: false,
+  requested: false,
+  revision: 0,
+  status: 'unavailable',
+}
 
 function subscribe(listener: () => void): () => void {
   return privyRuntimeStore.subscribe(listener)
@@ -22,7 +29,7 @@ export function usePrivyRuntime(): PrivyRuntimeSnapshot {
   return useSyncExternalStore(
     subscribe,
     privyRuntimeStore.getSnapshot,
-    privyRuntimeStore.getSnapshot,
+    () => serverSnapshot,
   )
 }
 
@@ -103,6 +110,34 @@ export async function connectPrivySvmWallet(
 
   if (!snapshot.svmWallet) throw new Error('Privy SVM wallet is unavailable')
   return snapshot.svmWallet.address
+}
+
+export async function connectPrivyEvmWallet(): Promise<PrivyEvmWallet> {
+  let snapshot = await loadPrivyRuntime()
+  if (!snapshot.authenticated) {
+    // Privy can report a connected external wallet when its connect-or-create
+    // modal is dismissed. Wait for a sign-in result before looking for a wallet.
+    await snapshot.operations.authenticate(undefined, 'ethereum-only')
+  }
+
+  snapshot = await waitForReadyPrivyRuntime(
+    (candidate) => candidate.authenticated && candidate.walletsReady,
+  )
+  if (
+    snapshot.authenticated &&
+    !snapshot.primaryEvmWallet &&
+    !snapshot.hasEvmAccount
+  ) {
+    await snapshot.operations.connectOrCreateEvmWallet()
+  }
+
+  snapshot = await waitForReadyPrivyRuntime((candidate) =>
+    Boolean(candidate.primaryEvmWallet),
+  )
+  if (!snapshot.primaryEvmWallet) {
+    throw new Error('Privy EVM wallet is unavailable')
+  }
+  return snapshot.primaryEvmWallet
 }
 
 export async function logoutPrivyRuntime(): Promise<void> {

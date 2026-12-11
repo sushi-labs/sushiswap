@@ -1,7 +1,7 @@
 import type { TokenListChainId } from '@sushiswap/graph-client/data-api'
 import { classNames, List } from '@sushiswap/ui'
 import { useEffect, useMemo } from 'react'
-import { useAccount } from 'src/lib/wallet/hooks/use-account'
+import type { WalletAddressFor } from 'src/lib/wallet/types'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { useMyTokens } from '../hooks/use-my-tokens'
 import { useTokenSelectorTheme } from '../token-selector-theme'
@@ -13,6 +13,7 @@ import { getTokenGroups } from './token-groups'
 
 interface TokenSelectorMyTokens<TChainId extends TokenListChainId> {
   chainId: TChainId
+  account: WalletAddressFor<TChainId>
   onSelect(currency: CurrencyFor<TChainId>): void
   onShowInfo(currency: CurrencyFor<TChainId> | false): void
   selected: CurrencyFor<TChainId> | undefined
@@ -45,16 +46,15 @@ export function TokenSelectorMyTokensShell({
 
 export function TokenSelectorMyTokens<TChainId extends TokenListChainId>({
   chainId,
+  account,
   onSelect,
   onShowInfo,
   selected,
   includeNative,
 }: TokenSelectorMyTokens<TChainId>) {
-  const address = useAccount(chainId)
-
   const { data, isError, isLoading, refetch } = useMyTokens({
     chainId,
-    account: address,
+    account,
     includeNative,
   })
 

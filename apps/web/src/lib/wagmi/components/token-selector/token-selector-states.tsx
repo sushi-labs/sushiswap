@@ -136,6 +136,7 @@ export function TokenSelectorStates<TChainId extends TokenSelectorChainId>(
         {account ? (
           <TokenSelectorMyTokens
             chainId={chainId}
+            account={account}
             onSelect={onSelectCurrency}
             onShowInfo={onShowInfo}
             selected={selected}
@@ -169,6 +170,7 @@ export function TokenSelectorStates<TChainId extends TokenSelectorChainId>(
         {account ? (
           <TokenSelectorMyTokens
             chainId={chainId}
+            account={account}
             onSelect={onSelectCurrency}
             onShowInfo={onShowInfo}
             selected={selected}

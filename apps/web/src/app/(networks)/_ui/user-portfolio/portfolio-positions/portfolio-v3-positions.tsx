@@ -14,10 +14,12 @@ import { PortfolioPositionTokenIcons } from './portfolio-position-token-icons'
 
 interface PortfolioV3PositionsProps {
   positions: PortfolioV3Position[]
+  showManageLinks?: boolean
 }
 
 export const PortfolioV3Positions: FC<PortfolioV3PositionsProps> = ({
   positions,
+  showManageLinks = true,
 }) => (
   <AccordionItem value="v3" className="!border-0">
     <AccordionTrigger className="px-7 underline-offset-2">
@@ -28,9 +30,11 @@ export const PortfolioV3Positions: FC<PortfolioV3PositionsProps> = ({
         <PortfolioInfoRow
           key={`${position.chainId}:${position.id}`}
           chainId={position.chainId as EvmChainId}
-          href={`/${getEvmChainById(position.chainId as EvmChainId).key}/pool/v3/${
-            position.address
-          }/${position.positionId}`}
+          href={
+            showManageLinks
+              ? `/${getEvmChainById(position.chainId as EvmChainId).key}/pool/v3/${position.address}/${position.positionId}`
+              : undefined
+          }
           icon={
             <PortfolioPositionTokenIcons
               token0={position.token0}

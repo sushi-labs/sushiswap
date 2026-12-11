@@ -12,7 +12,10 @@ import { Amount } from 'sushi'
 import { EvmNative, USDC } from 'sushi/evm'
 import type { TransactionReceipt } from 'viem'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useEvmSimpleSwapTradeReview } from './use-evm-simple-swap-trade-review'
+import {
+  type RefreshConfirmedSwapBalances,
+  useEvmSimpleSwapTradeReview,
+} from './use-evm-simple-swap-trade-review'
 
 type Receipt = Pick<TransactionReceipt, 'status' | 'transactionHash' | 'from'>
 
@@ -137,16 +140,23 @@ describe('simple swap transaction submission', () => {
     maxPriorityFeePerGas: 0n,
   }
 
-  function Harness() {
-    review = useEvmSimpleSwapTradeReview({ variant: 'default' })
+  function Harness({
+    refreshConfirmedBalances,
+  }: {
+    refreshConfirmedBalances?: RefreshConfirmedSwapBalances
+  }) {
+    review = useEvmSimpleSwapTradeReview({
+      variant: 'default',
+      refreshConfirmedBalances,
+    })
     return null
   }
 
-  function render() {
+  function render(refreshConfirmedBalances?: RefreshConfirmedSwapBalances) {
     act(() =>
       root.render(
         <QueryClientProvider client={queryClient}>
-          <Harness />
+          <Harness refreshConfirmedBalances={refreshConfirmedBalances} />
         </QueryClientProvider>,
       ),
     )
@@ -227,6 +237,8 @@ describe('simple swap transaction submission', () => {
   })
 
   it('shows a reverted receipt as an error after opening confirmation', async () => {
+    const refreshConfirmedBalances = vi.fn()
+    render(refreshConfirmedBalances)
     const confirmation = Promise.withResolvers<Receipt>()
     mocks.client.waitForTransactionReceipt.mockReturnValue(confirmation.promise)
 
@@ -243,6 +255,31 @@ describe('simple swap transaction submission', () => {
     expect(mocks.sendDrilldownLog).not.toHaveBeenCalled()
     expect(mocks.setSwapAmount).toHaveBeenCalledWith('')
     expect(mocks.refetchBalances).toHaveBeenCalledWith(4663)
+    expect(refreshConfirmedBalances).not.toHaveBeenCalled()
+  })
+
+  it('refreshes the confirmed sender and chain through the supplied balance handler', async () => {
+    const refreshConfirmedBalances = vi.fn()
+    render(refreshConfirmedBalances)
+    const confirmation = Promise.withResolvers<Receipt>()
+    mocks.client.waitForTransactionReceipt.mockReturnValue(confirmation.promise)
+    let submitted: Promise<void> | undefined
+
+    await act(async () => {
+      submitted = review.write?.(confirm)
+    })
+    expect(refreshConfirmedBalances).not.toHaveBeenCalled()
+
+    await act(async () => {
+      confirmation.resolve(receipt)
+      await submitted
+    })
+
+    expect(refreshConfirmedBalances).toHaveBeenCalledExactlyOnceWith(
+      4663,
+      receipt.from,
+    )
+    expect(mocks.refetchBalances).not.toHaveBeenCalled()
   })
 
   it('handles a failed wallet submission without opening confirmation', async () => {

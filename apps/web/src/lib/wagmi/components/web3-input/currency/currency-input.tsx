@@ -20,6 +20,7 @@ import {
 } from 'react'
 import { useSwapTokenSelector } from 'src/lib/swap/swap-token-selector-context'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
+import type { WalletAddressFor } from 'src/lib/wallet/types'
 import { Amount, type Percent } from 'sushi'
 import type { BalanceChainId } from '~evm/_common/ui/balance-provider/types'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
@@ -41,6 +42,14 @@ interface CurrencyInputProps<
   onChange?(value: string): void
   onMax?(): void
   currency: CurrencyFor<TChainId> | undefined
+  wallet?: {
+    account: WalletAddressFor<TChainId>
+    balance: {
+      data: Amount<CurrencyFor<TChainId>> | undefined
+      isLoading: boolean
+      isError: boolean
+    }
+  }
   onSelect?(
     selection: TokenSelectorSelection<TChainId, TAllowPairSelection>,
   ): void
@@ -63,6 +72,7 @@ interface CurrencyInputProps<
   disableInsufficientBalanceError?: boolean
   hideSearch?: boolean
   hidePricing?: boolean
+  fallbackPrice?: number
   hideIcon?: boolean
   label?: ReactNode
   networks?: readonly TNetwork[]
@@ -82,6 +92,7 @@ function CurrencyInput<
     onChange,
     onMax,
     currency,
+    wallet,
     chainId,
     currencyClassName,
     className,
@@ -100,6 +111,7 @@ function CurrencyInput<
     disableInsufficientBalanceError = false,
     hideSearch = false,
     hidePricing = false,
+    fallbackPrice,
     hideIcon = false,
     label,
     networks,
@@ -111,19 +123,23 @@ function CurrencyInput<
   const labelId = useId()
 
   const [localValue, setLocalValue] = useState<string>('')
-  const address = useAccount(chainId)
+  const connectedAddress = useAccount(chainId)
+  const account = wallet?.account
+  const address = account ?? connectedAddress
   const [pending, startTransition] = useTransition()
 
+  const connectedBalance = useAmountBalance(wallet ? undefined : currency)
   const {
     data: balance,
     isLoading: isBalanceLoading,
     isError: isBalanceError,
-  } = useAmountBalance(currency)
+  } = wallet?.balance ?? connectedBalance
 
-  const { data: price, isLoading: isPriceLoading } = useCurrencyPrice({
+  const { data: livePrice, isLoading: isPriceLoading } = useCurrencyPrice({
     currency,
     enabled: !hidePricing,
   })
+  const price = livePrice || fallbackPrice
 
   const _value = useMemo(
     () => currency && Amount.tryFromHuman(currency, value),
@@ -211,7 +227,7 @@ function CurrencyInput<
       </Button>
     )
 
-    if (SwapTokenSelector)
+    if (SwapTokenSelector && !account)
       return (
         <SwapTokenSelector side={type} currency={currency}>
           {trigger}
@@ -222,6 +238,7 @@ function CurrencyInput<
       <TokenSelector
         id={id}
         chainId={chainId}
+        account={account}
         selected={currency}
         onSelect={props.onSelect}
         allowPairSelection={props.allowPairSelection}
@@ -246,6 +263,7 @@ function CurrencyInput<
     currencies,
     currency,
     chainId,
+    account,
     allowNative,
     hideSearch,
     networks,
@@ -342,7 +360,10 @@ function CurrencyInput<
                 currency={currency}
                 priceImpact={priceImpact}
                 error={_error}
-                loading={currencyLoading || isPriceLoading}
+                loading={
+                  currencyLoading ||
+                  (isPriceLoading && fallbackPrice === undefined)
+                }
                 price={price}
               />
               {currencyError && onCurrencyRetry ? (

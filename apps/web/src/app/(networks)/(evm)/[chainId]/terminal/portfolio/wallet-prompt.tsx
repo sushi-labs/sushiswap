@@ -7,7 +7,7 @@ export function WalletPrompt({ children }: { children?: ReactNode }) {
       <div className="flex flex-col gap-1">
         <h1 className="text-lg font-medium">Portfolio</h1>
         <p className="text-sm text-muted-foreground">
-          Connect your wallet to see your holdings.
+          Connect your terminal wallet to see your holdings.
         </p>
       </div>
       {children ?? (

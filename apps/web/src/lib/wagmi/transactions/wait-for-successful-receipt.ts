@@ -10,7 +10,10 @@ interface ReceiptWithStatus {
 interface ReceiptClient {
   waitForTransactionReceipt(parameters: {
     hash: Hash
-    onReplaced(replacement: { reason: ReplacementReason }): void
+    onReplaced(replacement: {
+      reason: ReplacementReason
+      transaction: { hash: Hash }
+    }): void
   }): Promise<ReceiptWithStatus>
 }
 
@@ -39,12 +42,14 @@ export class TransactionReplacedError extends Error {
 export async function waitForSuccessfulReceipt<TClient extends ReceiptClient>(
   client: TClient,
   hash: Hash,
+  options?: { onReplacementHash?(hash: Hash): void },
 ): Promise<ReceiptFor<TClient>> {
   let replacementReason: ReplacementReason | undefined
   const receipt = await client.waitForTransactionReceipt({
     hash,
-    onReplaced: ({ reason }) => {
+    onReplaced: ({ reason, transaction }) => {
       replacementReason = reason
+      options?.onReplacementHash?.(transaction.hash)
     },
   })
 

@@ -27,6 +27,7 @@ import {
   useState,
 } from 'react'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
+import type { WalletAddressFor } from 'src/lib/wallet/types'
 import type { TokenSelectorChainId } from './config'
 import { CurrencyInfo } from './currency-info'
 import { DesktopNetworkSelector } from './desktop-network-selector'
@@ -47,6 +48,7 @@ interface TokenSelectorProps<
   id?: string
   selected: CurrencyFor<TChainId> | undefined
   chainId: TChainId
+  account?: WalletAddressFor<TChainId>
   onSelect?(
     selection: TokenSelectorSelection<TChainId, TAllowPairSelection>,
   ): void
@@ -73,6 +75,7 @@ export function TokenSelector<
     selected,
     allowPairSelection,
     chainId,
+    account,
     children,
     currencies: _currencies,
     hideSearch,
@@ -82,7 +85,8 @@ export function TokenSelector<
     networkSelectorLayout = 'sidebar',
     theme = 'default',
   } = props
-  const address = useAccount(chainId)
+  const connectedAddress = useAccount(chainId)
+  const address = account ?? connectedAddress
 
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)

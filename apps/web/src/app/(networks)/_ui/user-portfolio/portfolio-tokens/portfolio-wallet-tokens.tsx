@@ -1,5 +1,8 @@
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
-import { getPortfolioWallet } from '@sushiswap/graph-client/data-api'
+import {
+  getPortfolioWallet,
+  type PortfolioWallet,
+} from '@sushiswap/graph-client/data-api'
 import {
   classNames,
   SkeletonBox,
@@ -9,7 +12,8 @@ import {
 } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
-import { useCallback, useMemo, useState } from 'react'
+import { type ReactElement, useCallback, useMemo, useState } from 'react'
+import { useSidebar } from 'src/app/(networks)/_ui/sidebar'
 import { useAccounts } from 'src/lib/wallet/hooks/use-accounts'
 import { formatPercent, formatUSD } from 'sushi'
 import { getPortfolioTokenTotals } from './get-portfolio-token-totals'
@@ -44,11 +48,9 @@ function usePortfolioWallet(
   })
 }
 
-export function PortfolioWalletTokens() {
+export function PortfolioWalletTokens(): ReactElement {
   const { evm, svm, stellar } = useAccounts()
-  const [selectedChainId, setSelectedChainId] =
-    useState<NetworkFilterType>('All')
-  const [search, setSearch] = useState('')
+  const { close } = useSidebar()
   const addresses = useMemo(
     () => ({
       evmAddress: evm.address,
@@ -60,6 +62,42 @@ export function PortfolioWalletTokens() {
 
   const { data, isLoading, isError, refetch } = usePortfolioWallet(addresses)
 
+  const handleTransferConfirmed = useCallback(async (): Promise<void> => {
+    await refetch()
+  }, [refetch])
+
+  return (
+    <PortfolioWalletTokensView
+      data={data}
+      isLoading={isLoading}
+      isError={isError}
+      onNavigate={close}
+      onTransferConfirmed={handleTransferConfirmed}
+    />
+  )
+}
+
+export function PortfolioWalletTokensView({
+  data,
+  isLoading,
+  isError,
+  onNavigate,
+  onTransferConfirmed,
+  showNetworkFilter = true,
+}: {
+  data:
+    | (Omit<PortfolioWallet, 'totalUSD'> & { totalUSD: number | null })
+    | null
+    | undefined
+  isLoading: boolean
+  isError: boolean
+  onNavigate?: () => void
+  onTransferConfirmed?: () => Promise<void>
+  showNetworkFilter?: boolean
+}): ReactElement {
+  const [selectedChainId, setSelectedChainId] =
+    useState<NetworkFilterType>('All')
+  const [search, setSearch] = useState('')
   const uniqueChainIds = useMemo(() => {
     if (!data) return []
     const chainIds = data.tokens.map((token) => token.chainId)
@@ -92,7 +130,7 @@ export function PortfolioWalletTokens() {
     if (!query && selectedChainId === 'All') {
       return {
         filteredTokens,
-        filteredTotalUsd,
+        filteredTotalUsd: data?.totalUSD ?? null,
         filteredAmountUSD24Change: data?.amountUSD24Change ?? null,
         filteredPercentageChange24h: data?.percentageChange24h ?? null,
       }
@@ -100,15 +138,16 @@ export function PortfolioWalletTokens() {
 
     return {
       filteredTokens,
-      filteredTotalUsd,
+      filteredTotalUsd:
+        data?.totalUSD == null ||
+        (filteredTokens.length > 0 &&
+          filteredTokens.every((token) => token.amountUSD === null))
+          ? null
+          : filteredTotalUsd,
       filteredAmountUSD24Change: amountUSD24Change,
       filteredPercentageChange24h: percentageChange24h,
     }
   }, [data, search, selectedChainId])
-
-  const handleTransferConfirmed = useCallback(async (): Promise<void> => {
-    await refetch()
-  }, [refetch])
 
   return (
     <div className="flex flex-col gap-y-4">
@@ -125,12 +164,16 @@ export function PortfolioWalletTokens() {
             ) : (
               <>
                 <div className="text-4xl font-medium">
-                  {formatUSD(filteredTotalUsd)}
+                  {filteredTotalUsd === null
+                    ? '—'
+                    : formatUSD(filteredTotalUsd)}
                 </div>
 
                 {isError ? (
                   <div className="text-xs italic text-red-500">
-                    An error occurred fetching token balances.
+                    {data
+                      ? 'Could not refresh token balances.'
+                      : 'Could not load token balances.'}
                   </div>
                 ) : (
                   <div
@@ -143,15 +186,22 @@ export function PortfolioWalletTokens() {
                           : 'text-muted-foreground',
                     )}
                   >
-                    {filteredAmountUSD24Change === null
-                      ? '24h change unavailable'
-                      : `${filteredAmountUSD24Change > 0 ? '+' : ''}${formatUSD(
-                          filteredAmountUSD24Change,
-                        )} (${
-                          filteredPercentageChange24h === null
-                            ? '—'
-                            : formatPercent(filteredPercentageChange24h)
-                        })`}
+                    {filteredTotalUsd === null
+                      ? 'USD value unavailable'
+                      : filteredAmountUSD24Change === null
+                        ? '24h change unavailable'
+                        : `${filteredAmountUSD24Change > 0 ? '+' : ''}${formatUSD(
+                            filteredAmountUSD24Change,
+                          )} (${
+                            filteredPercentageChange24h === null
+                              ? '—'
+                              : formatPercent(filteredPercentageChange24h)
+                          })`}
+                  </div>
+                )}
+                {data?.status === 'PARTIAL' && !isError && (
+                  <div className="text-xs text-muted-foreground">
+                    Some balances are unavailable.
                   </div>
                 )}
               </>
@@ -170,16 +220,17 @@ export function PortfolioWalletTokens() {
           onChange={(event) => setSearch(event.target.value)}
           value={search}
         />
-        <NetworkFilter
-          options={['All', ...uniqueChainIds]}
-          selectedChainId={selectedChainId}
-          onSelectChainId={setSelectedChainId}
-        />
+        {showNetworkFilter && (
+          <NetworkFilter
+            options={['All', ...uniqueChainIds]}
+            selectedChainId={selectedChainId}
+            onSelectChainId={setSelectedChainId}
+          />
+        )}
       </div>
 
       {/* TOKEN LIST SECTION */}
-      {isError ? // Hide skeletons + hide tokens list on error
-      null : isLoading ? (
+      {isError && !data ? null : isLoading && !data ? (
         <div>
           {Array.from({ length: 12 }).map((_, i) => (
             <div
@@ -203,7 +254,8 @@ export function PortfolioWalletTokens() {
       ) : filteredTokens.length ? (
         <PortfolioTokensList
           tokens={filteredTokens}
-          onTransferConfirmed={handleTransferConfirmed}
+          onNavigate={onNavigate}
+          onTransferConfirmed={onTransferConfirmed}
         />
       ) : (
         <div className="px-7 py-3 text-sm text-muted-foreground">

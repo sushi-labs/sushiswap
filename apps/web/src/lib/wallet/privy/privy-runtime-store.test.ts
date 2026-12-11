@@ -13,11 +13,13 @@ function createOperations(): PrivyRuntimeOperationHandlers {
     connectOrCreateEvmWallet: vi.fn(async () => undefined),
     exportEvmWallet: vi.fn(async () => undefined),
     exportSvmWallet: vi.fn(async () => undefined),
+    getAccessToken: vi.fn(async () => null),
     loginSvm: vi.fn(async () => undefined),
     logout: vi.fn(async () => undefined),
     sendEvmTransaction: vi.fn(async () => ({
       hash: '0x01' as EvmTxHash,
     })),
+    signEvmTransaction: vi.fn(async () => '0x01' as const),
     signSvmTransaction: vi.fn(async () => ({
       signedTransaction: new Uint8Array(),
     })),

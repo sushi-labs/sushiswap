@@ -48,10 +48,17 @@ import type { SimpleSwapTradeReviewDialogVariant } from '../simple-swap-trade-re
 import { useEvmSimpleSwapTrade } from '../use-evm-simple-swap-trade'
 import type { UseSimpleSwapTradeReviewBaseReturn } from './use-simple-swap-trade-review'
 
+export type RefreshConfirmedSwapBalances = (
+  chainId: EvmChainId,
+  account: EvmAddress,
+) => void
+
 export function useEvmSimpleSwapTradeReview({
   variant,
+  refreshConfirmedBalances,
 }: {
   variant: SimpleSwapTradeReviewDialogVariant | undefined
+  refreshConfirmedBalances?: RefreshConfirmedSwapBalances
 }): UseSimpleSwapTradeReviewBaseReturn {
   const { state: _state } = useDerivedStateSimpleSwap<
     EvmChainId & SupportedChainId
@@ -66,7 +73,11 @@ export function useEvmSimpleSwapTradeReview({
         token1: undefined,
       }
 
-  return useEvmSimpleSwapTradeReviewForState({ ...state, variant })
+  return useEvmSimpleSwapTradeReviewForState({
+    ...state,
+    variant,
+    refreshConfirmedBalances,
+  })
 }
 
 function useEvmSimpleSwapTradeReviewForState({
@@ -75,12 +86,14 @@ function useEvmSimpleSwapTradeReviewForState({
   token0,
   token1,
   variant = 'default',
+  refreshConfirmedBalances,
 }: {
   chainId: (EvmChainId & SupportedChainId) | undefined
   recipient: EvmAddress | undefined
   token0: EvmCurrency | undefined
   token1: EvmCurrency | undefined
   variant: SimpleSwapTradeReviewDialogVariant | undefined
+  refreshConfirmedBalances?: RefreshConfirmedSwapBalances
 }): UseSimpleSwapTradeReviewBaseReturn {
   const {
     mutate: { setSwapAmount },
@@ -138,6 +151,7 @@ function useEvmSimpleSwapTradeReviewForState({
       const submittedTrade = tradeRef.current
       if (!submittedTrade || !chainId) return
 
+      let refreshedConfirmedBalances = false
       try {
         setStatus('pending')
         const ts = new Date().getTime()
@@ -199,6 +213,14 @@ function useEvmSimpleSwapTradeReviewForState({
 
         const receipt = await promise
         setStatus('success')
+        if (refreshConfirmedBalances) {
+          try {
+            refreshConfirmedBalances(chainId, receipt.from)
+            refreshedConfirmedBalances = true
+          } catch (error) {
+            console.warn('Failed to refresh balances after swap', error)
+          }
+        }
         try {
           const trade = tradeRef.current
           sendAnalyticsEvent(SwapEventName.SWAP_TRANSACTION_COMPLETED, {
@@ -277,7 +299,9 @@ function useEvmSimpleSwapTradeReviewForState({
         }
       } finally {
         setSwapAmount('')
-        refetchBalances(chainId)
+        if (!refreshedConfirmedBalances) {
+          refetchBalances(chainId)
+        }
         resetDetailsTrackedState()
       }
     },
@@ -289,6 +313,7 @@ function useEvmSimpleSwapTradeReviewForState({
       isWrap,
       isUnwrap,
       refetchBalances,
+      refreshConfirmedBalances,
       trace,
       prices,
       recipient,

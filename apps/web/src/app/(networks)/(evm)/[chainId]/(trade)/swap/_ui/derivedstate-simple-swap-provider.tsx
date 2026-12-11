@@ -61,7 +61,7 @@ interface State<TChainId extends SupportedChainId = SupportedChainId> {
 
 const DerivedStateSimpleSwapContext = createContext<State>({} as State)
 
-interface DerivedStateSimpleSwapProviderProps<
+export interface DerivedStateSimpleSwapProviderProps<
   TChainId extends SupportedChainId = SupportedChainId,
 > {
   children: React.ReactNode

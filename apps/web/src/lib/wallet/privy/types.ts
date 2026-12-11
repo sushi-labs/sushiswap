@@ -33,6 +33,15 @@ export interface PrivyEvmTransactionRequest {
   value?: bigint
 }
 
+export interface PrivyEvmSigningRequest extends PrivyEvmTransactionRequest {
+  gasLimit: bigint
+  gasPrice?: bigint
+  maxFeePerGas?: bigint
+  maxPriorityFeePerGas?: bigint
+  nonce: number
+  type: 0 | 2
+}
+
 /**
  * Operations implemented by the lazily loaded Privy runtime. Keeping these
  * handlers in the external store lets application consumers avoid importing
@@ -40,12 +49,13 @@ export interface PrivyEvmTransactionRequest {
  */
 export interface PrivyRuntimeOperationHandlers {
   authenticate(
-    loginMethod: WalletLoginMethod,
+    loginMethod: WalletLoginMethod | undefined,
     walletChainType: PrivyLoginWalletChainType,
   ): Promise<void>
   connectOrCreateEvmWallet(): Promise<void>
   exportEvmWallet(address: EvmAddress): Promise<void>
   exportSvmWallet(address: SvmAddress): Promise<void>
+  getAccessToken(): Promise<string | null>
   loginSvm(): Promise<void>
   logout(): Promise<void>
   sendEvmTransaction(input: {
@@ -53,6 +63,10 @@ export interface PrivyRuntimeOperationHandlers {
     transaction: PrivyEvmTransactionRequest
     uiOptions?: PrivyTransactionUiOptions
   }): Promise<{ hash: EvmTxHash }>
+  signEvmTransaction(input: {
+    address: EvmAddress
+    transaction: PrivyEvmSigningRequest
+  }): Promise<Hex>
   signSvmTransaction(input: {
     address: SvmAddress
     transaction: Uint8Array
@@ -73,6 +87,7 @@ interface PrivyRuntimeEmptySnapshot {
   authenticated?: never
   error?: never
   evmWallet?: never
+  primaryEvmWallet?: never
   operations?: never
   svmWallet?: never
   walletsReady?: never
@@ -96,6 +111,7 @@ interface PrivyRuntimeErrorSnapshot extends PrivyRuntimeSnapshotBase {
   authenticated?: never
   error: Error
   evmWallet?: never
+  primaryEvmWallet?: never
   operations?: never
   requested: true
   status: 'error'
@@ -115,6 +131,7 @@ interface PrivyRuntimeAuthenticatedSnapshot
   extends PrivyRuntimeReadySnapshotBase {
   authenticated: true
   evmWallet: PrivyEvmWallet | null
+  primaryEvmWallet: PrivyEvmWallet | null
   /** Whether linked-account state already contains an embedded wallet. */
   hasEvmAccount: boolean
   hasSvmAccount: boolean
@@ -126,6 +143,7 @@ interface PrivyRuntimeUnauthenticatedSnapshot
   extends PrivyRuntimeReadySnapshotBase {
   authenticated: false
   evmWallet: null
+  primaryEvmWallet: null
   hasEvmAccount?: never
   hasSvmAccount?: never
   svmWallet: null
@@ -145,6 +163,7 @@ export type PrivyRuntimePublication =
   | {
       authenticated: false
       evmWallet?: never
+      primaryEvmWallet?: never
       hasEvmAccount?: never
       hasSvmAccount?: never
       operations: PrivyRuntimeOperationHandlers
@@ -154,6 +173,7 @@ export type PrivyRuntimePublication =
   | {
       authenticated: true
       evmWallet?: PrivyEvmWallet | null
+      primaryEvmWallet?: PrivyEvmWallet | null
       hasEvmAccount: boolean
       hasSvmAccount: boolean
       loginMethod?: WalletLoginMethod

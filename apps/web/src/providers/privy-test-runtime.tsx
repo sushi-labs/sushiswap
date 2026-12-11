@@ -20,9 +20,15 @@ const operations: PrivyRuntimeOperationHandlers = {
   async connectOrCreateEvmWallet() {},
   async exportEvmWallet() {},
   async exportSvmWallet() {},
+  async getAccessToken() {
+    return null
+  },
   async loginSvm() {},
   async logout() {},
   async sendEvmTransaction() {
+    throw new Error('Privy test transactions are not implemented')
+  },
+  async signEvmTransaction() {
     throw new Error('Privy test transactions are not implemented')
   },
   async signSvmTransaction() {
@@ -128,9 +134,11 @@ export function PrivyRuntime() {
           TEST_PRIVY_CHAIN_ID_STORAGE_KEY,
           String(initialChainId),
         )
+        const wallet = createWallet(initialChainId)
         privyRuntimeStore.publishRuntime({
           authenticated: true,
-          evmWallet: createWallet(initialChainId),
+          evmWallet: wallet,
+          primaryEvmWallet: wallet,
           hasEvmAccount: true,
           hasSvmAccount: false,
           loginMethod: getPrivyLoginMethod(),

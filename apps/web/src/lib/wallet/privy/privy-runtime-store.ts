@@ -57,6 +57,7 @@ export function createPrivyRuntimeStore(): PrivyRuntimeStore {
         publish({
           authenticated: true,
           evmWallet: publication.evmWallet ?? null,
+          primaryEvmWallet: publication.primaryEvmWallet ?? null,
           hasEvmAccount: publication.hasEvmAccount,
           hasSvmAccount: publication.hasSvmAccount,
           hostMounted: snapshot.hostMounted,
@@ -72,6 +73,7 @@ export function createPrivyRuntimeStore(): PrivyRuntimeStore {
         publish({
           authenticated: false,
           evmWallet: null,
+          primaryEvmWallet: null,
           hostMounted: snapshot.hostMounted,
           operations: publication.operations,
           requested: true,

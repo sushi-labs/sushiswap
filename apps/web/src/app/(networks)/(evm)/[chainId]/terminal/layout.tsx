@@ -7,6 +7,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getEvmChainById } from 'sushi/evm'
 import { getStaticChainParams } from '~evm/[chainId]/get-static-chain-params'
+import { TerminalWalletProvider } from './_lib/terminal-wallet-provider'
 import { TerminalHeader } from './_ui/terminal-header'
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default async function TerminalLayout({
   if (!isTerminalChainId(chainId)) return notFound()
 
   return (
-    <>
+    <TerminalWalletProvider chainId={chainId}>
       <TerminalHeader
         chainId={chainId}
         networks={TerminalChainIds}
@@ -43,6 +44,6 @@ export default async function TerminalLayout({
           {children}
         </Container>
       </main>
-    </>
+    </TerminalWalletProvider>
   )
 }

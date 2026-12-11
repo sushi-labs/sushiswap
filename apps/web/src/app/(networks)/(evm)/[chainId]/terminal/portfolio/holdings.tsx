@@ -1,8 +1,7 @@
 'use client'
-import type { TerminalChainId } from '@sushiswap/graph-client/data-api'
-import {
-  getPortfolioWallet,
-  type PortfolioWalletToken,
+import type {
+  PortfolioWalletToken,
+  TerminalChainId,
 } from '@sushiswap/graph-client/data-api'
 import {
   Card,
@@ -11,12 +10,9 @@ import {
   SkeletonCircle,
   SkeletonText,
 } from '@sushiswap/ui'
-import { useQuery } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useMemo } from 'react'
 import { evmCurrencyFromToken } from 'src/lib/currency-from-chain-id'
-import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
-import { useAccounts } from 'src/lib/wallet/hooks/use-accounts'
 import { type EvmAddress, isEvmAddress } from 'sushi/evm'
 import {
   formatPercentChange,
@@ -24,11 +20,14 @@ import {
   formatSignedUsd,
   formatUsd,
 } from '../_lib/format'
+import { useTerminalWallet } from '../_lib/terminal-wallet-provider'
+import { useTerminalPortfolio } from '../_lib/use-terminal-portfolio'
 import { endAligned } from '../_ui/column-meta'
 import { MobileRowsSkeleton } from '../_ui/mobile-rows-skeleton'
 import { Signed } from '../_ui/signed'
 import { Stat } from '../_ui/stat'
 import { TableCard } from '../_ui/table-card'
+import { TerminalConnectButton } from '../_ui/terminal-connect-button'
 import { TokenIdentity } from '../_ui/token-identity'
 import { WalletPrompt } from './wallet-prompt'
 
@@ -107,16 +106,8 @@ function holdingColumns(chainId: TerminalChainId): ColumnDef<Holding>[] {
 }
 
 export function Holdings({ chainId }: { chainId: TerminalChainId }) {
-  const {
-    evm: { address },
-  } = useAccounts()
-  const { data, isPending, isError } = useQuery({
-    queryKey: ['terminal', 'wallet', chainId, address],
-    queryFn: () =>
-      getPortfolioWallet({ evmAddress: address, chainIds: [chainId] }),
-    enabled: !!address,
-    refetchInterval: 30_000,
-  })
+  const { address } = useTerminalWallet()
+  const { data, isPending, isError } = useTerminalPortfolio(chainId, address)
 
   const columns = useMemo(() => holdingColumns(chainId), [chainId])
   // The wallet query is scoped to this EVM chain; the guard narrows its address type.
@@ -131,7 +122,7 @@ export function Holdings({ chainId }: { chainId: TerminalChainId }) {
   if (!address)
     return (
       <WalletPrompt>
-        <ConnectButton size="sm" />
+        <TerminalConnectButton />
       </WalletPrompt>
     )
 
@@ -166,10 +157,12 @@ export function Holdings({ chainId }: { chainId: TerminalChainId }) {
         </dl>
         {isError && (
           <p role="alert" className="text-sm text-red">
-            Wallet holdings unavailable.
+            {data
+              ? 'Could not refresh wallet holdings.'
+              : 'Wallet holdings unavailable.'}
           </p>
         )}
-        {data?.status === 'PARTIAL' && (
+        {data?.status === 'PARTIAL' && !isError && (
           <p className="text-xs text-muted-foreground">
             Some balances are unavailable.
           </p>

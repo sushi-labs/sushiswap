@@ -82,6 +82,8 @@ const longCat = token(
 )
 const hype = token('0xd6adce5eac5f40d29e2101436c38cf1cee8f4856', 'HYPE')
 const apiTokens = [sushiCat, otherSushiCat, sushiCoin, longCat, hype, sushiCat]
+const connectedAccount = '0x0000000000000000000000000000000000000001'
+const terminalAccount = '0x0000000000000000000000000000000000000002'
 
 function priceMap(
   hypePrice = new Fraction({ numerator: 814, denominator: 10 }),
@@ -133,11 +135,12 @@ describe('TokenSelectorMyTokens sorting', () => {
     container.remove()
   })
 
-  function render(): void {
+  function render(account: EvmAddress = connectedAccount): void {
     act(() => {
       root.render(
         <TokenSelectorMyTokens
           chainId={EvmChainId.ROBINHOOD}
+          account={account}
           selected={undefined}
           onSelect={onSelect}
           onShowInfo={vi.fn()}
@@ -152,6 +155,16 @@ describe('TokenSelectorMyTokens sorting', () => {
       (button) => button.dataset.id,
     )
   }
+
+  it('reads holdings for the supplied account when a different wallet is connected', () => {
+    render(terminalAccount)
+
+    expect(mocks.useMyTokens).toHaveBeenCalledExactlyOnceWith({
+      chainId: EvmChainId.ROBINHOOD,
+      account: terminalAccount,
+      includeNative: undefined,
+    })
+  })
 
   it('puts the highest fiat holding first and retains distinct contracts sharing a symbol', () => {
     render()

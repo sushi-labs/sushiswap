@@ -9,10 +9,9 @@ import { evmCurrencyFromToken } from 'src/lib/currency-from-chain-id'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { EdgeProvider } from 'src/providers/edge-config-provider'
 import type { EvmCurrency, LaunchpadV2ChainId } from 'sushi/evm'
-import { DetailsInteractionTrackerProvider } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'
-import { DerivedstateSimpleSwapProvider } from '~evm/[chainId]/(trade)/swap/_ui/derivedstate-simple-swap-provider'
-import { EvmSimpleSwapTradeQuoteProvider } from '~evm/[chainId]/(trade)/swap/_ui/evm-simple-swap-trade-quote-provider'
+import { EvmSimpleSwapRuntime } from '~evm/[chainId]/(trade)/swap/_ui/evm-simple-swap-runtime'
 import { defaultSwapEdgeConfig } from '~evm/[chainId]/(trade)/swap/swap-edge-config'
+import { TerminalTradeProvider } from '../../../_lib/terminal-trade-provider'
 import { useMarketPair } from '../market/use-market-pair'
 import { usePoolDetails, usePoolPrices } from '../pool-data-provider'
 import { MarketOrder } from './market-order'
@@ -90,29 +89,27 @@ function SwapTicketForm({
   const paysQuote = sameCurrency(fromToken, quoteCurrency)
 
   return (
-    <EdgeProvider config={defaultSwapEdgeConfig}>
-      <CheckerProvider>
-        <DerivedstateSimpleSwapProvider
-          key={fromToken.id}
-          chainId={chainId}
-          token0={fromToken}
-          token1={toToken}
-          initialSwapAmount={initialAmount}
-          persistToUrl={false}
-          directPool={def}
-          slippageToleranceOptions={slippageToleranceOptions}
-        >
-          <EvmSimpleSwapTradeQuoteProvider>
-            <DetailsInteractionTrackerProvider>
-              <MarketOrder
-                baseAddress={base.token.address}
-                basePriceUsd={base.priceUsd}
-                quotePriceUsd={paysQuote ? quote.priceUsd : null}
-              />
-            </DetailsInteractionTrackerProvider>
-          </EvmSimpleSwapTradeQuoteProvider>
-        </DerivedstateSimpleSwapProvider>
-      </CheckerProvider>
-    </EdgeProvider>
+    <TerminalTradeProvider chainId={chainId}>
+      <EdgeProvider config={defaultSwapEdgeConfig}>
+        <CheckerProvider>
+          <EvmSimpleSwapRuntime
+            key={fromToken.id}
+            chainId={chainId}
+            token0={fromToken}
+            token1={toToken}
+            initialSwapAmount={initialAmount}
+            persistToUrl={false}
+            directPool={def}
+            slippageToleranceOptions={slippageToleranceOptions}
+          >
+            <MarketOrder
+              baseAddress={base.token.address}
+              basePriceUsd={base.priceUsd}
+              quotePriceUsd={paysQuote ? quote.priceUsd : null}
+            />
+          </EvmSimpleSwapRuntime>
+        </CheckerProvider>
+      </EdgeProvider>
+    </TerminalTradeProvider>
   )
 }

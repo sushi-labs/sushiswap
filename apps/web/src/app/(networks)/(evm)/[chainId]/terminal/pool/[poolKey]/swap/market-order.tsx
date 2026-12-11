@@ -1,4 +1,5 @@
 'use client'
+import { isTerminalChainId } from '@sushiswap/graph-client/data-api'
 import { useSlippageTolerance } from '@sushiswap/hooks'
 import {
   Currency,
@@ -10,9 +11,12 @@ import {
   TabsTrigger,
   TextField,
 } from '@sushiswap/ui'
+import { useQueryClient } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
+import type { ConnectProps } from 'src/lib/wagmi/systems/checker/connect'
 import {
   type EvmAddress,
+  type EvmChainId,
   evmNativeAddress,
   type LaunchpadV2ChainId,
 } from 'sushi/evm'
@@ -23,7 +27,11 @@ import {
 } from '~evm/[chainId]/(trade)/swap/_ui/derivedstate-simple-swap-provider'
 import { SimpleSwapTradeButton } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-button'
 import { EvmSimpleSwapTradeReviewDialog } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-review-dialog/evm-simple-swap-trade-review-dialog'
+import type { SimpleSwapTradeReviewDialogProps } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-review-dialog/types'
 import { formatAmount } from '../../../_lib/format'
+import { refreshTerminalBalances } from '../../../_lib/terminal-balance-refresh'
+import { useTerminalWallet } from '../../../_lib/terminal-wallet-provider'
+import { TerminalConnectButton } from '../../../_ui/terminal-connect-button'
 import {
   terminalTabList,
   terminalTabTrigger,
@@ -41,6 +49,41 @@ function exchangeRate(
     return null
   const rate = input / output
   return Number.isFinite(rate) && rate > 0 ? rate : null
+}
+
+function ConnectTerminalWallet({
+  children,
+  fullWidth = true,
+  size,
+  variant,
+}: ConnectProps): ReactNode {
+  const { address } = useTerminalWallet()
+  if (address) return children
+
+  return (
+    <TerminalConnectButton fullWidth={fullWidth} size={size} variant={variant}>
+      Connect Terminal Wallet
+    </TerminalConnectButton>
+  )
+}
+
+function TerminalSwapTradeReviewDialog(
+  props: SimpleSwapTradeReviewDialogProps,
+): ReactNode {
+  const queryClient = useQueryClient()
+
+  function refreshConfirmedBalances(chainId: EvmChainId, address: EvmAddress) {
+    if (isTerminalChainId(chainId)) {
+      refreshTerminalBalances(queryClient, chainId, [address])
+    }
+  }
+
+  return (
+    <EvmSimpleSwapTradeReviewDialog
+      {...props}
+      refreshConfirmedBalances={refreshConfirmedBalances}
+    />
+  )
 }
 
 export function MarketOrder({
@@ -226,7 +269,8 @@ export function MarketOrder({
         </p>
         <div>
           <SimpleSwapTradeButton
-            TradeReviewDialog={EvmSimpleSwapTradeReviewDialog}
+            ConnectionCheck={ConnectTerminalWallet}
+            TradeReviewDialog={TerminalSwapTradeReviewDialog}
             size="lg"
           />
         </div>
