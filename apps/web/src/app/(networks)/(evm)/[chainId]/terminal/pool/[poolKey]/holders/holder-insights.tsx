@@ -8,6 +8,7 @@ import { formatCount, formatShare } from '../../../_lib/format'
 import { SectionCard } from '../../../_ui/section-card'
 import { Stat } from '../../../_ui/stat'
 import { usePoolDetails, usePoolHolders } from '../pool-data-provider'
+import { SecurityDetails } from './security-details'
 
 export function HolderInsights(): ReactNode {
   const { chainId, base } = usePoolDetails()
@@ -79,6 +80,11 @@ export function HolderInsights(): ReactNode {
               '—'
             )
           }
+        />
+        <Insight
+          label="Security scan"
+          loading={security.isPending}
+          value={<SecurityDetails report={security.data?.honeypot} />}
         />
       </dl>
       {holders.isError && (

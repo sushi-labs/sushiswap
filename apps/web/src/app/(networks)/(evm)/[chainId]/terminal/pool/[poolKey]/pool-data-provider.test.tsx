@@ -103,6 +103,7 @@ beforeEach(() => {
   vi.mocked(getTerminalTokenSecurity).mockResolvedValue({
     verified: null,
     firstBuyers: null,
+    honeypot: null,
   })
   container = document.createElement('div')
   root = createRoot(container)
@@ -317,6 +318,23 @@ it('keeps holder data live even before the insights panel mounts', async () => {
   vi.mocked(getTerminalTokenSecurity).mockResolvedValue({
     verified: true,
     firstBuyers: { count: 100, holding: 24 },
+    honeypot: {
+      status: 'HONEYPOT',
+      reasons: ['SELL_BLOCKED'],
+      buyTax: 0,
+      sellTax: 0.75,
+      transferTax: null,
+      holdersChecked: 5,
+      holdersBlocked: 4,
+      buyers: 30,
+      sellers: 2,
+      powers: ['FEES'],
+      proxy: 'EIP1967',
+      rulesSource: null,
+      blockNumber: '123',
+      checkedAt: 1_700_000_000,
+      override: null,
+    },
   })
   await renderPool(
     <>
@@ -334,6 +352,41 @@ it('keeps holder data live even before the insights panel mounts', async () => {
   expect(stat('Burned')).toBe('25%')
   expect(stat('Snipers')).toBe('24 / 100')
   expect(stat('Verified')).toBe('Yes')
+  expect(stat('Security scan')).toBe('Honeypot detected')
+  const securityTrigger = Array.from(container.querySelectorAll('button')).find(
+    (button) => button.textContent === 'Honeypot detected',
+  )
+  expect(securityTrigger?.getAttribute('aria-expanded')).toBe('false')
+  const pointerOver = new MouseEvent('pointerover', { bubbles: true })
+  Object.defineProperty(pointerOver, 'pointerType', { value: 'mouse' })
+  await act(async () => securityTrigger?.dispatchEvent(pointerOver))
+  expect(securityTrigger?.getAttribute('aria-expanded')).toBe('true')
+  const details = document.querySelector(
+    '[role="dialog"][aria-label="Token security check"]',
+  )
+  expect(details?.textContent).toContain('A fresh wallet could not sell')
+  expect(details?.textContent).toContain('Sell tax75%')
+  expect(details?.textContent).toContain('Holders unable to sell4 / 5')
+  expect(details?.textContent).toContain('Change fees')
+  expect(details?.querySelector('button')).toBeNull()
+  const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+  Object.defineProperty(click, 'pointerType', { value: 'mouse' })
+  await act(async () => securityTrigger?.dispatchEvent(click))
+  expect(securityTrigger?.getAttribute('aria-expanded')).toBe('true')
+  const pointerOut = new MouseEvent('pointerout', { bubbles: true })
+  Object.defineProperty(pointerOut, 'pointerType', { value: 'mouse' })
+  vi.useFakeTimers()
+  try {
+    await act(async () => {
+      securityTrigger?.dispatchEvent(pointerOut)
+      vi.advanceTimersByTime(200)
+    })
+  } finally {
+    vi.useRealTimers()
+  }
+  expect(securityTrigger?.getAttribute('aria-expanded')).toBe('false')
+  await act(async () => securityTrigger?.click())
+  expect(securityTrigger?.getAttribute('aria-expanded')).toBe('true')
   expect(
     container
       .querySelector('a[href^="https://repo.sourcify.dev/"]')
@@ -346,6 +399,7 @@ it('distinguishes an unknown sniper balance from zero and verification from hold
   vi.mocked(getTerminalTokenSecurity).mockResolvedValue({
     verified: false,
     firstBuyers: { count: 8, holding: null },
+    honeypot: null,
   })
   await renderPool(<HolderInsights />)
   await act(flushQueryUpdates)
@@ -353,6 +407,7 @@ it('distinguishes an unknown sniper balance from zero and verification from hold
   expect(stat('Holders')).toBe('—')
   expect(stat('Snipers')).toBe('— / 8')
   expect(stat('Verified')).toBe('No')
+  expect(stat('Security scan')).toBe('—')
   expect(
     container.querySelector('a[href^="https://repo.sourcify.dev/"]'),
   ).toBeNull()

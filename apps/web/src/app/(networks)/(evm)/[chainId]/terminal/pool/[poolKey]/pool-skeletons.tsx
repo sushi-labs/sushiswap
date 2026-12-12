@@ -124,7 +124,14 @@ export function InsightsSkeleton() {
   return (
     <SectionCard title="Token insights">
       <dl className="grid grid-cols-3 gap-3">
-        {['Top 10', 'Holders', 'Burned', 'Snipers', 'Verified'].map((label) => (
+        {[
+          'Top 10',
+          'Holders',
+          'Burned',
+          'Snipers',
+          'Verified',
+          'Security scan',
+        ].map((label) => (
           <Stat key={label} label={label} align="center">
             <Bar width={56} />
           </Stat>

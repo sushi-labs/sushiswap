@@ -64,7 +64,27 @@ it('reads a page of holders with its requested cursor and preserves the snapshot
 })
 
 it('reads security without fetching holders', async () => {
-  const security = { verified: true, firstBuyers: { count: 100, holding: 25 } }
+  const security = {
+    verified: true,
+    firstBuyers: { count: 100, holding: 25 },
+    honeypot: {
+      status: 'HONEYPOT',
+      reasons: ['SELL_BLOCKED'],
+      buyTax: 0,
+      sellTax: 0.75,
+      transferTax: null,
+      holdersChecked: 5,
+      holdersBlocked: 4,
+      buyers: 30,
+      sellers: 2,
+      powers: ['FEES'],
+      proxy: 'EIP1967',
+      rulesSource: null,
+      blockNumber: '123',
+      checkedAt: 1_700_000_000,
+      override: null,
+    },
+  }
   const holders = vi.fn()
   serveToken(() => ({ security, holders }))
 
@@ -85,5 +105,6 @@ it('preserves the unavailable-data results when the token is not registered', as
   ).resolves.toEqual({
     verified: null,
     firstBuyers: null,
+    honeypot: null,
   })
 })

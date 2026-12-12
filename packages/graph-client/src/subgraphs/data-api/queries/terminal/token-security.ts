@@ -10,6 +10,23 @@ const query = graphql(`
       token(chainId: $chainId, address: $address) {
         security {
           verified
+          honeypot {
+            status
+            reasons
+            buyTax
+            sellTax
+            transferTax
+            holdersChecked
+            holdersBlocked
+            buyers
+            sellers
+            powers
+            proxy
+            rulesSource
+            blockNumber
+            checkedAt
+            override
+          }
           firstBuyers {
             count
             holding
@@ -37,7 +54,12 @@ export async function getTerminalTokenSecurity({
     variables: { chainId, address: token },
     requestHeaders: SUSHI_REQUEST_HEADERS,
   })
+
   return (
-    result.terminal.token?.security ?? { verified: null, firstBuyers: null }
+    result.terminal.token?.security ?? {
+      verified: null,
+      firstBuyers: null,
+      honeypot: null,
+    }
   )
 }
