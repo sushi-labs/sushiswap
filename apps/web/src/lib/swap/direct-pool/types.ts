@@ -1,15 +1,6 @@
 import type { TerminalDefinition } from '@sushiswap/graph-client/data-api'
-import type {
-  UseEvmTradeParams,
-  UseEvmTradeReturn,
-} from 'src/lib/hooks/react-query/trade/types'
-import type { Amount, Fraction } from 'sushi'
-import type {
-  EvmAddress,
-  EvmChainId,
-  EvmCurrency,
-  LaunchpadV2ChainId,
-} from 'sushi/evm'
+import type { UseEvmTradeParams } from 'src/lib/hooks/react-query/trade/types'
+import type { EvmAddress, LaunchpadV2ChainId } from 'sushi/evm'
 import type { Hex } from 'viem'
 
 export const directPoolDeployments = ['sushiswap-v3', 'uniswap-v3'] as const
@@ -28,19 +19,17 @@ export type DirectPool = DirectPoolDescriptor & {
 
 export type DirectPoolHint = DirectPool | TerminalDefinition
 
-interface SingletonPoolIdentity {
+export type SingletonPoolDescriptor = {
   manager: EvmAddress
   poolId: Hex
   hooks: EvmAddress
   feeTier: number
-}
+} & (
+  | { deployment: 'uniswap-v4'; tickSpacing: number }
+  | { deployment: 'sushiswap-v4'; parameters: Hex }
+)
 
-export type SingletonPoolDescriptor = SingletonPoolIdentity &
-  (
-    | { deployment: 'uniswap-v4'; tickSpacing: number }
-    | { deployment: 'sushiswap-v4'; parameters: Hex }
-  )
-
+// Routes keep the user's native currency. Each protocol maps it to its pool key.
 type PoolRoute<Pool> = {
   chainId: LaunchpadV2ChainId
   pool: Pool
@@ -48,25 +37,17 @@ type PoolRoute<Pool> = {
   tokenOut: EvmAddress
 }
 
+export type V3PoolRoute = PoolRoute<DirectPoolDescriptor>
 export type SingletonPoolRoute = PoolRoute<SingletonPoolDescriptor>
-export type DirectPoolRoute =
-  | PoolRoute<DirectPoolDescriptor>
-  | SingletonPoolRoute
+export type DirectPoolRoute = V3PoolRoute | SingletonPoolRoute
 
-export type UseDirectPoolTradeParams = UseEvmTradeParams & {
-  directPool: DirectPoolRoute | undefined
+export interface DirectPoolQuote {
+  amountOut: bigint
+  gasEstimate: bigint
 }
 
-export interface CreateDirectPoolTradeParams {
-  amount: Amount<EvmCurrency>
-  chainId: EvmChainId
-  effectiveFee: number
-  estimatedGas: bigint
-  fromToken: EvmCurrency
-  gasPrice: bigint | null | undefined
-  grossAmountOut: bigint
-  nativePrice: Fraction | undefined
-  slippagePercentage: string
-  toToken: EvmCurrency
-  tx?: UseEvmTradeReturn['tx']
+export type UseDirectPoolTradeParams = UseEvmTradeParams & {
+  sender: EvmAddress | undefined
+  fee: number
+  directPool: DirectPoolRoute | undefined
 }

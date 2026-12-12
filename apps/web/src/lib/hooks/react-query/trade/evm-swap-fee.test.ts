@@ -13,7 +13,7 @@ const { useQueryMock } = vi.hoisted(() => ({
   useQueryMock:
     vi.fn<
       (options: {
-        queryFn: () => Promise<TradeType1>
+        queryFn: (context: { signal: AbortSignal }) => Promise<TradeType1>
         select: UseEvmTradeQuerySelect
       }) => void
     >(),
@@ -63,8 +63,27 @@ const params: UseEvmTradeParams = {
 }
 
 afterEach(() => {
+  vi.restoreAllMocks()
   vi.clearAllMocks()
   vi.unstubAllGlobals()
+})
+
+it('aborts a stalled swap request so a direct trade can proceed', async () => {
+  const timeout = new DOMException('Swap timed out', 'TimeoutError')
+  const deadline = vi
+    .spyOn(AbortSignal, 'timeout')
+    .mockReturnValue(AbortSignal.abort(timeout))
+  vi.stubGlobal('fetch', async (_url: string, { signal }: RequestInit) => {
+    signal?.throwIfAborted()
+    return Response.json(response)
+  })
+  useEvmTrade(params)
+  const query = useQueryMock.mock.calls[0]?.[0]
+  if (!query) throw new Error('Missing swap query')
+  await expect(
+    query.queryFn({ signal: new AbortController().signal }),
+  ).rejects.toBe(timeout)
+  expect(deadline).toHaveBeenCalledWith(10_000)
 })
 
 describe.each([
@@ -84,15 +103,23 @@ describe.each([
       fromToken: tokenIn,
       amount: new Amount(tokenIn, 10000000n),
       slippagePercentage: slippage,
+      gasPrice: 1_000_000_000n,
       fee: 0.0035,
     })
     const options = useQueryMock.mock.calls[0]?.[0]
     if (!options) {
       throw new Error('Missing trade query')
     }
-    const trade = options.select(await options.queryFn())
+    const trade = options.select(
+      await options.queryFn({ signal: new AbortController().signal }),
+    )
     const url = new URL(fetchMock.mock.calls[0]?.[0])
     const fee = stable ? 0 : 0.0035
+    expect(url.searchParams.get('tokenIn')).toBe(
+      stable ? fromToken.address : '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+    )
+    expect(url.searchParams.get('tokenOut')).toBe(toToken.address)
+    expect(trade.gasSpent).toBe('0.000050032')
     expect(url.searchParams.get('fee')).toBe(String(fee))
     expect(trade.minAmountOut?.amount).toBe(
       subtractSlippage(

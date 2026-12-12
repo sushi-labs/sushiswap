@@ -1,4 +1,11 @@
-import { type EvmCurrency, type EvmNative, EvmToken } from 'sushi/evm'
+import {
+  type EvmAddress,
+  type EvmCurrency,
+  type EvmNative,
+  EvmToken,
+  evmNativeAddress,
+} from 'sushi/evm'
+import { getAddress } from 'viem'
 import type * as z from 'zod'
 import type {
   tokenValidator as tokenValidator01,
@@ -34,10 +41,10 @@ function getApi1Token(token: EvmToken | EvmNative): token1 {
     }
 }
 
-function getApi1TokenAddr(token: EvmCurrency): string {
-  return token instanceof EvmToken
-    ? token.address
-    : '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE'
+const apiNativeAddress = getAddress(evmNativeAddress)
+
+export function getSwapApiTokenAddress(token: EvmCurrency): EvmAddress {
+  return token.isNative ? apiNativeAddress : token.address
 }
 
 // converts API 2 to API 1 response
@@ -67,8 +74,8 @@ export function apiAdapter02To01(
           amountIn: 0n,
           amountOutMin: 0n,
           to,
-          tokenIn: getApi1TokenAddr(fromToken),
-          tokenOut: getApi1TokenAddr(toToken),
+          tokenIn: getSwapApiTokenAddress(fromToken),
+          tokenOut: getSwapApiTokenAddress(toToken),
           routeCode: '',
         },
       }

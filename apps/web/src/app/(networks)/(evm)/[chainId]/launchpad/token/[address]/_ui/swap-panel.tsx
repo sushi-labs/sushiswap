@@ -1,10 +1,7 @@
 'use client'
 
 import { ChevronDownIcon, Cog6ToothIcon } from '@heroicons/react/24/outline'
-import {
-  SlippageToleranceStorageKey,
-  useSlippageTolerance,
-} from '@sushiswap/hooks'
+import { useSlippageTolerance } from '@sushiswap/hooks'
 import {
   Button,
   Currency,
@@ -13,7 +10,6 @@ import {
   SettingsOverlay,
 } from '@sushiswap/ui'
 import { useCallback, useMemo, useState } from 'react'
-import { sortDirectPoolTokens } from 'src/lib/swap/direct-pool/protocols/v3'
 import { TokenSelector } from 'src/lib/wagmi/components/token-selector/token-selector'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { EdgeProvider } from 'src/providers/edge-config-provider'
@@ -37,29 +33,16 @@ import { SimpleSwapTradeButton } from '~evm/[chainId]/(trade)/swap/_ui/simple-sw
 import { EvmSimpleSwapTradeReviewDialog } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-trade-review-dialog/evm-simple-swap-trade-review-dialog'
 import { defaultSwapEdgeConfig } from '~evm/[chainId]/(trade)/swap/swap-edge-config'
 import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
-import { getLaunchpadSwapCurrency } from '../../../_lib/launchpad-swap'
+import {
+  getLaunchpadDirectPool,
+  getLaunchpadSwapCurrency,
+  LAUNCHPAD_SLIPPAGE_TOLERANCE_OPTIONS,
+  LAUNCHPAD_SWAP_FEE,
+} from '../../../_lib/launchpad-swap'
 import type { LaunchpadTokenWithCurrencies } from '../../../_lib/use-launchpad-token'
 import { TokenAvatar } from '../../../_ui/_common/token-avatar'
 
 type SwapSide = 'BUY' | 'SELL'
-
-// const LOW_LIQUIDITY_THRESHOLD_USD = 100_000
-const LOW_LIQUIDITY_SWAP_FEE = 0.01
-const LAUNCHPAD_SLIPPAGE_TOLERANCE_OPTIONS = {
-  storageKey: SlippageToleranceStorageKey.LaunchpadTokenSwap,
-  defaultValue: '10',
-} as const
-
-// function getLaunchpadSwapFee(
-//   liquidityUsd: number | null | undefined,
-// ): number | undefined {
-//   return liquidityUsd !== null &&
-//     liquidityUsd !== undefined &&
-//     Number.isFinite(liquidityUsd) &&
-//     liquidityUsd < LOW_LIQUIDITY_THRESHOLD_USD
-//     ? LOW_LIQUIDITY_SWAP_FEE
-//     : undefined
-// }
 
 const BUY_PRESET_VALUES = [
   { value: 1n, decimals: 2 },
@@ -102,17 +85,9 @@ export function SwapPanel({ token }: { token: LaunchpadTokenWithCurrencies }) {
           token1={token.currency}
           initialSwapAmount="0.1"
           persistToUrl={false}
-          fee={LOW_LIQUIDITY_SWAP_FEE}
+          fee={LAUNCHPAD_SWAP_FEE}
           slippageToleranceOptions={LAUNCHPAD_SLIPPAGE_TOLERANCE_OPTIONS}
-          directPool={{
-            deployment: 'sushiswap-v3',
-            address: token.pool.address,
-            ...sortDirectPoolTokens(
-              token.quoteCurrency.address,
-              token.currency.address,
-            ),
-            feeTier: token.pool.feeTier,
-          }}
+          directPool={getLaunchpadDirectPool(token)}
         >
           <EvmSimpleSwapTradeQuoteProvider>
             <DetailsInteractionTrackerProvider>

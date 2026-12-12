@@ -4,6 +4,7 @@ import {
   EvmNative,
   EvmToken,
   evmNativeAddress,
+  getEvmCurrencyAddress,
   SUSHISWAP_V4_CL_POOL_MANAGER,
   SUSHISWAP_V4_CL_QUOTER,
   SUSHISWAP_V4_VAULT,
@@ -26,8 +27,8 @@ import { resolveDirectPool } from '../resolve-pool'
 import type { DirectPoolHint, SingletonPoolDescriptor } from '../types'
 import {
   dynamicPoolFee,
+  getSingletonKey,
   getSingletonQuoteParameters,
-  matchesSingletonPool,
 } from './singleton'
 
 const chainId = EvmChainId.ROBINHOOD
@@ -91,6 +92,29 @@ const executorAbi = parseAbi([
 const pools = [uniswapPool, infinityPool]
 
 describe('singleton direct swaps', () => {
+  it.each(['poolId', 'parameters'])(
+    'requires exactly 32 bytes for %s',
+    (field) => {
+      const input = {
+        chainId,
+        ...infinityPool,
+        tokenIn: evmNativeAddress,
+        tokenOut: token.address,
+        amount: '1000',
+      }
+      for (const value of [
+        '0xab',
+        `0x${'ab'.repeat(33)}`,
+        `0x${'zz'.repeat(32)}`,
+      ]) {
+        expect(
+          directPoolQuoteInputSchema.safeParse({ ...input, [field]: value })
+            .success,
+        ).toBe(false)
+      }
+    },
+  )
+
   it.each(pools)('round trips the quote request for $deployment', (pool) => {
     const input = {
       pool,
@@ -115,10 +139,8 @@ describe('singleton direct swaps', () => {
         [native, token],
         [token, native],
       ] as const) {
-        const tokenIn = fromToken.isNative
-          ? evmNativeAddress
-          : fromToken.address
-        const tokenOut = toToken.isNative ? evmNativeAddress : toToken.address
+        const tokenIn = getEvmCurrencyAddress(fromToken)
+        const tokenOut = getEvmCurrencyAddress(toToken)
         const singleton = { chainId, pool, tokenIn, tokenOut }
         const quote = getSingletonQuoteParameters(singleton, 1000n)
         expect(quote.address).toBe(quoter)
@@ -138,9 +160,9 @@ describe('singleton direct swaps', () => {
           amountIn: 1000n,
           amountOut: 900n,
           amountOutMin: 890n,
-          fee: 0,
+          feeAmount: 0n,
           recipient,
-          singleton,
+          route: singleton,
         })
         expect(value).toBe(fromToken.isNative ? 1000n : 0n)
         const outer = decodeFunctionData({ abi: snwapAbi, data })
@@ -174,6 +196,21 @@ describe('singleton direct swaps', () => {
     },
   )
 
+  it.each(pools)('enforces the exact input range for $deployment', (pool) => {
+    const route = {
+      chainId,
+      pool,
+      tokenIn: evmNativeAddress,
+      tokenOut: token.address,
+    } as const
+    const limit = 1n << (pool.deployment === 'uniswap-v4' ? 128n : 127n)
+    expect(() => getSingletonQuoteParameters(route, 0n)).toThrow()
+    expect(() => getSingletonQuoteParameters(route, limit)).toThrow()
+    expect(
+      getSingletonQuoteParameters(route, limit - 1n).args[0].exactAmount,
+    ).toBe(limit - 1n)
+  })
+
   it.each(pools)(
     'rejects manager and pool-key mismatches for $deployment',
     (pool) => {
@@ -183,16 +220,16 @@ describe('singleton direct swaps', () => {
         tokenIn: evmNativeAddress,
         tokenOut: token.address,
       } as const
-      expect(matchesSingletonPool(swap)).toBe(true)
+      expect(getSingletonKey(swap)).toBeDefined()
       expect(
-        matchesSingletonPool({
+        getSingletonKey({
           ...swap,
           pool: { ...pool, manager: recipient },
         }),
-      ).toBe(false)
+      ).toBeUndefined()
       expect(
-        matchesSingletonPool({ ...swap, pool: { ...pool, feeTier: 500 } }),
-      ).toBe(false)
+        getSingletonKey({ ...swap, pool: { ...pool, feeTier: 500 } }),
+      ).toBeUndefined()
     },
   )
 
@@ -279,12 +316,12 @@ describe('singleton direct swaps', () => {
     const poolId: Hex =
       '0xfce85f9f126fef041e9ed3b47a1012d82baf3b142f4c742eca2183ef1a65900e'
     expect(
-      matchesSingletonPool({
+      getSingletonKey({
         chainId,
         tokenIn,
         tokenOut,
         pool: { ...uniswapPool, poolId, feeTier: 300_000, tickSpacing: 3000 },
       }),
-    ).toBe(true)
+    ).toBeDefined()
   })
 })

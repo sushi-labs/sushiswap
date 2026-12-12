@@ -1,22 +1,43 @@
 import { EVM_UI_FEE_DECIMAL } from 'src/config'
 import { type Amount, type Fraction, Percent } from 'sushi'
-import { type EvmCurrency, isLsd, isStable, isWrapOrUnwrap } from 'sushi/evm'
-import type { Address } from 'viem'
+import {
+  type EvmAddress,
+  type EvmCurrency,
+  isLsd,
+  isStable,
+  isWrapOrUnwrap,
+} from 'sushi/evm'
 
 const FEE_WHITELIST = ['0xc6164db338890e7a5e05d8a066c4ad54379c5a33']
 
-export const isAddressFeeWhitelisted = (address: Address) =>
-  FEE_WHITELIST.includes(address.toLowerCase())
+export function isAddressFeeWhitelisted(address: EvmAddress): boolean {
+  return FEE_WHITELIST.includes(address.toLowerCase())
+}
+
+export function isSwapFeeWhitelisted(
+  sender: EvmAddress,
+  recipient: EvmAddress | undefined,
+): boolean {
+  return (
+    isAddressFeeWhitelisted(sender) &&
+    (!recipient || isAddressFeeWhitelisted(recipient))
+  )
+}
 
 export function getEvmSwapFee({
   fromToken,
   toToken,
+  sender,
+  recipient,
   fee = EVM_UI_FEE_DECIMAL,
 }: {
   fromToken: EvmCurrency | undefined
   toToken: EvmCurrency | undefined
+  sender?: EvmAddress
+  recipient?: EvmAddress
   fee?: number
 }): number {
+  if (sender && isSwapFeeWhitelisted(sender, recipient)) return 0
   if (
     fromToken &&
     toToken &&
@@ -29,7 +50,26 @@ export function getEvmSwapFee({
   return fee
 }
 
-export const getFeeString = ({
+export function getEvmSwapFeeAmount(
+  amount: Amount<EvmCurrency>,
+  fee: number,
+): Amount<EvmCurrency> {
+  return amount.mul(
+    new Percent({ numerator: Math.round(fee * 10_000), denominator: 10_000 }),
+  )
+}
+
+export function formatEvmSwapFee(
+  amount: Amount<EvmCurrency>,
+  tokenOutPrice?: Fraction,
+): string {
+  if (amount.amount === 0n) return '$0'
+  return tokenOutPrice
+    ? `$${amount.mul(tokenOutPrice.asFraction).toSignificant(4)}`
+    : `${amount.toSignificant(4)} ${amount.currency.symbol}`
+}
+
+export function getFeeString({
   fromToken,
   toToken,
   tokenOutPrice,
@@ -41,16 +81,11 @@ export const getFeeString = ({
   tokenOutPrice: Fraction | undefined
   minAmountOut: Amount<EvmCurrency>
   fee?: number
-}) => {
-  return getEvmSwapFee({ fromToken, toToken, fee }) > 0
-    ? `${tokenOutPrice ? '$' : ''}${minAmountOut
-        .mul(
-          new Percent({
-            numerator: Math.round(fee * 10_000),
-            denominator: 10_000,
-          }),
-        )
-        .mul(tokenOutPrice ? tokenOutPrice.asFraction : 1n)
-        .toSignificant(4)}${!tokenOutPrice ? ` ${toToken.symbol}` : ''}`
-    : '$0'
+}): string {
+  const rate = getEvmSwapFee({ fromToken, toToken, fee })
+  if (rate <= 0) return '$0'
+  return formatEvmSwapFee(
+    getEvmSwapFeeAmount(minAmountOut, rate),
+    tokenOutPrice,
+  )
 }

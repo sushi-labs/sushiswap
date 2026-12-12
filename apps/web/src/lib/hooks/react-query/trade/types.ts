@@ -1,12 +1,15 @@
-import type { SolanaTransaction } from '@solana/connector'
 import type {
   Base64EncodedWireTransaction,
   ReadonlyUint8Array,
 } from '@solana/kit'
 import type { Amount, Percent, Price } from 'sushi'
-import type { EvmChainId, EvmCurrency, RouterLiquiditySource } from 'sushi/evm'
+import type {
+  EvmAddress,
+  EvmChainId,
+  EvmCurrency,
+  RouterLiquiditySource,
+} from 'sushi/evm'
 import type { SvmAddress, SvmChainId, SvmCurrency } from 'sushi/svm'
-import type { Address, Hex } from 'viem'
 import type * as z from 'zod'
 import type {
   SvmExecuteResponse,
@@ -23,8 +26,8 @@ export interface UseEvmTradeParams {
   gasPrice?: bigint | null | undefined
   fee?: number
   slippagePercentage: string
-  onlyPools?: Address[]
-  recipient: Address | undefined
+  onlyPools?: EvmAddress[]
+  recipient: EvmAddress | undefined
   source?: RouterLiquiditySource
   enabled: boolean
   carbonOffset: boolean
@@ -42,16 +45,7 @@ export interface UseEvmTradeReturn {
   gasSpentUsd: string | undefined
   route: TradeType1['route']
   status: NonNullable<TradeType1['route']>['status'] | undefined
-  tx:
-    | {
-        from: Address
-        to: Address
-        gas?: string | undefined
-        gasPrice?: number | undefined
-        data: Hex
-        value?: bigint | undefined
-      }
-    | undefined
+  tx: TradeType1['tx']
   tokenTax: Percent | false | undefined
   fee: string | undefined
   routingSource: string | undefined

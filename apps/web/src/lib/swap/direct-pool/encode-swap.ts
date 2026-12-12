@@ -1,10 +1,7 @@
 import {
   type EvmAddress,
   EvmChainId,
-  type EvmCurrency,
   evmNativeAddress,
-  getEvmCurrencyAddress,
-  isEvmWNativeSupported,
   type LaunchpadV2ChainId,
   UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
@@ -16,10 +13,9 @@ import {
   isAddressEqual,
   parseAbi,
 } from 'viem'
-import { encodeSingletonSwap } from './protocols/singleton'
-import { encodeV3Route } from './protocols/v3'
-import { getFeeBips } from './trade-result'
-import type { SingletonPoolRoute } from './types'
+import { encodeSingletonSwap, isSingletonRoute } from './protocols/singleton'
+import { getV3PoolTokens } from './protocols/v3'
+import type { DirectPoolRoute } from './types'
 
 const ROUTE_PROCESSOR_ADDRESS = {
   [EvmChainId.ROBINHOOD]: '0x0e867974275cd31c25015c2753c9d75f9f355379',
@@ -34,35 +30,70 @@ const redSnwapperAbi = parseAbi([
   'function snwap(address tokenIn, uint256 amountIn, address recipient, address tokenOut, uint256 amountOutMin, address executor, bytes executorData) payable returns (uint256 amountOut)',
 ])
 
-type V3SwapTarget = {
-  chainId: LaunchpadV2ChainId
-  poolAddress: EvmAddress
-  fromToken: EvmCurrency
-  toToken: EvmCurrency
+// One destination taking 100% of this input.
+function encodeInput(token: EvmAddress): Hex {
+  return isAddressEqual(token, evmNativeAddress)
+    ? encodePacked(['uint8', 'uint8', 'uint16'], [3, 1, 65_535])
+    : encodePacked(
+        ['uint8', 'address', 'uint8', 'uint16'],
+        [1, token, 1, 65_535],
+      )
 }
 
-export function encodeDirectPoolSwap(
-  params: {
-    amountIn: bigint
-    amountOut: bigint
-    amountOutMin: bigint
-    fee: number
-    recipient: EvmAddress
-  } & (V3SwapTarget | { singleton: SingletonPoolRoute }),
-): { data: Hex; value: bigint } {
-  const { amountIn, amountOut, amountOutMin, fee, recipient } = params
-  const chainId =
-    'singleton' in params ? params.singleton.chainId : params.chainId
-  const routeProcessor = ROUTE_PROCESSOR_ADDRESS[chainId]
-  const feeAmount = (amountOut * getFeeBips(fee)) / 10_000n
-  const { tokenIn, tokenOut, route } =
-    'singleton' in params
-      ? {
-          ...params.singleton,
-          route: encodeSingletonRoute(params.singleton, routeProcessor),
-        }
-      : encodeV3SwapRoute(params, routeProcessor)
+function encodeRoute(route: DirectPoolRoute, processor: EvmAddress): Hex {
+  const { tokenIn, tokenOut } = route
+  if (isSingletonRoute(route)) {
+    return concatHex([
+      encodePacked(['uint48', 'uint16'], [1, 1]),
+      encodeInput(tokenIn),
+      encodeSingletonSwap(route, processor),
+    ])
+  }
 
+  const { input, output, zeroForOne } = getV3PoolTokens(route)
+  const commands = [encodePacked(['uint8', 'uint40', 'uint16'], [1, 0, 2])]
+  if (isAddressEqual(tokenIn, evmNativeAddress)) {
+    commands.push(
+      encodeInput(tokenIn),
+      encodePacked(
+        ['uint8', 'uint8', 'address', 'address'],
+        [2, 1, processor, input],
+      ),
+    )
+  }
+  commands.push(
+    encodeInput(input),
+    encodePacked(
+      ['uint8', 'address', 'bool', 'address', 'uint8', 'uint48'],
+      [1, route.pool.address, zeroForOne, processor, 0, 0],
+    ),
+  )
+  if (isAddressEqual(tokenOut, evmNativeAddress)) {
+    commands.push(
+      encodeInput(output),
+      encodePacked(['uint8', 'uint8', 'address'], [2, 0, processor]),
+    )
+  }
+  return concatHex(commands)
+}
+
+export function encodeDirectPoolSwap({
+  route,
+  amountIn,
+  amountOut,
+  amountOutMin,
+  feeAmount,
+  recipient,
+}: {
+  route: DirectPoolRoute
+  amountIn: bigint
+  amountOut: bigint
+  amountOutMin: bigint
+  feeAmount: bigint
+  recipient: EvmAddress
+}): { data: Hex; value: bigint } {
+  const { chainId, tokenIn, tokenOut } = route
+  const processor = ROUTE_PROCESSOR_ADDRESS[chainId]
   const executorData = encodeFunctionData({
     abi: routeProcessorAbi,
     functionName: 'processRouteWithTransferValueOutput',
@@ -74,7 +105,7 @@ export function encodeDirectPoolSwap(
       tokenOut,
       amountOut,
       recipient,
-      route,
+      encodeRoute(route, processor),
       true,
       1,
     ],
@@ -90,40 +121,10 @@ export function encodeDirectPoolSwap(
         recipient,
         tokenOut,
         amountOutMin,
-        routeProcessor,
+        processor,
         executorData,
       ],
     }),
     value: isAddressEqual(tokenIn, evmNativeAddress) ? amountIn : 0n,
-  }
-}
-
-function encodeSingletonRoute(
-  swap: SingletonPoolRoute,
-  routeProcessor: EvmAddress,
-): Hex {
-  const header = encodePacked(['uint48', 'uint16'], [1, 1])
-  const input = isAddressEqual(swap.tokenIn, evmNativeAddress)
-    ? encodePacked(['uint8', 'uint8', 'uint16'], [3, 1, 65_535])
-    : encodePacked(
-        ['uint8', 'address', 'uint8', 'uint16'],
-        [1, swap.tokenIn, 1, 65_535],
-      )
-  return concatHex([header, input, encodeSingletonSwap(swap, routeProcessor)])
-}
-
-function encodeV3SwapRoute(
-  { chainId, fromToken, toToken, poolAddress }: V3SwapTarget,
-  routeProcessor: EvmAddress,
-): { tokenIn: EvmAddress; tokenOut: EvmAddress; route: Hex } {
-  if (
-    (fromToken.isNative || toToken.isNative) &&
-    !isEvmWNativeSupported(chainId)
-  )
-    throw new Error('Native wrapping is not supported on this chain')
-  return {
-    tokenIn: getEvmCurrencyAddress(fromToken),
-    tokenOut: getEvmCurrencyAddress(toToken),
-    route: encodeV3Route({ fromToken, toToken, poolAddress, routeProcessor }),
   }
 }

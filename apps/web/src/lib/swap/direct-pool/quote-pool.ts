@@ -3,14 +3,14 @@ import {
   getSingletonQuoteParameters,
   isSingletonRoute,
 } from './protocols/singleton'
-import { getDirectPoolQuoteContractParameters } from './protocols/v3'
-import type { DirectPoolRoute } from './types'
+import { getV3QuoteParameters } from './protocols/v3'
+import type { DirectPoolQuote, DirectPoolRoute } from './types'
 
 export async function quoteDirectPool(
   client: Pick<PublicClient, 'readContract'>,
   route: DirectPoolRoute,
   amount: bigint,
-): Promise<{ amountOut: bigint; gasEstimate: bigint }> {
+): Promise<DirectPoolQuote> {
   if (isSingletonRoute(route)) {
     const parameters = getSingletonQuoteParameters(route, amount)
     const [amountOut, gasEstimate] = await client.readContract<
@@ -22,7 +22,7 @@ export async function quoteDirectPool(
   }
 
   const [amountOut, , , gasEstimate] = await client.readContract(
-    getDirectPoolQuoteContractParameters({ ...route, amount }),
+    getV3QuoteParameters(route, amount),
   )
   return { amountOut, gasEstimate }
 }

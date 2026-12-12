@@ -1,36 +1,24 @@
-import { isLaunchpadV2ChainId, type LaunchpadV2ChainId, szevm } from 'sushi/evm'
+import { LAUNCHPAD_V2_SUPPORTED_CHAIN_IDS, szevm } from 'sushi/evm'
+import { isHash, maxInt16, maxUint24, maxUint256 } from 'viem'
 import * as z from 'zod'
-import { type DirectPoolRoute, directPoolDeployments } from './types'
+import {
+  type DirectPoolQuote,
+  type DirectPoolRoute,
+  directPoolDeployments,
+} from './types'
 
-const uintStringSchema = z.string().regex(/^\d+$/)
-const bytes32Schema = z.templateLiteral([
-  '0x',
-  z.string().regex(/^[0-9a-f]{64}$/i),
-])
+const uintStringSchema = z
+  .string()
+  .regex(/^\d{1,78}$/, { abort: true })
+  .refine((value) => BigInt(value) <= maxUint256)
+const bytes32Schema = z.string().refine(isHash)
 
 const commonQuoteInput = z.object({
-  chainId: z.coerce
-    .number()
-    .pipe(
-      z.custom<LaunchpadV2ChainId>(
-        (value) => typeof value === 'number' && isLaunchpadV2ChainId(value),
-      ),
-    ),
+  chainId: z.coerce.number().pipe(z.literal(LAUNCHPAD_V2_SUPPORTED_CHAIN_IDS)),
   tokenIn: szevm.address(),
   tokenOut: szevm.address(),
-  amount: z
-    .string()
-    .refine(
-      (value) =>
-        /^\d{1,78}$/.test(value) &&
-        BigInt(value) > 0n &&
-        BigInt(value) < 2n ** 256n,
-    ),
-  feeTier: z.coerce
-    .number()
-    .int()
-    .min(0)
-    .max(2 ** 24 - 1),
+  amount: uintStringSchema.refine((value) => BigInt(value) > 0n),
+  feeTier: z.coerce.number().int().min(0).max(Number(maxUint24)),
 })
 
 const v3QuoteInput = commonQuoteInput.extend({
@@ -48,7 +36,7 @@ export const directPoolQuoteInputSchema = z
     v3QuoteInput,
     singletonQuoteInput.extend({
       deployment: z.literal('uniswap-v4'),
-      tickSpacing: z.coerce.number().int().min(1).max(32767),
+      tickSpacing: z.coerce.number().int().min(1).max(Number(maxInt16)),
     }),
     singletonQuoteInput.extend({
       deployment: z.literal('sushiswap-v4'),
@@ -56,32 +44,11 @@ export const directPoolQuoteInputSchema = z
     }),
   ])
   .transform((input): DirectPoolQuoteInput => {
-    const { chainId, tokenIn, tokenOut, amount } = input
-    if ('poolAddress' in input) {
-      const { deployment, poolAddress: address, feeTier } = input
-      return {
-        chainId,
-        tokenIn,
-        tokenOut,
-        amount,
-        pool: { deployment, address, feeTier },
-      }
+    const { chainId, tokenIn, tokenOut, amount, ...pool } = input
+    if ('poolAddress' in pool) {
+      const { poolAddress: address, ...rest } = pool
+      return { chainId, tokenIn, tokenOut, amount, pool: { ...rest, address } }
     }
-
-    const { manager, hooks, poolId, feeTier } = input
-    const identity = { manager, hooks, poolId, feeTier }
-    const pool =
-      input.deployment === 'uniswap-v4'
-        ? {
-            ...identity,
-            deployment: input.deployment,
-            tickSpacing: input.tickSpacing,
-          }
-        : {
-            ...identity,
-            deployment: input.deployment,
-            parameters: input.parameters,
-          }
     return { chainId, tokenIn, tokenOut, amount, pool }
   })
 
@@ -106,22 +73,28 @@ export function getDirectPoolQuoteUrl({
   amount,
 }: DirectPoolQuoteInput): string {
   const params = new URLSearchParams({
-    chainId: chainId.toString(),
-    deployment: pool.deployment,
+    chainId: String(chainId),
     tokenIn,
     tokenOut,
     amount,
-    feeTier: pool.feeTier.toString(),
   })
-  if ('poolId' in pool) {
-    params.set('manager', pool.manager)
-    params.set('poolId', pool.poolId)
-    params.set('hooks', pool.hooks)
-    if (pool.deployment === 'uniswap-v4')
-      params.set('tickSpacing', pool.tickSpacing.toString())
-    else params.set('parameters', pool.parameters)
-  } else {
-    params.set('poolAddress', pool.address)
+  for (const [key, value] of Object.entries(pool)) {
+    params.set(key === 'address' ? 'poolAddress' : key, String(value))
   }
-  return `/api/direct-pool/quote?${params.toString()}`
+  return `/api/direct-pool/quote?${params}`
+}
+
+export async function fetchDirectPoolQuote(
+  route: DirectPoolRoute,
+  amount: bigint,
+  signal: AbortSignal,
+): Promise<DirectPoolQuote> {
+  const url = getDirectPoolQuoteUrl({ ...route, amount: amount.toString() })
+  const response = await fetch(url, { signal })
+  if (!response.ok) throw new Error('Failed to quote direct pool')
+  const quote = directPoolQuoteResponseSchema.parse(await response.json())
+  return {
+    amountOut: BigInt(quote.amountOut),
+    gasEstimate: BigInt(quote.gasEstimate),
+  }
 }

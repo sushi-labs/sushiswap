@@ -1,135 +1,86 @@
-import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query'
-import { EVM_TRADE_GAS_MARGIN_PERCENT } from 'src/lib/hooks/react-query/trade/evm-trade-gas-margin'
-import { getFeeString } from 'src/lib/swap/fee'
-import { Amount, type Fraction, Price, subtractSlippage, ZERO } from 'sushi'
+import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query/trade/types'
+import { formatEvmSwapFee, getEvmSwapFeeAmount } from 'src/lib/swap/fee'
+import { Amount, Price, subtractSlippage } from 'sushi'
 import {
-  addGasMargin,
-  type EvmChainId,
+  type EvmAddress,
   type EvmCurrency,
-  EvmNative,
+  RED_SNWAPPER_ADDRESS,
 } from 'sushi/evm'
-import type { CreateDirectPoolTradeParams } from './types'
+import type { PublicClient } from 'viem'
+import { encodeDirectPoolSwap } from './encode-swap'
+import type { DirectPoolQuote, DirectPoolRoute } from './types'
 
-export function getFeeBips(fee: number): bigint {
-  return BigInt(Math.round(fee * 10_000))
-}
-
-export function applyOutputFee(amount: bigint, fee: number): bigint {
-  return (amount * (10_000n - getFeeBips(fee))) / 10_000n
-}
-
-export function getDirectPoolGasCost({
-  chainId,
-  estimatedGas,
-  gasPrice,
-  nativePrice,
-}: {
-  chainId: EvmChainId
-  estimatedGas: bigint
-  gasPrice: bigint | null | undefined
-  nativePrice: Fraction | undefined
-}): Pick<UseEvmTradeReturn, 'gasSpent' | 'gasSpentUsd'> {
-  if (!gasPrice) {
-    return { gasSpent: undefined, gasSpentUsd: undefined }
-  }
-
-  const gasSpent = new Amount(
-    EvmNative.fromChainId(chainId),
-    gasPrice * addGasMargin(estimatedGas, EVM_TRADE_GAS_MARGIN_PERCENT),
-  )
-
-  return {
-    gasSpent: gasSpent.toSignificant(4),
-    gasSpentUsd: nativePrice
-      ? gasSpent.mul(nativePrice.asFraction).toSignificant(4)
-      : undefined,
-  }
-}
-
-export function getBetterTrade(
-  aggregator: UseEvmTradeReturn | undefined,
-  direct: UseEvmTradeReturn | undefined,
-): UseEvmTradeReturn | undefined {
-  const aggregatorValid =
-    aggregator?.status === 'Success' && aggregator.amountOut?.gt(ZERO)
-  const directValid = direct?.status === 'Success' && direct.amountOut?.gt(ZERO)
-
-  if (!aggregatorValid) return directValid ? direct : (aggregator ?? direct)
-  if (!directValid) return aggregator
-
-  return direct.amountOut?.gt(aggregator.amountOut as Amount<EvmCurrency>)
-    ? direct
-    : aggregator
-}
-
-export function getDirectPoolAmounts({
-  effectiveFee,
-  grossAmountOut,
-  slippagePercentage,
-  toToken,
-}: Pick<
-  CreateDirectPoolTradeParams,
-  'effectiveFee' | 'grossAmountOut' | 'slippagePercentage' | 'toToken'
->): {
+export type DirectPoolTrade = Omit<
+  UseEvmTradeReturn,
+  'gasSpent' | 'gasSpentUsd'
+> & {
+  amountIn: Amount<EvmCurrency>
   amountOut: Amount<EvmCurrency>
   minAmountOut: Amount<EvmCurrency>
-} {
-  return {
-    amountOut: new Amount(toToken, grossAmountOut),
-    minAmountOut: subtractSlippage(
-      new Amount(toToken, applyOutputFee(grossAmountOut, effectiveFee)),
-      Number(slippagePercentage) / 100,
-    ),
-  }
+  estimatedGas: bigint
 }
 
-export function createDirectPoolTrade({
-  amount,
-  chainId,
-  effectiveFee,
-  estimatedGas,
-  fromToken,
-  gasPrice,
-  grossAmountOut,
-  nativePrice,
-  slippagePercentage,
+export async function createDirectPoolTrade({
+  route,
+  amountIn,
   toToken,
-  tx,
-}: CreateDirectPoolTradeParams): UseEvmTradeReturn {
-  const { amountOut, minAmountOut } = getDirectPoolAmounts({
-    effectiveFee,
-    grossAmountOut,
-    slippagePercentage,
-    toToken,
-  })
-  const gasCost = getDirectPoolGasCost({
-    chainId,
-    estimatedGas,
-    gasPrice,
-    nativePrice,
-  })
+  quote,
+  fee,
+  slippagePercentage,
+  wallet,
+}: {
+  route: DirectPoolRoute
+  amountIn: Amount<EvmCurrency>
+  toToken: EvmCurrency
+  quote: DirectPoolQuote
+  fee: number
+  slippagePercentage: string
+  wallet?: {
+    address: EvmAddress
+    recipient: EvmAddress
+    client: Pick<PublicClient, 'estimateGas'>
+  }
+}): Promise<DirectPoolTrade> {
+  if (quote.amountOut <= 0n) throw new Error('Empty direct pool quote')
+  const amountOut = new Amount(toToken, quote.amountOut)
+  // Subtract the exact integer transfer encoded for the fee collector.
+  const feeAmount = getEvmSwapFeeAmount(amountOut, fee)
+  const minAmountOut = subtractSlippage(
+    amountOut.sub(feeAmount),
+    Number(slippagePercentage) / 100,
+  )
+
+  let estimatedGas = quote.gasEstimate
+  let tx: UseEvmTradeReturn['tx']
+  if (wallet) {
+    const { address, recipient, client } = wallet
+    const request = {
+      to: RED_SNWAPPER_ADDRESS[route.chainId],
+      ...encodeDirectPoolSwap({
+        route,
+        recipient,
+        feeAmount: feeAmount.amount,
+        amountIn: amountIn.amount,
+        amountOut: quote.amountOut,
+        amountOutMin: minAmountOut.amount,
+      }),
+    }
+    estimatedGas = await client.estimateGas({ account: address, ...request })
+    tx = { from: address, ...request, gas: estimatedGas.toString() }
+  }
 
   return {
-    swapPrice: amountOut.gt(ZERO)
-      ? new Price({ baseAmount: amount, quoteAmount: amountOut })
-      : undefined,
+    swapPrice: new Price({ baseAmount: amountIn, quoteAmount: amountOut }),
     priceImpact: undefined,
-    amountIn: amount,
+    amountIn,
     amountOut,
     minAmountOut,
-    gasSpent: gasCost.gasSpent,
-    gasSpentUsd: gasCost.gasSpentUsd,
+    estimatedGas,
     route: undefined,
     status: 'Success',
     tx,
     tokenTax: undefined,
-    fee: getFeeString({
-      fromToken,
-      toToken,
-      tokenOutPrice: undefined,
-      minAmountOut,
-      fee: effectiveFee,
-    }),
+    fee: formatEvmSwapFee(feeAmount),
     routingSource: 'Direct pool',
   }
 }

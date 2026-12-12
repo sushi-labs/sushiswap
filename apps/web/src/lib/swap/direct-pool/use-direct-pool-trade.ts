@@ -1,141 +1,116 @@
 'use client'
 
-import { type UseQueryResult, useQuery } from '@tanstack/react-query'
-import { EVM_UI_FEE_DECIMAL } from 'src/config'
-import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query'
+import { useQuery } from '@tanstack/react-query'
+import { useCallback, useMemo } from 'react'
+import { getEvmTradeGasCost } from 'src/lib/hooks/react-query/trade/evm-trade-gas-margin'
+import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query/trade/types'
 import { ZERO } from 'sushi'
-import { type EvmAddress, RED_SNWAPPER_ADDRESS } from 'sushi/evm'
-import { type Hex, stringify } from 'viem'
+import { WNATIVE_ADDRESS } from 'sushi/evm'
+import { stringify } from 'viem'
 import { usePublicClient } from 'wagmi'
-import { encodeDirectPoolSwap } from './encode-swap'
-import { isSingletonRoute } from './protocols/singleton'
+import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
+import { fetchDirectPoolQuote } from './api'
+import {
+  type CombinedEvmTradeQueryResult,
+  combineEvmTradeQueries,
+} from './combine-evm-trade-queries'
 import { quoteDirectPool } from './quote-pool'
-import { createDirectPoolTrade, getDirectPoolAmounts } from './trade-result'
+import { createDirectPoolTrade, type DirectPoolTrade } from './trade-result'
 import type { UseDirectPoolTradeParams } from './types'
-import { useDirectPoolContext } from './use-direct-pool-context'
 
-export function useDirectPoolTrade(
+export function useTradeWithDirectPool(
   params: UseDirectPoolTradeParams,
-): UseQueryResult<UseEvmTradeReturn, Error> {
+  aggregator: CombinedEvmTradeQueryResult,
+  mode: 'quote' | 'swap',
+): CombinedEvmTradeQueryResult {
   const {
     amount,
     directPool,
     enabled,
-    fee = EVM_UI_FEE_DECIMAL,
-    fromToken,
+    fee,
     gasPrice,
     recipient,
+    sender,
     slippagePercentage,
     toToken,
   } = params
-  const client = usePublicClient({ chainId: directPool?.chainId })
-  const { address, effectiveFee, nativePrice } = useDirectPoolContext(
-    params,
-    fee,
+  const chainId = directPool?.chainId
+  const client = usePublicClient({ chainId })
+  const wallet =
+    mode === 'swap' && sender && recipient && client
+      ? { address: sender, recipient, client }
+      : undefined
+  const active = Boolean(
+    enabled &&
+      directPool &&
+      amount?.gt(ZERO) &&
+      toToken &&
+      (mode === 'quote' || wallet),
+  )
+  const { data: prices } = usePrices({ chainId, enabled: active })
+  const nativePrice = useMemo(
+    () => chainId && prices?.getFraction(WNATIVE_ADDRESS[chainId]),
+    [chainId, prices],
   )
 
-  return useQuery({
-    queryKey: [
-      'directPoolTrade',
-      {
-        address,
-        amount,
-        directPool,
-        effectiveFee,
-        fromToken,
+  // Price updates only affect gas display. They don't require a new simulation.
+  const select = useCallback(
+    ({ estimatedGas, ...trade }: DirectPoolTrade): UseEvmTradeReturn => ({
+      ...trade,
+      ...getEvmTradeGasCost({
+        chainId: trade.amountIn.currency.chainId,
+        estimatedGas,
         gasPrice,
         nativePrice,
-        recipient,
-        slippagePercentage,
+      }),
+    }),
+    [gasPrice, nativePrice],
+  )
+
+  const query = useQuery({
+    queryKey: [
+      'directPool',
+      mode,
+      {
+        directPool,
+        amount,
         toToken,
+        fee,
+        slippagePercentage,
+        sender: wallet?.address,
+        recipient: wallet?.recipient,
       },
     ],
-    queryFn: async (): Promise<UseEvmTradeReturn> => {
-      if (
-        !address ||
-        !amount ||
-        !client ||
-        !directPool ||
-        !fromToken ||
-        !recipient ||
-        !toToken
-      ) {
+    queryFn: async ({ signal }): Promise<DirectPoolTrade> => {
+      if (!directPool || !amount || !toToken || (mode === 'swap' && !wallet)) {
         throw new Error('Missing direct pool trade parameters')
       }
-
-      const { chainId: routeChainId } = directPool
-      const { amountOut: grossAmountOut } = await quoteDirectPool(
-        client,
-        directPool,
-        amount.amount,
-      )
-      const { minAmountOut } = getDirectPoolAmounts({
-        effectiveFee,
-        grossAmountOut,
-        slippagePercentage,
-        toToken,
-      })
-      const encoded = encodeDirectPoolSwap({
-        amountIn: amount.amount,
-        amountOut: grossAmountOut,
-        amountOutMin: minAmountOut.amount,
-        fee: effectiveFee,
-        recipient,
-        ...(isSingletonRoute(directPool)
-          ? { singleton: directPool }
-          : {
-              chainId: routeChainId,
-              poolAddress: directPool.pool.address,
-              fromToken,
-              toToken,
-            }),
-      })
-      const estimateGas = client.estimateGas as (parameters: {
-        account: EvmAddress
-        to: EvmAddress
-        data: Hex
-        value: bigint
-      }) => Promise<bigint>
-      const estimatedGas = await estimateGas({
-        account: address,
-        to: RED_SNWAPPER_ADDRESS[routeChainId],
-        data: encoded.data,
-        value: encoded.value,
-      })
-      const tx: NonNullable<UseEvmTradeReturn['tx']> = {
-        from: address,
-        to: RED_SNWAPPER_ADDRESS[routeChainId],
-        data: encoded.data,
-        value: encoded.value,
-        gas: estimatedGas.toString(),
-      }
+      const quote = wallet
+        ? await quoteDirectPool(wallet.client, directPool, amount.amount)
+        : await fetchDirectPoolQuote(directPool, amount.amount, signal)
 
       return createDirectPoolTrade({
-        amount,
-        chainId: routeChainId,
-        effectiveFee,
-        estimatedGas,
-        fromToken,
-        gasPrice,
-        grossAmountOut,
-        nativePrice,
-        slippagePercentage,
+        route: directPool,
+        amountIn: amount,
         toToken,
-        tx,
+        quote,
+        fee,
+        slippagePercentage,
+        wallet,
       })
     },
-    enabled: Boolean(
-      enabled &&
-        address &&
-        directPool &&
-        client &&
-        amount?.gt(ZERO) &&
-        recipient,
-    ),
+    select,
+    enabled: active,
     gcTime: 0,
-    refetchInterval: address ? 5000 : false,
+    refetchInterval: mode === 'quote' ? 2500 : 5000,
     refetchOnWindowFocus: true,
     retry: false,
     queryKeyHashFn: stringify,
   })
+
+  return combineEvmTradeQueries(
+    aggregator,
+    directPool ? query : undefined,
+    mode,
+  )
 }

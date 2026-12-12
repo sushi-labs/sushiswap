@@ -1,7 +1,5 @@
-import { sz } from 'sushi'
-import { isEvmAddress } from 'sushi/evm'
-import type { Address } from 'viem'
 import * as z from 'zod'
+import { evmTradeTransactionSchema } from './validator02'
 
 export const tokenValidator = z.object({
   chainId: z.number().or(z.string()),
@@ -53,14 +51,5 @@ export const tradeValidator01 = z.object({
       routeCode: z.string(),
     }),
   ),
-  tx: z.optional(
-    z.object({
-      from: sz.evm.address(),
-      to: sz.evm.address(),
-      gas: z.string().optional(),
-      gasPrice: z.number().optional(),
-      data: z.string(),
-      value: z.coerce.bigint().optional(),
-    }),
-  ),
+  tx: evmTradeTransactionSchema.optional(),
 })

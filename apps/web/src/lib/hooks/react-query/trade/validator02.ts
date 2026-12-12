@@ -1,6 +1,5 @@
 import { sz } from 'sushi'
-import { isEvmAddress, PoolType } from 'sushi/evm'
-import type { Address } from 'viem'
+import { PoolType } from 'sushi/evm'
 import * as z from 'zod'
 
 export const tokenValidator = z.object({
@@ -18,6 +17,18 @@ export const legValidator = z.object({
   share: z.number(),
   assumedAmountIn: z.string(),
   assumedAmountOut: z.string(),
+})
+
+export const evmTradeTransactionSchema = z.object({
+  from: sz.evm.address(),
+  to: sz.evm.address(),
+  gas: z.string().optional(),
+  gasPrice: z.number().optional(),
+  // Swap contract calls need a four-byte selector and complete hex bytes.
+  data: sz
+    .hex()
+    .refine((value) => value.length >= 10 && value.length % 2 === 0),
+  value: z.coerce.bigint().optional(),
 })
 
 const routeExistValidator = z.object({
@@ -47,16 +58,7 @@ const routeExistValidator = z.object({
     })
     .optional(),
 
-  tx: z.optional(
-    z.object({
-      from: sz.evm.address(),
-      to: sz.evm.address(),
-      gas: z.string().optional(),
-      gasPrice: z.number().optional(),
-      data: z.string(),
-      value: z.coerce.bigint().optional(),
-    }),
-  ),
+  tx: evmTradeTransactionSchema.optional(),
 })
 
 const routeDontExistValidator = z.object({

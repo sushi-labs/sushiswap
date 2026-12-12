@@ -47,61 +47,40 @@ describe('direct pool quote API', () => {
     },
   )
 
-  it('rejects unsupported chains and invalid quote parameters', () => {
-    expect(
-      directPoolQuoteInputSchema.safeParse({
-        chainId: EvmChainId.ETHEREUM,
-        deployment: 'sushiswap-v3',
-        poolAddress,
-        tokenIn,
-        tokenOut,
-        amount: '100000000000000000',
-        feeTier: 10_000,
-      }).success,
-    ).toBe(false)
-    expect(
-      directPoolQuoteInputSchema.safeParse({
-        chainId: EvmChainId.ROBINHOOD,
-        deployment: 'sushiswap-v3',
-        poolAddress,
-        tokenIn: 'not-an-address',
-        tokenOut,
-        amount: 'not-an-amount',
-        feeTier: 2 ** 24,
-      }).success,
-    ).toBe(false)
+  it.each([
+    { chainId: EvmChainId.ETHEREUM },
+    { tokenIn: 'not-an-address' },
+    { amount: 'not-an-amount' },
+    { amount: '0' },
+    { amount: '-1' },
+    { amount: String(2n ** 256n) },
+    { feeTier: 2 ** 24 },
+    { deployment: undefined },
+    { deployment: 'sushi' },
+    { deployment: 'sushiswap-v2' },
+    { deployment: 'uniswap-v4' },
+    { poolAddress: undefined },
+    { poolAddress: 'not-an-address' },
+  ])('rejects invalid quote parameters %j', (overrides) => {
+    const input = {
+      chainId: EvmChainId.ROBINHOOD,
+      deployment: 'sushiswap-v3',
+      poolAddress,
+      tokenIn,
+      tokenOut,
+      amount: '100000000000000000',
+      feeTier: 10_000,
+      ...overrides,
+    }
+    expect(directPoolQuoteInputSchema.safeParse(input).success).toBe(false)
   })
 
-  it.each([undefined, 'sushi', 'sushiswap-v2', 'uniswap-v4'])(
-    'rejects unsupported or missing deployment %s',
-    (deployment) => {
+  it.each(['-1', '1.2', String(2n ** 256n)])(
+    'rejects invalid quote output %s',
+    (amountOut) => {
       expect(
-        directPoolQuoteInputSchema.safeParse({
-          chainId: EvmChainId.ARC,
-          deployment,
-          poolAddress,
-          tokenIn,
-          tokenOut,
-          amount: '100000000000000000',
-          feeTier: 10_000,
-        }).success,
-      ).toBe(false)
-    },
-  )
-
-  it.each([undefined, 'not-an-address'])(
-    'rejects a missing or invalid pool address %s',
-    (poolAddress) => {
-      expect(
-        directPoolQuoteInputSchema.safeParse({
-          chainId: EvmChainId.ROBINHOOD,
-          deployment: 'sushiswap-v3',
-          poolAddress,
-          tokenIn,
-          tokenOut,
-          amount: '100000000000000000',
-          feeTier: 10_000,
-        }).success,
+        directPoolQuoteResponseSchema.safeParse({ amountOut, gasEstimate: '1' })
+          .success,
       ).toBe(false)
     },
   )

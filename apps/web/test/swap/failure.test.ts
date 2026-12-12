@@ -193,7 +193,7 @@ test('wallet rejection keeps review actionable and retry submits exactly once', 
   ).toBe(nonce)
   await swap.transact('Retry rejected wrap', () => confirm.click())
   await expect(
-    page.getByRole('heading', { name: 'Success!', exact: true }),
+    page.getByRole('dialog', { name: 'Swap Successful', exact: true }),
   ).toBeVisible()
   expect(
     await fork.client.getTransactionCount({ address: account.address }),
@@ -230,10 +230,10 @@ test('a mined revert shows failure without crediting output tokens', async ({
   })
   await page.locator('[testdata-id=confirm-swap-button]').click()
   await expect(
-    page.getByRole('heading', { name: 'Oops!', exact: true }),
+    page.getByRole('dialog', { name: 'Something went wrong', exact: true }),
   ).toBeVisible({ timeout: 60_000 })
   await expect(
-    page.getByRole('heading', { name: 'Success!', exact: true }),
+    page.getByRole('dialog', { name: 'Swap Successful', exact: true }),
   ).toBeHidden()
   // Restore the bytecode before reading the token balance.
   // Account storage remains unchanged by the reverted transaction.

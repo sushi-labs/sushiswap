@@ -10,23 +10,21 @@ import { API_BASE_URL } from 'src/lib/swap/api-base-url'
 import {
   getEvmSwapFee,
   getFeeString,
-  isAddressFeeWhitelisted,
+  isSwapFeeWhitelisted,
 } from 'src/lib/swap/fee'
 import { Amount, Fraction, Percent, Price, subtractSlippage, ZERO } from 'sushi'
 import {
-  addGasMargin,
-  type EvmCurrency,
   EvmNative,
   isEvmWNativeSupported,
   isRedSnwapperChainId,
   isUIFeeCollectorChainId,
   UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
-import { type Hex, stringify, zeroAddress } from 'viem'
+import { stringify, zeroAddress } from 'viem'
 import { useConnection } from 'wagmi'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
-import { apiAdapter02To01 } from './api-adapter'
-import { EVM_TRADE_GAS_MARGIN_PERCENT } from './evm-trade-gas-margin'
+import { apiAdapter02To01, getSwapApiTokenAddress } from './api-adapter'
+import { getEvmTradeGasCost } from './evm-trade-gas-margin'
 import type { UseEvmTradeParams, UseEvmTradeQuerySelect } from './types'
 import { tradeValidator02 } from './validator02'
 
@@ -66,37 +64,22 @@ export const useEvmTradeQuery = (
         onlyPools,
       },
     ],
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       if (!address) throw new Error('No address')
-      if (!chainId) throw new Error('No chainId')
+      if (!chainId || !fromToken || !toToken || !amount) {
+        throw new Error('Missing required parameters for swap')
+      }
 
       const params = new URL(`${API_BASE_URL}/swap/v7/${chainId}`)
       params.searchParams.set('referrer', 'sushi')
-      params.searchParams.set(
-        'tokenIn',
-        `${
-          fromToken?.type === 'native'
-            ? '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE'
-            : fromToken?.wrap().address
-        }`,
-      )
-      params.searchParams.set(
-        'tokenOut',
-        `${
-          toToken?.type === 'native'
-            ? '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE'
-            : toToken?.wrap().address
-        }`,
-      )
-      params.searchParams.set('amount', `${amount?.amount.toString()}`)
+      params.searchParams.set('tokenIn', getSwapApiTokenAddress(fromToken))
+      params.searchParams.set('tokenOut', getSwapApiTokenAddress(toToken))
+      params.searchParams.set('amount', amount.amount.toString())
       params.searchParams.set('maxSlippage', `${+slippagePercentage / 100}`)
       params.searchParams.set('sender', `${address}`)
       recipient && params.searchParams.set('recipient', `${recipient}`)
 
-      if (
-        !isAddressFeeWhitelisted(address) ||
-        (recipient && !isAddressFeeWhitelisted(recipient))
-      ) {
+      if (!isSwapFeeWhitelisted(address, recipient)) {
         params.searchParams.set('fee', `${fee}`)
         if (fee > 0) {
           params.searchParams.set('feeBy', 'output')
@@ -118,16 +101,14 @@ export const useEvmTradeQuery = (
           params.searchParams.append('onlyPools', pool)
         })
 
-      const res = await fetch(params.toString())
+      // A stalled aggregator must not hold up an executable direct swap.
+      const res = await fetch(params.toString(), {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+      })
       const json = await res.json()
       const resp2 = tradeValidator02.parse(json)
 
-      const resp1 = apiAdapter02To01(
-        resp2,
-        fromToken as EvmCurrency,
-        toToken as EvmCurrency,
-        recipient,
-      )
+      const resp1 = apiAdapter02To01(resp2, fromToken, toToken, recipient)
 
       sendAnalyticsEvent(SwapEventName.SWAP_QUOTE_RECEIVED, {
         route: stringify(resp1.route),
@@ -222,17 +203,6 @@ export const useEvmTrade = (variables: UseEvmTradeParams) => {
               }).toNumber(),
             )
 
-        const gasSpent = gasPrice
-          ? new Amount(
-              EvmNative.fromChainId(chainId),
-              gasPrice *
-                addGasMargin(
-                  BigInt(Math.floor(data.route.gasSpent)),
-                  EVM_TRADE_GAS_MARGIN_PERCENT,
-                ),
-            )
-          : undefined
-
         return {
           swapPrice: amountOut.gt(ZERO)
             ? new Price({
@@ -249,11 +219,12 @@ export const useEvmTrade = (variables: UseEvmTradeParams) => {
           amountIn,
           amountOut,
           minAmountOut,
-          gasSpent: gasSpent?.toSignificant(4),
-          gasSpentUsd:
-            nativePrice && gasSpent
-              ? gasSpent.mul(nativePrice.asFraction).toSignificant(4)
-              : undefined,
+          ...getEvmTradeGasCost({
+            chainId,
+            estimatedGas: data.route.gasSpent,
+            gasPrice,
+            nativePrice,
+          }),
           fee: getFeeString({
             fromToken,
             toToken,
@@ -263,16 +234,7 @@ export const useEvmTrade = (variables: UseEvmTradeParams) => {
           }),
           route: data.route,
           status: data.route.status,
-          tx: data?.tx
-            ? {
-                from: data.tx.from,
-                to: data.tx.to,
-                data: data.tx.data as Hex,
-                value: data.tx.value,
-                gas: data.tx.gas,
-                gasPrice: data.tx.gasPrice,
-              }
-            : undefined,
+          tx: data.tx,
           tokenTax,
           routingSource: 'SushiSwap API',
         }

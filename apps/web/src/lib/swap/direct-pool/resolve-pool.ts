@@ -1,13 +1,21 @@
+import type { TerminalDefinition } from '@sushiswap/graph-client/data-api'
 import type { UseEvmTradeParams } from 'src/lib/hooks/react-query/trade/types'
 import {
+  type EvmAddress,
   EvmChainId,
   getEvmCurrencyAddress,
+  isEvmAddress,
   isEvmWNativeSupported,
   isLaunchpadV2ChainId,
 } from 'sushi/evm'
-import { isAddress, isAddressEqual } from 'viem'
-import { dynamicPoolFee, matchesSingletonPool } from './protocols/singleton'
-import type { DirectPool, DirectPoolHint, DirectPoolRoute } from './types'
+import { isAddressEqual } from 'viem'
+import { dynamicPoolFee, getSingletonKey } from './protocols/singleton'
+import type {
+  DirectPoolDescriptor,
+  DirectPoolHint,
+  DirectPoolRoute,
+  SingletonPoolDescriptor,
+} from './types'
 
 type PoolSelection = Pick<
   UseEvmTradeParams,
@@ -16,26 +24,42 @@ type PoolSelection = Pick<
   directPool: DirectPoolHint | undefined
 }
 
-function getV3Pool(pool: DirectPoolHint): DirectPool | undefined {
-  if (!('__typename' in pool)) return pool
-  if (pool.__typename !== 'TerminalUniswapV3Pool' || !('rate' in pool.fee))
-    return undefined
-  const { deployment, chainId } = pool
-  const suffix = chainId === EvmChainId.ROBINHOOD ? 'robinhood' : 'arc'
-  const protocol =
-    deployment === 'sushiswap-v3' || deployment === `sushi-v3-${suffix}`
-      ? 'sushiswap-v3'
-      : deployment === 'uniswap-v3' || deployment === `uniswap-v3-${suffix}`
-        ? 'uniswap-v3'
-        : undefined
-  if (!protocol) return undefined
+function terminalPool(
+  pool: TerminalDefinition,
+): DirectPoolDescriptor | SingletonPoolDescriptor | undefined {
+  if (pool.__typename === 'TerminalUniswapV3Pool') {
+    if (!('rate' in pool.fee)) return
+    const suffix = pool.chainId === EvmChainId.ROBINHOOD ? 'robinhood' : 'arc'
+    const { deployment, address } = pool
+    const feeTier = pool.fee.rate
+    if (deployment === 'sushiswap-v3' || deployment === `sushi-v3-${suffix}`) {
+      return { deployment: 'sushiswap-v3', address, feeTier }
+    }
+    if (deployment === 'uniswap-v3' || deployment === `uniswap-v3-${suffix}`) {
+      return { deployment: 'uniswap-v3', address, feeTier }
+    }
+    return
+  }
 
-  return {
-    deployment: protocol,
-    address: pool.address,
-    feeTier: pool.fee.rate,
-    token0: pool.token0.address,
-    token1: pool.token1.address,
+  const identity = {
+    manager: pool.manager,
+    poolId: pool.protocolPoolId,
+    hooks: pool.hooks,
+    feeTier: 'rate' in pool.fee ? pool.fee.rate : dynamicPoolFee,
+  }
+  switch (pool.__typename) {
+    case 'TerminalUniswapV4Pool':
+      return {
+        ...identity,
+        deployment: 'uniswap-v4',
+        tickSpacing: pool.tickSpacing,
+      }
+    case 'TerminalPancakeSwapInfinityPool':
+      return {
+        ...identity,
+        deployment: 'sushiswap-v4',
+        parameters: pool.parameters,
+      }
   }
 }
 
@@ -46,93 +70,59 @@ export function resolveDirectPool({
   directPool,
 }: PoolSelection): DirectPoolRoute | undefined {
   if (
+    !directPool ||
     !chainId ||
     !isLaunchpadV2ChainId(chainId) ||
-    !fromToken ||
-    !toToken ||
-    !directPool
+    fromToken?.chainId !== chainId ||
+    toToken?.chainId !== chainId
   )
     return
-  if (fromToken.chainId !== chainId || toToken.chainId !== chainId) return
-  if ('chainId' in directPool && directPool.chainId !== chainId) return
 
-  const v3 = getV3Pool(directPool)
-  if (v3) {
-    if (
-      (fromToken.isNative || toToken.isNative) &&
-      !isEvmWNativeSupported(chainId)
-    )
-      return
-    const tokenIn = fromToken.wrap().address
-    const tokenOut = toToken.wrap().address
-    if (!matchesPair(tokenIn, tokenOut, v3.token0, v3.token1)) return
-    return {
-      chainId,
-      pool: {
-        deployment: v3.deployment,
-        address: v3.address,
-        feeTier: v3.feeTier,
-      },
-      tokenIn,
-      tokenOut,
-    }
-  }
+  const terminal = '__typename' in directPool
+  if (terminal && directPool.chainId !== chainId) return
+  const pool = terminal ? terminalPool(directPool) : directPool
+  if (!pool) return
 
-  if (
-    !('__typename' in directPool) ||
-    directPool.__typename === 'TerminalUniswapV3Pool'
-  )
-    return
+  const token0 = terminal ? directPool.token0.address : directPool.token0
+  const token1 = terminal ? directPool.token1.address : directPool.token1
   const tokenIn = getEvmCurrencyAddress(fromToken)
   const tokenOut = getEvmCurrencyAddress(toToken)
+
+  if ('poolId' in pool) {
+    if (!matchesPair(tokenIn, tokenOut, token0, token1)) return
+    const route = { chainId, pool, tokenIn, tokenOut }
+    return getSingletonKey(route) ? route : undefined
+  }
+
+  if (
+    (fromToken.isNative || toToken.isNative) &&
+    !isEvmWNativeSupported(chainId)
+  )
+    return
   if (
     !matchesPair(
-      tokenIn,
-      tokenOut,
-      directPool.token0.address,
-      directPool.token1.address,
+      fromToken.wrap().address,
+      toToken.wrap().address,
+      token0,
+      token1,
     )
   )
     return
-
-  const identity = {
-    manager: directPool.manager,
-    poolId: directPool.protocolPoolId,
-    hooks: directPool.hooks,
-    feeTier: 'rate' in directPool.fee ? directPool.fee.rate : dynamicPoolFee,
-  }
-  const pool =
-    directPool.__typename === 'TerminalUniswapV4Pool'
-      ? {
-          ...identity,
-          deployment: 'uniswap-v4' as const,
-          tickSpacing: directPool.tickSpacing,
-        }
-      : {
-          ...identity,
-          deployment: 'sushiswap-v4' as const,
-          parameters: directPool.parameters,
-        }
-
-  const route = { chainId, pool, tokenIn, tokenOut }
-  return matchesSingletonPool(route) ? route : undefined
+  const { deployment, address, feeTier } = pool
+  return { chainId, tokenIn, tokenOut, pool: { deployment, address, feeTier } }
 }
 
 function matchesPair(
-  tokenIn: DirectPoolRoute['tokenIn'],
-  tokenOut: DirectPoolRoute['tokenOut'],
-  token0: DirectPoolRoute['tokenIn'],
-  token1: DirectPoolRoute['tokenOut'],
+  input: EvmAddress,
+  output: EvmAddress,
+  token0: EvmAddress,
+  token1: EvmAddress,
 ): boolean {
   return (
-    isAddress(token0, { strict: false }) &&
-    isAddress(token1, { strict: false }) &&
-    !isAddressEqual(tokenIn, tokenOut) &&
-    ((isAddressEqual(tokenIn, token0) && isAddressEqual(tokenOut, token1)) ||
-      (isAddressEqual(tokenIn, token1) && isAddressEqual(tokenOut, token0)))
+    isEvmAddress(token0) &&
+    isEvmAddress(token1) &&
+    !isAddressEqual(input, output) &&
+    ((isAddressEqual(input, token0) && isAddressEqual(output, token1)) ||
+      (isAddressEqual(input, token1) && isAddressEqual(output, token0)))
   )
-}
-
-export function isDirectPoolPair(params: PoolSelection): boolean {
-  return Boolean(resolveDirectPool(params))
 }

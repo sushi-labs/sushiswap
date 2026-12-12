@@ -1,12 +1,15 @@
 import { useMemo } from 'react'
 import type { SupportedChainId } from 'src/config'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
-import { resolveDirectPool } from 'src/lib/swap/direct-pool/resolve-pool'
-import type { UseDirectPoolTradeParams } from 'src/lib/swap/direct-pool/types'
+import {
+  resolveDirectPool,
+  type UseDirectPoolTradeParams,
+} from 'src/lib/swap/direct-pool'
+import { getEvmSwapFee } from 'src/lib/swap/fee'
 import { useCarbonOffset } from 'src/lib/swap/use-carbon-offset'
 import { ZERO } from 'sushi'
 import { type EvmChainId, isEvmChainId } from 'sushi/evm'
-import { useGasPrice } from 'wagmi'
+import { useConnection, useGasPrice } from 'wagmi'
 import { useDerivedStateSimpleSwap } from './derivedstate-simple-swap-provider'
 
 export function useEvmSimpleSwapTradeParams(
@@ -18,11 +21,12 @@ export function useEvmSimpleSwapTradeParams(
     state.slippageToleranceOptions?.defaultValue,
   )
   const [carbonOffset] = useCarbonOffset()
+  const { address: sender } = useConnection()
   const evmChainId = isEvmChainId(state.chainId) ? state.chainId : undefined
   const { data: gasPrice } = useGasPrice({ chainId: evmChainId })
 
   return useMemo(() => {
-    const { token0: fromToken, token1: toToken } = state
+    const { token0: fromToken, token1: toToken, recipient } = state
     return {
       chainId: evmChainId,
       fromToken,
@@ -30,8 +34,15 @@ export function useEvmSimpleSwapTradeParams(
       amount: state.swapAmount,
       slippagePercentage: slippagePercent.toString({ fixed: 2 }),
       gasPrice,
-      fee: state.fee,
-      recipient: state.recipient,
+      sender,
+      recipient,
+      fee: getEvmSwapFee({
+        fromToken,
+        toToken,
+        sender,
+        recipient,
+        fee: state.fee,
+      }),
       enabled: Boolean(enabled && state.swapAmount?.gt(ZERO)),
       carbonOffset,
       directPool: resolveDirectPool({
@@ -41,5 +52,13 @@ export function useEvmSimpleSwapTradeParams(
         directPool: state.directPool,
       }),
     }
-  }, [state, slippagePercent, gasPrice, carbonOffset, enabled, evmChainId])
+  }, [
+    state,
+    slippagePercent,
+    gasPrice,
+    carbonOffset,
+    enabled,
+    evmChainId,
+    sender,
+  ])
 }

@@ -1,6 +1,7 @@
+import { getSwapApiTokenAddress } from 'src/lib/hooks/react-query/trade/api-adapter'
 import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query/trade/types'
 import { tradeValidator02 } from 'src/lib/hooks/react-query/trade/validator02'
-import { Amount, Percent, Price } from 'sushi'
+import { Amount } from 'sushi'
 import {
   type EvmAddress,
   EvmChainId,
@@ -8,7 +9,6 @@ import {
   EvmNative,
   EvmToken,
   evmNativeAddress,
-  RED_SNWAPPER_ADDRESS,
   SUSHISWAP_V4_CL_POOL_MANAGER,
   UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
@@ -17,15 +17,13 @@ import {
   decodeAbiParameters,
   defineChain,
   http,
-  isHex,
   zeroAddress,
 } from 'viem'
 import { describe, expect, test } from 'vitest'
-import { encodeDirectPoolSwap } from './encode-swap'
-import { getDirectPoolQuoteContractParameters } from './protocols/v3'
+import { getBetterTrade } from './combine-evm-trade-queries'
 import { quoteDirectPool } from './quote-pool'
-import { applyOutputFee, getBetterTrade } from './trade-result'
-import type { SingletonPoolDescriptor } from './types'
+import { createDirectPoolTrade } from './trade-result'
+import type { DirectPoolRoute, SingletonPoolDescriptor } from './types'
 
 const LIVE_TESTS_ENABLED = process.env.RUN_LIVE_DIRECT_POOL_TESTS === 'true'
 const CHAIN_ID = EvmChainId.ROBINHOOD
@@ -55,29 +53,32 @@ const client = createPublicClient({
   transport: http(),
 })
 
-function makeTrade(
-  amountIn: bigint,
-  amountOut: bigint,
-  routingSource: string,
-): UseEvmTradeReturn {
-  const input = new Amount<EvmCurrency>(NATIVE, amountIn)
-  const output = new Amount<EvmCurrency>(TOKEN, amountOut)
-
-  return {
-    swapPrice: new Price({ baseAmount: input, quoteAmount: output }),
-    priceImpact: new Percent(0),
-    amountIn: input,
-    amountOut: output,
-    minAmountOut: output,
-    gasSpent: undefined,
-    gasSpentUsd: undefined,
-    route: undefined,
-    status: 'Success',
-    tx: undefined,
-    tokenTax: undefined,
-    fee: undefined,
-    routingSource,
-  }
+async function simulateDirectSwap(
+  route: DirectPoolRoute,
+  toToken: EvmCurrency,
+  amount: bigint,
+  slippagePercentage: string,
+): Promise<UseEvmTradeReturn> {
+  const quote = await quoteDirectPool(client, route, amount)
+  const { estimatedGas, ...trade } = await createDirectPoolTrade({
+    route,
+    quote,
+    toToken,
+    amountIn: new Amount(NATIVE, amount),
+    fee: FEE,
+    slippagePercentage,
+    wallet: { address: SENDER, recipient: SENDER, client },
+  })
+  expect(estimatedGas).toBeGreaterThan(0n)
+  if (!trade.tx) throw new Error('Missing direct transaction')
+  const { to, data, value } = trade.tx
+  const result = await client.call({ account: SENDER, to, data, value })
+  const [amountOut] = decodeAbiParameters(
+    [{ type: 'uint256' }],
+    result.data ?? '0x',
+  )
+  expect(amountOut).toBeGreaterThanOrEqual(trade.minAmountOut.amount)
+  return { ...trade, gasSpent: undefined, gasSpentUsd: undefined }
 }
 
 describe.skipIf(!LIVE_TESTS_ENABLED)(
@@ -85,11 +86,8 @@ describe.skipIf(!LIVE_TESTS_ENABLED)(
   () => {
     test('quotes and simulates both paths for the reported launch token', async () => {
       const params = new URL('https://api.sushi.com/swap/v7/4663')
-      params.searchParams.set(
-        'tokenIn',
-        '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
-      )
-      params.searchParams.set('tokenOut', TOKEN.address)
+      params.searchParams.set('tokenIn', getSwapApiTokenAddress(NATIVE))
+      params.searchParams.set('tokenOut', getSwapApiTokenAddress(TOKEN))
       params.searchParams.set('amount', AMOUNT_IN.toString())
       params.searchParams.set('maxSlippage', '0.005')
       params.searchParams.set('sender', SENDER)
@@ -103,35 +101,30 @@ describe.skipIf(!LIVE_TESTS_ENABLED)(
       if (aggregator.status !== 'Success' || !aggregator.tx) {
         throw new Error('Aggregator did not return an executable route')
       }
-      if (!isHex(aggregator.tx.data)) {
-        throw new Error('Aggregator returned invalid calldata')
-      }
 
-      const directQuote = await client.readContract(
-        getDirectPoolQuoteContractParameters({
+      const directTrade = await simulateDirectSwap(
+        {
           chainId: CHAIN_ID,
-          amount: AMOUNT_IN,
-          tokenIn: NATIVE.wrap().address,
+          tokenIn: evmNativeAddress,
           tokenOut: TOKEN.address,
-          pool: {
-            deployment: 'sushiswap-v3',
-            address: POOL,
-            feeTier: 10_000,
-          },
-        }),
-      )
-      const directAmountOut = directQuote[0]
-      const aggregatorAmountOut = BigInt(aggregator.assumedAmountOut)
-      const aggregatorTrade = makeTrade(
+          pool: { deployment: 'sushiswap-v3', address: POOL, feeTier: 10_000 },
+        },
+        TOKEN,
         AMOUNT_IN,
-        aggregatorAmountOut,
-        'Aggregator',
+        '0.5',
       )
-      const directTrade = makeTrade(AMOUNT_IN, directAmountOut, 'Direct pool')
-      const expected =
-        directAmountOut > aggregatorAmountOut ? directTrade : aggregatorTrade
-
-      expect(getBetterTrade(aggregatorTrade, directTrade)).toBe(expected)
+      const aggregatorAmountOut = BigInt(aggregator.assumedAmountOut)
+      const aggregatorTrade: UseEvmTradeReturn = {
+        ...directTrade,
+        amountOut: new Amount(TOKEN, aggregatorAmountOut),
+        routingSource: 'Aggregator',
+        tx: aggregator.tx,
+      }
+      expect(getBetterTrade(aggregatorTrade, directTrade)).toBe(
+        directTrade.amountOut?.gt(aggregatorAmountOut)
+          ? directTrade
+          : aggregatorTrade,
+      )
 
       const aggregatorSimulation = await client.call({
         account: SENDER,
@@ -140,26 +133,6 @@ describe.skipIf(!LIVE_TESTS_ENABLED)(
         value: aggregator.tx.value,
       })
       expect(aggregatorSimulation.data).toBeDefined()
-
-      const netDirectAmountOut = applyOutputFee(directAmountOut, FEE)
-      const directSwap = encodeDirectPoolSwap({
-        amountIn: AMOUNT_IN,
-        amountOut: directAmountOut,
-        amountOutMin: (netDirectAmountOut * 995n) / 1_000n,
-        chainId: CHAIN_ID,
-        fee: FEE,
-        fromToken: NATIVE,
-        poolAddress: POOL,
-        recipient: SENDER,
-        toToken: TOKEN,
-      })
-      const directSimulation = await client.call({
-        account: SENDER,
-        to: RED_SNWAPPER_ADDRESS[CHAIN_ID],
-        data: directSwap.data,
-        value: directSwap.value,
-      })
-      expect(directSimulation.data).toBeDefined()
     }, 30_000)
   },
 )
@@ -206,28 +179,18 @@ describe.skipIf(!LIVE_TESTS_ENABLED)('singleton pools on Robinhood', () => {
         tokenIn: evmNativeAddress,
         tokenOut: token,
       } as const
-      const quote = await quoteDirectPool(client, singleton, amount)
-      expect(quote.amountOut).toBeGreaterThan(0n)
-      const minAmountOut = (applyOutputFee(quote.amountOut, FEE) * 98n) / 100n
-      const encoded = encodeDirectPoolSwap({
+      await simulateDirectSwap(
         singleton,
-        amountIn: amount,
-        amountOut: quote.amountOut,
-        amountOutMin: minAmountOut,
-        fee: FEE,
-        recipient: SENDER,
-      })
-      const result = await client.call({
-        account: SENDER,
-        to: RED_SNWAPPER_ADDRESS[CHAIN_ID],
-        ...encoded,
-      })
-      expect(result.data).toBeDefined()
-      const [amountOut] = decodeAbiParameters(
-        [{ type: 'uint256' }],
-        result.data ?? '0x',
+        new EvmToken({
+          chainId: CHAIN_ID,
+          address: token,
+          decimals: 18,
+          name: 'Token',
+          symbol: 'TOKEN',
+        }),
+        amount,
+        '2',
       )
-      expect(amountOut).toBeGreaterThanOrEqual(minAmountOut)
     },
     30_000,
   )
