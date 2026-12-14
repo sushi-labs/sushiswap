@@ -194,14 +194,6 @@ export const headerElements = ({
       type: NavigationElementType.Single,
     },
     {
-      title: 'Vaults',
-      href: `/${
-        getChainById(isVaultChainId ? chainId : ChainId.ROBINHOOD).key
-      }/vaults`,
-      show: 'desktop',
-      type: NavigationElementType.Single,
-    },
-    {
       title: 'Portfolio',
       href: `/portfolio`,
       show: 'desktop',
@@ -216,6 +208,7 @@ export const headerElements = ({
             className={classNames(
               (activeHref === '/stake' ||
                 activeHref === '/strategic-reserve' ||
+                activeHref?.endsWith('/vaults') ||
                 activeHref?.endsWith('/launchpad')) &&
                 'text-primary',
             )}
@@ -224,6 +217,12 @@ export const headerElements = ({
           </NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="max-w-[400px] gap-3 p-4">
+              <NavigationListItem
+                title={'Vaults'}
+                href={`/${getChainById(isVaultChainId ? chainId : ChainId.ROBINHOOD).key}/vaults`}
+              >
+                Explore top vaults.
+              </NavigationListItem>
               <NavigationListItem
                 title={'Launchpad'}
                 href={`/${getChainById(_isLaunchpadV2ChainId ? chainId : ChainId.ROBINHOOD).key}/launchpad`}
