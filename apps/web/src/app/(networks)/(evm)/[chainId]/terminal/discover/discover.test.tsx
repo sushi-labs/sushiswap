@@ -10,6 +10,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { validatedKey } from '../pool/[poolKey]/definition'
 import { Discover } from './discover'
+import type { DiscoverToolbar } from './discover-toolbar'
 
 vi.mock('@sushiswap/graph-client/data-api', () => ({
   getTerminalDiscoverPools: vi.fn(),
@@ -30,7 +31,18 @@ vi.mock('./discover-columns', () => ({
 }))
 vi.mock('./discover-toolbar', () => ({
   DEFAULT_INTERVAL: { key: 'ONE_DAY', label: '24h' },
-  DiscoverToolbar: () => null,
+  DiscoverToolbar: ({
+    onTabChange,
+  }: ComponentProps<typeof DiscoverToolbar>) => (
+    <>
+      <button type="button" onClick={() => onTabChange?.('top')}>
+        Top
+      </button>
+      <button type="button" onClick={() => onTabChange?.('trending')}>
+        Trending
+      </button>
+    </>
+  ),
   quickBuyAmount: () => '0.1',
 }))
 vi.mock('./quick-buy', () => ({ QuickBuy: () => null }))
@@ -146,10 +158,14 @@ async function settle(ms = 5) {
   await act(() => vi.advanceTimersByTimeAsync(ms))
 }
 
-function click(label: string) {
-  const button = [...container.querySelectorAll('button')].find(
+function findButton(label: string) {
+  return [...container.querySelectorAll('button')].find(
     (item) => item.textContent === label,
   )
+}
+
+function click(label: string) {
+  const button = findButton(label)
   if (!button) throw new Error(`Missing button: ${label}`)
   act(() => button.click())
 }
@@ -161,6 +177,7 @@ it('polls the first page and freezes its ranking after appending the next page',
   render()
   await settle(30_005)
   expect(container.querySelector('output')?.textContent).toBe(keys.updated)
+  expect(getPools.mock.calls[0]?.[0].launchPoolsOnly).toBeUndefined()
   act(intersect)
   await settle()
   expect(getPools).toHaveBeenLastCalledWith(
@@ -169,7 +186,7 @@ it('polls the first page and freezes its ranking after appending the next page',
   expect(container.querySelector('output')?.textContent).toBe(
     [keys.updated, keys.second].join(','),
   )
-  expect(container.querySelector('button')).toBeNull()
+  expect(findButton('Load more pools')).toBeUndefined()
   await settle(65_000)
   expect(getPools).toHaveBeenCalledTimes(2)
 })
@@ -218,7 +235,7 @@ it('starts a new search at the first page while an older load is in flight', asy
   expect(container.querySelector('[role="status"]')?.textContent).toContain(
     'Loading more pools',
   )
-  expect(container.querySelector('button')).toBeNull()
+  expect(findButton('Load more pools')).toBeUndefined()
   history.replaceState(null, '', '?q=token')
   render()
   await settle()
@@ -229,4 +246,33 @@ it('starts a new search at the first page while an older load is in flight', asy
   )
   expect(container.querySelector('output')?.textContent).toBe(keys.result)
   expect(container.querySelector('[role="status"]')).toBeNull()
+})
+
+it('fetches and paginates Trending separately from the seeded Top ranking', async () => {
+  getPools
+    .mockResolvedValueOnce(page(keys.result, 'trending-cursor'))
+    .mockResolvedValueOnce(page(keys.second, null))
+  render()
+  expect(getPools).not.toHaveBeenCalled()
+  expect(container.querySelector('output')?.textContent).toBe(keys.first)
+
+  click('Trending')
+  expect(container.querySelector('output')?.textContent).toBe('')
+  await settle()
+  expect(container.querySelector('output')?.textContent).toBe(keys.result)
+  click('Load more pools')
+  await settle()
+  expect(
+    getPools.mock.calls.map(([args]) => [args.launchPoolsOnly, args.after]),
+  ).toEqual([
+    [true, null],
+    [true, 'trending-cursor'],
+  ])
+  expect(container.querySelector('output')?.textContent).toBe(
+    [keys.result, keys.second].join(','),
+  )
+
+  click('Top')
+  expect(container.querySelector('output')?.textContent).toBe(keys.first)
+  expect(getPools).toHaveBeenCalledTimes(2)
 })

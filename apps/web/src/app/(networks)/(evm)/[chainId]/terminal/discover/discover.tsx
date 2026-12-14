@@ -19,6 +19,7 @@ import { toDiscoverRow } from './discover-row'
 import { DiscoverRowsSkeleton } from './discover-skeleton'
 import {
   DEFAULT_INTERVAL,
+  type DiscoverTab,
   DiscoverToolbar,
   type Interval,
   type QuickBuySettings,
@@ -37,6 +38,7 @@ export function Discover({
   root: string
   initial: TerminalDiscoverPools
 }) {
+  const [tab, setTab] = useState<DiscoverTab>('top')
   const [interval, setInterval] = useState<Interval>(DEFAULT_INTERVAL)
   // The header search writes the (already debounced) query to the URL.
   const search = useSearchParams().get(SEARCH_PARAM)?.trim() ?? ''
@@ -50,7 +52,7 @@ export function Discover({
   )
 
   const client = useQueryClient()
-  const queryKey = ['terminal', 'discover', chainId, interval.key, search]
+  const queryKey = ['terminal', 'discover', chainId, interval.key, search, tab]
   const query = useInfiniteQuery({
     queryKey,
     initialPageParam: null as string | null,
@@ -59,12 +61,13 @@ export function Discover({
         chainId,
         interval: interval.key,
         search: search || undefined,
+        launchPoolsOnly: tab === 'trending' ? true : undefined,
         after: pageParam,
       }),
     getNextPageParam: (lastPage) =>
       lastPage.hasMore ? lastPage.endCursor : null,
     initialData:
-      !search && interval.key === DEFAULT_INTERVAL.key
+      tab === 'top' && !search && interval.key === DEFAULT_INTERVAL.key
         ? { pages: [initial], pageParams: [null] }
         : undefined,
     // Preserve the ranking while reading deeper pages, including on focus or remount.
@@ -128,6 +131,8 @@ export function Discover({
   return (
     <section className="flex flex-col">
       <DiscoverToolbar
+        tab={tab}
+        onTabChange={setTab}
         interval={interval}
         onIntervalChange={setInterval}
         root={root}

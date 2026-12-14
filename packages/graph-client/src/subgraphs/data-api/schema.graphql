@@ -1946,12 +1946,14 @@ type TerminalQueries {
   """
   pools(chainId: TerminalChainId!, after: TerminalPoolKey, first: Int = 50, orderBy: TerminalPoolOrderBy = CREATED_BLOCK, orderDirection: TerminalOrderDirection = DESC): TerminalPoolConnection!
   """
-  Active pools ranked by USD volume over the interval, optionally filtered by
-  token name, symbol or address. The first page fixes the ranking for ten
-  minutes; endCursor continues that ranking, while each page's metrics are
-  live.
+  Active pools that traded in the interval, ranked by their USD volume there,
+  capped at 1000 turns of the pool's current USD-anchor liquidity, optionally
+  filtered by token name, symbol or address. launchPoolsOnly keeps only the
+  original pool recorded by a launchpad for each base token. The
+  first page fixes the ranking for ten minutes; endCursor continues that
+  ranking, while each page's metrics are live.
   """
-  discoverPools(chainId: TerminalChainId!, search: String, interval: TerminalMarketInterval = ONE_DAY, orderDirection: TerminalOrderDirection = DESC, after: String, first: Int = 50): TerminalDiscoveryConnection!
+  discoverPools(chainId: TerminalChainId!, search: String, launchPoolsOnly: Boolean = false, interval: TerminalMarketInterval = ONE_DAY, orderDirection: TerminalOrderDirection = DESC, after: String, first: Int = 50): TerminalDiscoveryConnection!
   """
   The pool's trades with block timestamps in [from, to), newest first by
   (timestamp, block, log). Pages and streamCursor follow TerminalPage.

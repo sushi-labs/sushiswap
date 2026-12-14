@@ -5,12 +5,13 @@ import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
 
 const query = graphql(`
-  query TerminalDiscoverPools($chainId: TerminalChainId!, $interval: TerminalMarketInterval!, $search: String, $after: String) {
+  query TerminalDiscoverPools($chainId: TerminalChainId!, $interval: TerminalMarketInterval!, $search: String, $launchPoolsOnly: Boolean, $after: String) {
     terminal {
       discoverPools(
         chainId: $chainId
         interval: $interval
         search: $search
+        launchPoolsOnly: $launchPoolsOnly
         after: $after
         first: 25
       ) {

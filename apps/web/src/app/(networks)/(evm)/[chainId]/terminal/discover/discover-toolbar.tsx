@@ -26,7 +26,7 @@ export const intervals = [
 export type Interval = (typeof intervals)[number]
 export const DEFAULT_INTERVAL: Interval = intervals[4]
 
-const comingSoon = ['Trending', 'Radar'] as const
+export type DiscoverTab = 'top' | 'trending'
 
 /** The design's toolbar controls: 32px bordered pills on the card surface. */
 const tabTrigger = '!px-3 !pb-2 !pt-0 !text-sm'
@@ -51,6 +51,8 @@ export function quickBuyAmount(settings: QuickBuySettings): string {
 export function DiscoverToolbar({
   root,
   chainId,
+  tab = 'top',
+  onTabChange,
   interval,
   onIntervalChange,
   quickBuy,
@@ -59,6 +61,8 @@ export function DiscoverToolbar({
 }: {
   root?: string
   chainId?: TerminalChainId
+  tab?: DiscoverTab
+  onTabChange?: (tab: DiscoverTab) => void
   interval: Interval
   onIntervalChange?: (interval: Interval) => void
   quickBuy?: QuickBuySettings
@@ -71,7 +75,12 @@ export function DiscoverToolbar({
       <TerminalSearch root={root} className="lg:hidden" />
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
         <h1 className="sr-only">Discover</h1>
-        <Tabs value="top">
+        <Tabs
+          value={tab}
+          onValueChange={(value) => {
+            if (value === 'top' || value === 'trending') onTabChange?.(value)
+          }}
+        >
           <TabsList
             variant="underline"
             className={classNames(terminalTabList, '!gap-1')}
@@ -83,19 +92,23 @@ export function DiscoverToolbar({
             >
               Top
             </TabsTrigger>
-            {/* Token-level Trending and new-pool Radar rankings need backend support. */}
-            {comingSoon.map((label) => (
-              <TabsTrigger
-                key={label}
-                value={label}
-                variant="underline"
-                disabled
-                title="Coming soon"
-                className={tabTrigger}
-              >
-                {label}
-              </TabsTrigger>
-            ))}
+            <TabsTrigger
+              value="trending"
+              variant="underline"
+              disabled={disabled}
+              className={classNames(terminalTabTrigger, tabTrigger)}
+            >
+              Trending
+            </TabsTrigger>
+            <TabsTrigger
+              value="radar"
+              variant="underline"
+              disabled
+              title="Coming soon"
+              className={tabTrigger}
+            >
+              Radar
+            </TabsTrigger>
           </TabsList>
         </Tabs>
         <div className="flex items-center gap-1.5">
