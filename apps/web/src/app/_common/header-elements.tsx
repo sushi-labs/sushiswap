@@ -39,11 +39,11 @@ export const EXPLORE_NAVIGATION_LINKS = (
       href: `/perps`,
       description: 'Trade perpetual contracts.',
     },
-    {
-      title: 'Terminal',
-      href: `/${getChainById(_isLaunchpadV2ChainId ? chainId : ChainId.ROBINHOOD).key}/terminal`,
-      description: 'Access the trading terminal.',
-    },
+    // {
+    //   title: 'Terminal',
+    //   href: `/${getChainById(_isLaunchpadV2ChainId ? chainId : ChainId.ROBINHOOD).key}/terminal`,
+    //   description: 'Access the trading terminal.',
+    // },
     {
       title: 'Pools',
       href: `/${getChainById(isPoolChainId ? chainId : ChainId.ETHEREUM).key}/explore/pools`,
@@ -179,12 +179,12 @@ export const headerElements = ({
       show: 'desktop',
       type: NavigationElementType.Single,
     },
-    {
-      title: 'Terminal',
-      href: `/${getChainById(_isLaunchpadV2ChainId ? chainId : ChainId.ROBINHOOD).key}/terminal`,
-      show: 'desktop',
-      type: NavigationElementType.Single,
-    },
+    // {
+    //   title: 'Terminal',
+    //   href: `/${getChainById(_isLaunchpadV2ChainId ? chainId : ChainId.ROBINHOOD).key}/terminal`,
+    //   show: 'desktop',
+    //   type: NavigationElementType.Single,
+    // },
     {
       title: 'Pools',
       href: `/${
@@ -202,27 +202,10 @@ export const headerElements = ({
       type: NavigationElementType.Single,
     },
     {
+      title: 'Portfolio',
+      href: `/portfolio`,
       show: 'desktop',
-      type: NavigationElementType.Custom,
-      item: (
-        <NavigationMenuItem
-          key={`portfolio:custom`}
-          className={classNames(
-            navigationElementShowMap['desktop'],
-            'md:hidden lg:flex xl:flex',
-          )}
-        >
-          <NavigationMenuLink
-            href={'/portfolio'}
-            className={classNames(
-              navigationMenuTriggerStyle,
-              'focus:bg-transparent hover:!bg-muted',
-            )}
-          >
-            Portfolio
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-      ),
+      type: NavigationElementType.Single,
     },
     {
       show: 'desktop',
@@ -235,20 +218,12 @@ export const headerElements = ({
                 activeHref === '/strategic-reserve' ||
                 activeHref?.endsWith('/launchpad')) &&
                 'text-primary',
-              activeHref === '/portfolio' && 'max-lg:text-primary',
             )}
           >
             More
           </NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="max-w-[400px] gap-3 p-4">
-              <NavigationListItem
-                title={'Portfolio'}
-                href={`/portfolio`}
-                className="block lg:hidden"
-              >
-                View your portfolio and track your assets.
-              </NavigationListItem>
               <NavigationListItem
                 title={'Launchpad'}
                 href={`/${getChainById(_isLaunchpadV2ChainId ? chainId : ChainId.ROBINHOOD).key}/launchpad`}
