@@ -100,13 +100,15 @@ const LEGAL_NAVIGATION_LINKS = [
   },
 ]
 
+export const SUSHI_DISCORD_URL = 'https://sushi.com/discord'
 export const SUSHI_TELEGRAM_URL = 'https://sushi.com/telegram'
+export const SUSHI_GITHUB_URL = 'https://sushi.com/github'
 
 export const SOCIAL_NAVIGATION_LINKS = [
   { title: 'X', href: 'https://sushi.com/twitter', icon: XIcon },
-  { title: 'Discord', href: 'https://sushi.com/discord', icon: DiscordIcon },
+  { title: 'Discord', href: SUSHI_DISCORD_URL, icon: DiscordIcon },
   { title: 'Telegram', href: SUSHI_TELEGRAM_URL, icon: TelegramIcon },
-  { title: 'GitHub', href: 'https://sushi.com/github', icon: GithubIcon },
+  { title: 'GitHub', href: SUSHI_GITHUB_URL, icon: GithubIcon },
 ]
 
 const navigationContainerVariants = cva(
