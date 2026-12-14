@@ -9,9 +9,11 @@ import { TableFiltersResetButton } from '~evm/[chainId]/_ui/table-filters-reset-
 export function PositionsPageContent({
   children,
   isLoading,
+  networkSelector,
 }: {
   children: ReactNode
   isLoading?: boolean
+  networkSelector?: ReactNode
 }): ReactElement {
   return (
     <Container maxWidth="7xl" className="px-4 mb-8">
@@ -31,6 +33,7 @@ export function PositionsPageContent({
         ) : (
           <>
             <TableFiltersSearchToken />
+            {networkSelector}
             <TableFiltersResetButton />
           </>
         )}

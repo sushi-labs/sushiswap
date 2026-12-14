@@ -97,47 +97,12 @@ function renderMobileRow(
 }
 
 export function ClaimableFeesDialog({
-  v3,
   v4,
 }: {
-  v3?: {
-    positions: readonly ConcentratedLiquidityPositionWithV3Pool[] | undefined
-    getPrice: ((address: EvmAddress) => number | undefined) | undefined
-    isLoading: boolean
-    isError: boolean
-  }
   v4?: { summary: V4FeeSummary; isLoading: boolean; isError: boolean }
 }): ReactNode {
-  const positions = v3?.positions
-  const getPrice = v3?.getPrice
-  const v4Claim = v4?.summary.claim
-  const data = useMemo<ClaimableFees[]>(() => {
-    const v3Claims = getV3FeeClaims(positions, (_chainId, address) =>
-      getPrice?.(address),
-    )
-    return v4Claim ? [...v3Claims, v4Claim] : v3Claims
-  }, [positions, getPrice, v4Claim])
-
-  return (
-    <DialogProvider>
-      {v3 || v4 ? (
-        <ClaimableFeesList
-          data={data}
-          isLoading={Boolean(v3?.isLoading || v4?.isLoading)}
-          isError={v3?.isError || v4?.isError}
-          hasIncompleteFees={v4?.summary.hasIncompleteFees}
-          showProtocol={Boolean(v3 && v4)}
-        />
-      ) : (
-        <V3ClaimableFeesDialog />
-      )}
-    </DialogProvider>
-  )
-}
-
-function V3ClaimableFeesDialog(): ReactNode {
   const { address } = useConnection()
-  const { data: _data, isInitialLoading: isPositionsLoading } =
+  const { data: positions, isInitialLoading: isPositionsLoading } =
     useConcentratedLiquidityPositions({
       account: address,
       chainIds: SushiSwapV3ChainIds,
@@ -148,19 +113,26 @@ function V3ClaimableFeesDialog(): ReactNode {
     enabled: Boolean(address),
   })
 
-  const data = useMemo(
-    () =>
-      getV3FeeClaims(_data, (chainId, address) =>
-        prices?.get(chainId)?.get(address),
-      ),
-    [_data, prices],
-  )
+  const v4Claim = v4?.summary.claim
+  const data = useMemo<ClaimableFees[]>(() => {
+    const v3Claims = getV3FeeClaims(positions, (chainId, address) =>
+      prices?.get(chainId)?.get(address),
+    )
+    return v4Claim ? [...v3Claims, v4Claim] : v3Claims
+  }, [positions, prices, v4Claim])
 
   return (
-    <ClaimableFeesList
-      data={data}
-      isLoading={isPositionsLoading || isPricesLoading}
-    />
+    <DialogProvider>
+      <ClaimableFeesList
+        data={data}
+        isLoading={
+          isPositionsLoading || isPricesLoading || Boolean(v4?.isLoading)
+        }
+        isError={v4?.isError}
+        hasIncompleteFees={v4?.summary.hasIncompleteFees}
+        showProtocol={Boolean(v4)}
+      />
+    </DialogProvider>
   )
 }
 

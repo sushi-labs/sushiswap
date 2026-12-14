@@ -35,6 +35,7 @@ import {
   SUSHISWAP_V4_CL_POOL_MANAGER,
   SUSHISWAP_V4_CL_POSITION_MANAGER,
   type SushiSwapV3ChainId,
+  SushiSwapV3ChainIds,
   SushiSwapV3Pool,
 } from 'sushi/evm'
 import { zeroAddress } from 'viem'
@@ -119,7 +120,10 @@ vi.mock(
 vi.mock(
   '~evm/_common/ui/price-provider/price-provider/use-multi-chain-prices',
   () => ({
-    useMultiChainPrices: () => ({ data: undefined, isLoading: false }),
+    useMultiChainPrices: () => ({
+      data: new Map([[v4ChainId, { get: () => 0.4 }]]),
+      isLoading: false,
+    }),
   }),
 )
 vi.mock('~evm/[chainId]/pool/_ui/v4-claim-fees-dialog', () => ({
@@ -491,6 +495,7 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+    mocks.usePositions.mockReturnValue({ data: [], isInitialLoading: false })
     mocks.account = account
     mocks.sendTransaction.mockResolvedValue(transactionHash)
     mocks.waitForReceipt.mockResolvedValue({ status: 'success' })
@@ -527,7 +532,6 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
     expect(v4Row.querySelector('a')?.getAttribute('href')).toBe(
       '/robinhood/pool?tab=v4',
     )
-    expect(mocks.usePositions).not.toHaveBeenCalled()
     click('Claim Fees', v4Row)
     expect(mocks.v4Review).toHaveBeenCalledOnce()
     const review = mocks.v4Review.mock.lastCall?.[0]
@@ -556,29 +560,19 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
     expect(mocks.v4Review).toHaveBeenLastCalledWith(review)
   })
 
-  it('uses supplied V3 and V4 claims for the same network', () => {
-    const getV3Price = vi.fn(() => 0.4)
-    const summary = getV4FeeSummary({
-      chainId: v4ChainId,
-      owner: account,
-      positions: [v4Position(1n, 10n, { amount0: 1n, amount1: 0n })],
-      getPrice: () => 1,
+  it('keeps V3 claims across all networks alongside V4 claims', () => {
+    mocks.usePositions.mockReturnValue({
+      data: [position(v4ChainId, 10n ** 18n), position(EvmChainId.ETHEREUM)],
+      isInitialLoading: false,
     })
-    act(() =>
-      root.render(
-        <ClaimableFeesDialog
-          v3={{
-            positions: [position(v4ChainId, 10n ** 18n)],
-            getPrice: getV3Price,
-            isLoading: false,
-            isError: false,
-          }}
-          v4={{ summary, isLoading: false, isError: false }}
-        />,
-      ),
-    )
+    renderV4([v4Position(1n, 10n, { amount0: 1n, amount1: 0n })])
     click('Claim Fees')
 
+    expect(mocks.usePositions).toHaveBeenCalledWith({
+      account,
+      chainIds: SushiSwapV3ChainIds,
+    })
+    expect(row(EvmChainId.ETHEREUM).textContent).toContain('V3')
     const v3Row = container.querySelector('[data-protocol="v3"]')
     const v4Row = container.querySelector('[data-protocol="v4"]')
     if (!v3Row || !v4Row) throw new Error('Missing claim rows')
@@ -591,8 +585,6 @@ describe.each(['desktop', 'mobile'])('ClaimableFeesDialog (%s)', (layout) => {
     expect(v4Row.querySelector('a')?.getAttribute('href')).toBe(
       '/robinhood/pool?tab=v4',
     )
-    expect(mocks.usePositions).not.toHaveBeenCalled()
-    expect(getV3Price).toHaveBeenCalledOnce()
 
     click('Claim Fees', v3Row)
     expect(container.textContent).toContain('Claim V3 Fees')

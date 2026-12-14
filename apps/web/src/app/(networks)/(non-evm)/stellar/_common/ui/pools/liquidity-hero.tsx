@@ -26,18 +26,20 @@ export function LiquidityHero({
         </Suspense>
       </div>
       <div className="flex gap-2 md:w-fit">
-        <Button asChild className="flex-1 md:flex-none md:px-10">
-          <LinkInternal href="/stellar/pool/add">New Position</LinkInternal>
-        </Button>
-        {activePage === 'explore' ? (
+        <LinkInternal href="/stellar/pool/add">
+          <Button asChild className="flex-1 md:flex-none md:px-10">
+            New Position
+          </Button>
+        </LinkInternal>
+        <LinkInternal href="/stellar/pool/add">
           <Button
             asChild
             variant="ghost"
             className="flex-1 md:flex-none md:px-8"
           >
-            <LinkInternal href="/stellar/pool/add">Create Pool</LinkInternal>
+            Create Pool
           </Button>
-        ) : null}
+        </LinkInternal>
       </div>
     </div>
   )

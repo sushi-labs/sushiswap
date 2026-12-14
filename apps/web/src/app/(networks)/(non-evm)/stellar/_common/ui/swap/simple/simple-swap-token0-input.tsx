@@ -71,7 +71,7 @@ export const SimpleSwapToken0Input = () => {
 
       // Set the price impact from the route
       setPriceImpact(route.priceImpact ?? null)
-    } else if (amountIn === 0n) {
+    } else if (amountIn === 0n || route === null) {
       setOutputAmount(0n)
       setSlippageAmount(0)
       setPriceImpact(null)

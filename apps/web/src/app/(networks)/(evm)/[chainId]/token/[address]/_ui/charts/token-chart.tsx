@@ -1,15 +1,15 @@
 'use client'
 
-import { ChevronDownIcon } from '@heroicons/react/24/outline'
+// import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import type { SushiSwapChainId } from '@sushiswap/graph-client/data-api'
 import {
-  Button,
+  // Button,
   Card,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
+  // DropdownMenu,
+  // DropdownMenuContent,
+  // DropdownMenuGroup,
+  // DropdownMenuItem,
+  // DropdownMenuTrigger,
 } from '@sushiswap/ui'
 import { type ReactElement, useState } from 'react'
 import type { EvmAddress } from 'sushi/evm'
@@ -26,12 +26,14 @@ export function TokenChart({
   chainId,
   address,
 }: TokenChartProps): ReactElement {
-  const [selectedChartType, setSelectedChartType] = useState<ChartType>('Price')
+  const [selectedChartType, _setSelectedChartType] =
+    useState<ChartType>('Price')
 
   return (
     <Card variant="outline" className="min-w-0 overflow-hidden">
       <div className="flex items-center px-4 pb-3 pt-4 sm:px-6">
-        <DropdownMenu>
+        <h3 className="font-medium text-lg">Price</h3>
+        {/* <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm">
               {selectedChartType}
@@ -48,7 +50,7 @@ export function TokenChart({
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
-        </DropdownMenu>
+        </DropdownMenu> */}
       </div>
 
       {selectedChartType === 'Price' && (

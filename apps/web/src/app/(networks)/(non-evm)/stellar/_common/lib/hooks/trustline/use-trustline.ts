@@ -135,6 +135,10 @@ export function useCreateTrustline() {
       queryClient.invalidateQueries({
         queryKey: ['stellar', 'trustlines-batch'],
       })
+      // The swap simulation may have failed before the wallet could receive this asset.
+      void queryClient.invalidateQueries({
+        queryKey: ['stellar', 'swap-fee', connectedAddress],
+      })
     },
     onError: (error) => {
       console.error('Failed to create trustline:', error)

@@ -6,9 +6,8 @@ import type {
   TokenInfo as TokenInfoType,
 } from '@sushiswap/graph-client/data-api'
 import { SushiSwapChainIds } from '@sushiswap/graph-client/data-api'
-import { useIsMounted, useMediaQuery } from '@sushiswap/hooks'
+import { useMediaQuery } from '@sushiswap/hooks'
 import { Button, Container, LinkInternal, Separator } from '@sushiswap/ui'
-import { AnimatePresence, motion } from 'framer-motion'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { type FC, useMemo } from 'react'
@@ -16,7 +15,12 @@ import { PoolsFiltersProvider } from 'src/app/(networks)/_ui/pools-filters-provi
 import { TableFiltersNetwork } from 'src/app/(networks)/_ui/table-filters-network'
 import { TableFiltersSearchToken } from 'src/app/(networks)/_ui/table-filters-search-token'
 import { getPoolProtocols } from 'src/lib/pool/pool-protocols'
-import { EvmToken, getEvmChainById, type SerializedEvmToken } from 'sushi/evm'
+import {
+  defaultCurrency,
+  EvmToken,
+  getEvmChainById,
+  type SerializedEvmToken,
+} from 'sushi/evm'
 import { PoolsTable } from '~evm/[chainId]/_ui/pools-table'
 import { TableFiltersFarmsOnly } from '~evm/[chainId]/_ui/table-filters-farms-only'
 import { TableFiltersPoolType } from '~evm/[chainId]/_ui/table-filters-pool-type'
@@ -45,7 +49,6 @@ export const TokenPage: FC<TokenPageProps> = ({
 
   const router = useRouter()
 
-  const isMounted = useIsMounted()
   const isDesktop = useMediaQuery({ query: '(min-width: 854px)' })
 
   return (
@@ -59,18 +62,12 @@ export const TokenPage: FC<TokenPageProps> = ({
         <div className="grid grid-cols-1 items-start gap-6 min-[854px]:grid-cols-[minmax(0,1fr)_420px]">
           <TokenChart chainId={chainId} address={token.address} />
           <div className="hidden min-[854px]:block">
-            <AnimatePresence>
-              {isMounted && isDesktop ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  transition={{ duration: 0.5, ease: 'easeOut' }}
-                >
-                  <SwapWidget token1={token} />
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            {isDesktop ? (
+              <SwapWidget
+                token0={defaultCurrency[token.chainId]}
+                token1={token}
+              />
+            ) : null}
           </div>
         </div>
         <TokenInfo token={token} tokenInfo={tokenInfo} />

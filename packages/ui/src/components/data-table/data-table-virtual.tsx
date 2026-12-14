@@ -178,7 +178,7 @@ export function DataTableVirtualView<TData, TValue>({
     <div
       ref={parentRef}
       className={classNames(
-        'space-y-4 border-t border-secondary black:border-white/[0.1]',
+        'space-y-4 border-t border-transparent black:border-white/[0.1]',
         scrollMode === 'element' ? 'overflow-auto' : '',
         scrollClassName,
         hideScrollbar ? 'hide-scrollbar' : '',

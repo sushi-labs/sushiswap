@@ -1,7 +1,13 @@
 'use client'
 
 import type { SushiSwapChainId } from '@sushiswap/graph-client/data-api'
-import { CardContent, SkeletonBox, Toggle, ToggleGroup } from '@sushiswap/ui'
+import {
+  CardContent,
+  SkeletonBox,
+  Toggle,
+  ToggleGroup,
+  useBreakpoint,
+} from '@sushiswap/ui'
 import format from 'date-fns/format'
 import type {
   EChartsOption,
@@ -33,8 +39,6 @@ import {
 
 echarts.use([CanvasRenderer, LineChart, GridComponent, TooltipComponent])
 
-const chartHeight = 300
-
 enum CHART_DURATION {
   DAY = 'DAY',
   WEEK = 'WEEK',
@@ -59,7 +63,8 @@ export function PriceChart({
   address,
 }: PriceChartProps): ReactElement {
   const { resolvedTheme } = useTheme()
-
+  const { isLg } = useBreakpoint('lg')
+  const chartHeight = isLg ? 335 : 320
   const [duration, setDuration] = useState<CHART_DURATION>(CHART_DURATION.DAY)
   const priceRef = useRef<HTMLSpanElement>(null)
   const dateRef = useRef<HTMLSpanElement>(null)

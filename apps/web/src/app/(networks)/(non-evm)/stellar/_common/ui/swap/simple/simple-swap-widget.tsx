@@ -14,7 +14,9 @@ export const SimpleSwapWidget = () => {
       <div className="flex flex-col">
         <SimpleSwapToken1Input />
         <SimpleSwapExecuteButton />
-        <SimpleSwapTradeStats />
+        <div className="mt-2">
+          <SimpleSwapTradeStats />
+        </div>
       </div>
     </SimpleSwapWidgetFrame>
   )

@@ -172,16 +172,6 @@ export const PositionStats = ({ chainId }: { chainId: PoolChainId }) => {
                   <div>Total unclaimed fees</div>
                   <div className="absolute top-0 right-0 z-[1]">
                     <ClaimableFeesDialog
-                      v3={
-                        isAll
-                          ? {
-                              positions: v3Positions,
-                              getPrice: prices?.get,
-                              isLoading: isV3Loading,
-                              isError: isV3Error,
-                            }
-                          : undefined
-                      }
                       v4={
                         v4ChainId
                           ? {

@@ -4,6 +4,7 @@ import {
   EvmToken,
   SUSHISWAP_V4_CL_POOL_MANAGER,
   SUSHISWAP_V4_CL_POSITION_MANAGER,
+  SushiSwapV3ChainIds,
   sushiSwapV4CLPoolManagerAbi_getFeeGrowthGlobals,
   sushiSwapV4CLPoolManagerAbi_getLiquidity,
   sushiSwapV4CLPoolManagerAbi_getPoolTickInfo,
@@ -228,7 +229,7 @@ function readPosition(data: Hex): Hex | undefined {
 export function mockV4Positions(mocks: NetworkMocks): void {
   mocks.add(async (request) => {
     const { pathname } = new URL(request.url)
-    if (pathname === `/price/v1/${chainId}`) {
+    if (SushiSwapV3ChainIds.some((id) => pathname === `/price/v1/${id}`)) {
       return request.headers.get('accept')?.includes('application/octet-stream')
         ? new Response(new Uint8Array(), {
             headers: {

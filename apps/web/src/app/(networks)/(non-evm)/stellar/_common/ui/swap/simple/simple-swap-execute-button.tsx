@@ -1,12 +1,10 @@
 'use client'
 
-import { SlippageToleranceStorageKey } from '@sushiswap/hooks'
 import { Button } from '@sushiswap/ui'
 import { addMinutes } from 'date-fns'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { PriceImpactWarning } from 'src/app/(networks)/_ui/price-impact-warning'
 import { SlippageWarning } from 'src/app/(networks)/_ui/slippage-warning'
-import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import { Amounts } from 'src/lib/wagmi/systems/checker/amounts'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
@@ -16,7 +14,6 @@ import {
   useExecuteMultiHopSwap,
   useExecuteSwap,
 } from '~stellar/_common/lib/hooks/swap'
-import { parseSlippageTolerance } from '~stellar/_common/lib/utils/error-helpers'
 import { requiresPriceImpactConfirmation } from '~stellar/_common/lib/utils/warning-severity'
 import { Trustline } from '~stellar/_common/ui/checker/trustline'
 import { useBestRoute } from '~stellar/swap/lib/hooks'
@@ -25,6 +22,7 @@ import {
   useSimpleSwapActions,
   useSimpleSwapState,
 } from './simple-swap-provider/simple-swap-provider'
+import { useSimpleSwapSlippage } from './use-simple-swap-slippage'
 
 export const SimpleSwapExecuteButton = () => {
   const connectedAddress = useAccount('stellar')
@@ -43,9 +41,8 @@ export const SimpleSwapExecuteButton = () => {
     setChecked(false)
   }, [setAmount, setOutputAmount, setSlippageAmount, setPriceImpact])
 
-  const [, { slippageTolerance }] = useSlippageTolerance(
-    SlippageToleranceStorageKey.Swap,
-  )
+  const { slippagePercent, amountOutMinimum } =
+    useSimpleSwapSlippage(outputAmount)
 
   // Get the same route that was used for price calculation
   const {
@@ -63,10 +60,7 @@ export const SimpleSwapExecuteButton = () => {
   )
 
   // Show slippage warning if slippage > 20%
-  const showSlippageWarning = useMemo(() => {
-    const slippage = parseSlippageTolerance(slippageTolerance)
-    return slippage > 20
-  }, [slippageTolerance])
+  const showSlippageWarning = slippagePercent > 20
 
   // Reset checkbox when price impact changes
   useEffect(() => {
@@ -74,28 +68,6 @@ export const SimpleSwapExecuteButton = () => {
       setChecked(false)
     }
   }, [checked, showPriceImpactWarning])
-
-  // Calculate amount out minimum with slippage
-  const amountOutMinimum = useMemo(() => {
-    if (!outputAmount || outputAmount === 0n) return 0n
-
-    // Get slippage percentage (default 0.5%, max 50%)
-    // parseSlippageTolerance already caps at 50%
-    const slippagePercent = parseSlippageTolerance(slippageTolerance)
-
-    // Calculate minimum amount: amountOut * (1 - slippage/100)
-    // Using basis points for precision: (10000 - slippageBps) / 10000
-    const slippageBps = Math.floor(slippagePercent * 100) // Convert to basis points
-
-    const minAmount = (outputAmount * BigInt(10000 - slippageBps)) / 10000n
-
-    // Ensure minAmount is positive
-    if (minAmount <= 0n) {
-      return 1n // Minimum 1 unit
-    }
-
-    return minAmount
-  }, [outputAmount, slippageTolerance])
 
   const handleSwap = async () => {
     if (!connectedAddress || !token0 || !token1 || amountIn <= 0n || !route) {
@@ -204,7 +176,7 @@ export const SimpleSwapExecuteButton = () => {
 
   return (
     <>
-      <div className="pt-4">
+      <div className="mt-4">
         <Connect namespace="stellar" fullWidth size="xl">
           <Amounts
             chainId={StellarChainId.STELLAR}
