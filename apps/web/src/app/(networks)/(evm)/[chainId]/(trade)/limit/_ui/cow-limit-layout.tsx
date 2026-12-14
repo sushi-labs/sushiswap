@@ -19,7 +19,7 @@ export function CowLimitLayout({
   return (
     <>
       <Header chainId={chainId} networks={COW_LIMIT_CHAIN_IDS} />
-      <main className="lg:p-4 mt-8 lg:mt-16 mb-[86px]">
+      <main className="p-4 mt-8 lg:mt-16 mb-[86px]">
         {/* The provider reads search params outside the prerendered shell. */}
         <Suspense fallback={<CowLimitSkeleton />}>
           <DerivedstateSimpleSwapProvider chainId={chainId} key={chainId}>

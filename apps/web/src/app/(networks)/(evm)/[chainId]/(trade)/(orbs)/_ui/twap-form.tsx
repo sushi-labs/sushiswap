@@ -13,6 +13,7 @@ import { useConnection, useWalletClient } from 'wagmi'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
 import { usePrice } from '~evm/_common/ui/price-provider/price-provider/use-price'
 import { SwapModeButtons } from '../../_ui/swap-mode-buttons'
+import { SwapWidgetCard } from '../../_ui/swap-widget-card'
 import {
   useDerivedStateSimpleSwap,
   useSimpleSwapTradeQuote,
@@ -128,8 +129,8 @@ export function TwapForm({
       provider={walletClient?.transport}
       overrides={overrides}
     >
-      <div className="flex flex-col gap-4 p-4 py-6 md:px-12 md:py-8 bg-secondary rounded-3xl border-accent border">
-        <div className="flex items-center justify-between gap-1">
+      <SwapWidgetCard hideHistory>
+        <div className="flex items-center self-end w-full py-2 gap-1">
           <SwapModeButtons />
           <SpotSettingsOverlay />
         </div>
@@ -145,7 +146,7 @@ export function TwapForm({
         <TwapOrdersDialogTriggerButton />
         <OrbsBanner />
         <SimpleSwapTokenNotFoundDialog />
-      </div>
+      </SwapWidgetCard>
     </SpotProvider>
   )
 }
