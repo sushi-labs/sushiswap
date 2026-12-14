@@ -1,4 +1,5 @@
 import { Card, Container, classNames, LinkInternal } from '@sushiswap/ui'
+import * as motion from 'framer-motion/client'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { ReactElement, ReactNode } from 'react'
@@ -6,9 +7,12 @@ import { ExploreTokens } from './components/explore-tokens'
 import { Hero } from './components/hero'
 import { LandingFaq } from './components/landing-faq'
 import { LandingFooter } from './components/landing-footer'
+import { RollingStat } from './components/rolling-stat'
 
 const description =
   'Swap, trade perps and launch tokens on Sushi, a multi-chain DEX.'
+
+const sectionFadeDelay = 0.2
 
 export const metadata: Metadata = {
   title: 'Sushi | Swap, Bridge and Trade Crypto',
@@ -109,7 +113,15 @@ function LandingSection({
         className,
       )}
     >
-      <section id={id} aria-labelledby={headingId}>
+      <motion.section
+        id={id}
+        aria-labelledby={headingId}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: '0px 0px -80px' }}
+        transition={{ delay: sectionFadeDelay, duration: 0.7, ease: 'easeOut' }}
+        className="motion-reduce:!opacity-100 [@media(scripting:none)]:!opacity-100"
+      >
         <div>
           <h2
             id={headingId}
@@ -120,7 +132,7 @@ function LandingSection({
           {introduction}
         </div>
         <div className="min-w-0">{children}</div>
-      </section>
+      </motion.section>
     </Container>
   )
 }
@@ -133,7 +145,7 @@ export default function LandingPage(): ReactElement {
         <LandingSection
           id="products"
           title={description}
-          className="lg:pb-10 lg:pt-20"
+          className="lg:pb-10 lg:pt-20 motion-safe:[html:has(&:target)]:scroll-smooth"
         >
           <ul className="divide-y divide-accent border-y border-accent">
             {products.map(({ title, href, description }) => (
@@ -183,7 +195,7 @@ export default function LandingPage(): ReactElement {
           titleClassName="text-sm"
         >
           <dl className="grid grid-cols-2 gap-x-3 gap-y-6 text-left lg:grid-cols-4 lg:gap-6">
-            {stats.map(({ label, value }) => (
+            {stats.map(({ label, value }, index) => (
               <div
                 key={label}
                 className="flex flex-col gap-1.5 border-t border-accent pt-6"
@@ -192,7 +204,10 @@ export default function LandingPage(): ReactElement {
                   {label}
                 </dt>
                 <dd className="whitespace-nowrap text-4xl leading-none tracking-tight lg:text-[clamp(2rem,3.7vw,3.5rem)]">
-                  {value}
+                  <RollingStat
+                    value={value}
+                    delay={sectionFadeDelay + index * 0.2}
+                  />
                 </dd>
               </div>
             ))}
