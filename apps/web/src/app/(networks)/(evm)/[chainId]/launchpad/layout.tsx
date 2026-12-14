@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { NetworkPageStylesProvider } from 'src/lib/ui/network-page-styles'
 import {
   getEvmChainById,
@@ -34,11 +35,13 @@ export default async function LaunchpadLayout({
 
   return (
     <NetworkPageStylesProvider enabled={false}>
-      <LaunchpadHeader
-        chainId={chainId}
-        chainKey={chainKey}
-        networks={LAUNCHPAD_V2_SUPPORTED_CHAIN_IDS}
-      />
+      <Suspense fallback={<div className="h-[56px] w-full" />}>
+        <LaunchpadHeader
+          chainId={chainId}
+          chainKey={chainKey}
+          networks={LAUNCHPAD_V2_SUPPORTED_CHAIN_IDS}
+        />
+      </Suspense>
       <div className="relative min-h-[calc(100vh-56px)] overflow-x-hidden bg-background text-primary">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
           <div className="absolute left-[5%] top-0 h-72 w-72 rounded-full bg-pink/[0.08] blur-3xl" />

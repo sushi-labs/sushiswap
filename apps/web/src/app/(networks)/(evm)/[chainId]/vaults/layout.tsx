@@ -32,7 +32,9 @@ export default async function VaultsLayout({
 
   return (
     <>
-      <Header chainId={chainId} networks={SmartPoolChainIds} />
+      <Suspense fallback={<div className="h-[56px] w-full" />}>
+        <Header chainId={chainId} networks={SmartPoolChainIds} />
+      </Suspense>
       <Suspense>
         <main className="flex flex-col h-full flex-1">{children}</main>
       </Suspense>
