@@ -4,8 +4,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type React from 'react'
 import { Suspense } from 'react'
-import { AMM_SUPPORTED_CHAIN_IDS, POOL_SUPPORTED_NETWORKS } from 'src/config'
-import { getEvmChainById, isEvmChainId } from 'sushi/evm'
+import { isTokenExplorerChainId, TOKEN_EXPLORER_NETWORKS } from 'src/config'
+import { getEvmChainById } from 'sushi/evm'
 import { getStaticChainParams } from '~evm/[chainId]/get-static-chain-params'
 import { Header } from '../../header'
 import { GlobalStatsCharts } from '../_ui/global-stats-charts'
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 }
 
 export function generateStaticParams() {
-  return getStaticChainParams(AMM_SUPPORTED_CHAIN_IDS)
+  return getStaticChainParams(TOKEN_EXPLORER_NETWORKS)
 }
 
 export default async function ExploreLayout(props: {
@@ -30,16 +30,13 @@ export default async function ExploreLayout(props: {
 
   const chainId = +params.chainId
 
-  if (!isPoolChainId(chainId)) {
+  if (!isTokenExplorerChainId(chainId)) {
     return notFound()
   }
 
   return (
     <>
-      <Header
-        chainId={chainId}
-        networks={POOL_SUPPORTED_NETWORKS.filter(isEvmChainId)}
-      />
+      <Header chainId={chainId} networks={TOKEN_EXPLORER_NETWORKS} />
       <Suspense fallback={null}>
         <main className="flex flex-col h-full flex-1">
           <Container maxWidth="7xl" className="px-4 pt-7 md:pt-10 mb-6">
@@ -53,9 +50,11 @@ export default async function ExploreLayout(props: {
               </p>
             </div>
           </Container>
-          <Container maxWidth="7xl" className="px-4 py-4">
-            <GlobalStatsCharts chainId={chainId} />
-          </Container>
+          {isPoolChainId(chainId) && (
+            <Container maxWidth="7xl" className="px-4 py-4">
+              <GlobalStatsCharts chainId={chainId} />
+            </Container>
+          )}
           <section className="flex flex-col flex-1">
             <TokensFiltersProvider>{children}</TokensFiltersProvider>
           </section>

@@ -1,11 +1,11 @@
 'use client'
 
 import {
-  getBladePoolBuckets,
   getV2PoolBuckets,
   getV3PoolBuckets,
   getV4PoolBuckets,
   isSushiSwapV4ChainId,
+  type Pool,
   type V3PoolBuckets as PoolBuckets,
 } from '@sushiswap/graph-client/data-api'
 import {
@@ -17,7 +17,6 @@ import ms from 'ms'
 import {
   type EvmAddress,
   type EvmChainId,
-  isBladeChainId,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
   SushiSwapProtocol,
@@ -26,12 +25,12 @@ import {
 interface UsePoolGraphDataParams {
   poolAddress: EvmAddress
   chainId: EvmChainId
-  protocol: SushiSwapProtocol
+  protocol: Pool['protocol']
   enabled?: boolean
 }
 
 async function getPoolBuckets(
-  protocol: SushiSwapProtocol,
+  protocol: Pool['protocol'],
   chainId: EvmChainId,
   poolAddress: EvmAddress,
 ): Promise<PoolBuckets> {
@@ -62,13 +61,6 @@ async function getPoolBuckets(
     return getV4PoolBuckets({
       chainId,
       poolId: poolAddress,
-    })
-  }
-
-  if (protocol === SushiSwapProtocol.BLADE && isBladeChainId(chainId)) {
-    return getBladePoolBuckets({
-      chainId,
-      address: poolAddress,
     })
   }
 

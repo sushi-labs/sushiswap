@@ -32,7 +32,6 @@ const protocolLabels: Record<StatsChartProtocol, string> = {
   v2: 'V2',
   v3: 'V3',
   v4: 'V4',
-  blade: 'Blade',
 }
 
 function getChartParts({

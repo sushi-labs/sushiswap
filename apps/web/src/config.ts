@@ -2,7 +2,6 @@ import { PoolChainIds } from '@sushiswap/graph-client/data-api'
 import { ChainId } from 'sushi'
 import {
   AGGREGATOR_ONLY_CHAIN_IDS,
-  BLADE_SUPPORTED_CHAIN_IDS,
   type EvmChainId,
   type EvmTestnetChainId,
   isEvmTestnetChainId,
@@ -84,10 +83,6 @@ export const DISABLED_CHAIN_IDS = [
   ChainId.WORLDCHAIN,
 ] as const
 
-export const BLADE_SUPPORTED_NETWORKS = BLADE_SUPPORTED_CHAIN_IDS.filter(
-  (c) => !DISABLED_CHAIN_IDS.includes(c as (typeof DISABLED_CHAIN_IDS)[number]),
-)
-
 export const NEW_CHAIN_IDS = [ChainId.ARC, ChainId.ROBINHOOD] as const
 
 export const PREFERRED_CHAINID_ORDER = [
@@ -163,6 +158,17 @@ export const AMM_SUPPORTED_CHAIN_IDS = SUSHISWAP_SUPPORTED_CHAIN_IDS.filter(
     !isEvmTestnetChainId(c as EvmTestnetChainId) &&
     !DISABLED_CHAIN_IDS.includes(c as (typeof DISABLED_CHAIN_IDS)[number]),
 )
+
+export const TOKEN_EXPLORER_NETWORKS = getSortedChainIds([
+  ...AMM_SUPPORTED_CHAIN_IDS,
+  ChainId.MANTLE,
+])
+
+export function isTokenExplorerChainId(
+  chainId: number,
+): chainId is (typeof TOKEN_EXPLORER_NETWORKS)[number] {
+  return TOKEN_EXPLORER_NETWORKS.some((id) => id === chainId)
+}
 
 export const SUPPORTED_CHAIN_IDS = Array.from(
   new Set([

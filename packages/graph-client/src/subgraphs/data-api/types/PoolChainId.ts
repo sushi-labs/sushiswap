@@ -2,7 +2,6 @@
 export const PoolChainIds = [
   42161, 43114, 8453, 288, 56, 42220, 1, 250, 100, 137, 534352, 314, 10, 59144,
   2046399126, 30, 146, 43111, 747474, 4663, 5042, 11155111, 129399, 737373,
-  1101, 5000,
 ] as const
 export type PoolChainId = (typeof PoolChainIds)[number]
 export function isPoolChainId(value: number): value is PoolChainId {

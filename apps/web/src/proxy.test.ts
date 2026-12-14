@@ -1,5 +1,6 @@
 import { unstable_getResponseFromNextConfig } from 'next/experimental/testing/server'
 import { NextRequest } from 'next/server'
+import { EvmChainId } from 'sushi/evm'
 import { MvmChainId } from 'sushi/mvm'
 import { SVM_USDC, SvmChainId } from 'sushi/svm'
 import { describe, expect, it } from 'vitest'
@@ -19,6 +20,23 @@ describe('landing page routing', () => {
     })
 
     expect(response.headers.has('location')).toBe(false)
+  })
+})
+
+describe('pool routing with a saved network', () => {
+  it.each([
+    [EvmChainId.MANTLE, '/explore', '/ethereum/explore/pools'],
+    [EvmChainId.MANTLE, '/pools', '/ethereum/explore/pools'],
+    [EvmChainId.MANTLE, '/pool', '/ethereum/pool'],
+    [EvmChainId.MANTLE, '/swap', '/mantle/swap'],
+    [EvmChainId.BASE, '/pools', '/base/explore/pools'],
+  ] as const)('routes %s on %s to %s', async (chainId, path, destination) => {
+    const req = new NextRequest(`http://localhost:3000${path}`)
+    req.cookies.set('wagmi.store', JSON.stringify({ state: { chainId } }))
+    const response = await proxy(req)
+    expect(response.headers.get('location')).toBe(
+      `http://localhost:3000${destination}`,
+    )
   })
 })
 

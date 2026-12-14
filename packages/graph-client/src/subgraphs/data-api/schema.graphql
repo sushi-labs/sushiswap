@@ -19,20 +19,10 @@ type SushiDayBuckets {
   v2: [Bucket!]!
   v3: [Bucket!]!
   v4: [Bucket!]!
-  blade: [Bucket!]!
 }
 
 type Query {
   sushiDayBuckets(chainId: SushiSwapChainId!): SushiDayBuckets!
-  bladePools(chainId: BladeChainId!): [BladePool!]!
-  bladePool(address: Bytes!, chainId: BladeChainId!): BladePool!
-  bladePoolPairsChart(address: Bytes!, chainId: BladeChainId!, duration: BladePoolPairsChartDuration!): [BladePoolPairStats!]!
-  bladePoolTxSourcesChart(address: Bytes!, chainId: BladeChainId!, duration: BladePoolPairsChartDuration!): [BladePoolTxSourcesStats!]!
-  bladePoolBuckets(address: Bytes!, chainId: BladeChainId!): PoolBuckets!
-  bladePositions(user: Bytes!, chainId: BladeChainId!): [BladePosition!]!
-  bladeMints(address: Bytes!, chainId: BladeChainId!): [BladeMint!]!
-  bladeBurns(address: Bytes!, chainId: BladeChainId!): [BladeBurn!]!
-  bladeSwaps(address: Bytes!, chainId: BladeChainId!): [BladeSwap!]!
 
   """
   Reserve holdings and all-time purchase metrics for a token on a Zerion-supported chain.
@@ -111,156 +101,6 @@ type Query {
   tokenAnalysis(chainId: Int!, address: Bytes!): TokenAnalysis!
   pendingTokens: [PendingToken!]!
   approvedCommunityTokens: [ApprovedToken!]!
-}
-
-type BladePoolToken {
-  token: Token!
-  liquidity: Float!
-  liquidityUSD: Float!
-  priceUSD: Float
-  weight: Float!
-  targetWeight: Float
-}
-
-enum BladePoolAbi {
-  ClipperPackedVerifiedExchange
-  ClipperApproximateCaravelExchange
-  ClipperVerifiedCaravelExchange
-  ClipperCaravelExchange
-  ClipperVerifiedExchange
-  ClipperDirectExchangeV0
-  ClipperDirectExchangeV1
-  ClipperPackedExchange
-  ClipperPackedOracleVerifiedExchange
-  BladeVerifiedExchange
-  BladeApproximateExchange
-}
-
-enum BladePoolVaultType {
-  PROTOCOL_DEPOSIT
-  FEE_SPLIT
-  FARM
-}
-
-enum BladePoolFarmVaultAbi {
-  LinearVestingVault
-  SplitFeeFarm
-}
-
-type BladePoolVault {
-  id: ID!
-  address: Bytes!
-  type: BladePoolVaultType!
-  name: String
-  farm: BladePoolFarmVault
-  protocolDeposit: BladePoolProtocolDepositVault
-  createdAt: Int!
-}
-
-type BladePoolFarmVault {
-  rewardToken: Token!
-  farmingHelper: Bytes!
-  abi: BladePoolFarmVaultAbi!
-}
-
-type BladePoolProtocolDepositVault {
-  transferHelper: Bytes!
-}
-
-type BladePool {
-  id: ID!
-  address: Bytes!
-  chainId: Int!
-  abi: BladePoolAbi!
-  tokens: [BladePoolToken!]!
-  liquidity: BigInt!
-  liquidityUSD: Float!
-  liquidityUSDChange1d: Float!
-  volumeUSD: Float!
-  volumeUSD1d: Float!
-  volumeUSDChange1d: Float!
-  volumeUSD1w: Float!
-  volumeUSDChange1w: Float!
-  feeUSD1d: Float!
-  feeApr1d: Float!
-  totalApr1d: Float!
-  incentiveApr: Float!
-  isIncentivized: Boolean!
-  wasIncentivized: Boolean!
-  incentives: [Incentive!]!
-  isDeprecated: Boolean!
-  isSingleAssetWithdrawEnabled: Boolean!
-  newPoolAddress: Bytes
-  lpTransfersFrom: [BladePoolLpTransfer!]!
-  vaults: [BladePoolVault!]!
-}
-
-type BladePoolLpTransfer {
-  id: ID!
-  oldPoolAddress: Bytes!
-  newPoolAddress: Bytes!
-}
-
-type BladePoolPairStats {
-  token0: Token!
-  token1: Token!
-  volumeUSD: Float!
-  txCount: Int!
-}
-
-enum BladePoolPairsChartDuration {
-  DAY
-  WEEK
-  MONTH
-  ALL
-}
-
-type BladePoolTxSourcesStats {
-  source: String!
-  volumeUSD: Float!
-  txCount: Int!
-}
-
-enum BladePoolTxSourcesChartDuration {
-  DAY
-  WEEK
-  MONTH
-  ALL
-}
-
-type BladePosition {
-  user: Bytes!
-  stakedBalance: BigInt!
-  unstakedBalance: BigInt!
-  vestingBalance: BigInt!
-  pool: BladePool!
-}
-
-type BladeBurn {
-  txHash: Bytes!
-  user: Bytes!
-  timestamp: Int!
-  amountUSD: Float!
-}
-
-type BladeMint {
-  txHash: Bytes!
-  user: Bytes!
-  timestamp: Int!
-  amountUSD: Float!
-}
-
-type BladeSwap {
-  txHash: Bytes!
-  user: Bytes!
-  timestamp: Int!
-  amountInUSD: Float!
-  amountInRaw: BigInt!
-  inToken: Token!
-  amountOutUSD: Float!
-  amountOutRaw: BigInt!
-  outToken: Token!
-  feeUSD: Float!
 }
 
 type BuybackReserve {
@@ -348,7 +188,6 @@ enum ChainIdFeature {
   SushiSwapV3ChainId
   SushiSwapV4ChainId
   PoolChainId
-  BladeChainId
   SmartPoolChainId
   PortfolioChainId
   TokenListChainId
@@ -3225,9 +3064,6 @@ scalar SushiSwapV4ChainId
 
 """A field whose value is a pool chain ID"""
 scalar PoolChainId
-
-"""A field whose value is a blade chain ID"""
-scalar BladeChainId
 
 """A field whose value is a smart pool chain ID"""
 scalar SmartPoolChainId

@@ -18,7 +18,6 @@ it.each([
   ['/ethereum/swap?token0=NATIVE', 'Trade'],
   ['/1/limit', 'Trade'],
   ['/ethereum/explore/pools', 'Pools'],
-  ['/ethereum/explore/blade-pools', 'Pools'],
   ['/ethereum/pool/v3/add', 'Pools'],
   ['/ethereum/vaults/123', 'Vaults'],
   ['/portfolio', 'Portfolio'],

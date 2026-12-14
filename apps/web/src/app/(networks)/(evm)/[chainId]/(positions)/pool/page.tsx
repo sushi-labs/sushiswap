@@ -27,7 +27,6 @@ export default async function MyPositionsPage(props: {
           <PositionTypeSelector />
           <TableFiltersNetwork
             network={chainId}
-            // todo: remove Mantle from PoolChainIds
             supportedNetworks={POOL_SUPPORTED_NETWORKS}
             unsupportedNetworkHref="/ethereum/pool"
           />

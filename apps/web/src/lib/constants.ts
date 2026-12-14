@@ -1,3 +1,4 @@
+import type { Pool } from '@sushiswap/graph-client/data-api'
 import {
   SUSHI_DATA_API_HOST as PROD_SUSHI_DATA_API_HOST,
   SushiSwapProtocol,
@@ -15,11 +16,10 @@ export const SushiSwapCmsProtocols = [
 
 export type SushiSwapCmsProtocol = (typeof SushiSwapCmsProtocols)[number]
 
-export const PROTOCOL_MAP: Record<SushiSwapProtocol, string> = {
+export const PROTOCOL_MAP: Record<Pool['protocol'], string> = {
   SUSHISWAP_V4: 'SushiSwap V4',
   SUSHISWAP_V3: 'SushiSwap V3',
   SUSHISWAP_V2: 'SushiSwap V2',
-  BLADE: 'Blade',
 } as const
 
 export const Bound = {
@@ -38,7 +38,6 @@ export type Field = (typeof Field)[keyof typeof Field]
 export const APPROVE_TAG_ADD_LEGACY = 'APPROVE_TAG_ADD_LEGACY'
 export const APPROVE_TAG_ADD_STEER = 'APPROVE_TAG_ADD_STEER'
 export const APPROVE_TAG_REMOVE_LEGACY = 'APPROVE_TAG_REMOVE_LEGACY'
-export const APPROVE_TAG_REMOVE_BLADE = 'APPROVE_TAG_REMOVE_BLADE'
 export const APPROVE_TAG_REMOVE_STEER = 'APPROVE_TAG_REMOVE_STEER'
 
 export const APPROVE_TAG_STAKE = 'APPROVE_TAG_STAKE'
@@ -51,11 +50,3 @@ export const APPROVE_TAG_ZAP_LEGACY = 'APPROVE_TAG_ZAP_LEGACY'
 export const TOAST_AUTOCLOSE_TIME = 1500
 
 export const NativeAddress = '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'
-
-export const BLADE_API_HOST =
-  process.env['BLADE_API_HOST'] ||
-  process.env['NEXT_PUBLIC_BLADE_API_HOST'] ||
-  'https://blade-api.sushi.com'
-
-export const BLADE_API_KEY =
-  process.env['BLADE_API_KEY'] || process.env['NEXT_PUBLIC_BLADE_API_KEY']

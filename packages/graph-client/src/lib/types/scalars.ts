@@ -1,4 +1,3 @@
-import type { BladeChainId } from 'src/subgraphs/data-api/types/BladeChainId.js'
 import type { PoolChainId } from 'src/subgraphs/data-api/types/PoolChainId.js'
 import type { SmartPoolChainId } from 'src/subgraphs/data-api/types/SmartPoolChainId.js'
 import type { SushiSwapChainId } from 'src/subgraphs/data-api/types/SushiSwapChainId.js'
@@ -42,8 +41,6 @@ export type Scalars = {
   SushiSwapV2ChainId: SushiSwapV2ChainId
   SushiSwapV3ChainId: SushiSwapV3ChainId
   SushiSwapV4ChainId: SushiSwapV4ChainId
-
-  BladeChainId: BladeChainId
 
   PoolChainId: PoolChainId
   SmartPoolChainId: SmartPoolChainId

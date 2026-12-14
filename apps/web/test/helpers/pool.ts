@@ -401,19 +401,13 @@ export class PoolPage extends BaseActions {
 
     await this.switchNetwork(this.chainId)
 
-    const selectApprovalTypeId = 'select-approval-type-button'
-    const selectApprovalTypeLocator = this.page.locator(
-      `[testdata-id=${selectApprovalTypeId}]`,
-    )
-    await expect(selectApprovalTypeLocator).toBeVisible()
-    await selectApprovalTypeLocator.click()
-
-    const selectApproveId = 'approval-type-approve-button'
-    const selectApproveLocator = this.page.locator(
-      `[testdata-id=${selectApproveId}]`,
-    )
-    await expect(selectApproveLocator).toBeVisible()
-    await selectApproveLocator.click()
+    await this.page
+      .getByRole('button', { name: 'Permit SLP' })
+      .getByRole('combobox')
+      .click()
+    await this.page
+      .getByRole('option', { name: /^Approve one-time only/ })
+      .click()
 
     const approveSlpId = 'approve-remove-liquidity-slp-button'
     const approveSlpLocator = this.page.locator(`[testdata-id=${approveSlpId}]`)

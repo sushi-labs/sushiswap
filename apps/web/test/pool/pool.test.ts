@@ -28,7 +28,7 @@ function mockExplorePools(mocks: NetworkMocks): void {
     const { operationName } = graphRequest.parse(await request.json())
     if (operationName === 'SushiDayBuckets') {
       return Response.json({
-        data: { sushiDayBuckets: { v2: [], v3: [], v4: [], blade: [] } },
+        data: { sushiDayBuckets: { v2: [], v3: [], v4: [] } },
       })
     }
     if (operationName === 'Pools') {
@@ -303,7 +303,7 @@ test.describe('V2', () => {
   }) => {
     const explorePools = '/polygon/explore/pools'
     const createPool = page.getByRole('button', { name: 'Create Pool' })
-    const v2Position = page.getByRole('menuitem', { name: /V2 Position/ })
+    const v2Pool = page.getByRole('menuitem', { name: /^V2 Pool/ })
     const continueButton = page.getByRole('button', {
       name: 'Continue',
       exact: true,
@@ -315,7 +315,7 @@ test.describe('V2', () => {
     await page.goto(explorePools)
     await expect(page.getByText('0 Pools', { exact: true })).toBeVisible()
     await createPool.click()
-    await v2Position.click()
+    await v2Pool.click()
     await continueButton.click()
     await deposit.fill('0.25')
     await expect(deposit).toHaveValue('0.25')
@@ -323,7 +323,7 @@ test.describe('V2', () => {
     await page.getByRole('button', { name: '← Back', exact: true }).click()
     await expect(page).toHaveURL(explorePools)
     await createPool.click()
-    await v2Position.click()
+    await v2Pool.click()
     await expect(
       page.getByRole('region', { name: 'Select token pair' }),
     ).toBeVisible()

@@ -56,7 +56,6 @@ const data: AnalyticsDayBuckets = {
     { id: 'v3-old', date: older / 1000, liquidityUSD: 180, volumeUSD: 25 },
   ],
   v4: [],
-  blade: [],
 }
 
 function Probe({

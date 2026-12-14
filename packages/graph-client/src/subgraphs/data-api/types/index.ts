@@ -1,4 +1,3 @@
-export * from './BladeChainId.js'
 export * from './PoolChainId.js'
 export * from './SmartPoolChainId.js'
 export * from './SushiSwapChainId.js'

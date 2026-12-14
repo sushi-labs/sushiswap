@@ -1,6 +1,4 @@
-import type { ButtonProps } from '@sushiswap/ui'
 import type { ComponentType, FC } from 'react'
-
 import type { EvmChainId } from 'sushi/evm'
 import type { SvmChainId } from 'sushi/svm'
 import { Amounts } from './amounts'
@@ -15,10 +13,6 @@ import {
 } from './approve-erc20-with-permit'
 import { Connect, type ConnectProps } from './connect'
 import { Custom, type CustomProps } from './custom'
-import {
-  CustomWithTooltip,
-  type CustomWithTooltipProps,
-} from './custom-with-tooltip'
 import { Guard, type GuardProps } from './guard'
 import { Network } from './network'
 import { PartialRoute, type PartialRouteProps } from './partial-route'
@@ -40,7 +34,6 @@ export type CheckerProps<TChainId extends EvmChainId | SvmChainId> = {
   Network: typeof Network
   Guard: FC<GuardProps>
   Custom: FC<CustomProps>
-  CustomWithTooltip: FC<CustomWithTooltipProps>
   ApproveERC20: ComponentType<ApproveERC20Props<TChainId>>
   ApproveERC20Multiple: ComponentType<ApproveERC20MultipleProps<TChainId>>
   ApproveERC20WithPermit: ComponentType<ApproveERC20WithPermitProps<TChainId>>
@@ -59,7 +52,6 @@ export const Checker: CheckerProps<EvmChainId | SvmChainId> = {
   Network,
   Guard,
   Custom,
-  CustomWithTooltip,
   ApproveERC20,
   ApproveERC20Multiple,
   ApproveERC20WithPermit,

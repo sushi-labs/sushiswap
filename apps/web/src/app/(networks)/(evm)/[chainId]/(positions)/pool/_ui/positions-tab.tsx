@@ -7,7 +7,6 @@ import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import {
-  type BladeChainId,
   getEvmChainById,
   isSushiSwapV2ChainId,
   type SushiSwapChainId,
@@ -20,7 +19,7 @@ import { usePositionFilters } from './position-filters-provider'
 import { V2PositionsTable } from './v2-positions-table'
 
 export const PositionsTab: FC<{
-  chainId: SushiSwapChainId | BladeChainId
+  chainId: SushiSwapChainId
 }> = ({ chainId }) => {
   const {
     state: { tab, hideClosedPositions },

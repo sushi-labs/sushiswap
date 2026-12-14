@@ -1,11 +1,10 @@
 'use client'
 
-import type {
-  PoolChainId,
-  SushiSwapChainId,
-  TokenInfo as TokenInfoType,
+import {
+  isPoolChainId,
+  type SushiSwapChainId,
+  type TokenInfo as TokenInfoType,
 } from '@sushiswap/graph-client/data-api'
-import { SushiSwapChainIds } from '@sushiswap/graph-client/data-api'
 import { useMediaQuery } from '@sushiswap/hooks'
 import { Button, Container, LinkInternal, Separator } from '@sushiswap/ui'
 import dynamic from 'next/dynamic'
@@ -14,6 +13,7 @@ import { type FC, useMemo } from 'react'
 import { PoolsFiltersProvider } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { TableFiltersNetwork } from 'src/app/(networks)/_ui/table-filters-network'
 import { TableFiltersSearchToken } from 'src/app/(networks)/_ui/table-filters-search-token'
+import { TOKEN_EXPLORER_NETWORKS } from 'src/config'
 import { getPoolProtocols } from 'src/lib/pool/pool-protocols'
 import {
   defaultCurrency,
@@ -71,35 +71,41 @@ export const TokenPage: FC<TokenPageProps> = ({
           </div>
         </div>
         <TokenInfo token={token} tokenInfo={tokenInfo} />
-        <Separator />
-        <section>
-          <PoolsFiltersProvider
-            url={false}
-            availableProtocols={availableProtocols}
-          >
-            <div className="flex flex-wrap gap-3 md:mb-4">
-              <TableFiltersSearchToken />
-              <TableFiltersPoolType />
-              <TableFiltersNetwork
-                network={token.chainId}
-                supportedNetworks={SushiSwapChainIds}
-                unsupportedNetworkHref="/ethereum/explore/tokens"
-                onSelect={(network) =>
-                  router.push(
-                    `/${getEvmChainById(network as SushiSwapChainId).key}/explore/tokens`,
-                  )
-                }
-                className="lg:hidden block"
-              />
-              <TableFiltersFarmsOnly />
-              <TableFiltersResetButton />
-            </div>
-            <PoolsTable
-              chainId={token.chainId as PoolChainId}
-              forcedTokenAddresses={token.address ? [token.address] : undefined}
-            />
-          </PoolsFiltersProvider>
-        </section>
+        {isPoolChainId(chainId) && (
+          <>
+            <Separator />
+            <section>
+              <PoolsFiltersProvider
+                url={false}
+                availableProtocols={availableProtocols}
+              >
+                <div className="flex flex-wrap gap-3 md:mb-4">
+                  <TableFiltersSearchToken />
+                  <TableFiltersPoolType />
+                  <TableFiltersNetwork
+                    network={token.chainId}
+                    supportedNetworks={TOKEN_EXPLORER_NETWORKS}
+                    unsupportedNetworkHref="/ethereum/explore/tokens"
+                    onSelect={(network) =>
+                      router.push(
+                        `/${getEvmChainById(network as SushiSwapChainId).key}/explore/tokens`,
+                      )
+                    }
+                    className="lg:hidden block"
+                  />
+                  <TableFiltersFarmsOnly />
+                  <TableFiltersResetButton />
+                </div>
+                <PoolsTable
+                  chainId={chainId}
+                  forcedTokenAddresses={
+                    token.address ? [token.address] : undefined
+                  }
+                />
+              </PoolsFiltersProvider>
+            </section>
+          </>
+        )}
       </Container>
       <div className="fixed inset-x-0 bottom-0 z-[500] border-t border-accent bg-background p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] min-[854px]:hidden">
         <Button asChild fullWidth size="xl">

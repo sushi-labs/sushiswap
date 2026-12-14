@@ -37,7 +37,7 @@ function getActiveHeaderHref(pathname: string, chainId: ChainId): string {
   }
   if (
     ['pool', 'migrate', 'legacy-positions'].includes(section) ||
-    (section === 'explore' && ['pools', 'blade-pools'].includes(page))
+    (section === 'explore' && page === 'pools')
   ) {
     return `${chainPath}/explore/pools`
   }

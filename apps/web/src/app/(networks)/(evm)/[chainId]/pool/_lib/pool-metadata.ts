@@ -9,7 +9,6 @@ import {
 const poolProtocolNames = {
   v2: 'Sushi V2',
   v3: 'Sushi V3',
-  blade: 'Sushi Blade',
 }
 
 export function getPoolMetadata({

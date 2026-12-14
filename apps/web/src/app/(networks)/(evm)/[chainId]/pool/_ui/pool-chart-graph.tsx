@@ -1,7 +1,6 @@
 'use client'
 
 import type {
-  BladePool,
   RawV2Pool,
   RawV3Pool,
   RawV4Pool,
@@ -35,7 +34,7 @@ import { PoolChartType } from './pool-chart-types'
 interface PoolChartProps {
   chart: PoolChartType.Volume | PoolChartType.Fees | PoolChartType.TVL
   period: PoolChartPeriod
-  pool: RawV2Pool | V2Pool | RawV3Pool | V3Pool | RawV4Pool | V4Pool | BladePool
+  pool: RawV2Pool | V2Pool | RawV3Pool | V3Pool | RawV4Pool | V4Pool
   height?: number
 }
 
@@ -51,7 +50,6 @@ const protocolColors = {
   [SushiSwapProtocol.SUSHISWAP_V2]: statsChartColors.v2,
   [SushiSwapProtocol.SUSHISWAP_V3]: statsChartColors.v3,
   [SushiSwapProtocol.SUSHISWAP_V4]: statsChartColors.v4,
-  [SushiSwapProtocol.BLADE]: statsChartColors.blade,
 }
 
 // Keep the time cutoff stable while hover updates the chart header.
@@ -88,7 +86,6 @@ export function PoolChartGraph({
   pool,
   height = 400,
 }: PoolChartProps): React.ReactElement {
-  const protocol = 'protocol' in pool ? pool.protocol : SushiSwapProtocol.BLADE
   const {
     data: buckets,
     isInitialLoading: isLoading,
@@ -96,7 +93,7 @@ export function PoolChartGraph({
   } = usePoolGraphData({
     poolAddress: pool.address,
     chainId: pool.chainId,
-    protocol,
+    protocol: pool.protocol,
   })
   const { resolvedTheme } = useTheme()
   const isHourly = period === PoolChartPeriod.Day
@@ -109,7 +106,7 @@ export function PoolChartGraph({
 
   const [hovered, setHovered] = useState<ChartPoint>()
   const onMouseLeave = useCallback(() => setHovered(undefined), [])
-  const color = protocolColors[protocol]
+  const color = protocolColors[pool.protocol]
 
   const option = useMemo<EChartsOption>(
     () => ({
@@ -177,7 +174,7 @@ export function PoolChartGraph({
               <span className="text-2xl sm:text-3xl text-primary">
                 {formatUSD(value)}
               </span>
-              {chart === PoolChartType.Volume && point && 'swapFee' in pool && (
+              {chart === PoolChartType.Volume && point && (
                 <span className="text-xs text-muted-foreground">
                   · {formatUSD(point[2])} earned
                 </span>

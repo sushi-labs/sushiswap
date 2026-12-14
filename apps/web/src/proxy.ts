@@ -1,13 +1,8 @@
 import { trace } from '@opentelemetry/api'
 import { type NextRequest, NextResponse } from 'next/server'
 import { getChainById, getChainByKey, isChainId, isChainKey } from 'sushi'
-import {
-  getEvmChainById,
-  isBladeChainId,
-  isEvmChainId,
-  isSushiSwapChainId,
-} from 'sushi/evm'
-import { SUPPORTED_NETWORKS } from './config'
+import { isEvmChainId } from 'sushi/evm'
+import { POOL_SUPPORTED_NETWORKS, SUPPORTED_NETWORKS } from './config'
 import { isUnifiedSwapChainId } from './lib/swap/unified-swap'
 
 export const config = {
@@ -79,9 +74,13 @@ async function _proxy(req: NextRequest) {
     if (cookie) {
       const wagmiState = JSON.parse(cookie.value)
       const chainId = wagmiState?.state?.chainId
-      if (SUPPORTED_NETWORKS.includes(chainId)) {
+      const networks =
+        path === 'pool' || path === 'explore/pools'
+          ? POOL_SUPPORTED_NETWORKS
+          : SUPPORTED_NETWORKS
+      if (networks.includes(chainId)) {
         return NextResponse.redirect(
-          new URL(`/${getEvmChainById(chainId).key}/${path}`, req.url),
+          new URL(`/${getChainById(chainId).key}/${path}`, req.url),
         )
       }
     }
@@ -108,22 +107,6 @@ async function _proxy(req: NextRequest) {
     const url = req.nextUrl.clone()
 
     const page = pathname.split('/')[2]
-
-    if (page === 'explore') {
-      const subPage = pathname.split('/')[3]
-      if (subPage === 'pools') {
-        if (
-          !isSushiSwapChainId(chain.chainId) &&
-          isBladeChainId(chain.chainId)
-        ) {
-          url.pathname = pathname.replace(
-            '/explore/pools',
-            '/explore/blade-pools',
-          )
-          return NextResponse.redirect(url)
-        }
-      }
-    }
 
     if (page === 'swap') {
       if (

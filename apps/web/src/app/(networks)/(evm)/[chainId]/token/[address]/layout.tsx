@@ -1,8 +1,6 @@
-import { isPoolChainId } from '@sushiswap/graph-client/data-api'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
-import { POOL_SUPPORTED_NETWORKS } from 'src/config'
-import { type EvmChainId, isEvmChainId } from 'sushi/evm'
+import { isTokenExplorerChainId, TOKEN_EXPLORER_NETWORKS } from 'src/config'
 import { Header } from '../../header'
 import { Providers } from './providers'
 
@@ -24,17 +22,14 @@ async function TokenLayoutContent(props: TokenLayoutProps) {
 
   const { children } = props
 
-  const chainId = +params.chainId as EvmChainId
-  if (!isPoolChainId(chainId)) {
+  const chainId = +params.chainId
+  if (!isTokenExplorerChainId(chainId)) {
     return notFound()
   }
 
   return (
     <Providers>
-      <Header
-        chainId={chainId}
-        networks={POOL_SUPPORTED_NETWORKS.filter(isEvmChainId)}
-      />
+      <Header chainId={chainId} networks={TOKEN_EXPLORER_NETWORKS} />
       <main className="flex flex-col flex-1">{children}</main>
     </Providers>
   )

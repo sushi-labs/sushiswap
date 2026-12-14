@@ -24,7 +24,6 @@ function getSourceOrigin(value) {
 const additionalConnectSources = [
   process.env.NEXT_PUBLIC_SUSHI_DATA_API_HOST,
   process.env.NEXT_PUBLIC_API_BASE_URL,
-  process.env.NEXT_PUBLIC_BLADE_API_HOST,
   process.env.NEXT_PUBLIC_STYRO_BACKEND_URL,
 ]
   .map(getSourceOrigin)

@@ -25,15 +25,12 @@ describe('chain sitemaps', () => {
     expect(urls).toEqual(['https://www.sushi.com/solana/swap'])
   })
 
-  it('lists Blade pools on Mantle at their canonical route', () => {
+  it('lists only the swap route on Mantle', () => {
     const urls = getChainSitemapEntries(EvmChainId.MANTLE).map(
       (entry) => entry.url,
     )
 
-    expect(urls).toEqual([
-      'https://www.sushi.com/mantle/swap',
-      'https://www.sushi.com/mantle/explore/blade-pools',
-    ])
+    expect(urls).toEqual(['https://www.sushi.com/mantle/swap'])
   })
 
   it('lists limit orders on CoW networks', () => {
