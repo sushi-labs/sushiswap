@@ -3,10 +3,11 @@
 import { classNames, Navigation } from '@sushiswap/ui'
 import { SushiIcon } from '@sushiswap/ui/icons/sushi-icon'
 import { SushiWithTextIcon } from '@sushiswap/ui/icons/sushi-with-text-icon'
+import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { headerElements } from 'src/app/_common/header-elements'
 import { SushiNavigationDropdown } from 'src/app/_common/navigation'
-import type { ChainId } from 'sushi'
+import { type ChainId, getChainById } from 'sushi'
 import { GlobalSearch } from './global-search/global-search'
 
 interface HeaderShellProps {
@@ -17,6 +18,39 @@ interface HeaderShellProps {
   variant?: 'default' | 'transparent'
 }
 
+function getActiveHeaderHref(pathname: string, chainId: ChainId): string {
+  const [, , section, page] = pathname.split('/')
+  const chainPath = `/${getChainById(chainId).key}`
+
+  if (
+    [
+      'swap',
+      'cross-chain-swap',
+      'limit',
+      'limit-legacy',
+      'dca',
+      'stop-loss',
+      'take-profit',
+    ].includes(section)
+  ) {
+    return `${chainPath}/swap`
+  }
+  if (
+    ['pool', 'migrate', 'legacy-positions'].includes(section) ||
+    (section === 'explore' && ['pools', 'blade-pools'].includes(page))
+  ) {
+    return `${chainPath}/explore/pools`
+  }
+  if (
+    section === 'vaults' ||
+    section === 'terminal' ||
+    section === 'launchpad'
+  ) {
+    return `${chainPath}/${section}`
+  }
+  return pathname.replace(/\/$/, '')
+}
+
 export function HeaderShell({
   chainId,
   rightElement,
@@ -24,6 +58,7 @@ export function HeaderShell({
   position = 'fixed',
   variant = 'default',
 }: HeaderShellProps) {
+  const activeHref = getActiveHeaderHref(usePathname(), chainId)
   const content = (
     <>
       <div
@@ -52,8 +87,10 @@ export function HeaderShell({
           variant === 'transparent' && '!bg-[unset] dark:!bg-[unset]',
         )}
         hideSushiDropdown
+        activeHref={activeHref}
         leftElements={headerElements({
           chainId,
+          activeHref,
           includeOnramper,
           menuButtonVariant: 'ghost',
         })}

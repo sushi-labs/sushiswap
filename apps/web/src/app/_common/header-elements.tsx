@@ -30,9 +30,9 @@ export const EXPLORE_NAVIGATION_LINKS = (
 
   return [
     {
-      title: 'Swap',
+      title: 'Trade',
       href: `/${getChainById(chainId ?? ChainId.ETHEREUM).key}/swap`,
-      description: 'The easiest way to trade.',
+      description: 'The easiest way to swap tokens.',
     },
     {
       title: 'Perps',
@@ -124,12 +124,14 @@ export const SUPPORT_NAVIGATION_LINKS: NavigationElementDropdown['items'] = [
 
 interface HeaderElements {
   chainId?: ChainId
+  activeHref?: string
   includeOnramper?: boolean
   menuButtonVariant?: ButtonProps['variant']
 }
 
 export const headerElements = ({
   chainId,
+  activeHref,
   includeOnramper = true,
   menuButtonVariant = 'secondary',
 }: HeaderElements = {}): NavigationElement[] => {
@@ -227,7 +229,17 @@ export const headerElements = ({
       type: NavigationElementType.Custom,
       item: (
         <NavigationMenuItem className={NavigationElementType.Custom}>
-          <NavigationMenuTrigger>More</NavigationMenuTrigger>
+          <NavigationMenuTrigger
+            className={classNames(
+              (activeHref === '/stake' ||
+                activeHref === '/strategic-reserve' ||
+                activeHref?.endsWith('/launchpad')) &&
+                'text-primary',
+              activeHref === '/portfolio' && 'max-lg:text-primary',
+            )}
+          >
+            More
+          </NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="max-w-[400px] gap-3 p-4">
               <NavigationListItem

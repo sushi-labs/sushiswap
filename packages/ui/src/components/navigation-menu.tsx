@@ -4,26 +4,37 @@ import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu'
 import classNames from 'classnames'
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import * as React from 'react'
 import { useUIAppearance } from '../ui-appearance'
 import { buttonVariants } from './button'
 
+const ActiveHrefContext = React.createContext<string | null>(null)
+
 const NavigationMenu = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>
->(({ className, children, ...props }, ref) => (
-  <NavigationMenuPrimitive.Root
-    ref={ref}
-    className={classNames(
-      'relative z-10 flex max-w-max flex-1 items-center justify-center',
-      className,
-    )}
-    {...props}
-  >
-    {children}
-    <NavigationMenuViewport />
-  </NavigationMenuPrimitive.Root>
-))
+  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root> & {
+    activeHref?: string
+  }
+>(({ className, children, activeHref, ...props }, ref) => {
+  const pathname = usePathname()
+
+  return (
+    <ActiveHrefContext.Provider value={activeHref ?? pathname}>
+      <NavigationMenuPrimitive.Root
+        ref={ref}
+        className={classNames(
+          'relative z-10 flex max-w-max flex-1 items-center justify-center',
+          className,
+        )}
+        {...props}
+      >
+        {children}
+        <NavigationMenuViewport />
+      </NavigationMenuPrimitive.Root>
+    </ActiveHrefContext.Provider>
+  )
+})
 NavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName
 
 const NavigationMenuList = React.forwardRef<
@@ -101,32 +112,23 @@ NavigationMenuContent.displayName = NavigationMenuPrimitive.Content.displayName
 const NavigationMenuLink = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Link>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Link>
->(({ className, children, href, asChild, ...props }, ref) => {
+>(({ children, href, asChild, ...props }, ref) => {
+  const activeHref = React.useContext(ActiveHrefContext)
   const isInternalLink = typeof href === 'string' && /^\/(?!\/)/.test(href)
-
-  if (asChild || !isInternalLink) {
-    return (
-      <NavigationMenuPrimitive.Link
-        ref={ref}
-        className={classNames(className)}
-        href={href}
-        asChild={asChild}
-        {...props}
-      >
-        {children}
-      </NavigationMenuPrimitive.Link>
-    )
-  }
 
   return (
     <NavigationMenuPrimitive.Link
       ref={ref}
-      className={classNames(className)}
       href={href}
-      asChild
+      asChild={asChild || isInternalLink}
+      active={isInternalLink && href === activeHref}
       {...props}
     >
-      <Link href={href}>{children}</Link>
+      {isInternalLink && !asChild ? (
+        <Link href={href}>{children}</Link>
+      ) : (
+        children
+      )}
     </NavigationMenuPrimitive.Link>
   )
 })

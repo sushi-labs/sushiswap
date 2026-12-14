@@ -7,7 +7,7 @@ export function Hero(): ReactElement {
   return (
     <section
       aria-labelledby="home-title"
-      className="flex min-h-[calc(100svh-3.5rem)] flex-col items-center gap-5 px-4 pb-6 pt-8 text-center lg:pt-12 lg:[@media(min-height:960px)]:gap-8 lg:[@media(min-height:960px)]:pb-14"
+      className="flex min-h-[calc(100svh-3.5rem)] flex-col items-center gap-5 px-4 pb-6 pt-4 md:pt-8 text-center lg:pt-12 lg:[@media(min-height:960px)]:gap-8 lg:[@media(min-height:960px)]:pb-14"
     >
       <h1
         id="home-title"

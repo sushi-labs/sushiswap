@@ -1,7 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import classNames from 'classnames'
 import { CodeXml, Shuffle } from 'lucide-react'
-import Link from 'next/link'
 import * as React from 'react'
 import { DiscordIcon } from '../icons/discord-icon'
 import { GithubIcon } from '../icons/github-icon'
@@ -202,6 +201,7 @@ export type NavigationElement =
 
 interface NavProps extends VariantProps<typeof navigationContainerVariants> {
   leftElements: NavigationElement[]
+  activeHref?: string
   rightElement?: React.ReactNode
   className?: string
   hideSushiDropdown?: boolean
@@ -211,6 +211,7 @@ interface NavProps extends VariantProps<typeof navigationContainerVariants> {
 
 const Navigation: React.FC<NavProps> = ({
   leftElements: _leftElements,
+  activeHref,
   rightElement,
   variant,
   className,
@@ -295,7 +296,10 @@ const Navigation: React.FC<NavProps> = ({
             <SushiIcon width={24} height={24} />
           </SushiNavigationDropdown>
         ) : null}
-        <NavigationMenu>
+        <NavigationMenu
+          activeHref={activeHref}
+          className="text-muted-foreground [&_a[data-active]]:text-primary [&_a:hover]:text-primary [&_button:hover]:text-primary"
+        >
           <NavigationMenuList>{leftElements}</NavigationMenuList>
         </NavigationMenu>
       </div>
@@ -314,7 +318,7 @@ const NavigationListItem = React.forwardRef<
 >(({ className, title, children, href, ...props }, ref) => {
   const { onSelect: _onSelect, ...anchorProps } = props
   const classes = classNames(
-    'cursor-pointer block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+    'cursor-pointer block select-none space-y-1 rounded-md p-3 leading-none no-underline text-muted-foreground outline-none transition-colors hover:bg-accent focus:bg-accent',
     className,
   )
 
@@ -327,23 +331,16 @@ const NavigationListItem = React.forwardRef<
     </>
   )
 
-  const isInternalLink = typeof href === 'string' && /^\/(?!\/)/.test(href)
-
   return (
     <li>
-      {href && isInternalLink ? (
-        <NavigationMenuLink asChild>
-          <Link ref={ref} className={classes} href={href} {...anchorProps}>
-            {content}
-          </Link>
-        </NavigationMenuLink>
-      ) : (
-        <NavigationMenuLink asChild>
-          <a ref={ref} className={classes} href={href} {...anchorProps}>
-            {content}
-          </a>
-        </NavigationMenuLink>
-      )}
+      <NavigationMenuLink
+        ref={ref}
+        className={classes}
+        href={href}
+        {...anchorProps}
+      >
+        {content}
+      </NavigationMenuLink>
     </li>
   )
 })
