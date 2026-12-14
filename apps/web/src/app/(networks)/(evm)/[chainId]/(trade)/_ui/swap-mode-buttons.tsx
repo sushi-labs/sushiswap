@@ -17,6 +17,7 @@ import { isLifiXSwapSupportedChainId, isSupportedChainId } from 'src/config'
 import { isCowLimitChainId } from 'src/lib/swap/cow/chains'
 import { isNearIntentsChainId } from 'src/lib/swap/near-intents'
 import { isTwapSupportedChainId } from 'src/lib/swap/twap/supported-chain-ids'
+import { useUnifiedSwap } from 'src/lib/swap/unified-swap-context'
 import { type ChainId, getChainById } from 'sushi'
 import { isStellarChainId } from 'sushi/stellar'
 
@@ -41,6 +42,7 @@ const ADVANCED_MODES: readonly {
 const SwapModeButton = ({
   isSupported,
   path,
+  prefetch,
   active,
   children,
   className,
@@ -48,6 +50,7 @@ const SwapModeButton = ({
 }: {
   isSupported: boolean
   path: string
+  prefetch?: boolean
   active?: boolean
   children: ReactNode
   className?: string
@@ -60,6 +63,7 @@ const SwapModeButton = ({
     return (
       <Link
         href={path}
+        prefetch={prefetch}
         aria-current={active ? 'page' : undefined}
         className={buttonVariants({
           variant: 'ghost',
@@ -122,6 +126,7 @@ export const SwapModeButtons = ({
   const { chainId: paramsChainId } = useParams<{ chainId?: string }>()
   const chainId = chainIdProp ?? Number(paramsChainId)
   const detectedPathname = usePathname()
+  const getStartedHref = useUnifiedSwap()?.getStartedHref
   const pathname = activePathname ?? detectedPathname
 
   if (!isSwapModeChainId(chainId)) {
@@ -161,7 +166,8 @@ export const SwapModeButtons = ({
       <div className="flex gap-1 flex-wrap">
         <SwapModeButton
           isSupported={isSupportedChainId(chainId) || isStellarChainId(chainId)}
-          path={`${basePath}/swap`}
+          path={getStartedHref ?? `${basePath}/swap`}
+          prefetch={getStartedHref ? false : undefined}
           active={isActivePathname(pathname, `${basePath}/swap`)}
         >
           Swap

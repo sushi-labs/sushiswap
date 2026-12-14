@@ -89,13 +89,6 @@ export const PoolHeader: FC<PoolHeader> = ({
 
         {showAddLiquidityButton ? (
           <div className="flex flex-wrap gap-2">
-            {pool.protocol !== SushiSwapProtocol.SUSHISWAP_V2 && (
-              <LinkInternal href={`${poolPath}/positions`}>
-                <Button asChild variant="outline">
-                  Manage Positions
-                </Button>
-              </LinkInternal>
-            )}
             <LinkInternal href={`${poolPath}/${addLiquidityPage}`}>
               <Button asChild className="!px-8">
                 Add Liquidity

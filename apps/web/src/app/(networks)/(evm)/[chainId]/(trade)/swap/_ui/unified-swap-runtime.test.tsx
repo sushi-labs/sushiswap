@@ -235,6 +235,28 @@ function expectNoCrossChainProviders(): void {
   expect(mocks.routing).not.toHaveBeenCalled()
 }
 
+it('links from the landing page to the current source network with the latest swap inputs', async () => {
+  window.history.replaceState(null, '', '/')
+  await renderCurrentUrl()
+  expect(currentForm().getStartedHref).toMatch(/^\/ethereum\/swap\?/)
+
+  act(() => currentForm().selectToken('INPUT', SvmChainId.SOLANA, 'NATIVE'))
+  await renderCurrentUrl()
+  act(() => currentForm().setAmount('1.025'))
+  await renderCurrentUrl()
+
+  expect(window.location.pathname).toBe('/')
+  expect(currentForm().getStartedHref).toBe(
+    `/solana/swap${window.location.search}`,
+  )
+  const params = new URLSearchParams(window.location.search)
+  expect(params.get('chainId1')).toBe(String(EvmChainId.ETHEREUM))
+  expect(params.get('swapAmount')).toBe('1.025')
+
+  await renderParams(params)
+  expect(currentForm().getStartedHref).toBeUndefined()
+})
+
 it('uses the Sushi EVM runtime for a same-chain selection independently of the page network', async () => {
   await renderPair(EvmChainId.BASE)
   expectOnlyRuntime('sushi')

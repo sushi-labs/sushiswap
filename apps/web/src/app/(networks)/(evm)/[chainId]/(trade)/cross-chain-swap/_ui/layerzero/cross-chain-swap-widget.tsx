@@ -4,6 +4,7 @@ import { getValueTransferCurrencyParam } from 'src/lib/swap/value-transfer/token
 import { VALUE_TRANSFER_SUPPORTED_CHAIN_IDS } from 'src/lib/swap/value-transfer/types'
 import { Amount } from 'sushi'
 import { StellarChainId } from 'sushi/stellar'
+import { SwapAction } from '../../../_ui/swap-action'
 import { SwapInputLabel } from '../../../_ui/swap-input-label'
 import { useNearIntentsXSwap } from '../near-intents/xswap-provider'
 import { XSwapCurrencyInput } from '../xswap-currency-input'
@@ -82,7 +83,9 @@ export function LayerZeroCrossChainSwapWidget() {
           selectedNetwork={chainId1}
           onNetworkChange={setChainId1}
         />
-        <LayerZeroTradeButton />
+        <SwapAction>
+          <LayerZeroTradeButton />
+        </SwapAction>
         <div className="mt-2">
           <LayerZeroTradeStats />
         </div>

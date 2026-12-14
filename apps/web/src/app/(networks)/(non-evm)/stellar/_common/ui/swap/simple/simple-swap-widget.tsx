@@ -1,4 +1,5 @@
 import { StellarChainId } from 'sushi/stellar'
+import { SwapAction } from '~evm/[chainId]/(trade)/_ui/swap-action'
 import { SimpleSwapWidgetFrame } from '~evm/[chainId]/(trade)/swap/_ui/simple-swap-widget-frame'
 import { SimpleSwapExecuteButton } from './simple-swap-execute-button'
 import { SimpleSwapSwitchTokensButton } from './simple-swap-switch-tokens-button'
@@ -13,7 +14,9 @@ export const SimpleSwapWidget = () => {
       <SimpleSwapSwitchTokensButton />
       <div className="flex flex-col">
         <SimpleSwapToken1Input />
-        <SimpleSwapExecuteButton />
+        <SwapAction>
+          <SimpleSwapExecuteButton />
+        </SwapAction>
         <div className="mt-2">
           <SimpleSwapTradeStats />
         </div>

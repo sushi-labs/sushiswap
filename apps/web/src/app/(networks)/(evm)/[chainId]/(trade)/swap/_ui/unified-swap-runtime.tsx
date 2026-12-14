@@ -5,7 +5,11 @@ import dynamic from 'next/dynamic'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { type ReactElement, useEffect, useMemo } from 'react'
 import { isLifiXSwapSupportedChainId, isSupportedChainId } from 'src/config'
-import { getNetworkName, replaceNetworkSlug } from 'src/lib/network'
+import {
+  getNetworkKey,
+  getNetworkName,
+  replaceNetworkSlug,
+} from 'src/lib/network'
 import { isNearIntentsChainId } from 'src/lib/swap/near-intents'
 import { SwapTokenSelectorContext } from 'src/lib/swap/swap-token-selector-context'
 import {
@@ -93,6 +97,10 @@ export function UnifiedSwapRuntime({
       token0Param: params.get('token0') ?? undefined,
       token1Param: params.get('token1') ?? undefined,
       swapAmountString: params.get('swapAmount') ?? '',
+      getStartedHref:
+        pathname === '/'
+          ? `/${getNetworkKey(chainId0)}/swap?${params}`
+          : undefined,
       setAmount(amount) {
         if (
           window.location.pathname !== pathname ||

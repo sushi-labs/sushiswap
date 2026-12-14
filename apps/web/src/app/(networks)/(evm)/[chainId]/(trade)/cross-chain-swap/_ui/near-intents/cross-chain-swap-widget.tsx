@@ -1,3 +1,4 @@
+import { SwapAction } from '../../../_ui/swap-action'
 import { XSwapSwitchTokensButton } from '../xswap-switch-tokens-button'
 import { XSwapWidgetFrame } from '../xswap-widget-frame'
 import { NearIntentsCrossChainSwapToken0Input } from './token0-input'
@@ -12,7 +13,9 @@ export function NearIntentsCrossChainSwapWidget() {
       <XSwapSwitchTokensButton />
       <div className="flex flex-col">
         <NearIntentsCrossChainSwapToken1Input />
-        <NearIntentsCrossChainSwapTradeButton />
+        <SwapAction>
+          <NearIntentsCrossChainSwapTradeButton />
+        </SwapAction>
         <div className="mt-2">
           <NearIntentsCrossChainSwapTradeStats />
         </div>

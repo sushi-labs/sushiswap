@@ -2,6 +2,7 @@ import { NativeAddress } from 'src/lib/constants'
 import { Amount, getChainById } from 'sushi'
 import { EvmChainId, EvmNative, USDC, USDT, WBTC } from 'sushi/evm'
 import { MvmChainId } from 'sushi/mvm'
+import { graphRequest } from '../api-mocks'
 import { chainId, nativeAmount } from '../constants'
 import { expect, test } from '../fixtures'
 import { SwapPage } from '../helpers/swap'
@@ -11,6 +12,49 @@ const wnative = native.wrap()
 const usdc = USDC[chainId]
 const usdt = USDT[chainId]
 const wbtc = WBTC[chainId]
+
+test('Get Started carries the landing widget pair and amount to the swap page', async ({
+  page,
+  mocks,
+}) => {
+  mocks.add(async (request) => {
+    if (new URL(request.url).pathname !== '/api/graphql') return
+    const { operationName } = graphRequest.parse(await request.json())
+    if (operationName === 'TokensQuery')
+      return Response.json({ data: { exploreTokens: [] } })
+    if (operationName === 'TokenPriceChartQuery')
+      return Response.json({ data: { exploreTokenChart: [] } })
+  })
+
+  const base = EvmChainId.BASE
+  await page.goto(
+    `/?chainId0=${base}&token0=NATIVE&token1=${USDC[base].address}`,
+  )
+  const widget = page.locator('.swap-widget:visible')
+  const getStarted = widget.getByRole('link', {
+    name: 'Get Started',
+    exact: true,
+  })
+  await expect(getStarted).toBeVisible()
+  await widget.getByRole('button', { name: 'Switch tokens' }).click()
+  await expect(widget.locator('#swap-from')).toContainText('USDC')
+  const input = widget.locator('[testdata-id=swap-from-input]')
+  await input.fill('12.5')
+  await expect(getStarted).toHaveAttribute(
+    'href',
+    /[?&]swapAmount=12\.5(?:&|$)/,
+  )
+  await getStarted.click()
+
+  await expect(page).toHaveURL(/\/base\/swap\?/)
+  await expect(widget.locator('#swap-from')).toContainText('USDC')
+  await expect(widget.locator('#swap-to')).toContainText('ETH')
+  await expect(input).toHaveValue('12.5')
+  await expect(getStarted).toHaveCount(0)
+  await expect(
+    widget.getByRole('button', { name: 'Connect Wallet' }),
+  ).toBeVisible()
+})
 
 test('retired Aptos links land on the main swap page', async ({ page }) => {
   await test.step('Redirect the legacy Aptos host to Sushi Swap', async () => {

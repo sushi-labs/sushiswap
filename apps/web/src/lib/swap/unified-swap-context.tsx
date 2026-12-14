@@ -9,6 +9,7 @@ export interface UnifiedSwapState {
   token0Param: string | undefined
   token1Param: string | undefined
   swapAmountString: string
+  getStartedHref?: string
   setAmount(amount: string): void
   selectToken(
     side: 'INPUT' | 'OUTPUT',

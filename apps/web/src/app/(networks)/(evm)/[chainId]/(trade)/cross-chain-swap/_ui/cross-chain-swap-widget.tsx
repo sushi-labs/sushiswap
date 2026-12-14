@@ -1,4 +1,5 @@
 import { Message } from '@sushiswap/ui'
+import { SwapAction } from '../../_ui/swap-action'
 import { LayerZeroCrossChainSwapWidget } from './layerzero/cross-chain-swap-widget'
 import { LayerZeroTradeReviewDialog } from './layerzero/trade-review-dialog'
 import { CrossChainSwapTokenNotFoundDialog } from './lifi/token-not-found-dialog'
@@ -47,7 +48,9 @@ function CrossChainSwapActiveWidget() {
       <XSwapSwitchTokensButton />
       <div className="flex flex-col">
         <CrossChainSwapToken1Input />
-        <CrossChainSwapTradeButton />
+        <SwapAction>
+          <CrossChainSwapTradeButton />
+        </SwapAction>
         <div className="mt-2">
           <CrossChainSwapTradeStats />
         </div>

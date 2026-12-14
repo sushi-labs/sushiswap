@@ -1,3 +1,4 @@
+import { SwapAction } from '../../_ui/swap-action'
 import { SimpleSwapSwitchTokensButton } from './simple-swap-switch-tokens-button'
 import { SimpleSwapTokenNotFoundDialog } from './simple-swap-token-not-found-dialog'
 import { SimpleSwapToken0Input } from './simple-swap-token0-input'
@@ -19,7 +20,9 @@ export const SimpleSwapWidget = ({
       <SimpleSwapSwitchTokensButton />
       <div className="flex flex-col">
         <SimpleSwapToken1Input />
-        <SimpleSwapTradeButton TradeReviewDialog={TradeReviewDialog} />
+        <SwapAction>
+          <SimpleSwapTradeButton TradeReviewDialog={TradeReviewDialog} />
+        </SwapAction>
         <div className="mt-2">
           <SimpleSwapTradeStats />
         </div>
