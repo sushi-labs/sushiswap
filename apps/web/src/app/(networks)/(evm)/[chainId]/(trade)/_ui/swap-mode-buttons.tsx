@@ -158,10 +158,6 @@ export const SwapModeButtons = ({
 
   return (
     <div className="flex items-center justify-between w-full">
-      <h2 className="font-semibold text-lg sm:text-2xl whitespace-nowrap [.swap-widget_&]:text-lg sm:[.swap-widget_&]:text-[20px]/7">
-        Trade <span className="hidden sm:inline">tokens</span>
-      </h2>
-
       <div className="flex gap-1 flex-wrap">
         <SwapModeButton
           isSupported={isSupportedChainId(chainId) || isStellarChainId(chainId)}
