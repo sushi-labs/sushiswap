@@ -1,9 +1,9 @@
 import { Card, Container, classNames, LinkInternal } from '@sushiswap/ui'
-import * as motion from 'framer-motion/client'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { ReactElement, ReactNode } from 'react'
 import { ExploreTokens } from './components/explore-tokens'
+import { FadeInSection, sectionFadeDelay } from './components/fade-in-section'
 import { Hero } from './components/hero'
 import { LandingFaq } from './components/landing-faq'
 import { LandingFooter } from './components/landing-footer'
@@ -11,8 +11,6 @@ import { RollingStat } from './components/rolling-stat'
 
 const description =
   'Swap, trade perps and launch tokens on Sushi, a multi-chain DEX.'
-
-const sectionFadeDelay = 0.2
 
 export const metadata: Metadata = {
   title: 'Sushi | Swap, Bridge and Trade Crypto',
@@ -113,15 +111,7 @@ function LandingSection({
         className,
       )}
     >
-      <motion.section
-        id={id}
-        aria-labelledby={headingId}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '0px 0px -80px' }}
-        transition={{ delay: sectionFadeDelay, duration: 0.7, ease: 'easeOut' }}
-        className="motion-reduce:!opacity-100 [@media(scripting:none)]:!opacity-100"
-      >
+      <FadeInSection id={id} aria-labelledby={headingId}>
         <div>
           <h2
             id={headingId}
@@ -132,7 +122,7 @@ function LandingSection({
           {introduction}
         </div>
         <div className="min-w-0">{children}</div>
-      </motion.section>
+      </FadeInSection>
     </Container>
   )
 }

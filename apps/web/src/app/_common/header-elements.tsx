@@ -37,7 +37,7 @@ export const EXPLORE_NAVIGATION_LINKS = (
     {
       title: 'Perps',
       href: `/perps`,
-      description: 'Trade perpetual contracts.',
+      description: 'Trade perpetual assets.',
     },
     // {
     //   title: 'Terminal',
@@ -50,16 +50,16 @@ export const EXPLORE_NAVIGATION_LINKS = (
       description: 'Explore top pools.',
     },
     {
+      title: 'Portfolio',
+      href: '/portfolio',
+      description: 'View your portfolio and track your assets.',
+    },
+    {
       title: 'Vaults',
       href: `/${
         getChainById(isVaultChainId ? chainId : ChainId.ROBINHOOD).key
       }/vaults`,
       description: 'Explore top vaults.',
-    },
-    {
-      title: 'Portfolio',
-      href: '/portfolio',
-      description: 'View your portfolio and track your assets.',
     },
     {
       title: 'Launchpad',

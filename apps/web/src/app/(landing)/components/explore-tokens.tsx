@@ -89,9 +89,12 @@ function FeaturedTokenCard({
         prefetch={false}
         className="block h-full rounded-[20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <Card className="flex h-full min-h-[120px] flex-col justify-between gap-3 !rounded-[20px] p-5 transition-colors hover:bg-accent">
+        <Card className="flex h-full min-h-[120px] flex-col justify-between gap-3 !rounded-[20px] p-5 transition-colors hover:bg-accent [@media(scripting:none)]:min-h-0">
           <div className="flex items-center gap-2.5">
-            <div aria-hidden="true" className="shrink-0">
+            <div
+              aria-hidden="true"
+              className="shrink-0 [@media(scripting:none)]:hidden"
+            >
               <Currency.Icon currency={currency} width={32} height={32} />
             </div>
             <div className="min-w-0">
@@ -104,11 +107,13 @@ function FeaturedTokenCard({
             </div>
           </div>
           {isPending ? (
-            <SkeletonText
-              fontSize="lg"
-              className="max-w-24"
-              aria-label="Loading price"
-            />
+            <div className="[@media(scripting:none)]:hidden">
+              <SkeletonText
+                fontSize="lg"
+                className="max-w-24"
+                aria-label="Loading price"
+              />
+            </div>
           ) : (
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="whitespace-nowrap text-[22px] leading-7 text-primary">
