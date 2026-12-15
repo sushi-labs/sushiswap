@@ -152,12 +152,6 @@ vi.mock('./claimable-fees-amount-cell', () => ({
   ClaimableFeesAmountCell: ({ original }: Row<ClaimableFees>) =>
     original.totalFeesUSD,
 }))
-vi.mock('@sushiswap/ui/icons/check-mark-icon', () => ({
-  CheckMarkIcon: () => null,
-}))
-vi.mock('@sushiswap/ui/icons/failed-mark-icon', () => ({
-  FailedMarkIcon: () => null,
-}))
 
 vi.mock('@sushiswap/ui', async () => {
   const { buttonVariants } = await import(
@@ -338,7 +332,6 @@ vi.mock('@sushiswap/ui', async () => {
     Dots: Wrapper,
     Currency: { Icon: () => null },
     Switch: () => null,
-    Loader: () => null,
     SkeletonBox: () => null,
     SkeletonCircle: () => null,
     SkeletonText: () => null,

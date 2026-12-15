@@ -13,11 +13,9 @@ import {
   DialogTitle,
   Dots,
   LinkInternal,
-  Loader,
 } from '@sushiswap/ui'
-import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
-import { FailedMarkIcon } from '@sushiswap/ui/icons/failed-mark-icon'
-import { type ReactNode, useMemo } from 'react'
+import { StatusIcon } from '@sushiswap/ui/icons/status-icon'
+import { type ReactElement, type ReactNode, useMemo } from 'react'
 import { type ChainId, getChainById, type TxHashFor } from 'sushi'
 
 import { DialogType, useDialog } from './dialog-provider'
@@ -45,7 +43,7 @@ export function DialogConfirm<TChainId extends ChainId>({
   variant,
   successTitle = 'Success',
   ...contentProps
-}: DialogConfirmProps<TChainId>) {
+}: DialogConfirmProps<TChainId>): ReactElement {
   const { open, setOpen } = useDialog(DialogType.Confirm)
   const txHashUrl = useMemo(() => {
     if (!txHash) return ''
@@ -66,24 +64,20 @@ export function DialogConfirm<TChainId extends ChainId>({
           <DialogTitle
             className={classNames(
               variant === 'perps' && '!text-perps-muted',
-              'md:!text-2xl !text-left',
+              'flex items-center gap-2 md:!text-2xl !text-left',
             )}
           >
+            <StatusIcon
+              status={status}
+              variant={variant === 'perps' ? 'perps' : 'default'}
+              className="size-[42px]"
+            />
             {status === 'pending' ? (
-              <div className="flex items-center gap-2">
-                <Loader size={42} strokeWidth={1.5} className="!text-pink" />
-                <Dots>Confirming</Dots>
-              </div>
-            ) : status === 'success' ? (
-              <div className="flex items-center gap-2">
-                <CheckMarkIcon width={42} height={42} />
-                <h2>{successTitle}</h2>
-              </div>
+              <Dots>Confirming</Dots>
             ) : (
-              <div className="flex items-center gap-2">
-                <FailedMarkIcon width={42} height={42} />
-                <h2>Something went wrong</h2>
-              </div>
+              <span>
+                {status === 'success' ? successTitle : 'Something went wrong'}
+              </span>
             )}
           </DialogTitle>
           <DialogDescription
