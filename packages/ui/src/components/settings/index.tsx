@@ -82,7 +82,7 @@ export const SettingsOverlay: FC<SettingsOverlayProps> = ({
         ) : (
           <Button
             size="sm"
-            className="!rounded-full"
+            className="!rounded-full !text-muted-foreground"
             variant="ghost"
             icon={Cog6ToothIcon}
           >

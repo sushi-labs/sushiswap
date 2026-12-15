@@ -57,7 +57,10 @@ const SwapModeButton = ({
   fullWidth?: boolean
 }) => {
   const widthClassName = fullWidth ? 'w-full' : 'w-auto'
-  const activeClassName = active ? '!bg-background' : '!bg-muted'
+  const activeClassName = active
+    ? '!text-primary !bg-white dark:!bg-muted'
+    : '!text-muted-foreground'
+  const sharedClassName = '!rounded-2xl !bg-muted border border-accent'
 
   if (isSupported) {
     return (
@@ -70,6 +73,7 @@ const SwapModeButton = ({
           className: classNames(
             widthClassName,
             'justify-start',
+            sharedClassName,
             activeClassName,
             className,
           ),
@@ -91,6 +95,7 @@ const SwapModeButton = ({
           disabled
           className={classNames(
             'cursor-not-allowed justify-start',
+            sharedClassName,
             widthClassName,
             activeClassName,
             className,
@@ -152,8 +157,10 @@ export const SwapModeButtons = ({
       variant="ghost"
       disabled={!advancedSupported}
       className={classNames(
-        'flex items-center gap-1',
-        activeAdvancedMode ? '!bg-background' : '!bg-muted',
+        'flex items-center gap-1 !bg-muted !rounded-2xl border border-accent',
+        activeAdvancedMode
+          ? '!text-primary !bg-white dark:!bg-muted'
+          : '!text-muted-foreground',
       )}
     >
       {activeAdvancedMode?.label ?? 'Advanced'}
@@ -163,7 +170,7 @@ export const SwapModeButtons = ({
 
   return (
     <div className="flex items-center justify-between w-full">
-      <div className="flex gap-1 flex-wrap">
+      <div className="flex gap-2 flex-wrap">
         <SwapModeButton
           isSupported={isSupportedChainId(chainId) || isStellarChainId(chainId)}
           path={getStartedHref ?? `${basePath}/swap`}
@@ -201,9 +208,12 @@ export const SwapModeButtons = ({
                         isSupported={isSupported}
                         path={path}
                         active={active}
-                        className={
-                          active ? undefined : '!bg-transparent hover:!bg-muted'
-                        }
+                        className={classNames(
+                          active
+                            ? undefined
+                            : '!bg-transparent hover:!bg-muted',
+                          'border border-transparent',
+                        )}
                         fullWidth
                       >
                         {label}
