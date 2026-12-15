@@ -1,5 +1,6 @@
 /** @vitest-environment jsdom */
 
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, type PropsWithChildren, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import {
@@ -11,6 +12,7 @@ import type { TokenSelectorSelection } from 'src/lib/wagmi/components/token-sele
 import { TokenSelector } from 'src/lib/wagmi/components/token-selector/token-selector'
 import { ChainId } from 'sushi'
 import { EvmChainId, EvmNative, EvmToken } from 'sushi/evm'
+import { STELLAR_EURC, StellarChainId } from 'sushi/stellar'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   type WidgetMode,
@@ -229,12 +231,14 @@ const ethereumToken = new EvmToken({
   decimals: 18,
 })
 let root: Root
+let queryClient: QueryClient
 let container: HTMLDivElement
 let form: UnifiedSwapState
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
 beforeEach(() => {
   vi.clearAllMocks()
+  queryClient = new QueryClient()
   mocks.isMd = true
   mocks.selection.mockReturnValue(baseToken)
   mocks.pair.mockReturnValue([baseToken, baseToken2])
@@ -256,6 +260,7 @@ beforeEach(() => {
 
 afterEach(() => {
   act(() => root.unmount())
+  queryClient.clear()
   container.remove()
 })
 
@@ -265,18 +270,20 @@ function renderSelector(
 ): void {
   act(() =>
     root.render(
-      <UnifiedSwapContext.Provider value={form}>
-        <XSwapRoutingContext.Provider value={routingMode}>
-          <XSwapRoutingLockContext.Provider value={mocks.lock}>
-            <UnifiedSwapTokenSelector
-              side={side}
-              currency={side === 'INPUT' ? ethereumToken : baseToken}
-            >
-              <button type="button">Open selector</button>
-            </UnifiedSwapTokenSelector>
-          </XSwapRoutingLockContext.Provider>
-        </XSwapRoutingContext.Provider>
-      </UnifiedSwapContext.Provider>,
+      <QueryClientProvider client={queryClient}>
+        <UnifiedSwapContext.Provider value={form}>
+          <XSwapRoutingContext.Provider value={routingMode}>
+            <XSwapRoutingLockContext.Provider value={mocks.lock}>
+              <UnifiedSwapTokenSelector
+                side={side}
+                currency={side === 'INPUT' ? ethereumToken : baseToken}
+              >
+                <button type="button">Open selector</button>
+              </UnifiedSwapTokenSelector>
+            </XSwapRoutingLockContext.Provider>
+          </XSwapRoutingContext.Provider>
+        </UnifiedSwapContext.Provider>
+      </QueryClientProvider>,
     ),
   )
 }
@@ -381,6 +388,26 @@ it('commits a foreign token and its chain only when the token is selected', () =
   expect(mocks.selectPair).not.toHaveBeenCalled()
   expect(container.querySelector('[role="dialog"]')).toBeNull()
 })
+
+it.each(['INPUT', 'OUTPUT'] as const)(
+  'caches the selected Stellar %s token and commits its contract address',
+  (side) => {
+    const token = STELLAR_EURC[StellarChainId.STELLAR]
+    mocks.selection.mockReturnValue(token)
+    renderSelector(side)
+    clickButton('Open selector')
+    clickButton(`Network ${token.chainId}`)
+    clickButton('Pick token')
+    expect(mocks.selectToken).toHaveBeenCalledWith(
+      side,
+      token.chainId,
+      token.address,
+    )
+    expect(queryClient.getQueryData(['stellar', 'token', token.address])).toBe(
+      token,
+    )
+  },
+)
 
 it('preserves the native token parameter when selecting a network native currency', () => {
   mocks.selection.mockReturnValue(EvmNative.fromChainId(EvmChainId.BASE))

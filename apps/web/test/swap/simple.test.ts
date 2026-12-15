@@ -2,6 +2,7 @@ import { NativeAddress } from 'src/lib/constants'
 import { Amount, getChainById } from 'sushi'
 import { EvmChainId, EvmNative, USDC, USDT, WBTC } from 'sushi/evm'
 import { MvmChainId } from 'sushi/mvm'
+import { STELLAR_EURC, StellarChainId } from 'sushi/stellar'
 import { graphRequest } from '../api-mocks'
 import { chainId, nativeAmount } from '../constants'
 import { expect, test } from '../fixtures'
@@ -134,6 +135,60 @@ test('retired Aptos is absent from the header and swap network selectors', async
     ).toBeVisible()
   })
 })
+
+for (const side of ['from', 'to'] as const) {
+  test(`keeps a Stellar token outside the routing catalogs on the ${side} side`, async ({
+    page,
+    mocks,
+  }) => {
+    const stellar = StellarChainId.STELLAR
+    const eurc = STELLAR_EURC[stellar]
+    mocks.add(async (request) => {
+      const { pathname } = new URL(request.url)
+      if (pathname === `/price/v1/${stellar}`) return Response.json({})
+      if (pathname !== '/api/graphql') return
+      const { operationName, variables } = graphRequest.parse(
+        await request.json(),
+      )
+      if (Number(variables.chainId) !== stellar) return
+      if (operationName === 'TokenList')
+        return Response.json({
+          data: {
+            tokenList: [
+              {
+                ...eurc.toJSON(),
+                approved: true,
+                approvalStatus: 'APPROVED',
+                stellarMetadata: { issuer: eurc.issuer },
+              },
+            ],
+          },
+        })
+    })
+
+    await page.goto(`/polygon/swap?token0=NATIVE&token1=${usdc.address}`)
+    const selected = page.locator(`#swap-${side}`)
+    const opposite = page.locator(side === 'from' ? '#swap-to' : '#swap-from')
+    const oppositeSymbol = side === 'from' ? usdc.symbol : native.symbol
+    await selected.click()
+    await page.getByRole('button', { name: 'More networks' }).click()
+    await page
+      .getByPlaceholder('Search network', { exact: true })
+      .fill('Stellar')
+    await page.locator(`[testdata-id=network-selector-more-${stellar}]`).click()
+    await page
+      .locator(
+        `[testdata-id=token-selector-chip-${eurc.address.toLowerCase()}] button`,
+      )
+      .click()
+
+    await expect(selected).toHaveText(eurc.symbol)
+    await expect(opposite).toHaveText(oppositeSymbol)
+    await page.reload()
+    await expect(selected).toHaveText(eurc.symbol)
+    await expect(opposite).toHaveText(oppositeSymbol)
+  })
+}
 
 test('selecting a network and token switches swap modes on the same page', async ({
   page,

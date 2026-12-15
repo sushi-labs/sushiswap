@@ -27,7 +27,7 @@ export function NearIntentsCrossChainSwapToken0Input() {
       onChange={setSwapAmount}
       currency={token0}
       loading={isLoadingTokens}
-      currencyLoading={isLoadingTokens}
+      currencyLoading={isLoadingTokens && !token0}
       allowNative={!isStellarChainId(chainId0)}
       label={<SwapInputLabel chainId={chainId0} type="INPUT" />}
       currencies={currenciesByChain[chainId0]}

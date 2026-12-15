@@ -1,7 +1,6 @@
 'use client'
 
-import { StrKey } from '@stellar/stellar-sdk'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { usePathname, useSearchParams } from 'next/navigation'
 import {
   createContext,
@@ -14,13 +13,12 @@ import {
 } from 'react'
 import { Amount } from 'sushi'
 import {
-  isStellarContractAddress,
   STELLAR_USDT0,
   STELLAR_XLM,
   StellarChainId,
   type StellarToken,
 } from 'sushi/stellar'
-import { getTokenByContract } from '~stellar/_common/lib/soroban/token-helpers'
+import { useStellarSwapToken } from '~stellar/_common/lib/hooks/swap/use-stellar-swap-token'
 import SimpleSwapLoading from '~stellar/swap/loading'
 
 interface SimpleSwapProvider {
@@ -69,34 +67,6 @@ type Actions =
   | { type: 'setPriceFetching'; value: boolean }
   | { type: 'setIsTransactionPending'; value: boolean }
 
-function useUrlToken(
-  address: string,
-  fallback: StellarToken,
-): StellarToken | undefined {
-  const validAddress =
-    isStellarContractAddress(address) && StrKey.isValidContract(address)
-  const query = useQuery({
-    queryKey: ['stellar', 'token', address],
-    queryFn: async () => {
-      if (!isStellarContractAddress(address)) {
-        throw new Error('Invalid Stellar token address')
-      }
-      return getTokenByContract(address, { strict: true })
-    },
-    initialData: [
-      STELLAR_XLM[StellarChainId.STELLAR],
-      STELLAR_USDT0[StellarChainId.STELLAR],
-    ].find((token) => token.address === address),
-    enabled: validAddress,
-    staleTime: 900000,
-    refetchOnWindowFocus: false,
-    retry: false,
-  })
-
-  if (!validAddress) return fallback
-  return query.data ?? (query.isError ? fallback : undefined)
-}
-
 export const SimpleSwapProvider: FC<SimpleSwapProvider> = ({ children }) => {
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -113,8 +83,14 @@ export const SimpleSwapProvider: FC<SimpleSwapProvider> = ({ children }) => {
   }, [searchParams])
   const token0Param = (defaultedParams.get('token0') || '').toUpperCase()
   const token1Param = (defaultedParams.get('token1') || '').toUpperCase()
-  let token0 = useUrlToken(token0Param, STELLAR_XLM[StellarChainId.STELLAR])
-  let token1 = useUrlToken(token1Param, STELLAR_USDT0[StellarChainId.STELLAR])
+  let token0 = useStellarSwapToken(
+    token0Param,
+    STELLAR_XLM[StellarChainId.STELLAR],
+  )
+  let token1 = useStellarSwapToken(
+    token1Param,
+    STELLAR_USDT0[StellarChainId.STELLAR],
+  )
   if (token0 && token1 && token0.address === token1.address) {
     const alternate =
       token0.address === STELLAR_USDT0[StellarChainId.STELLAR].address

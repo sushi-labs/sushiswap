@@ -1,5 +1,6 @@
 'use client'
 
+import { useQueryClient } from '@tanstack/react-query'
 import { type ReactElement, useMemo, useState } from 'react'
 import type { SwapTokenSelectorProps } from 'src/lib/swap/swap-token-selector-context'
 import {
@@ -32,6 +33,7 @@ export function UnifiedSwapTokenSelector({
   currency,
 }: SwapTokenSelectorProps): ReactElement | null {
   const form = useUnifiedSwap()
+  const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
   const routingMode = useXSwapRouting()
   useXSwapRoutingLock(routingMode, open)
@@ -55,6 +57,12 @@ export function UnifiedSwapTokenSelector({
         currencyParam(selection[1]),
       )
     } else {
+      if (selection.chainId === StellarChainId.STELLAR) {
+        queryClient.setQueryData(
+          ['stellar', 'token', selection.address],
+          selection,
+        )
+      }
       form?.selectToken(side, selection.chainId, currencyParam(selection))
     }
   }

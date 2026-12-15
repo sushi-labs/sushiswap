@@ -46,7 +46,7 @@ export function TokenSelectorChipBar<TChainId extends TokenSelectorChainId>({
       key={chainId}
       variant={theme}
       wrapperClassName="shrink-0"
-      className="min-h-[82px]"
+      className="min-h-[84px]"
     >
       <div className="grid grid-flow-col auto-cols-max justify-start gap-2">
         {tokens.map(({ token, default: isDefault }) => (
@@ -74,7 +74,7 @@ export function TokenSelectorChipBar<TChainId extends TokenSelectorChainId>({
                 variant={
                   theme === 'perps' ? 'perps-secondary' : secondaryButtonVariant
                 }
-                className="group !h-auto !rounded-lg px-2 py-3 !w-[62px]"
+                className="group !h-auto !rounded-lg px-2 py-3 !w-[62px] !ring-transparent"
                 key={token.id}
                 onClick={() => onSelect(token)}
               >

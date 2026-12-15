@@ -29,6 +29,7 @@ import type {
   NearIntentsQuoteResponse,
   NearIntentsStatusResponse,
 } from '~evm/api/cross-chain/near-intents/schemas'
+import { useStellarSwapToken } from '~stellar/_common/lib/hooks/swap/use-stellar-swap-token'
 import { useRefetchBalances } from '../../../../../_common/ui/balance-provider/use-refetch-balances'
 import {
   useXSwapForm,
@@ -166,8 +167,20 @@ export function NearIntentsXSwapProvider({
   const token0Entry = getCurrencyEntry(chainId0, token0Param)
   const token1Entry = getCurrencyEntry(chainId1, token1Param)
 
-  const token0 = token0Entry?.currency
-  const token1 = token1Entry?.currency
+  // A selected Stellar token can be absent from both routing catalogs.
+  // Resolve its metadata for the form, but only use catalog IDs for quotes.
+  const stellarToken0 = useStellarSwapToken(
+    chainId0 === StellarChainId.STELLAR && !token0Entry
+      ? token0Param
+      : undefined,
+  )
+  const stellarToken1 = useStellarSwapToken(
+    chainId1 === StellarChainId.STELLAR && !token1Entry
+      ? token1Param
+      : undefined,
+  )
+  const token0 = token0Entry?.currency ?? stellarToken0
+  const token1 = token1Entry?.currency ?? stellarToken1
   const token0NearAssetId = token0Entry?.assetId
   const token1NearAssetId = token1Entry?.assetId
 
