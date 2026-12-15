@@ -19,7 +19,7 @@ export function SwitchTokensButton({
         onClick={onClick}
         disabled={disabled}
         className={classNames(
-          'z-10 rounded-full border border-accent bg-background px-7 py-3 shadow-md dark:bg-muted',
+          'z-10 rounded-full border border-accent bg-control px-7 py-3 shadow-[0_4px_16px_rgba(4,2,15,0.05)] backdrop-blur-[20px]',
           !disabled && 'group cursor-pointer transition-shadow hover:shadow-sm',
         )}
       >

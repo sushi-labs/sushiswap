@@ -23,7 +23,7 @@ export const SimpleSwapToken1Input = () => {
       disabled={true}
       type="OUTPUT"
       value={outputSwapTokenAmount}
-      className="border border-accent p-4 bg-muted rounded-2xl"
+      className="border border-field p-4 bg-field rounded-2xl"
       disableInsufficientBalanceError={true}
       label={<SwapInputLabel chainId={token1.chainId} type="OUTPUT" />}
     />

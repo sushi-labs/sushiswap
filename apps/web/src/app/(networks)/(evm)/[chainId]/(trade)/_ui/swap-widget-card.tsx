@@ -32,8 +32,8 @@ function SwapHistoryDialog(): ReactElement {
       <DialogTrigger asChild>
         <Button
           type="button"
-          variant="outline"
-          className="relative text-xs -mt-5 self-center dark:bg-[#333333] dark:hover:bg-accent"
+          variant="blank"
+          className="relative text-xs -mt-5 self-center border border-accent bg-control hover:bg-muted dark:hover:bg-accent"
         >
           <ChevronDownIcon className="size-3.5" aria-hidden="true" />
           Show History

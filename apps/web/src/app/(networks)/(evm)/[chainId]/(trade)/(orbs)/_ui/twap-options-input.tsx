@@ -268,7 +268,7 @@ export const TwapPriceConfigPanel = ({
   isTriggerPrice?: boolean
 }) => {
   return (
-    <div className="border border-accent p-4 bg-muted rounded-2xl space-y-3">
+    <div className="border border-field p-4 bg-field rounded-2xl space-y-3">
       <TwapPriceConfigHeader isTriggerPrice={isTriggerPrice ?? false} />
       {children}
     </div>

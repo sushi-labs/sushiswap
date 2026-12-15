@@ -65,7 +65,7 @@ const DCATradesInput = () => {
       <div
         className={classNames(
           error ? '!bg-red-500/20 !dark:bg-red-900/30' : '',
-          'px-3 py-4 overflow-hidden border border-accent bg-muted rounded-xl',
+          'px-3 py-4 overflow-hidden border border-field bg-field rounded-xl',
         )}
       >
         <TextField
@@ -135,7 +135,7 @@ const DCAIntervalInput = () => {
       <div
         className={classNames(
           fillDelayError ? '!bg-red-500/20 !dark:bg-red-900/30' : '',
-          'px-3 py-2 overflow-hidden border border-accent bg-muted rounded-xl flex justify-between items-center',
+          'px-3 py-2 overflow-hidden border border-field bg-field rounded-xl flex justify-between items-center',
         )}
       >
         <TextField

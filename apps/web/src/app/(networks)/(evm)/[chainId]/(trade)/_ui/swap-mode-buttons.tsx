@@ -39,28 +39,38 @@ const ADVANCED_MODES: readonly {
   { segment: 'take-profit', label: 'Take Profit', protocol: 'twap' },
 ]
 
+function modeButtonClassName(active: boolean): string {
+  return classNames(
+    '!rounded-2xl border border-accent disabled:!opacity-100',
+    active
+      ? 'bg-control text-primary'
+      : 'bg-muted text-muted-foreground dark:bg-control',
+  )
+}
+
 const SwapModeButton = ({
   isSupported,
   path,
   prefetch,
   active,
   children,
-  className,
-  fullWidth = false,
+  menuItem = false,
 }: {
   isSupported: boolean
   path: string
   prefetch?: boolean
-  active?: boolean
+  active: boolean
   children: ReactNode
-  className?: string
-  fullWidth?: boolean
+  menuItem?: boolean
 }) => {
-  const widthClassName = fullWidth ? 'w-full' : 'w-auto'
-  const activeClassName = active
-    ? '!text-primary !bg-white dark:!bg-muted'
-    : '!text-muted-foreground'
-  const sharedClassName = '!rounded-2xl !bg-muted border border-accent'
+  const className = menuItem
+    ? classNames(
+        'w-full !rounded-2xl border border-transparent',
+        active
+          ? 'bg-background text-primary dark:bg-muted'
+          : 'text-muted-foreground hover:bg-muted',
+      )
+    : modeButtonClassName(active)
 
   if (isSupported) {
     return (
@@ -69,14 +79,8 @@ const SwapModeButton = ({
         prefetch={prefetch}
         aria-current={active ? 'page' : undefined}
         className={buttonVariants({
-          variant: 'ghost',
-          className: classNames(
-            widthClassName,
-            'justify-start',
-            sharedClassName,
-            activeClassName,
-            className,
-          ),
+          variant: 'blank',
+          className: classNames('justify-start', className),
         })}
       >
         {children}
@@ -90,16 +94,10 @@ const SwapModeButton = ({
         <PathnameButton
           pathname={path}
           active={active}
-          activeVariant="ghost"
+          activeVariant="blank"
           size="default"
           disabled
-          className={classNames(
-            'cursor-not-allowed justify-start',
-            sharedClassName,
-            widthClassName,
-            activeClassName,
-            className,
-          )}
+          className={classNames('cursor-not-allowed justify-start', className)}
         >
           {children}
         </PathnameButton>
@@ -154,13 +152,11 @@ export const SwapModeButtons = ({
   const advancedTrigger = (
     <Button
       size="default"
-      variant="ghost"
+      variant="blank"
       disabled={!advancedSupported}
       className={classNames(
-        'flex items-center gap-1 !bg-muted !rounded-2xl border border-accent',
-        activeAdvancedMode
-          ? '!text-primary !bg-white dark:!bg-muted'
-          : '!text-muted-foreground',
+        'flex items-center gap-1',
+        modeButtonClassName(Boolean(activeAdvancedMode)),
       )}
     >
       {activeAdvancedMode?.label ?? 'Advanced'}
@@ -208,13 +204,7 @@ export const SwapModeButtons = ({
                         isSupported={isSupported}
                         path={path}
                         active={active}
-                        className={classNames(
-                          active
-                            ? undefined
-                            : '!bg-transparent hover:!bg-muted',
-                          'border border-transparent',
-                        )}
-                        fullWidth
+                        menuItem
                       >
                         {label}
                       </SwapModeButton>

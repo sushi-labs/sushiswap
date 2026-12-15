@@ -48,7 +48,7 @@ export function CowLimitPriceField({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-col gap-3 border border-accent p-4 bg-muted rounded-2xl">
+      <div className="flex flex-col gap-3 border border-field p-4 bg-field rounded-2xl">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Label
             htmlFor="cow-limit-price"

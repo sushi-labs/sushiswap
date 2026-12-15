@@ -182,14 +182,16 @@ function CurrencyInput<
       <Button
         data-state={currencyLoading ? 'inactive' : 'active'}
         size="lg"
-        variant={currency ? 'secondary' : 'default'}
+        variant={currency ? 'blank' : 'default'}
         id={id}
         type="button"
         className={classNames(
-          currency ? 'pl-2 pr-3' : '',
+          currency
+            ? 'pl-2 pr-3 border border-field bg-control hover:bg-muted focus:bg-accent dark:border-transparent dark:hover:bg-accent black:bg-muted black:hover:bg-accent'
+            : 'dark:!bg-control',
           networks || SwapTokenSelector ? '!h-11' : '',
           currencyClassName,
-          '!rounded-full data-[state=inactive]:hidden data-[state=active]:flex dark:!bg-[#333333] dark:!border-transparent  ',
+          '!rounded-full data-[state=inactive]:hidden data-[state=active]:flex',
         )}
       >
         {currency ? (

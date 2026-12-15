@@ -21,7 +21,7 @@ export const SwapWidgetToken1Input = () => {
       id="swap-to"
       type="OUTPUT"
       disabled
-      className="border border-accent p-4 bg-muted rounded-2xl"
+      className="border border-field p-4 bg-field rounded-2xl"
       value={quote?.amountOut?.toSignificant() ?? ''}
       chainId={chainId}
       onSelect={setToken1}

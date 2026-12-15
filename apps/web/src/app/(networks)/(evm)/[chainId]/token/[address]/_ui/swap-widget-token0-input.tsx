@@ -14,7 +14,7 @@ export const SwapWidgetToken0Input = () => {
     <CurrencyInput
       id="swap-from"
       type="INPUT"
-      className="border border-accent p-4 bg-muted rounded-2xl"
+      className="border border-field p-4 bg-field rounded-2xl"
       chainId={chainId}
       onSelect={setToken0}
       value={swapAmountString}

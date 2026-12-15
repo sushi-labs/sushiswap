@@ -31,7 +31,7 @@ function SimpleSwapWidgetSkeleton({
               <span className="flex text-xs text-primary">From:</span>
             )
           }
-          className="border border-accent p-4 bg-muted rounded-2xl"
+          className="border border-field p-4 bg-field rounded-2xl"
         />
         <SwitchTokensButton disabled />
         <div className="flex flex-col">
@@ -44,7 +44,7 @@ function SimpleSwapWidgetSkeleton({
                 <span className="flex text-xs text-primary">To:</span>
               )
             }
-            className="border border-accent p-4 bg-muted rounded-2xl"
+            className="border border-field p-4 bg-field rounded-2xl"
           />
           <SkeletonBox className="mt-4 mb-2 w-full h-[52px] !rounded-full" />
         </div>

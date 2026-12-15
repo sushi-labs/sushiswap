@@ -37,7 +37,7 @@ export function CowLimitInputs({
       <CurrencyInput
         id="cow-sell"
         type="INPUT"
-        className="border border-accent p-4 bg-muted rounded-2xl"
+        className="border border-field p-4 bg-field rounded-2xl"
         value={swapAmountString}
         onChange={setSwapAmount}
         currency={token0}
@@ -56,7 +56,7 @@ export function CowLimitInputs({
       <CurrencyInput
         id="cow-buy"
         type="OUTPUT"
-        className="border border-accent p-4 bg-muted rounded-2xl"
+        className="border border-field p-4 bg-field rounded-2xl"
         value={buyAmountString}
         onChange={setBuyAmount}
         currency={token1}

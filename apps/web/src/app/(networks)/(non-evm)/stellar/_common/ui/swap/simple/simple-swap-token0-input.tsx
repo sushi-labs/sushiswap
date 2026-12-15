@@ -87,7 +87,7 @@ export const SimpleSwapToken0Input = () => {
       currency={token0}
       value={String(amount)}
       onChange={setAmount}
-      className="border border-accent p-4 bg-muted rounded-2xl"
+      className="border border-field p-4 bg-field rounded-2xl"
       label={<SwapInputLabel chainId={token0.chainId} type="INPUT" />}
     />
   )

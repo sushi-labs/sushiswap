@@ -24,7 +24,7 @@ export function XSwapCurrencyInput<
       <CurrencyInput
         {...props}
         className={classNames(
-          'border border-accent p-4 bg-muted rounded-2xl',
+          'border border-field p-4 bg-field rounded-2xl',
           className,
         )}
       />

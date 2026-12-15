@@ -23,7 +23,7 @@ export const TwapToken0Input = () => {
       id="swap-from"
       type="INPUT"
       className={classNames(
-        'border border-accent p-4 bg-muted rounded-2xl',
+        'border border-field p-4 bg-field rounded-2xl',
         minTradeSizeError ? '!bg-red-500/20 !dark:bg-red-900/30' : '',
       )}
       chainId={chainId}

@@ -27,7 +27,7 @@ function CurrencyInputSkeleton({
       <div className="relative flex items-center gap-4 py-1">
         {showTokenDetails ? (
           <div
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-accent bg-secondary pl-2 pr-3"
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-field bg-control pl-2 pr-3 dark:border-transparent black:bg-muted"
             aria-hidden="true"
           >
             <SkeletonCircle radius={28} />
