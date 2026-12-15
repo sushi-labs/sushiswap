@@ -212,6 +212,16 @@ html[class="dark"] *.scroll::-webkit-scrollbar-thumb {
 }
 
 @layer utilities {
+  /* Next.js can hide a cached route by setting display: none on it or a parent. */
+  html:has(
+    .root-scrollbar-gutter-auto:not(
+        [style*="display: none"],
+        [style*="display: none"] *
+      )
+  ) {
+    scrollbar-gutter: auto;
+  }
+
   .bg-field {
     background-color: var(--field);
   }

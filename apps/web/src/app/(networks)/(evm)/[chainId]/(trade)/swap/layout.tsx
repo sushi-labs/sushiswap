@@ -35,7 +35,9 @@ export default async function SwapLayout(props: {
   return (
     <>
       <Header chainId={chainId} />
-      <main className="p-4 mt-8 lg:mt-16 mb-[86px] ">{children}</main>
+      <main className="p-4 mt-8 lg:mt-16 mb-[86px] max-md:root-scrollbar-gutter-auto">
+        {children}
+      </main>
     </>
   )
 }

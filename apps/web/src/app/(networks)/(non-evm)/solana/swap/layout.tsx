@@ -16,7 +16,9 @@ export default function SwapLayout({
   return (
     <SwapProviders>
       <Header />
-      <main className="lg:p-4 mt-16 mb-[86px] animate-slide">{children}</main>
+      <main className="lg:p-4 mt-16 mb-[86px] animate-slide max-md:root-scrollbar-gutter-auto">
+        {children}
+      </main>
     </SwapProviders>
   )
 }
