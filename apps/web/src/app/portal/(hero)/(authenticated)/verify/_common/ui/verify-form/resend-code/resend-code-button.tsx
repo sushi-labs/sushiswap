@@ -1,13 +1,12 @@
 'use client'
 
-import { Button, Loader } from '@sushiswap/ui'
-import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
-import { FailedMarkIcon } from '@sushiswap/ui/icons/failed-mark-icon'
+import { Button } from '@sushiswap/ui'
+import { StatusIcon } from '@sushiswap/ui/icons/status-icon'
 import { useMutation } from '@tanstack/react-query'
 import { resendCodeAction } from './resend-code-action'
 
 export function ResendCodeButton() {
-  const { mutate, isSuccess, error, isPending } = useMutation({
+  const { mutate, status } = useMutation({
     mutationKey: ['resend-code'],
     mutationFn: async () => {
       const result = await resendCodeAction()
@@ -24,13 +23,11 @@ export function ResendCodeButton() {
       fullWidth
       type="button"
       variant="secondary"
-      disabled={isPending || isSuccess}
+      disabled={status === 'pending' || status === 'success'}
       className="space-x-1 flex items-center"
     >
       <span>Resend Code</span>
-      {isPending && <Loader />}
-      {isSuccess && <CheckMarkIcon width={16} />}
-      {error && <FailedMarkIcon width={16} />}
+      {status !== 'idle' && <StatusIcon status={status} className="size-4" />}
     </Button>
   )
 }

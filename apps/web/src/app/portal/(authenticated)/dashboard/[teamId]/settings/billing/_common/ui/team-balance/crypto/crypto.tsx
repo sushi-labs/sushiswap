@@ -10,8 +10,8 @@ import {
   Tabs,
   TabsContent,
 } from '@sushiswap/ui'
-import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
+import { StatusIcon } from '@sushiswap/ui/icons/status-icon'
 import { useQuery } from '@tanstack/react-query'
 import type { SendTransactionReturnType } from '@wagmi/core'
 import { useRouter } from 'next/navigation'
@@ -319,12 +319,14 @@ function Steps({ steps }: { steps: { text: string; completed: boolean }[] }) {
         <React.Fragment key={i}>
           <div
             className={classNames(
-              step.completed ? 'bg-blue-500' : 'border-opacity-50',
+              !step.completed && 'border-2 border-blue-500 border-opacity-50',
               lastCompleted + 1 === i && 'animate-pulse',
-              'h-10 w-10 rounded-full border-blue-500 border-2 flex-shrink-0 relative flex justify-center items-center',
+              'size-10 rounded-full shrink-0 relative flex justify-center items-center',
             )}
           >
-            {step.completed && <CheckMarkIcon className="!text-transparent" />}
+            {step.completed && (
+              <StatusIcon status="success" className="size-full" />
+            )}
             <div className="absolute top-12 text-sm">{step.text}</div>
           </div>
           {steps.length - 1 !== i && (

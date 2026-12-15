@@ -8,16 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('@sushiswap/ui', () => ({
   Button: ({ children }: PropsWithChildren) => children,
   Dots: ({ children }: PropsWithChildren) => children,
-  Loader: () => null,
   classNames: (...values: unknown[]) => values.filter(Boolean).join(' '),
-}))
-
-vi.mock('@sushiswap/ui/icons/check-mark-icon', () => ({
-  CheckMarkIcon: () => null,
-}))
-
-vi.mock('@sushiswap/ui/icons/failed-mark-icon', () => ({
-  FailedMarkIcon: () => null,
 }))
 
 vi.mock('./xswap-provider', () => ({

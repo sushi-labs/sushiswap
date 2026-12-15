@@ -1,7 +1,6 @@
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid'
-import { Button, Dots, Loader } from '@sushiswap/ui'
-import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
-import { FailedMarkIcon } from '@sushiswap/ui/icons/failed-mark-icon'
+import { Button, Dots } from '@sushiswap/ui'
+import { StatusIcon } from '@sushiswap/ui/icons/status-icon'
 import { type FC, type ReactNode, type RefObject, useMemo } from 'react'
 import type { LifiXSwapSupportedChainId } from 'src/config'
 import { getChainById, shortenAddress } from 'sushi'
@@ -331,34 +330,6 @@ export const failedState = (state: {
   return state.source === StepState.Failed
 }
 
-const Completed = ({ partial }: { partial: boolean }) => {
-  return (
-    <div className="flex w-10 h-10 justify-center items-center">
-      <CheckMarkIcon
-        width={40}
-        height={40}
-        className={partial ? '!text-yellow' : ''}
-      />
-    </div>
-  )
-}
-
-const Failed = () => {
-  return (
-    <div className="flex w-10 h-10 justify-center items-center">
-      <FailedMarkIcon width={40} height={40} />
-    </div>
-  )
-}
-
-const Loading = () => (
-  <Loader
-    circleClassName="!text-pink/[0.15]"
-    className="!text-pink"
-    size={40}
-  />
-)
-
 const Pending: FC<{ children: ReactNode }> = ({ children }) => {
   return (
     <div className="text-lg w-10 h-10 rounded-full flex justify-center items-center bg-secondary text-muted-foreground font-semibold">
@@ -383,9 +354,21 @@ export const GetStateComponent = ({
   index: number
 }) => {
   if (state === StepState.NotStarted) return <Pending>{index}</Pending>
-  if (state === StepState.Sign) return <Loading />
-  if (state === StepState.Pending) return <Loading />
-  if (state === StepState.Success) return <Completed partial={false} />
-  if (state === StepState.Failed) return <Failed />
-  return <Completed partial={true} />
+  if (state === StepState.Sign || state === StepState.Pending) {
+    return <StatusIcon status="pending" className="size-10" />
+  }
+  if (state === StepState.PartialSuccess) {
+    return (
+      <StatusIcon
+        status="success"
+        className="size-10 bg-yellow/10 text-yellow-700 dark:text-yellow black:text-yellow"
+      />
+    )
+  }
+  return (
+    <StatusIcon
+      status={state === StepState.Success ? 'success' : 'error'}
+      className="size-10"
+    />
+  )
 }

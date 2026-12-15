@@ -103,12 +103,6 @@ vi.mock('src/lib/wallet/hooks/use-account', () => ({
 vi.mock('src/lib/wallet/namespaces/namespace-for-chain-id', () => ({
   getNamespaceForChainId: () => 'evm',
 }))
-vi.mock('@sushiswap/ui/icons/check-mark-icon', () => ({
-  CheckMarkIcon: () => null,
-}))
-vi.mock('@sushiswap/ui/icons/failed-mark-icon', () => ({
-  FailedMarkIcon: () => null,
-}))
 vi.mock('src/lib/transaction-dialog', () => ({
   DialogProvider: ({ children }: PropsWithChildren) => children,
   DialogReview: ({
@@ -157,7 +151,6 @@ vi.mock('@sushiswap/ui', () => {
     DialogClose: Block,
     Dots: Block,
     Message: Block,
-    Loader: () => null,
     classNames: (...values: unknown[]) => values.filter(Boolean).join(' '),
   }
 })

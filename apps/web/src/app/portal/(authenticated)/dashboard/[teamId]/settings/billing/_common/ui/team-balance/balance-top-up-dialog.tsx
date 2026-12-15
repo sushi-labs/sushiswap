@@ -22,7 +22,7 @@ import {
   TextField,
   useForm,
 } from '@sushiswap/ui'
-import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
+import { StatusIcon } from '@sushiswap/ui/icons/status-icon'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useCallback, useState } from 'react'
@@ -138,7 +138,7 @@ function Voucher({ teamId }: { teamId: string }) {
           })}
           .
         </span>
-        <CheckMarkIcon width={40} height={40} />
+        <StatusIcon status="success" className="size-10" />
       </TabsContent>
     </Tabs>
   )
