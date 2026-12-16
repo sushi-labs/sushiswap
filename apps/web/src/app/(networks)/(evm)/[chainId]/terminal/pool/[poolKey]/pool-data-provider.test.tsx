@@ -2,6 +2,7 @@
 
 import {
   getTerminalHolders,
+  getTerminalHook,
   getTerminalMarket,
   getTerminalTokenSecurity,
   type TerminalDefinition,
@@ -16,6 +17,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { validatedKey } from './definition'
 import { HolderInsights } from './holders/holder-insights'
 import { HolderTable } from './holders/holder-table'
+import { HookInsights } from './hook/hook-insights'
+import { HookRates } from './hook/hook-rates'
 import { BasicInfo } from './market/basic-info'
 import { MarketActivity } from './market/market-activity'
 import { PoolHeader } from './market/pool-header'
@@ -24,8 +27,12 @@ import { PoolDataProvider, usePoolTrades } from './pool-data-provider'
 vi.mock('@sushiswap/graph-client/data-api', () => ({
   getTerminalMarket: vi.fn(),
   getTerminalHolders: vi.fn(),
+  getTerminalHook: vi.fn(),
   getTerminalTokenSecurity: vi.fn(),
   getTerminalTrades: vi.fn(),
+}))
+vi.mock('src/lib/wagmi/hooks/block/use-current-block-timestamp', () => ({
+  useCurrentBlockTimestamp: () => ({ data: 1008n }),
 }))
 vi.mock('src/lib/constants', () => ({
   SUSHI_DATA_API_HOST: 'https://data.example',
@@ -55,7 +62,7 @@ const definition: TerminalDefinition = {
   chainId,
   dex: 'sushi',
   deployment: 'sushiswap-v3',
-  fee: { rate: 3000 },
+  fee: 3000,
   quoteToken: token0.address,
   token0,
   token1,
@@ -124,12 +131,19 @@ function stat(label: string) {
   )?.nextElementSibling?.textContent
 }
 
-async function renderPool(children: ReactNode, trades = initialTrades) {
+async function renderPool(
+  children: ReactNode,
+  trades = initialTrades,
+  pool: TerminalDefinition = definition,
+  market = initialMarket,
+) {
   await act(async () =>
     root.render(
       <QueryClientProvider client={client}>
         <PoolDataProvider
-          {...{ chainId, definition, initialMarket }}
+          chainId={chainId}
+          definition={pool}
+          initialMarket={market}
           initialTrades={trades}
         >
           {children}
@@ -319,6 +333,7 @@ it('keeps holder data live even before the insights panel mounts', async () => {
     verified: true,
     firstBuyers: { count: 100, holding: 24 },
     honeypot: {
+      hookTrades: [],
       status: 'HONEYPOT',
       reasons: ['SELL_BLOCKED'],
       buyTax: 0,
@@ -460,3 +475,206 @@ it('keeps the holders scroller and its offset when a live snapshot arrives', asy
   expect(getScroller()?.scrollTop).toBe(320)
   expect(getScroller()).toBe(scroller)
 })
+
+it.each([true, false])(
+  'orients hook rates, matches simulation by pool and hook and handles withdrawn predictions (token0 quote: %s)',
+  async (quote0) => {
+    const manager = definition.address
+    const protocolPoolId = `0x${'1'.repeat(64)}` as const
+    const key = validatedKey(chainId, `${chainId}:${manager}:${protocolPoolId}`)
+    const pool = {
+      ...definition,
+      key,
+      manager,
+      protocolPoolId,
+      tickSpacing: 60,
+      __typename: 'TerminalUniswapV4Pool',
+      fee: 0,
+      hook: {
+        address: token0.address,
+        capabilities: [
+          'SET_SWAP_FEE',
+          'CHANGE_SWAP_AMOUNTS',
+          'BLOCK_SWAPS',
+          'BLOCK_LIQUIDITY_REMOVALS',
+        ],
+      },
+    } satisfies TerminalDefinition
+    const address = pool.hook.address
+    const quoteToken = quote0 ? token0.address : token1.address
+    const buy = {
+      succeeded: true,
+      poolFee: 0.003,
+      extraCost: 0.02,
+      filled: 0.8,
+      gasSensitive: true,
+    }
+    const wrong = {
+      pool: key,
+      hook: address,
+      blockNumberAdvanced: null,
+      buy: { ...buy, extraCost: 0.98 },
+      sell: null,
+    }
+    vi.mocked(getTerminalTokenSecurity).mockResolvedValue({
+      verified: true,
+      firstBuyers: null,
+      honeypot: {
+        hookTrades: [
+          { ...wrong, pool: definition.key },
+          { ...wrong, hook: manager },
+          {
+            ...wrong,
+            buy: quote0 ? buy : { ...buy, filled: 0 },
+            sell: quote0 ? { ...buy, succeeded: false } : null,
+          },
+        ],
+        status: 'CAUTION',
+        reasons: [],
+        buyTax: 0.7,
+        sellTax: null,
+        transferTax: null,
+        holdersChecked: 0,
+        holdersBlocked: 0,
+        buyers: 0,
+        sellers: 0,
+        powers: [],
+        proxy: null,
+        rulesSource: null,
+        blockNumber: '123',
+        checkedAt: 1_700_000_000,
+        override: null,
+      },
+    })
+    vi.mocked(getTerminalHook).mockResolvedValue({
+      address,
+      description:
+        'This hook adjusts the swap fee based on recent trading activity.',
+      streamCursor: 'hook-1',
+      swapFee: {
+        lastRate: 5000,
+        nextRate: {
+          zeroForOne: [{ op: 'CONST', args: [], value: '3000' }],
+          oneForZero: [{ op: 'CONST', args: [], value: '10000' }],
+        },
+      },
+      charge: {
+        currency: token1.address,
+        rate: [{ op: 'TIMESTAMP', args: [], value: null }],
+      },
+      info: {
+        poolCount: 3,
+        firstSeenBlock: '42',
+        contract: {
+          freshness: 'CURRENT',
+          observedAt: 1700000200,
+          observedBlock: '150',
+          proxy: 'EIP1967',
+          owner: { address: manager, kind: 'ACCOUNT' },
+          sourceMatch: 'SOURCIFY_EXACT',
+          implementation: token1.address,
+          beacon: null,
+          codeHash: protocolPoolId,
+        },
+      },
+    })
+    vi.mocked(getTerminalMarket).mockResolvedValue({
+      ...initialMarket,
+      pool: { ...initialMarket.pool, quoteToken },
+    })
+    await renderPool(
+      <>
+        <HookInsights hook={pool.hook} />
+        <HolderInsights />
+        <BasicInfo />
+      </>,
+      initialTrades,
+      pool,
+      { ...initialMarket, pool: { ...initialMarket.pool, quoteToken } },
+    )
+    await act(flushQueryUpdates)
+    expect(getTerminalTokenSecurity).toHaveBeenCalledOnce()
+    expect(stat('Pool fee')).toBe('Dynamic fee')
+    expect(stat('Est. buy fee')).toBe(quote0 ? '0.3%' : '1%')
+    expect(stat('Est. sell fee')).toBe(quote0 ? '1%' : '0.3%')
+    expect(stat('Est. hook charge')).toBe('0.1008% BASE')
+    expect(container.textContent).toContain(
+      'This hook adjusts the swap fee based on recent trading activity.',
+    )
+    expect(container.textContent).not.toMatch(/Live|Connecting/)
+    const explorer = container.querySelector('h2 a')
+    expect(explorer?.getAttribute('href')).toContain(`/address/${address}`)
+    expect(explorer?.classList.contains('text-muted-foreground')).toBe(true)
+    expect(explorer?.querySelector('svg')).toBeTruthy()
+    expect(explorer?.getAttribute('title')).toContain('explorer')
+    expect(container.textContent).toContain(
+      quote0 ? 'Simulated sell failed' : 'Simulated buy had no fill',
+    )
+    expect(container.querySelector('table')).toBeNull()
+    const trigger = Array.from(container.querySelectorAll('button')).find(
+      (button) => button.textContent === 'Security details',
+    )
+    expect(trigger?.getAttribute('aria-expanded')).toBe('false')
+    if (quote0) {
+      const hover = new MouseEvent('pointerover', { bubbles: true })
+      Object.defineProperty(hover, 'pointerType', { value: 'mouse' })
+      await act(async () => trigger?.dispatchEvent(hover))
+    } else {
+      await act(async () => trigger?.click())
+    }
+    const details = document.querySelector(
+      '[role="dialog"][aria-label="Pool hook security details"]',
+    )
+    expect(details?.textContent).toContain('Block liquidity withdrawals')
+    expect(details?.textContent).not.toMatch(/Technical details|Code hash/)
+    expect(details?.querySelector('details')).toBeNull()
+    expect(details?.textContent).toContain('Observation block150')
+    expect(details?.textContent).toContain('Block 123')
+    const rows = details?.querySelectorAll('tbody tr') ?? []
+    expect(rows).toHaveLength(quote0 ? 2 : 1)
+    expect(rows[0]?.textContent).toBe(quote0 ? 'Buy80%0.3%2%' : 'BuyNo fill——')
+    if (quote0) expect(rows[1]?.textContent).toBe('SellFailed——')
+    const source = Source.instances.find(({ url }) =>
+      url.pathname.endsWith('/hooks'),
+    )
+    expect(source?.url.searchParams.get('pool')).toBe(key)
+    await act(async () => {
+      source?.dispatchEvent(
+        new MessageEvent('hook.update', {
+          data: JSON.stringify({
+            streamCursor: 'hook-1',
+            swapFee: { lastRate: 2500, nextRate: null },
+            charge: null,
+          }),
+        }),
+      )
+      await flushQueryUpdates()
+    })
+    expect(stat('Last swap fee')).toBe('0.25%')
+    expect(stat('Est. buy fee')).toBeUndefined()
+    expect(stat('Est. hook charge')).toBe('—')
+    await act(async () => {
+      source?.dispatchEvent(new Event('hook.reset'))
+      await flushQueryUpdates()
+    })
+    expect(getTerminalHook).toHaveBeenCalledTimes(2)
+    expect(stat('Est. hook charge')).toBe('0.1008% BASE')
+  },
+)
+
+it.each([
+  [true, '—'],
+  [false, undefined],
+])(
+  'shows an unknown hook charge but hides an impossible one (can charge: %s)',
+  async (canCharge, expected) => {
+    await renderPool(
+      <HookRates
+        canCharge={canCharge}
+        charge={null}
+        swapFee={{ lastRate: 2500, nextRate: null }}
+      />,
+    )
+    expect(stat('Est. hook charge')).toBe(expected)
+  },
+)

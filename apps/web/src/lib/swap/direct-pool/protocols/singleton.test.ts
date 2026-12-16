@@ -254,8 +254,8 @@ describe('singleton direct swaps', () => {
       manager: uniswapManager,
       protocolPoolId,
       tickSpacing,
-      hooks,
-      fee: { baseRate: 3000 },
+      hook: { address: hooks, capabilities: ['SET_SWAP_FEE'] },
+      fee: 0,
       quoteToken: evmNativeAddress,
       token0: {
         address: evmNativeAddress,
@@ -286,7 +286,10 @@ describe('singleton direct swaps', () => {
     expect(
       resolveDirectPool({
         ...params,
-        directPool: { ...definition, fee: { rate: feeTier } },
+        directPool: {
+          ...definition,
+          hook: { ...definition.hook, capabilities: [] },
+        },
       }),
     ).toBeUndefined()
 
@@ -294,9 +297,9 @@ describe('singleton direct swaps', () => {
       ...definition,
       __typename: 'TerminalPancakeSwapInfinityPool' as const,
       manager: infinityManager,
-      hooks: zeroAddress,
+      hook: null,
       protocolPoolId: infinityPool.poolId,
-      fee: { rate: feeTier },
+      fee: feeTier,
       parameters,
       deployment: 'sushi-v4-robinhood',
     }

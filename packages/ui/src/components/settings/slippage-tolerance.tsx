@@ -105,7 +105,13 @@ export const SlippageTolerance: FC<{
             isPerps && '!bg-white/[0.06]',
           )}
         />
-        <div className="flex justify-between gap-[60px]">
+        <div
+          className={classNames(
+            'flex justify-between gap-[60px]',
+            isAuto && 'items-center',
+            !isAuto && (warning ? 'mb-2' : 'mb-3'),
+          )}
+        >
           <div className="flex flex-col gap-2">
             <Label
               className={classNames(
@@ -153,7 +159,7 @@ export const SlippageTolerance: FC<{
                 </HoverCardContent>
               </HoverCardPrimitive.Portal>
             </Label>
-            <span className="text-sm text-red mb-2">{warning}</span>
+            {warning && <span className="text-sm text-red">{warning}</span>}
           </div>
           <span
             className={classNames(

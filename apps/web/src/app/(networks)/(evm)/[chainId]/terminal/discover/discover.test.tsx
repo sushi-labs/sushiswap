@@ -78,7 +78,7 @@ function page(
           deployment: 'sushiswap-v3',
           dex: 'sushi',
           quoteToken: token.address,
-          fee: { rate: 3000 },
+          fee: 3000,
           token0: token,
           token1: token,
         },

@@ -24,7 +24,7 @@ export function followTerminalStream<K extends StreamKind>({
   initial: StreamSnapshot<NoInfer<K>>
   replace: (snapshot: StreamSnapshot<NoInfer<K>>) => void
   update: (payload: StreamUpdate<NoInfer<K>>) => void
-  status: (connected: boolean) => void
+  status?: (connected: boolean) => void
   onReset?: () => void
 }): () => void {
   const descriptor = terminalStreams[kind]
@@ -34,7 +34,7 @@ export function followTerminalStream<K extends StreamKind>({
   function recover() {
     source?.close()
     source = undefined
-    status(false)
+    status?.(false)
     onReset?.()
     let attempts = 0
     async function refresh() {
@@ -72,11 +72,11 @@ export function followTerminalStream<K extends StreamKind>({
     const next = new EventSource(url)
     source = next
     next.onopen = () => {
-      if (source === next) status(true)
+      if (source === next) status?.(true)
     }
     next.onerror = () => {
       if (source !== next) return
-      status(false)
+      status?.(false)
       if (next.readyState === EventSource.CLOSED) recover()
     }
     next.addEventListener(`${kind}.update`, (event) => {

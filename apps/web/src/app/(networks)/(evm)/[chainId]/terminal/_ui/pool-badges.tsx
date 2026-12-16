@@ -1,4 +1,3 @@
-import type { TerminalDefinition } from '@sushiswap/graph-client/data-api'
 import { Chip } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
 import { poolFeeLabel, protocolLabel } from '../_lib/protocol'
@@ -10,9 +9,7 @@ const pillClassName =
 export function PoolBadges({
   pool,
 }: {
-  pool: Pick<TerminalDefinition, '__typename' | 'dex'> & {
-    fee: Parameters<typeof poolFeeLabel>[0]
-  }
+  pool: Parameters<typeof poolFeeLabel>[0]
 }): ReactElement {
   return (
     <>
@@ -20,7 +17,7 @@ export function PoolBadges({
         {protocolLabel(pool)}
       </Chip>
       <Chip variant="muted" className={pillClassName}>
-        {poolFeeLabel(pool.fee)}
+        {poolFeeLabel(pool)}
       </Chip>
     </>
   )

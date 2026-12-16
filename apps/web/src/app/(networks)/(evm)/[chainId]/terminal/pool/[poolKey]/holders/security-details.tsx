@@ -4,15 +4,9 @@ import {
   ShieldExclamationIcon,
 } from '@heroicons/react/24/outline'
 import type { TerminalTokenSecurity } from '@sushiswap/graph-client/data-api'
-import { Popover, PopoverContent, PopoverTrigger } from '@sushiswap/ui'
-import {
-  type PointerEvent,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
-import { formatCount, formatShare } from '../../../_lib/format'
+import type { ReactNode } from 'react'
+import { formatCheckTime, formatCount, formatShare } from '../../../_lib/format'
+import { Detail, InsightPopover } from '../insight-popover'
 
 type Report = NonNullable<TerminalTokenSecurity['honeypot']>
 
@@ -91,173 +85,122 @@ const powers = {
   EXEMPTIONS: 'Exempt wallets',
 } satisfies Record<Report['powers'][number], string>
 
-const checkedAtFormatter = new Intl.DateTimeFormat('en', {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-})
-
 export function SecurityDetails({
   report,
 }: {
   report: Report | null | undefined
 }): ReactNode {
-  const [open, setOpen] = useState(false)
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-
-  useEffect(() => () => clearTimeout(closeTimer.current), [])
-
   if (!report) return '—'
 
   const status = statuses[report.status]
   const StatusIcon = status.icon
 
-  function openOnHover(event: PointerEvent): void {
-    if (event.pointerType !== 'mouse') return
-    clearTimeout(closeTimer.current)
-    setOpen(true)
-  }
-
-  function closeAfterHover(event: PointerEvent): void {
-    if (event.pointerType !== 'mouse') return
-    clearTimeout(closeTimer.current)
-    closeTimer.current = setTimeout(() => setOpen(false), 200)
-  }
-
-  function changeOpen(nextOpen: boolean): void {
-    clearTimeout(closeTimer.current)
-    setOpen(nextOpen)
-  }
-
   return (
-    <Popover open={open} onOpenChange={changeOpen}>
-      <PopoverTrigger asChild>
-        <button
-          type="button"
-          className={`cursor-help underline decoration-dotted underline-offset-4 ${status.tone}`}
-          onPointerEnter={openOnHover}
-          onPointerLeave={closeAfterHover}
-          onClick={(event) => {
-            if (
-              'pointerType' in event.nativeEvent &&
-              event.nativeEvent.pointerType === 'mouse'
-            ) {
-              event.preventDefault()
-            }
-          }}
-        >
-          {status.label}
-        </button>
-      </PopoverTrigger>
-      <PopoverContent
-        side="top"
-        align="end"
-        aria-label="Token security check"
-        className="!w-96 !p-0 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain text-left text-sm !shadow-xl black:!bg-black"
-        onPointerEnter={openOnHover}
-        onPointerLeave={closeAfterHover}
-        onOpenAutoFocus={(event) => event.preventDefault()}
-        onCloseAutoFocus={(event) => event.preventDefault()}
-      >
-        <div className={`space-y-3 p-4 ${status.tone}`}>
-          <div className="flex items-center gap-2.5">
-            <div className="relative p-2 before:absolute before:inset-0 before:rounded-xl before:bg-current before:opacity-10">
-              <StatusIcon aria-hidden="true" className="size-6" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground">Token security</p>
-              <h3 className="text-base font-semibold">{status.label}</h3>
-            </div>
+    <InsightPopover
+      label="Token security check"
+      trigger={status.label}
+      className={status.tone}
+    >
+      <div className={`space-y-3 p-4 ${status.tone}`}>
+        <div className="flex items-center gap-2.5">
+          <div className="relative p-2 before:absolute before:inset-0 before:rounded-xl before:bg-current before:opacity-10">
+            <StatusIcon aria-hidden="true" className="size-6" />
           </div>
-          {report.reasons.length > 0 ? (
-            <ul
-              aria-label="Security findings"
-              className="space-y-1.5 text-xs leading-relaxed"
+          <div>
+            <p className="text-xs text-muted-foreground">Token security</p>
+            <h3 className="text-base font-semibold">{status.label}</h3>
+          </div>
+        </div>
+        {report.reasons.length > 0 ? (
+          <ul
+            aria-label="Security findings"
+            className="space-y-1.5 text-xs leading-relaxed"
+          >
+            {report.reasons.map((reason) => (
+              <li key={reason} className="flex gap-2">
+                <span
+                  aria-hidden="true"
+                  className="mt-[7px] size-1.5 shrink-0 rounded-full bg-current"
+                />
+                <span className="text-primary">{findings[reason]}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {status.description}
+          </p>
+        )}
+      </div>
+
+      <div className="space-y-4 px-4 pb-4">
+        <dl className="grid grid-cols-3 divide-x divide-accent rounded-xl border border-accent bg-accent/30 py-2.5">
+          <Tax label="Buy tax" value={report.buyTax} />
+          <Tax label="Sell tax" value={report.sellTax} />
+          <Tax label="Transfer tax" value={report.transferTax} />
+        </dl>
+        {report.hookTrades.length > 0 && (
+          <p className="text-xs text-muted-foreground">
+            Buy and sell taxes show the highest extra cost across tested pools,
+            including hook charges.
+          </p>
+        )}
+
+        <dl className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-2 text-xs">
+          <Detail label="Holders unable to sell">
+            <span
+              className={
+                report.holdersBlocked > 0 ? 'font-semibold text-red' : undefined
+              }
             >
-              {report.reasons.map((reason) => (
-                <li key={reason} className="flex gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[7px] size-1.5 shrink-0 rounded-full bg-current"
-                  />
-                  <span className="text-primary">{findings[reason]}</span>
+              {report.holdersChecked
+                ? `${formatCount(report.holdersBlocked)} / ${formatCount(report.holdersChecked)}`
+                : '—'}
+            </span>
+          </Detail>
+          <Detail label="Recent buyers / sellers">
+            {formatCount(report.buyers)} / {formatCount(report.sellers)}
+          </Detail>
+          {report.proxy && <Detail label="Proxy">{report.proxy}</Detail>}
+          {report.rulesSource && (
+            <Detail label="Rules source">
+              {report.rulesSource === 'LIST' ? 'Token list' : 'Launchpad'}
+            </Detail>
+          )}
+        </dl>
+
+        {report.powers.length > 0 && (
+          <section className="space-y-2 border-t border-accent pt-3">
+            <h4 className="text-xs font-semibold">Contract permissions</h4>
+            <ul className="flex flex-wrap gap-1.5">
+              {report.powers.map((power) => (
+                <li
+                  key={power}
+                  className="rounded-md bg-accent/60 px-2 py-1 text-xs"
+                >
+                  {powers[power]}
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              {status.description}
+          </section>
+        )}
+        {report.override && (
+          <section className="space-y-1.5">
+            <h4 className="text-xs font-semibold">Manual review</h4>
+            <p className="break-words text-xs leading-relaxed text-muted-foreground">
+              {report.override}
             </p>
-          )}
-        </div>
+          </section>
+        )}
+      </div>
 
-        <div className="space-y-4 px-4 pb-4">
-          <dl className="grid grid-cols-3 divide-x divide-accent rounded-xl border border-accent bg-accent/30 py-2.5">
-            <Tax label="Buy tax" value={report.buyTax} />
-            <Tax label="Sell tax" value={report.sellTax} />
-            <Tax label="Transfer tax" value={report.transferTax} />
-          </dl>
-
-          <dl className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-2 text-xs">
-            <Detail label="Holders unable to sell">
-              <span
-                className={
-                  report.holdersBlocked > 0
-                    ? 'font-semibold text-red'
-                    : undefined
-                }
-              >
-                {report.holdersChecked
-                  ? `${formatCount(report.holdersBlocked)} / ${formatCount(report.holdersChecked)}`
-                  : '—'}
-              </span>
-            </Detail>
-            <Detail label="Recent buyers / sellers">
-              {formatCount(report.buyers)} / {formatCount(report.sellers)}
-            </Detail>
-            {report.proxy && <Detail label="Proxy">{report.proxy}</Detail>}
-            {report.rulesSource && (
-              <Detail label="Rules source">
-                {report.rulesSource === 'LIST' ? 'Token list' : 'Launchpad'}
-              </Detail>
-            )}
-          </dl>
-
-          {report.powers.length > 0 && (
-            <section className="space-y-2 border-t border-accent pt-3">
-              <h4 className="text-xs font-semibold">Contract permissions</h4>
-              <ul className="flex flex-wrap gap-1.5">
-                {report.powers.map((power) => (
-                  <li
-                    key={power}
-                    className="rounded-md bg-accent/60 px-2 py-1 text-xs"
-                  >
-                    {powers[power]}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {report.override && (
-            <section className="space-y-1.5">
-              <h4 className="text-xs font-semibold">Manual review</h4>
-              <p className="break-words text-xs leading-relaxed text-muted-foreground">
-                {report.override}
-              </p>
-            </section>
-          )}
-        </div>
-
-        <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-accent bg-accent/20 px-4 py-2.5 text-xs text-muted-foreground">
-          <Detail label="Checked">
-            {checkedAtFormatter.format(report.checkedAt * 1000)} UTC
-          </Detail>
-          {report.blockNumber && (
-            <Detail label="Simulation block">{report.blockNumber}</Detail>
-          )}
-        </dl>
-      </PopoverContent>
-    </Popover>
+      <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-accent bg-accent/20 px-4 py-2.5 text-xs text-muted-foreground">
+        <Detail label="Checked">{formatCheckTime(report.checkedAt)}</Detail>
+        {report.blockNumber && (
+          <Detail label="Simulation block">{report.blockNumber}</Detail>
+        )}
+      </dl>
+    </InsightPopover>
   )
 }
 
@@ -277,20 +220,5 @@ function Tax({
         {formatShare(value)}
       </dd>
     </div>
-  )
-}
-
-function Detail({
-  label,
-  children,
-}: {
-  label: string
-  children: ReactNode
-}): ReactNode {
-  return (
-    <>
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right tabular-nums">{children}</dd>
-    </>
   )
 }

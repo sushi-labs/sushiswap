@@ -17,7 +17,7 @@ export function AddressLink({
 }: {
   chainId: EvmChainId
   address: EvmAddress
-  kind?: 'account' | 'token'
+  kind?: 'account' | 'contract' | 'token'
   copyable?: boolean
 }) {
   const chain = getEvmChainById(chainId)
@@ -30,10 +30,14 @@ export function AddressLink({
       }
       target="_blank"
       rel="noopener noreferrer"
-      title={address}
+      title={
+        kind === 'contract'
+          ? `View ${address} on the ${chain.name} explorer`
+          : address
+      }
       className="font-mono text-xs text-muted-foreground transition-colors hover:text-primary"
     >
-      {kind === 'token' ? (
+      {kind !== 'account' ? (
         <span className="inline-flex items-center gap-1">
           {shortenAddress(address)}
           <ArrowTopRightOnSquareIcon aria-hidden="true" className="size-3" />

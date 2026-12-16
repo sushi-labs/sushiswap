@@ -1,4 +1,7 @@
-import type { TerminalDefinition } from '@sushiswap/graph-client/data-api'
+import type {
+  TerminalDefinition,
+  TerminalDiscoverPools,
+} from '@sushiswap/graph-client/data-api'
 
 type PoolProtocol = Pick<TerminalDefinition, '__typename' | 'dex'>
 
@@ -30,7 +33,9 @@ export function protocolLabel(pool: PoolProtocol): string {
 
 /** LP fee as a percentage; hook-managed pools report no fixed rate. */
 export function poolFeeLabel(
-  fee: { rate: number } | { __typename?: 'TerminalDynamicFee' },
+  pool: TerminalDiscoverPools['nodes'][number]['pool'],
 ): string {
-  return 'rate' in fee ? `${fee.rate / 10_000}%` : 'Dynamic fee'
+  return 'hook' in pool && pool.hook?.capabilities.includes('SET_SWAP_FEE')
+    ? 'Dynamic fee'
+    : `${pool.fee / 10_000}%`
 }

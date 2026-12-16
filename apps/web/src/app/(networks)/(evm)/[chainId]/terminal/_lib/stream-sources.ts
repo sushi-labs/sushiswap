@@ -1,16 +1,44 @@
 import {
   getTerminalCandles,
   getTerminalHolders,
+  getTerminalHook,
   getTerminalTrades,
   type TerminalCandles,
   type TerminalHolders,
+  type TerminalHook,
   type TerminalTrades,
 } from '@sushiswap/graph-client/data-api'
 import { isAddress, isHash } from 'viem'
 import { z } from 'zod'
+import { arity } from './rate-expression'
 
 const cursorUpdate = z.object({ streamCursor: z.string() })
 const integer = z.string().regex(/^-?\d+$/)
+const rateProgram = z
+  .array(
+    z.object({
+      op: z.custom<keyof typeof arity>(
+        (op) => typeof op === 'string' && Object.hasOwn(arity, op),
+      ),
+      args: z.array(z.int()).max(3),
+      value: integer.nullable(),
+    }),
+  )
+  .max(64)
+const hookUpdate = cursorUpdate.extend({
+  swapFee: z
+    .object({
+      lastRate: z.int().min(0).max(1_000_000),
+      nextRate: z
+        .object({ zeroForOne: rateProgram, oneForZero: rateProgram })
+        .nullable(),
+    })
+    .nullable(),
+  charge: z
+    .object({ currency: z.string().refine(isAddress), rate: rateProgram })
+    .nullable(),
+})
+
 const trade = z.object({
   blockNumber: integer,
   logIndex: z.number().int(),
@@ -76,6 +104,11 @@ const candleIntervals = {
 } as const satisfies Record<CandleQuery['interval'], string>
 
 type Contracts = {
+  hook: {
+    input: Parameters<typeof getTerminalHook>[0]
+    snapshot: TerminalHook | null
+    update: Pick<TerminalHook, 'streamCursor' | 'swapFee' | 'charge'>
+  }
   trade: {
     input: Pick<Parameters<typeof getTerminalTrades>[0]['input'], 'pool'>
     snapshot: TerminalTrades
@@ -113,6 +146,12 @@ type StreamSource<K extends StreamKind> = {
 
 /** Client counterparts to data-api's Terminal stream sources. */
 export const terminalStreams: { [K in StreamKind]: StreamSource<K> } = {
+  hook: {
+    path: 'hooks',
+    query: ({ pool }) => ({ pool }),
+    read: (input) => getTerminalHook(input),
+    decode: (payload) => hookUpdate.parse(payload),
+  },
   trade: {
     path: 'trades',
     query: ({ pool }) => ({ pool }),

@@ -1,24 +1,19 @@
 'use client'
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid'
-import { getTerminalTokenSecurity } from '@sushiswap/graph-client/data-api'
 import { Button, SkeletonText } from '@sushiswap/ui'
-import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { formatCount, formatShare } from '../../../_lib/format'
 import { SectionCard } from '../../../_ui/section-card'
 import { Stat } from '../../../_ui/stat'
 import { usePoolDetails, usePoolHolders } from '../pool-data-provider'
 import { SecurityDetails } from './security-details'
+import { useTokenSecurity } from './use-token-security'
 
 export function HolderInsights(): ReactNode {
   const { chainId, base } = usePoolDetails()
   const holders = usePoolHolders()
 
-  const security = useQuery({
-    queryKey: ['terminal', 'token-security', chainId, base.address],
-    queryFn: () => getTerminalTokenSecurity({ chainId, token: base.address }),
-    staleTime: 30_000,
-  })
+  const security = useTokenSecurity()
 
   const snapshot = holders.data
   const buyers = security.data?.firstBuyers

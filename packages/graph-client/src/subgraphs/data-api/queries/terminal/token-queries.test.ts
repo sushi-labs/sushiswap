@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs'
 import { buildSchema, graphql, print } from 'graphql'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { request } from '../../../../lib/request.js'
+import type { TerminalPoolKey } from '../../terminal-pool-key.js'
 import { getTerminalHolders } from './holders.js'
+import { getTerminalHook } from './hook.js'
 import { getTerminalTokenSecurity } from './token-security.js'
 
 vi.mock('../../../../lib/request.js', () => ({ request: vi.fn() }))
@@ -18,6 +20,10 @@ beforeEach(() => {
 })
 
 function serveToken(token: (args: unknown) => unknown): void {
+  serveTerminal({ token })
+}
+
+function serveTerminal(terminal: Record<string, unknown>): void {
   vi.mocked(request).mockImplementation(async ({ document, variables }) => {
     const result = await graphql({
       schema,
@@ -26,7 +32,7 @@ function serveToken(token: (args: unknown) => unknown): void {
           ? String(document)
           : print(document),
       variableValues: { ...variables },
-      rootValue: { terminal: { token } },
+      rootValue: { terminal },
     })
     expect(result.errors).toBeUndefined()
     return result.data
@@ -68,6 +74,21 @@ it('reads security without fetching holders', async () => {
     verified: true,
     firstBuyers: { count: 100, holding: 25 },
     honeypot: {
+      hookTrades: [
+        {
+          pool: 'pool',
+          hook: address,
+          buy: {
+            succeeded: true,
+            poolFee: 0.003,
+            extraCost: 0,
+            filled: 1,
+            gasSensitive: null,
+          },
+          sell: null,
+          blockNumberAdvanced: null,
+        },
+      ],
       status: 'HONEYPOT',
       reasons: ['SELL_BLOCKED'],
       buyTax: 0,
@@ -108,3 +129,48 @@ it('preserves the unavailable-data results when the token is not registered', as
     honeypot: null,
   })
 })
+
+it.each(['TerminalUniswapV4Pool', 'TerminalPancakeSwapInfinityPool'])(
+  'reads pool effects and contract evidence for %s',
+  async (__typename) => {
+    const pool = `${chainId}:${address}:0x${'1'.repeat(64)}` as TerminalPoolKey
+    const rate = [{ op: 'CONST', args: [], value: '3000' }]
+    const hook = {
+      address,
+      description: 'Dynamic fee',
+      streamCursor: 'cursor',
+      charge: { currency: address, rate },
+      swapFee: {
+        lastRate: 500,
+        nextRate: { zeroForOne: rate, oneForZero: rate },
+      },
+    }
+    const info = {
+      poolCount: 2,
+      firstSeenBlock: '12',
+      contract: {
+        freshness: 'CURRENT',
+        observedBlock: '123',
+        observedAt: 1000,
+        proxy: null,
+        implementation: null,
+        beacon: null,
+        owner: { kind: 'ACCOUNT', address },
+        sourceMatch: 'SOURCIFY_EXACT',
+        codeHash: '0xab',
+      },
+    }
+    serveTerminal({ pool: { __typename, hook }, hook: info })
+    await expect(getTerminalHook({ chainId, pool, address })).resolves.toEqual({
+      ...hook,
+      info,
+    })
+    await expect(
+      getTerminalHook({
+        chainId,
+        pool,
+        address: '0x0000000000000000000000000000000000000001',
+      }),
+    ).resolves.toBeNull()
+  },
+)

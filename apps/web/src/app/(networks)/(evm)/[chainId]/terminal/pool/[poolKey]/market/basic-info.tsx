@@ -21,7 +21,7 @@ export function BasicInfo() {
     ['Network', getEvmChainById(chainId).name],
     ['Total supply', supply],
     ['Venue', protocolLabel(definition)],
-    ['Pool fee', poolFeeLabel(definition.fee)],
+    ['Pool fee', poolFeeLabel(definition)],
     ['Quote token', quote.symbol],
     [
       `${base.symbol} address`,

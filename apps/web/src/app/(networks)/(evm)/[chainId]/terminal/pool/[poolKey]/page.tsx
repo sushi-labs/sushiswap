@@ -14,6 +14,7 @@ import { Activity } from './activity'
 import { PriceChart } from './chart/price-chart'
 import { getDefinition, validatedKey } from './definition'
 import { HolderInsights } from './holders/holder-insights'
+import { HookInsights } from './hook/hook-insights'
 import { BasicInfo } from './market/basic-info'
 import { MarketActivity } from './market/market-activity'
 import { PoolHeader } from './market/pool-header'
@@ -93,7 +94,14 @@ async function Detail({ params, searchParams }: Props) {
         chart={<Chart definition={definition} pool={pool} candles={candles} />}
         stats={<MarketActivity />}
         ticket={<Ticket searchParams={searchParams} />}
-        insights={<HolderInsights />}
+        insights={
+          <>
+            {'hook' in definition && definition.hook && (
+              <HookInsights hook={definition.hook} />
+            )}
+            <HolderInsights />
+          </>
+        }
         info={<BasicInfo />}
         activity={<Activity />}
       />

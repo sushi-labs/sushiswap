@@ -114,3 +114,13 @@ export function formatAge(timestamp: number, now: number): string {
   if (seconds < 86_400) return `${Math.floor(seconds / 3600)}h ago`
   return `${Math.floor(seconds / 86_400)}d ago`
 }
+
+const checkTimeFormatter = new Intl.DateTimeFormat('en', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'UTC',
+})
+
+export function formatCheckTime(seconds: number): string {
+  return `${checkTimeFormatter.format(seconds * 1000)} UTC`
+}

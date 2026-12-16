@@ -8,7 +8,7 @@ import {
   isEvmWNativeSupported,
   isLaunchpadV2ChainId,
 } from 'sushi/evm'
-import { isAddressEqual } from 'viem'
+import { isAddressEqual, zeroAddress } from 'viem'
 import { dynamicPoolFee, getSingletonKey } from './protocols/singleton'
 import type {
   DirectPoolDescriptor,
@@ -28,10 +28,9 @@ function terminalPool(
   pool: TerminalDefinition,
 ): DirectPoolDescriptor | SingletonPoolDescriptor | undefined {
   if (pool.__typename === 'TerminalUniswapV3Pool') {
-    if (!('rate' in pool.fee)) return
     const suffix = pool.chainId === EvmChainId.ROBINHOOD ? 'robinhood' : 'arc'
     const { deployment, address } = pool
-    const feeTier = pool.fee.rate
+    const feeTier = pool.fee
     if (deployment === 'sushiswap-v3' || deployment === `sushi-v3-${suffix}`) {
       return { deployment: 'sushiswap-v3', address, feeTier }
     }
@@ -44,8 +43,10 @@ function terminalPool(
   const identity = {
     manager: pool.manager,
     poolId: pool.protocolPoolId,
-    hooks: pool.hooks,
-    feeTier: 'rate' in pool.fee ? pool.fee.rate : dynamicPoolFee,
+    hooks: pool.hook?.address ?? zeroAddress,
+    feeTier: pool.hook?.capabilities.includes('SET_SWAP_FEE')
+      ? dynamicPoolFee
+      : pool.fee,
   }
   switch (pool.__typename) {
     case 'TerminalUniswapV4Pool':

@@ -2020,6 +2020,12 @@ type TerminalQueries {
   an address no registered pool trades.
   """
   token(chainId: TerminalChainId!, address: EvmAddress!): TerminalToken
+  """
+  Active indexed pools and cached contract details. Contract refresh runs
+  in the background. Null without an active indexed pool.
+  """
+  hook(chainId: TerminalChainId!, address: EvmAddress!): TerminalHook
+
   """Verification scopes ordered by key ascending; after is a scope key."""
   coverage(chainId: TerminalChainId!, after: ID, first: Int = 100): TerminalCoverageConnection!
 }
@@ -2056,26 +2062,13 @@ interface TerminalPool {
   token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
-  fee: TerminalPoolFee!
+
+  """
+  The pool's own LP fee in millionths. 0 when its hook sets the fee, shown by
+  SET_SWAP_FEE in hook.capabilities; hook.swapFee then has the rate swaps pay.
+  """
+  fee: Int!
   createdBlock: BigInt!
-}
-
-"""A pool's LP fee: a fixed rate, or one a hook sets for each swap."""
-union TerminalPoolFee = TerminalStaticFee | TerminalDynamicFee
-
-type TerminalStaticFee {
-  """Fee in millionths."""
-  rate: Int!
-}
-
-"""The pool's hook sets the LP fee."""
-type TerminalDynamicFee {
-  """
-  Base fee in millionths, as last set by the hook; 0 until set. The hook may
-  override it for individual swaps. Null when the manager does not emit base
-  fee updates, as for Uniswap V4.
-  """
-  baseRate: Int
 }
 
 type TerminalUniswapV3Pool implements TerminalPool {
@@ -2087,7 +2080,9 @@ type TerminalUniswapV3Pool implements TerminalPool {
   token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
-  fee: TerminalStaticFee!
+
+  """LP fee in millionths."""
+  fee: Int!
   createdBlock: BigInt!
   address: EvmAddress!
   tickSpacing: Int!
@@ -2102,13 +2097,20 @@ type TerminalPancakeSwapInfinityPool implements TerminalPool {
   token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
-  fee: TerminalPoolFee!
+
+  """
+  The pool's own LP fee in millionths. 0 when its hook sets the fee, shown by
+  SET_SWAP_FEE in hook.capabilities; hook.swapFee then has the rate swaps pay.
+  """
+  fee: Int!
   createdBlock: BigInt!
   manager: EvmAddress!
   protocolPoolId: Bytes!
   tickSpacing: Int!
-  hooks: EvmAddress!
   parameters: Bytes!
+
+  """The pool's hook and its effects; null for a pool without a hook."""
+  hook: TerminalPoolHook
 }
 
 type TerminalUniswapV4Pool implements TerminalPool {
@@ -2120,12 +2122,243 @@ type TerminalUniswapV4Pool implements TerminalPool {
   token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
-  fee: TerminalPoolFee!
+
+  """
+  The pool's own LP fee in millionths. 0 when its hook sets the fee, shown by
+  SET_SWAP_FEE in hook.capabilities; hook.swapFee then has the rate swaps pay.
+  """
+  fee: Int!
   createdBlock: BigInt!
   manager: EvmAddress!
   protocolPoolId: Bytes!
   tickSpacing: Int!
-  hooks: EvmAddress!
+
+  """The pool's hook and its effects; null for a pool without a hook."""
+  hook: TerminalPoolHook
+}
+
+type TerminalSwapFee {
+  """Fee paid on the latest swap, in millionths."""
+  lastRate: Int!
+
+  """Estimated fee for the next swap. Null when it cannot be predicted."""
+  nextRate: TerminalNextSwapRate
+}
+
+"""Fee rate in millionths for each swap direction."""
+type TerminalNextSwapRate {
+  """When the swap pays token0."""
+  zeroForOne: [TerminalRateInstruction!]!
+
+  """When the swap pays token1."""
+  oneForZero: [TerminalRateInstruction!]!
+}
+
+"""
+A callback the pool's manager makes into the hook. The RETURNS_DELTA
+permissions let the callback change the amounts the caller settles.
+"""
+enum TerminalHookPermission {
+  BEFORE_INITIALIZE
+  AFTER_INITIALIZE
+  BEFORE_ADD_LIQUIDITY
+  AFTER_ADD_LIQUIDITY
+  BEFORE_REMOVE_LIQUIDITY
+  AFTER_REMOVE_LIQUIDITY
+  BEFORE_SWAP
+  AFTER_SWAP
+  BEFORE_DONATE
+  AFTER_DONATE
+  BEFORE_SWAP_RETURNS_DELTA
+  AFTER_SWAP_RETURNS_DELTA
+  AFTER_ADD_LIQUIDITY_RETURNS_DELTA
+  AFTER_REMOVE_LIQUIDITY_RETURNS_DELTA
+}
+
+"""
+What the hook's permissions allow it to do in this pool, whether or not its
+code does: a callback on an action can revert it.
+"""
+enum TerminalHookCapability {
+  BLOCK_SWAPS
+
+  """Take part of a swap's input or output, or replace the pool's pricing."""
+  CHANGE_SWAP_AMOUNTS
+
+  """Set the pool's LP fee, up to the whole swap amount."""
+  SET_SWAP_FEE
+  BLOCK_LIQUIDITY_ADDS
+  BLOCK_LIQUIDITY_REMOVALS
+
+  """Take part of what an LP deposits or withdraws."""
+  TAKE_FROM_LIQUIDITY
+}
+
+type TerminalPoolHook {
+  address: EvmAddress!
+  permissions: [TerminalHookPermission!]!
+  capabilities: [TerminalHookCapability!]!
+
+  """What the hook does. Null until it has been reviewed."""
+  description: String
+
+  """Dynamic manager fee. Null for static pools or before the first swap."""
+  swapFee: TerminalSwapFee
+
+  """Extra charge the hook takes on swaps. Null when none is known."""
+  charge: TerminalHookCharge
+
+  """Resume /stream/terminal/hooks for the selected swapFee and charge."""
+  streamCursor: String
+}
+
+enum TerminalHookSourceMatch {
+  """Sourcify reports an exact match for this address."""
+  SOURCIFY_EXACT
+
+  """Sourcify reports a match with differences such as compiler metadata."""
+  SOURCIFY_MATCH
+
+  """Etherscan returned source with no similar contract indicated."""
+  ETHERSCAN
+
+  """Etherscan returned another contract's source by similarity."""
+  ETHERSCAN_SIMILAR
+
+  """Sourcify has no source and Etherscan was not configured."""
+  SOURCIFY_MISS
+
+  """Neither registry returned source."""
+  NOT_FOUND
+}
+
+enum TerminalHookOwnerKind {
+  """The zero address or 0x000000000000000000000000000000000000dEaD."""
+  ZERO_OR_BURN
+
+  """An address without code."""
+  ACCOUNT
+
+  """
+  An address with runtime code. Its roles and control structure are unknown.
+  """
+  CONTRACT
+}
+
+type TerminalHookOwner {
+  address: EvmAddress!
+  kind: TerminalHookOwnerKind!
+}
+
+enum TerminalHookFreshness {
+  """No confirmed observation yet."""
+  PENDING
+
+  """
+  Within the reconciliation interval, with no known change since observation.
+  """
+  CURRENT
+
+  """
+  Reconciliation due. Contract fields describe the last confirmed observation.
+  """
+  STALE
+
+  """
+  A later change or gap requires a new observation. Contract details are withheld.
+  """
+  INVALIDATED
+}
+
+type TerminalHook {
+  chainId: TerminalChainId!
+  address: EvmAddress!
+
+  """Number of active indexed pools on this chain using the hook."""
+  poolCount: Int!
+
+  """Creation block of the earliest such pool. The contract may predate it."""
+  firstSeenBlock: BigInt!
+
+  """
+  The last contract observation. Selecting it can start a background refresh
+  when the observation is due.
+  """
+  contract: TerminalHookContract!
+}
+
+type TerminalHookContract {
+  freshness: TerminalHookFreshness!
+
+  """Last confirmed observation block, even if subsequently invalidated."""
+  observedBlock: BigInt
+
+  """Unix seconds of the last confirmed observation."""
+  observedAt: Int
+
+  """
+  keccak256 of the runtime code holding the hook's logic, its implementation's
+  for a recognized single-target proxy. Null without identifiable logic code.
+  """
+  codeHash: Bytes
+
+  """Observed delegation pattern. Upgrade authority is unknown."""
+  proxy: TerminalProxyKind
+
+  """The beacon that supplied the observed implementation, when applicable."""
+  beacon: EvmAddress
+  implementation: EvmAddress
+
+  """
+  Value returned by owner(), when available. Even a zero or burn address
+  leaves other roles and upgrade powers unknown.
+  """
+  owner: TerminalHookOwner
+
+  """Registry evidence for the logic address. Null when unavailable."""
+  sourceMatch: TerminalHookSourceMatch
+
+  """
+  True for a direct match, false for a miss, null for unavailable or similar source.
+  """
+  sourceVerified: Boolean
+}
+
+type TerminalHookCharge {
+  """Currency the charge is taken in."""
+  currency: EvmAddress!
+
+  """Charge rate in millionths."""
+  rate: [TerminalRateInstruction!]!
+}
+
+enum TerminalRateOperator {
+  CONST
+  TIMESTAMP
+  ADD
+  SUB
+  ABS
+  MIN
+  MAX
+  MUL_DIV
+  MUL_DIV_UP
+  LT
+  EQ
+  SELECT
+}
+
+"""
+One step of a rate program. Evaluate the steps in order with the swap's
+timestamp; the last result is the rate.
+"""
+type TerminalRateInstruction {
+  op: TerminalRateOperator!
+
+  """Indices of earlier results used as operands."""
+  args: [Int!]!
+
+  """Value for CONST."""
+  value: BigInt
 }
 
 type TerminalTrade {
@@ -2591,7 +2824,60 @@ type TerminalTokenLaunchpad {
   timestamp: Int!
 }
 
+type TerminalHookSwap {
+  """
+  Whether this simulated swap succeeded. A revert alone does not establish a permanent restriction.
+  """
+  succeeded: Boolean!
+
+  """
+  Fee reported by the pool, including protocol fees, as a fraction of input. 0.003 means 0.3%.
+  """
+  poolFee: Float
+
+  """
+  Additional share lost after the pool fee, from measured wallet balances.
+  0.02 means 2%. Includes hook charges and transfer taxes on either currency.
+  Null if the cost could not be measured.
+  """
+  extraCost: Float
+
+  """Fraction of the requested input that traded. 1 means a full fill."""
+  filled: Float
+
+  """
+  Whether changing the gas limit changed the result. Null when only one gas limit ran.
+  """
+  gasSensitive: Boolean
+}
+
+type TerminalHookTrade {
+  """
+  Pool tested, since the same hook may use different settings in each pool.
+  """
+  pool: TerminalPoolKey!
+  hook: EvmAddress!
+
+  """A simulated buy of the queried token with the pool's other currency."""
+  buy: TerminalHookSwap!
+
+  """
+  A fresh wallet selling its full purchase in the next simulated block. Null when no sell ran.
+  """
+  sell: TerminalHookSwap
+
+  """
+  Whether contracts saw the next simulated block's number advance. Null without both observations.
+  """
+  blockNumberAdvanced: Boolean
+}
+
 type TerminalHoneypot {
+  """
+  Results per hooked pool tested at blockNumber and checkedAt. Empty for
+  checks without an attempted hooked swap, older checks and manual overrides.
+  """
+  hookTrades: [TerminalHookTrade!]!
   status: TerminalHoneypotStatus!
   "Everything the check found against the token, in name order."
   reasons: [TerminalHoneypotReason!]!

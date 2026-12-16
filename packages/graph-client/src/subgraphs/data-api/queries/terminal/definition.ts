@@ -1,5 +1,5 @@
 import type { ResultOf, VariablesOf } from 'gql.tada'
-import { request } from 'src/lib/request.js'
+import { request } from '../../../../lib/request.js'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
@@ -21,23 +21,22 @@ const query = graphql(`
           manager
           protocolPoolId
           tickSpacing
-          hooks
+          hook {
+            address
+            capabilities
+          }
         }
         ... on TerminalPancakeSwapInfinityPool {
           manager
           protocolPoolId
           tickSpacing
-          hooks
+          hook {
+            address
+            capabilities
+          }
           parameters
         }
-        fee {
-          ... on TerminalStaticFee {
-            rate
-          }
-          ... on TerminalDynamicFee {
-            baseRate
-          }
-        }
+        fee
         token0 {
           address
           name

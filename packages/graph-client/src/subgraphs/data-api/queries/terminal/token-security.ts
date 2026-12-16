@@ -11,6 +11,13 @@ const query = graphql(`
         security {
           verified
           honeypot {
+            hookTrades {
+              pool
+              hook
+              blockNumberAdvanced
+              buy { succeeded poolFee extraCost filled gasSensitive }
+              sell { succeeded poolFee extraCost filled gasSensitive }
+            }
             status
             reasons
             buyTax

@@ -60,7 +60,7 @@ const params: UseDirectPoolTradeParams = {
       address,
       dex: 'sushi',
       deployment: 'sushi-v3-robinhood',
-      fee: { rate: 10_000 },
+      fee: 10_000,
       quoteToken: fromToken.wrap().address,
       token0: {
         address: fromToken.wrap().address,
