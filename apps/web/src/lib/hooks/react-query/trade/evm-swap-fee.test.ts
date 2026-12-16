@@ -74,6 +74,7 @@ describe.each([
   it.each([
     { name: 'stable pair at zero slippage', slippage: '0.00', stable: true },
     { name: 'stable pair with slippage', slippage: '0.50', stable: true },
+    { name: 'preserves every basis point', slippage: '0.57', stable: false },
     { name: 'non-exempt pair', slippage: '0.00', stable: false },
   ])('$name', async ({ slippage, stable }) => {
     const fetchMock = vi.fn().mockResolvedValue({ json: async () => response })

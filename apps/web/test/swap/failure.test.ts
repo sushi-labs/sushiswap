@@ -37,6 +37,85 @@ test('quote API failure disables submission', async ({ page, fork, mocks }) => {
   await expect(page.locator('[testdata-id=confirm-swap-button]')).toBeHidden()
 })
 
+for (const { totalSlippage, minimum, maxSlippage, high } of [
+  {
+    totalSlippage: -0.00621,
+    minimum: '0.63%',
+    maxSlippage: '0.0063',
+    high: false,
+  },
+  { totalSlippage: -0.2, minimum: '20.00%', maxSlippage: '0.2', high: true },
+]) {
+  test(`accepting the minimum slippage of ${minimum} refreshes both quotes without submitting`, async ({
+    page,
+    fork,
+    mocks,
+  }) => {
+    const swap = new SwapPage(page, chainId, fork, mocks)
+    await swap.mockSwapApi('test/swap/mock/137-native-to-usdc.json')
+    const refreshed = new Set<string>()
+    mocks.add((request) => {
+      const { pathname, searchParams } = new URL(request.url)
+      if (searchParams.get('maxSlippage') === maxSlippage) {
+        refreshed.add(pathname)
+      } else if (pathname === '/swap/v7/137') {
+        return Response.json(
+          {
+            status: 422,
+            code: '422-06',
+            type: 'https://docs.sushi.com/api/errors/min-output-violation',
+            totalSlippage,
+          },
+          { status: 422 },
+        )
+      }
+    })
+    await page.goto('/polygon/swap')
+    await swap.connect()
+    await swap.switchNetwork(chainId)
+    await swap.prepare(native, usdc, nativeAmount)
+    const nonce = await fork.client.getTransactionCount({
+      address: account.address,
+    })
+    const openReview = page.locator('[testdata-id=swap-button]')
+    await openReview.click()
+    const review = page.getByRole('dialog', { name: 'Review Swap' })
+    const apply = review.getByRole('button', {
+      name: `Set slippage to ${minimum}`,
+      exact: true,
+    })
+    await expect(review.getByRole('alert')).toHaveText(
+      `The swap needs at least ${minimum} slippage. You can change this later in settings by clicking the gear icon in the top right of the widget.`,
+    )
+    await expect(
+      review.locator('[testdata-id=confirm-swap-button]'),
+    ).toBeHidden()
+    await page.keyboard.press('Escape')
+    await expect(review).toBeHidden()
+    await openReview.click()
+    await expect(apply).toBeEnabled()
+    expect(refreshed.size).toBe(0)
+    await apply.click()
+    if (high) {
+      await expect(review).toBeHidden()
+      await page
+        .getByRole('button', { name: 'Swap With High Slippage' })
+        .click()
+      await openReview.click()
+    }
+    await expect
+      .poll(() => refreshed)
+      .toEqual(new Set(['/quote/v7/137', '/swap/v7/137']))
+    await expect(
+      review.locator('[testdata-id=confirm-swap-button]'),
+    ).toBeEnabled()
+    await expect(apply).toBeHidden()
+    expect(
+      await fork.client.getTransactionCount({ address: account.address }),
+    ).toBe(nonce)
+  })
+}
+
 test('existing allowance skips approval and submits only the swap', async ({
   page,
   fork,
@@ -193,7 +272,7 @@ test('wallet rejection keeps review actionable and retry submits exactly once', 
   ).toBe(nonce)
   await swap.transact('Retry rejected wrap', () => confirm.click())
   await expect(
-    page.getByRole('heading', { name: 'Success!', exact: true }),
+    page.getByRole('heading', { name: 'Swap Successful', exact: true }),
   ).toBeVisible()
   expect(
     await fork.client.getTransactionCount({ address: account.address }),
@@ -230,10 +309,10 @@ test('a mined revert shows failure without crediting output tokens', async ({
   })
   await page.locator('[testdata-id=confirm-swap-button]').click()
   await expect(
-    page.getByRole('heading', { name: 'Oops!', exact: true }),
+    page.getByRole('heading', { name: 'Something went wrong', exact: true }),
   ).toBeVisible({ timeout: 60_000 })
   await expect(
-    page.getByRole('heading', { name: 'Success!', exact: true }),
+    page.getByRole('heading', { name: 'Swap Successful', exact: true }),
   ).toBeHidden()
   // Restore the bytecode before reading the token balance.
   // Account storage remains unchanged by the reverted transaction.

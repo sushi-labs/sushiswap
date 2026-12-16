@@ -10,6 +10,7 @@ import {
   SkeletonText,
 } from '@sushiswap/ui'
 import { type ReactElement, useEffect, useRef } from 'react'
+import { MinOutputViolationError } from 'src/lib/hooks/react-query/trade/min-output-violation'
 import {
   DialogConfirm,
   DialogReview,
@@ -21,6 +22,7 @@ import { ConfirmSwapButton } from './confirm-swap-button'
 import { DialogBody } from './dialog-body'
 import { RecipientSection } from './recipient-section'
 import { ReviewIntro } from './review-intro'
+import { SlippageErrorDialog } from './slippage-error-dialog'
 import { TradeDetails } from './trade-details'
 import { TradeHeader } from './trade-header'
 import { TradeWarnings } from './trade-warnings'
@@ -63,6 +65,11 @@ export function SimpleSwapTradeReviewDialogContent({
     status,
   } = tradeReview
 
+  const slippageError =
+    !autoConfirm && isSwap && swapQueryError instanceof MinOutputViolationError
+      ? swapQueryError
+      : null
+
   return (
     <Trace modal={InterfaceModalName.CONFIRM_SWAP}>
       <DialogReview>
@@ -70,12 +77,19 @@ export function SimpleSwapTradeReviewDialogContent({
           <>
             <ReviewIntro
               renderChildren={children}
-              swapQueryError={swapQueryError}
+              // Keep Review available if the user dismisses the suggestion.
+              swapQueryError={slippageError ? null : swapQueryError}
               isSwapQuerySuccess={isSwapQuerySuccess}
               isSwapQueryFetching={isSwapQueryFetching}
             />
             {autoConfirm && !isSwapQueryError ? (
               <AutoConfirmSwap confirm={confirm} write={write} />
+            ) : slippageError ? (
+              <SlippageErrorDialog
+                minimumSlippage={slippageError.minimumSlippage}
+                isWritePending={isWritePending}
+                variant={variant}
+              />
             ) : (
               <DialogContent variant={variant} className="max-h-[80vh]">
                 <TradeHeader variant={variant} />

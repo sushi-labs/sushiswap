@@ -27,6 +27,10 @@ import { useConnection } from 'wagmi'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { apiAdapter02To01 } from './api-adapter'
 import { EVM_TRADE_GAS_MARGIN_PERCENT } from './evm-trade-gas-margin'
+import {
+  getMinOutputViolationError,
+  MinOutputViolationError,
+} from './min-output-violation'
 import type { UseEvmTradeParams, UseEvmTradeQuerySelect } from './types'
 import { tradeValidator02 } from './validator02'
 
@@ -119,7 +123,11 @@ export const useEvmTradeQuery = (
         })
 
       const res = await fetch(params.toString())
-      const json = await res.json()
+      const json: unknown = await res.json()
+      if (res.status === 422) {
+        const error = getMinOutputViolationError(json)
+        if (error) throw error
+      }
       const resp2 = tradeValidator02.parse(json)
 
       const resp1 = apiAdapter02To01(
@@ -137,7 +145,9 @@ export const useEvmTradeQuery = (
       return resp1
     },
     refetchOnWindowFocus: true,
-    refetchInterval: 2500,
+    // Keep the suggestion visible until the user changes the quote parameters.
+    refetchInterval: (query) =>
+      query.state.error instanceof MinOutputViolationError ? false : 2500,
     gcTime: 0, // the length of time before inactive data gets removed from the cache
     retry: false, // dont retry on failure, immediately fallback
     select,
@@ -216,10 +226,7 @@ export const useEvmTrade = (variables: UseEvmTradeParams) => {
                 new Amount(toToken, data.route.amountOutBI),
                 fee,
               ),
-              new Percent({
-                numerator: Math.floor(+slippagePercentage * 100),
-                denominator: 10_000,
-              }).toNumber(),
+              Number(slippagePercentage) / 100,
             )
 
         const gasSpent = gasPrice

@@ -197,10 +197,7 @@ export const useEvmTradeQuote = (variables: UseEvmTradeParams | undefined) => {
                 new Amount(toToken, data.route.amountOutBI),
                 fee,
               ),
-              new Percent({
-                numerator: Math.floor(+slippagePercentage * 100),
-                denominator: 10_000,
-              }).toNumber(),
+              Number(slippagePercentage) / 100,
             )
 
         // const isOffset = chainId === ChainId.POLYGON && carbonOffset

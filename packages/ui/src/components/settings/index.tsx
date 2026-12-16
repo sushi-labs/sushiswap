@@ -98,7 +98,7 @@ export const SettingsOverlay: FC<SettingsOverlayProps> = ({
                             DEFAULT_SLIPPAGE,
                         )
                       }}
-                      className="!rounded-full -mr-1.5 !bg-opacity-50"
+                      className="!rounded-full -mr-1.5 !bg-opacity-85"
                       iconPosition="end"
                       variant={
                         Number(slippageTolerance) > 20
