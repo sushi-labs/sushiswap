@@ -2,11 +2,8 @@ import {
   Container,
   LinkInternal,
   SUSHI_DISCORD_URL,
-  SUSHI_GITHUB_URL,
-  SUSHI_TELEGRAM_URL,
   typographyVariants,
 } from '@sushiswap/ui'
-import { SushiIcon } from '@sushiswap/ui/icons/sushi-icon'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,11 +18,16 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { JSX } from 'react'
+import { officialLinks } from '../_common/official-links'
+import { PageHero } from '../(landing)/components/page-hero'
+
+const title = 'Official Links'
+const description =
+  'Verify official Sushi websites, community channels, support and security resources before connecting your wallet.'
 
 export const metadata: Metadata = {
-  title: 'Official Links',
-  description:
-    'Verify official Sushi websites, community channels, support and security resources before connecting your wallet.',
+  title,
+  description,
 }
 
 const sections = [
@@ -33,7 +35,7 @@ const sections = [
     title: 'Products',
     icon: LayoutGrid,
     links: [
-      { label: 'Sushi homepage', href: '/' },
+      { label: 'Sushi homepage', href: officialLinks.home },
       { label: 'Swap', href: '/swap' },
       { label: 'Cross-chain Swap', href: '/cross-chain-swap' },
       { label: 'Perps', href: '/perps' },
@@ -49,9 +51,9 @@ const sections = [
     title: 'Community',
     icon: Users,
     links: [
-      { label: 'X (@SushiSwap)', href: 'https://x.com/sushiswap' },
+      { label: 'X (@SushiSwap)', href: officialLinks.x },
       { label: 'Discord Support', href: SUSHI_DISCORD_URL },
-      { label: 'Telegram Community', href: SUSHI_TELEGRAM_URL },
+      { label: 'Telegram Community', href: officialLinks.telegram },
       {
         label: 'Official YouTube',
         href: 'https://www.youtube.com/@SushiSwapOfficial',
@@ -79,10 +81,7 @@ const sections = [
     title: 'Governance',
     icon: Vote,
     links: [
-      {
-        label: 'Snapshot Voting',
-        href: 'https://snapshot.box/#/s:sushigov.eth',
-      },
+      { label: 'Snapshot Voting', href: officialLinks.snapshot },
       { label: 'Strategic Reserve', href: '/strategic-reserve' },
     ],
   },
@@ -91,10 +90,7 @@ const sections = [
     icon: ShieldCheck,
     links: [
       { label: 'Security & Audits', href: 'https://docs.sushi.com/security' },
-      {
-        label: 'Bug Bounty',
-        href: 'https://immunefi.com/bug-bounty/sushiswap/information/',
-      },
+      { label: 'Bug Bounty', href: officialLinks.bugBounty },
       {
         label: 'Avoiding Scams',
         href: '/faq/other/customer-service/protecting-yourself-against-scammers',
@@ -105,9 +101,9 @@ const sections = [
     title: 'Developers',
     icon: CodeXml,
     links: [
-      { label: 'Docs', href: 'https://docs.sushi.com/' },
+      { label: 'Docs', href: officialLinks.docs },
       { label: 'Sushi API', href: 'https://docs.sushi.com/api/swagger' },
-      { label: 'GitHub', href: SUSHI_GITHUB_URL },
+      { label: 'GitHub', href: officialLinks.github },
     ],
   },
   {
@@ -162,15 +158,14 @@ function OfficialLink({
 
 export default function OfficialLinksPage(): JSX.Element {
   return (
-    <Container asChild maxWidth="5xl" className="px-4 py-10 sm:px-6 sm:py-16">
-      <main>
-        <header className="flex items-center gap-3">
-          <SushiIcon aria-hidden="true" className="w-9 md:w-12" />
-          <h1 className={typographyVariants({ variant: 'h1' })}>
-            Official Links
-          </h1>
-        </header>
-        <div className="mt-6 flex items-start gap-3 rounded-2xl bg-muted p-4">
+    <main>
+      <PageHero
+        titleId="official-links-title"
+        title={title}
+        description={description}
+      />
+      <Container maxWidth="5xl" className="px-4 pb-10 sm:px-6 sm:pb-16">
+        <div className="flex items-start gap-3 rounded-2xl bg-muted p-4">
           <ShieldAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           <p className="text-pretty text-sm leading-relaxed">
             <strong>Stay safe.</strong> Sushi support will never DM you first or
@@ -181,7 +176,7 @@ export default function OfficialLinksPage(): JSX.Element {
         <div className="mt-6 grid gap-8 lg:mt-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
           <nav
             aria-label="On this page"
-            className="flex flex-wrap gap-x-5 gap-y-1 lg:sticky lg:top-8 lg:flex-col lg:self-start"
+            className="flex flex-wrap gap-x-5 gap-y-1 lg:sticky lg:top-20 lg:flex-col lg:self-start"
           >
             {sections.map(({ title, icon: Icon }) => (
               <a
@@ -214,7 +209,7 @@ export default function OfficialLinksPage(): JSX.Element {
             ))}
           </div>
         </div>
-      </main>
-    </Container>
+      </Container>
+    </main>
   )
 }

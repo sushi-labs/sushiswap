@@ -38,7 +38,10 @@ const linkGroups = [
   },
   {
     title: 'Security',
-    links: [{ label: 'Official links', href: '/official-links' }],
+    links: [
+      { label: 'Official links', href: '/official-links' },
+      { label: 'Bug Bounty', href: '/security' },
+    ],
   },
   {
     title: 'Legal',
