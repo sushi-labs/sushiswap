@@ -1,12 +1,12 @@
 'use client'
 
-import { ThemeProvider } from 'next-themes'
+import { BaseProviders } from '@sushiswap/ui'
 import { QueryClientProvider } from 'src/providers/query-client-provider'
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider>
+    <BaseProviders>
       <QueryClientProvider>{children}</QueryClientProvider>
-    </ThemeProvider>
+    </BaseProviders>
   )
 }

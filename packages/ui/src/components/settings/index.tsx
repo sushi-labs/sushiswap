@@ -192,3 +192,5 @@ export const SettingsOverlay: FC<SettingsOverlayProps> = ({
     </Dialog>
   )
 }
+
+export { ThemeToggle } from './theme-toggle'

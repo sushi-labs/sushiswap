@@ -24,6 +24,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from './navigation-menu'
+import { ThemeToggle } from './settings'
 
 const PRODUCT_NAVIGATION_LINKS = [
   {
@@ -461,27 +462,36 @@ function SushiNavigationDropdown({
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
-                <ul className="flex shrink-0 gap-1.5">
-                  {SOCIAL_NAVIGATION_LINKS.map(
-                    ({ title, href, icon: Icon }) => (
-                      <li key={title}>
-                        <NavigationMenuLink
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={title}
-                          className={buttonVariants({
-                            variant: 'outline',
-                            size: 'sm',
-                            className: 'w-9 !bg-secondary !p-0 hover:!bg-muted',
-                          })}
-                        >
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </NavigationMenuLink>
-                      </li>
-                    ),
-                  )}
-                </ul>
+                <div className="flex flex-col gap-1.5 items-end">
+                  <ul className="flex shrink-0 gap-1.5">
+                    {SOCIAL_NAVIGATION_LINKS.map(
+                      ({ title, href, icon: Icon }) => (
+                        <li key={title}>
+                          <NavigationMenuLink
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={title}
+                            className={buttonVariants({
+                              variant: 'outline',
+                              size: 'sm',
+                              className:
+                                'w-9 !bg-secondary !p-0 hover:!bg-muted',
+                            })}
+                          >
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </NavigationMenuLink>
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                  <div className="flex items-center justify-end gap-2">
+                    <div className="text-xs pl-1 text-muted-foreground">
+                      Theme
+                    </div>
+                    <ThemeToggle toggleType="single" />
+                  </div>
+                </div>
               </div>
             </div>
           </NavigationMenuContent>
