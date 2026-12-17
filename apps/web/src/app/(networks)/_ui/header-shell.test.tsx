@@ -19,17 +19,20 @@ it.each([
   ['/1/limit', 'Trade'],
   ['/ethereum/explore/pools', 'Pools'],
   ['/ethereum/pool/v3/add', 'Pools'],
-  ['/ethereum/vaults/123', 'Vaults'],
+  ['/ethereum/vaults', 'More'],
+  ['/ethereum/vaults/123', 'More'],
   ['/portfolio', 'Portfolio'],
   ['/ethereum/explore/tokens', null],
-])('marks the current header link on %s', (path, label) => {
+])('highlights the current header item on %s', (path, label) => {
   window.history.replaceState(null, '', path)
   const container = document.createElement('div')
   container.innerHTML = renderToStaticMarkup(
     <HeaderShell chainId={ChainId.ETHEREUM} rightElement={null} />,
   )
-  const current = container.querySelectorAll('a[aria-current="page"]')
-  expect(Array.from(current, (link) => link.textContent)).toEqual(
+  const current = container.querySelectorAll(
+    'nav a[aria-current="page"], nav button.text-primary',
+  )
+  expect(Array.from(current, (item) => item.textContent?.trim())).toEqual(
     label ? [label] : [],
   )
 })

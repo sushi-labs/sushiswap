@@ -6,7 +6,7 @@ import {
   COW_LIMIT_CHAIN_IDS,
   type CowLimitChainId,
 } from 'src/lib/swap/cow/chains'
-import { defaultQuoteCurrency, USDC, WNATIVE } from 'sushi/evm'
+import { defaultQuoteCurrency, EvmNative, USDC, WNATIVE } from 'sushi/evm'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   DerivedstateSimpleSwapProvider,
@@ -31,7 +31,7 @@ vi.mock('src/lib/wagmi/hooks/tokens/use-token-with-cache', () => ({
     chainId: CowLimitChainId
     address: AddressFor<CowLimitChainId>
   }) => ({
-    data: [USDC[1], defaultQuoteCurrency[chainId]].find(
+    data: [USDC[1], WNATIVE[chainId], defaultQuoteCurrency[chainId]].find(
       (token) => token.address === address,
     ),
     isInitialLoading: false,
@@ -59,7 +59,7 @@ afterEach(() => {
 })
 
 it.each(COW_LIMIT_CHAIN_IDS)(
-  'defaults limit sells to the wrapped native token on chain %s and preserves it in URL updates',
+  'defaults limit sells to the native token on chain %s and preserves it in URL updates',
   (chainId) => {
     act(() =>
       root.render(
@@ -68,17 +68,21 @@ it.each(COW_LIMIT_CHAIN_IDS)(
         </CowLimitLayout>,
       ),
     )
-    expect(swap.state.token0).toBe(WNATIVE[chainId])
+    expect(swap.state.token0).toEqual(EvmNative.fromChainId(chainId))
     act(() => swap.mutate.setSwapAmount('1'))
     expect(new URLSearchParams(window.location.search).get('token0')).toBe(
-      WNATIVE[chainId].address,
+      'NATIVE',
     )
   },
 )
 
-it.each(['NATIVE', USDC[1].address])(
+it.each([
+  ['NATIVE', EvmNative.fromChainId(1)],
+  [USDC[1].address, USDC[1]],
+  [WNATIVE[1].address, WNATIVE[1]],
+] as const)(
   'keeps an explicit sell token from the URL: %s',
-  (token0) => {
+  (token0, expected) => {
     window.history.replaceState(null, '', `/ethereum/limit?token0=${token0}`)
     act(() =>
       root.render(
@@ -87,11 +91,11 @@ it.each(['NATIVE', USDC[1].address])(
         </CowLimitLayout>,
       ),
     )
-    if (token0 === 'NATIVE') {
-      expect(swap.state.token0?.isNative).toBe(true)
-    } else {
-      expect(swap.state.token0).toBe(USDC[1])
-    }
+    expect(swap.state.token0).toEqual(expected)
+    act(() => swap.mutate.setSwapAmount('1'))
+    expect(new URLSearchParams(window.location.search).get('token0')).toBe(
+      token0,
+    )
   },
 )
 
