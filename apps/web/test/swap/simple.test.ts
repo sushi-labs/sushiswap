@@ -200,9 +200,18 @@ test('selecting a network and token switches swap modes on the same page', async
   await expect(page.locator('#swap-to')).toBeVisible()
   const initialUrl = page.url()
   const destination = EvmChainId.BASE
-  await expect(
-    page.getByRole('button', { name: 'Advanced', exact: true }),
-  ).toBeDisabled()
+
+  async function expectLimitLink(href: string): Promise<void> {
+    const advanced = page.getByRole('button', { name: 'Advanced', exact: true })
+    const limit = page.getByRole('link', { name: 'Limit', exact: true })
+    await expect(advanced).toBeEnabled()
+    await advanced.hover()
+    await expect(limit).toHaveAttribute('href', href)
+    await page.getByRole('link', { name: 'Swap', exact: true }).hover()
+    await expect(limit).toBeHidden()
+  }
+
+  await expectLimitLink('/polygon/limit')
 
   await page.locator('#swap-to').click()
   await page.locator(`[testdata-id=network-selector-${destination}]`).click()
@@ -243,13 +252,7 @@ test('selecting a network and token switches swap modes on the same page', async
   await expect(
     page.locator('[testdata-id=network-selector-button]'),
   ).toContainText('Base')
-  const advanced = page.getByRole('button', { name: 'Advanced', exact: true })
-  await expect(advanced).toBeEnabled()
-  await advanced.hover()
-  await expect(
-    page.getByRole('link', { name: 'Limit', exact: true }),
-  ).toHaveAttribute('href', '/base/limit')
-  await page.locator('#swap-from').hover()
+  await expectLimitLink('/base/limit')
 
   await page.reload()
   await expect(page.locator('#swap-from')).toContainText('USDC')
@@ -266,9 +269,7 @@ test('selecting a network and token switches swap modes on the same page', async
   await expect
     .poll(() => new URL(page.url()).pathname)
     .toBe(`/${getChainById(chainId).key}/swap`)
-  await expect(
-    page.getByRole('button', { name: 'Advanced', exact: true }),
-  ).toBeDisabled()
+  await expectLimitLink('/polygon/limit')
   expect(new URL(page.url()).searchParams.get('chainId0')).toBe(String(chainId))
   expect(new URL(page.url()).searchParams.get('chainId1')).toBe(
     String(destination),

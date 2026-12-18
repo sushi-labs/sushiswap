@@ -166,7 +166,10 @@ test('CoW creates, edits and cancels an order with a real token approval', async
   const input = page.locator('[testdata-id=cow-sell-input]')
   await input.fill('1')
   const price = page.getByLabel('Limit price', { exact: false })
-  const receive = page.getByRole('textbox', { name: 'Minimum receive' })
+  const receive = page.getByRole('textbox', {
+    name: 'Buy: Polygon',
+    exact: true,
+  })
   await page.getByRole('button', { name: '+10%', exact: true }).click()
   await expect(price).toHaveValue('2.2')
   await expect(receive).toHaveValue('2.2')

@@ -5,7 +5,13 @@ import {
 } from 'src/lib/perps/deposit/lifi-perps-schemas'
 import { getChainById } from 'sushi'
 import { EvmChainId, USDC } from 'sushi/evm'
-import { decodeFunctionData, erc20Abi, numberToHex, parseEther } from 'viem'
+import {
+  decodeFunctionData,
+  erc20Abi,
+  maxUint256,
+  numberToHex,
+  parseEther,
+} from 'viem'
 import {
   ANY_TOKEN_ANY_CHAIN_DEPOSIT_CHAIN_IDS,
   type AnyTokenAnyChainDepositChainId,
@@ -267,7 +273,10 @@ test.describe('direct perps recovery', () => {
     await dialog.getByRole('combobox', { name: 'Deposit token' }).click()
     await page.getByRole('option').filter({ hasText: 'USDC' }).click()
     await dialog.getByRole('textbox', { name: 'Amount', exact: true }).fill('1')
-    const approve = dialog.getByRole('button', { name: /^Approve USDC/ })
+    const approve = dialog.getByRole('button', {
+      name: 'Approve USDC Permanently',
+      exact: true,
+    })
     await expect(approve).toBeEnabled()
     await approve.click()
     await expect.poll(() => wallet.transactions.length).toBe(1)
@@ -280,12 +289,16 @@ test.describe('direct perps recovery', () => {
       data: wallet.transactions[0].transaction.data,
     })
     expect(approval.functionName).toBe('approve')
-    expect(approval.args).toEqual([PERPS_ROUTER_ADDRESS, 1_000_000n])
+    expect(approval.args).toEqual([PERPS_ROUTER_ADDRESS, maxUint256])
     await expect(
       dialog.getByRole('button', { name: 'Deposit', exact: true }),
     ).toBeEnabled()
     await dialog.getByRole('button', { name: 'Deposit', exact: true }).click()
     await expect.poll(() => perps.statusRequests.length).toBeGreaterThan(0)
+    expect(perps.stepRequests.at(-1)?.action).toMatchObject({
+      fromToken: { address: USDC[EvmChainId.BASE].address },
+      fromAmount: '1000000',
+    })
     expect(wallet.transactions).toHaveLength(2)
     expect(wallet.transactions[1].transaction).toMatchObject({
       chainId: numberToHex(EvmChainId.BASE),

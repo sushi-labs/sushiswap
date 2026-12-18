@@ -85,7 +85,7 @@ for (const { totalSlippage, minimum, maxSlippage, high } of [
       exact: true,
     })
     await expect(review.getByRole('alert')).toHaveText(
-      `The swap needs at least ${minimum} slippage. You can change this later in settings by clicking the gear icon in the top right of the widget.`,
+      `The swap needs at least ${minimum} slippage. You can update this later in settings by clicking the gear icon in the top right of the widget.`,
     )
     await expect(
       review.locator('[testdata-id=confirm-swap-button]'),
