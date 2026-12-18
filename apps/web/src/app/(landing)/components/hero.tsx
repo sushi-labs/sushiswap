@@ -2,11 +2,10 @@ import { ArrowDown } from 'lucide-react'
 import type { ReactElement } from 'react'
 import { ChainId } from 'sushi'
 import { UnifiedSwap } from '~evm/[chainId]/(trade)/swap/unified-swap'
-import { FadeInSection } from './fade-in-section'
 
 export function Hero(): ReactElement {
   return (
-    <FadeInSection
+    <section
       aria-labelledby="home-title"
       className="relative isolate flex flex-col items-center px-4 pb-12 pt-8 text-center lg:py-14"
     >
@@ -39,6 +38,6 @@ export function Hero(): ReactElement {
       >
         Scroll to learn more <ArrowDown aria-hidden="true" className="size-3" />
       </a>
-    </FadeInSection>
+    </section>
   )
 }
