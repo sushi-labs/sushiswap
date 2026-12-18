@@ -1,13 +1,7 @@
 'use client'
 
 import type { TokensResponse } from '@sushiswap/graph-client/data-api/queries'
-import {
-  Card,
-  Currency,
-  classNames,
-  LinkInternal,
-  SkeletonText,
-} from '@sushiswap/ui'
+import { Currency, classNames, SkeletonText } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
 import { useTokenPriceChart } from 'src/lib/hooks/api/use-token-price-chart'
 import { useTokens } from 'src/lib/hooks/api/use-tokens'
@@ -20,15 +14,32 @@ import {
   USDC,
   WBTC,
 } from 'sushi/evm'
+import { LandingCard } from './landing-card'
 
 const chainId = EvmChainId.ETHEREUM
 const chainKey = getEvmChainById(chainId).key
 const featuredTokens = [
-  { name: 'Ethereum', currency: EvmNative.fromChainId(chainId) },
-  { name: 'USD Coin', currency: USDC[chainId] },
-  { name: 'Wrapped Bitcoin', currency: WBTC[chainId] },
-  { name: 'Sushi', currency: SUSHI[chainId] },
-].map(({ name, currency }) => ({ name, currency, token: currency.wrap() }))
+  {
+    name: 'Ethereum',
+    accent: '[--token-color:#627eea]',
+    currency: EvmNative.fromChainId(chainId),
+  },
+  {
+    name: 'USD Coin',
+    accent: '[--token-color:#2775ca]',
+    currency: USDC[chainId],
+  },
+  {
+    name: 'Wrapped Bitcoin',
+    accent: '[--token-color:#f7931a]',
+    currency: WBTC[chainId],
+  },
+  {
+    name: 'Sushi',
+    accent: '[--token-color:#fa52a0]',
+    currency: SUSHI[chainId],
+  },
+].map((featured) => ({ ...featured, token: featured.currency.wrap() }))
 
 const usdFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -44,7 +55,7 @@ export function ExploreTokens(): ReactElement {
   const { data, isPending } = useTokens({ chainId })
 
   return (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:items-start lg:gap-4">
       {featuredTokens.map((featured) => (
         <FeaturedTokenCard
           key={featured.token.address}
@@ -58,7 +69,7 @@ export function ExploreTokens(): ReactElement {
 }
 
 function FeaturedTokenCard({
-  featured: { name, currency, token },
+  featured: { name, currency, token, accent },
   market,
   marketPending,
 }: {
@@ -84,69 +95,64 @@ function FeaturedTokenCard({
 
   return (
     <li className="min-w-0">
-      <LinkInternal
+      <LandingCard
         href={`/${chainKey}/token/${token.address}`}
         prefetch={false}
-        className="block h-full rounded-[20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+        className={classNames(
+          'p-3 [container-type:inline-size] xs:p-6 lg:p-4 xl:p-6',
+          'before:bg-[radial-gradient(60%_90%_at_top_left,color-mix(in_srgb,var(--token-color)_28%,transparent),transparent)]',
+          accent,
+        )}
       >
-        <Card className="flex h-full min-h-[120px] flex-col justify-between gap-3 !rounded-[20px] p-5 transition-colors hover:bg-accent [@media(scripting:none)]:min-h-0">
-          <div className="flex items-center gap-2.5">
-            <div
-              aria-hidden="true"
-              className="shrink-0 [@media(scripting:none)]:hidden"
-            >
-              <Currency.Icon currency={currency} width={32} height={32} />
-            </div>
-            <div className="min-w-0">
-              <div className="truncate text-[15px] font-medium leading-5 text-primary">
-                {name}
-              </div>
-              <div className="text-xs text-muted-foreground">
-                {currency.symbol}
-              </div>
-            </div>
+        <div className="mb-11 flex flex-wrap items-start justify-between gap-y-1 [@media(scripting:none)]:hidden">
+          <div
+            aria-hidden="true"
+            className="size-12 shrink-0 rounded-full shadow-[0_6px_20px_color-mix(in_srgb,var(--token-color)_45%,transparent)]"
+          >
+            <Currency.Icon currency={currency} width={48} height={48} />
           </div>
-          {isPending ? (
-            <div className="[@media(scripting:none)]:hidden">
-              <SkeletonText
-                fontSize="lg"
-                className="max-w-24"
-                aria-label="Loading price"
-              />
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="whitespace-nowrap text-[22px] leading-7 text-primary">
-                {price === undefined ? (
-                  <>
-                    <span aria-hidden="true">—</span>
-                    <span className="sr-only">Price unavailable</span>
-                  </>
-                ) : price > 0 && price < 0.01 ? (
-                  formatUSD(price)
-                ) : (
-                  usdFormatter.format(price)
-                )}
-              </span>
-              {change !== undefined && (
-                <span
-                  className={classNames(
-                    'text-[13px] font-medium',
-                    change > 0.00001
-                      ? 'text-green'
-                      : change < 0
-                        ? 'text-red'
-                        : 'text-muted-foreground',
-                  )}
-                >
-                  <span className="sr-only">24-hour change </span>
-                  {changeFormatter.format(change)}
-                </span>
+          {!isPending && change !== undefined && (
+            <span
+              className={classNames(
+                'rounded-full px-1.5 py-1 text-xs font-medium leading-4 xs:text-[13px] xl:px-2.5',
+                change > 0.00001
+                  ? 'bg-[#17bc0b]/[0.12] text-green-700 dark:text-[#17bc0b] black:text-[#17bc0b]'
+                  : change < 0
+                    ? 'bg-[#de0606]/[0.12] text-red-700 dark:text-[#de0606] black:text-[#de0606]'
+                    : 'bg-neutral-400/[0.12] text-muted-foreground dark:text-neutral-400',
               )}
-            </div>
+            >
+              <span className="sr-only">24-hour change </span>
+              {changeFormatter.format(change)}
+            </span>
           )}
-        </Card>
-      </LinkInternal>
+        </div>
+        <div className="mb-1 text-sm leading-[17px] text-muted-foreground dark:text-neutral-400">
+          {name}
+        </div>
+        {isPending ? (
+          <div className="[@media(scripting:none)]:hidden">
+            <SkeletonText
+              fontSize="lg"
+              className="max-w-24"
+              aria-label="Loading price"
+            />
+          </div>
+        ) : (
+          <span className="block text-[clamp(1rem,17cqi,1.625rem)] font-medium leading-[1.2] tracking-[-0.02em] text-primary">
+            {price === undefined ? (
+              <>
+                <span aria-hidden="true">—</span>
+                <span className="sr-only">Price unavailable</span>
+              </>
+            ) : price > 0 && price < 0.01 ? (
+              formatUSD(price)
+            ) : (
+              usdFormatter.format(price)
+            )}
+          </span>
+        )}
+      </LandingCard>
     </li>
   )
 }

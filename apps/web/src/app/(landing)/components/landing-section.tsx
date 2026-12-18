@@ -17,7 +17,7 @@ export function LandingSection({
   introduction,
   children,
   className,
-  titleClassName = 'text-[1.75rem] tracking-tight lg:text-[2rem]',
+  titleClassName = 'text-[1.75rem] tracking-[-0.02em] lg:text-[2rem]',
 }: LandingSectionProps): ReactElement {
   const headingId = `${id}-heading`
 

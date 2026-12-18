@@ -1,11 +1,10 @@
 import {
-  buttonVariants,
   Container,
   LinkInternal,
   SOCIAL_NAVIGATION_LINKS,
   SUSHI_TELEGRAM_URL,
 } from '@sushiswap/ui'
-import { SushiWithTextIcon } from '@sushiswap/ui/icons/sushi-with-text-icon'
+import { SushiLiteIcon } from '@sushiswap/ui/icons/sushi-lite-icon'
 import type { ReactElement } from 'react'
 
 const linkGroups = [
@@ -54,7 +53,7 @@ const linkGroups = [
 
 export function LandingFooter(): ReactElement {
   return (
-    <footer className="border-t border-accent">
+    <footer className="border-t border-accent bg-background dark:border-[#2a2a2a] dark:bg-[#161616]">
       <Container
         maxWidth="7xl"
         className="px-4 pb-10 pt-12 sm:px-6 lg:pb-12 lg:pt-16 xl:px-10"
@@ -63,18 +62,19 @@ export function LandingFooter(): ReactElement {
           <LinkInternal
             href="/"
             aria-label="Sushi home"
-            className="inline-flex w-fit self-start"
+            className="inline-flex w-fit items-center gap-2 self-start text-xl font-semibold leading-6"
           >
-            <SushiWithTextIcon width={90} aria-hidden="true" />
+            <SushiLiteIcon width={24} height={22} aria-hidden="true" />
+            Sushi
           </LinkInternal>
           <nav
             aria-label="Footer"
-            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5"
+            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-10"
           >
             {linkGroups.map(({ title, links }) => (
               <div key={title}>
-                <h2 className="text-sm font-semibold">{title}</h2>
-                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                <h2 className="text-[13px] font-medium leading-4">{title}</h2>
+                <ul className="mt-3 space-y-3 text-sm leading-[17px] text-muted-foreground dark:text-neutral-400">
                   {links.map(({ label, href }) => (
                     <li key={label}>
                       <LinkInternal
@@ -90,26 +90,21 @@ export function LandingFooter(): ReactElement {
             ))}
           </nav>
         </div>
-        <ul className="mt-6 flex flex-wrap gap-1.5 border-t border-accent pt-6">
-          {SOCIAL_NAVIGATION_LINKS.map(({ title, href, icon: Icon }) => (
+        <ul className="mt-6 flex flex-wrap gap-5 border-t border-accent pt-6 text-sm leading-[17px] dark:border-[#2a2a2a] dark:text-neutral-300">
+          {SOCIAL_NAVIGATION_LINKS.map(({ title, href }) => (
             <li key={title}>
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={title}
-                className={buttonVariants({
-                  variant: 'outline',
-                  size: 'sm',
-                  className: 'w-9 !bg-secondary !p-0 hover:!bg-muted',
-                })}
+                className="hover:text-primary hover:underline"
               >
-                <Icon className="size-4" aria-hidden="true" />
+                {title}
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-6 text-[13px] leading-4 text-muted-foreground dark:text-[#8c8c8c]">
           Supported chains: Ethereum, Arbitrum, Base, Optimism, Polygon, BNB
           Smart Chain, Avalanche, Solana, Linea, Scroll, zkSync, Mantle, Blast,
           Sonic, Gnosis, Celo, Katana, HyperEVM, ApeChain, Rootstock, and more.

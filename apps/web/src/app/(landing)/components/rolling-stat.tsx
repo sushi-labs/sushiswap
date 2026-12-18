@@ -1,7 +1,10 @@
+import { classNames } from '@sushiswap/ui'
 import * as motion from 'framer-motion/client'
 import type { ReactElement } from 'react'
 
 const steps = 4
+const gradient =
+  'bg-gradient-to-r from-primary to-[#97426d] bg-clip-text text-transparent dark:to-[#e6b8d3] black:to-[#e6b8d3]'
 
 interface RollingStatProps {
   value: string
@@ -21,7 +24,12 @@ export function RollingStat({ value, delay }: RollingStatProps): ReactElement {
 
   return (
     <>
-      <span className="sr-only motion-reduce:not-sr-only [@media(scripting:none)]:not-sr-only">
+      <span
+        className={classNames(
+          gradient,
+          'sr-only motion-reduce:not-sr-only [@media(scripting:none)]:not-sr-only',
+        )}
+      >
         {value}
       </span>
       <motion.span
@@ -39,12 +47,24 @@ export function RollingStat({ value, delay }: RollingStatProps): ReactElement {
         }}
       >
         {Array.from(value, (char, index) => {
-          if (!/\d/.test(char)) return char
+          // Transformed digits need their own text clip. Align each slice across the value.
+          const style = {
+            backgroundSize: `${value.length * 100}% 100%`,
+            backgroundPositionX: `${(index * 100) / Math.max(1, value.length - 1)}%`,
+          }
+          if (!/\d/.test(char)) {
+            return (
+              <span key={index} className={gradient} style={style}>
+                {char}
+              </span>
+            )
+          }
 
           return (
             <motion.span
               key={index}
-              className="whitespace-pre"
+              className={classNames(gradient, 'whitespace-pre')}
+              style={style}
               variants={{ hidden: { y: `${steps}em` }, visible: { y: '0em' } }}
               transition={{ duration: 1, ease: [0.25, 1.2, 0.5, 1] }}
             >

@@ -1,13 +1,25 @@
-import { LinkInternal } from '@sushiswap/ui'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { classNames, LinkInternal } from '@sushiswap/ui'
+import { CandleSticksIcon } from '@sushiswap/ui/icons/candle-sticks-icon'
+import { SafeIcon } from '@sushiswap/ui/icons/safe-icon'
+import { SwitchIcon } from '@sushiswap/ui/icons/switch-icon'
+import { WaterIcon } from '@sushiswap/ui/icons/water-icon'
+import {
+  ArrowRight,
+  ChartPie,
+  CircleHelp,
+  Code,
+  GraduationCap,
+  Pencil,
+  ShieldCheck,
+} from 'lucide-react'
 import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 import { ExploreTokens } from './components/explore-tokens'
 import { sectionFadeDelay } from './components/fade-in-section'
 import { Hero } from './components/hero'
+import { LandingLinkCard } from './components/landing-card'
 import { LandingFaq } from './components/landing-faq'
 import { LandingSection } from './components/landing-section'
-import { ResourceCards } from './components/resource-cards'
 import { RollingStat } from './components/rolling-stat'
 
 const description =
@@ -19,33 +31,41 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
+const mobileSectionSpacing = 'max-lg:gap-6 max-lg:py-14'
+
 const products = [
   {
     title: 'Trade',
+    icon: <SwitchIcon className="size-9" />,
+    featured: true,
     href: '/swap',
     description:
       'Swap any token on 30+ chains. Sushi routes each trade across DEXs for the best available rate, including cross-chain swaps.',
   },
   {
     title: 'Perps',
+    icon: <CandleSticksIcon className="size-6" />,
     href: '/perps',
     description:
       'Trade perps powered by Hyperliquid. Long or short from the same wallet.',
   },
   {
     title: 'Pools',
+    icon: <WaterIcon className="size-6" />,
     href: '/ethereum/explore/pools',
     description:
       'Provide liquidity and earn a share of the trading fees from every swap in your pool.',
   },
   {
     title: 'Vaults',
+    icon: <SafeIcon className="size-6" />,
     href: '/ethereum/vaults',
     description:
       'Deposit into managed liquidity vaults instead of running positions yourself.',
   },
   {
     title: 'Portfolio',
+    icon: <ChartPie className="size-6" />,
     href: '/portfolio',
     description:
       'See your balances and open positions across chains in one place.',
@@ -61,71 +81,73 @@ const stats = [
 
 const resources = [
   {
+    title: 'Official links',
+    icon: <ShieldCheck className="size-6" />,
+    featured: true,
+    href: '/official-links',
+    description:
+      'The only real Sushi sites and socials. Check here before you connect a wallet.',
+  },
+  {
     title: 'Help center',
+    icon: <CircleHelp className="size-6" />,
     href: '/faq',
     description: 'Answers to common questions and support.',
   },
-  { title: 'Blog', href: '/blog', description: 'Product updates and guides.' },
+  {
+    title: 'Blog',
+    icon: <Pencil className="size-6" />,
+    href: '/blog',
+    description: 'Product updates and guides.',
+  },
   {
     title: 'Academy',
+    icon: <GraduationCap className="size-6" />,
     href: '/academy',
     description: 'DeFi explained, from swaps to liquidity pools.',
   },
   {
     title: 'Docs',
+    icon: <Code className="size-6" />,
     href: 'https://docs.sushi.com',
     description: 'Build with Sushi.',
-  },
-  {
-    title: 'Official links',
-    href: '/official-links',
-    description:
-      'The only real Sushi sites and socials. Check here before you connect a wallet.',
   },
 ]
 
 export default function LandingPage(): ReactElement {
   return (
-    <main>
+    <main className="dark:bg-[#161616]">
       <Hero />
       <LandingSection
         id="products"
         title={description}
-        className="lg:pb-10 lg:pt-20 motion-safe:[html:has(&:target)]:scroll-smooth"
+        className={classNames(
+          mobileSectionSpacing,
+          'lg:pb-10 lg:pt-20 motion-safe:[html:has(&:target)]:scroll-smooth',
+        )}
       >
-        <ul className="divide-y divide-accent border-y border-accent">
-          {products.map(({ title, href, description }) => (
-            <li key={title}>
-              <LinkInternal
-                href={href}
-                className="group grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1.5 py-5 lg:min-h-[7rem] lg:grid-cols-[minmax(8rem,1fr)_minmax(0,2.25fr)_auto] lg:items-center lg:gap-x-5"
-              >
-                <h3 className="text-2xl tracking-tight group-hover:underline lg:text-[2rem]">
-                  {title}
-                </h3>
-                <p className="col-span-2 row-start-2 text-sm leading-relaxed text-muted-foreground lg:col-span-1 lg:row-start-1 lg:col-start-2">
-                  {description}
-                </p>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="col-start-2 row-start-1 mt-1 size-4 text-muted-foreground group-hover:text-primary lg:col-start-3 lg:mt-0"
-                />
-              </LinkInternal>
-            </li>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:gap-4">
+          {products.map((product) => (
+            <LandingLinkCard
+              key={product.href}
+              variant="product"
+              {...product}
+            />
           ))}
         </ul>
       </LandingSection>
       <LandingSection
         id="explore-tokens"
         title="Explore tokens"
+        className={mobileSectionSpacing}
         introduction={
           <>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:text-base">
+            <p className="mt-3 text-[15px] text-muted-foreground dark:text-neutral-400">
               Prices, charts and pools for top tokens on Sushi.
             </p>
             <LinkInternal
               href="/ethereum/explore/tokens"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-[15px] font-medium leading-[18px] hover:underline"
             >
               Explore all tokens{' '}
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -135,39 +157,53 @@ export default function LandingPage(): ReactElement {
       >
         <ExploreTokens />
       </LandingSection>
+      <div className="border-accent dark:border-white/[0.08] lg:border-y">
+        <LandingSection
+          id="stats"
+          title="Sushi in numbers"
+          className={classNames(mobileSectionSpacing, 'lg:!py-24')}
+        >
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+            {stats.map(({ label, value }, index) => (
+              <div
+                key={label}
+                className="flex flex-col items-start gap-1 border-t border-accent pt-7 [container-type:inline-size] dark:border-white/[0.12]"
+              >
+                <dt className="order-last text-[13px] leading-4 text-muted-foreground dark:text-neutral-400">
+                  {label}
+                </dt>
+                <dd className="whitespace-nowrap py-[0.1em] text-[min(24.5cqi,2.5rem)] leading-none tracking-[-0.02em] lg:text-[min(24.5cqi,3rem)]">
+                  <RollingStat
+                    value={value}
+                    delay={sectionFadeDelay + index * 0.2}
+                  />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </LandingSection>
+      </div>
       <LandingSection
-        id="stats"
-        title="Sushi in numbers"
-        titleClassName="text-sm"
+        id="faq"
+        title="Sushi FAQ"
+        className={mobileSectionSpacing}
       >
-        <dl className="grid grid-cols-2 gap-x-3 gap-y-6 text-left lg:grid-cols-4 lg:gap-6">
-          {stats.map(({ label, value }, index) => (
-            <div
-              key={label}
-              className="flex flex-col gap-1.5 border-t border-accent pt-6"
-            >
-              <dt className="order-last text-xs text-muted-foreground">
-                {label}
-              </dt>
-              <dd className="whitespace-nowrap text-4xl leading-none tracking-tight lg:text-[clamp(2rem,3.7vw,3.5rem)]">
-                <RollingStat
-                  value={value}
-                  delay={sectionFadeDelay + index * 0.2}
-                />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </LandingSection>
-      <LandingSection id="faq" title="Sushi FAQ">
         <LandingFaq />
       </LandingSection>
       <LandingSection
         id="resources"
         title="Learn and get help"
-        className="pb-16 lg:pb-[100px]"
+        className={classNames(mobileSectionSpacing, 'lg:pb-[100px]')}
       >
-        <ResourceCards resources={resources} />
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-[minmax(0,2.27fr)_repeat(2,minmax(0,1fr))] lg:gap-4">
+          {resources.map((resource) => (
+            <LandingLinkCard
+              key={resource.href}
+              variant="resource"
+              {...resource}
+            />
+          ))}
+        </ul>
       </LandingSection>
     </main>
   )
