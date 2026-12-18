@@ -12,6 +12,7 @@ import {
 } from '@sushiswap/ui'
 import type { ReactElement, ReactNode } from 'react'
 import { shortenAddress } from 'sushi'
+import { PortfolioCurrencySelector } from './portfolio-currency-selector'
 
 const PORTFOLIO_TABS = [
   { id: 'overview', title: 'Overview' },
@@ -37,47 +38,54 @@ export function PortfolioHeader({
         <h1 className="text-3xl font-semibold tracking-tight lg:text-[2.75rem] lg:leading-tight">
           Portfolio
         </h1>
-        {walletCount > 1 ? (
-          <p className="mt-1 text-sm text-muted-foreground">
-            {walletCount} connected wallets
-          </p>
-        ) : address ? (
-          <ClipboardController hideTooltip>
-            {({ isCopied, setCopied }) => (
-              <TooltipProvider delayDuration={0} disableHoverableContent>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      size="xs"
-                      variant="blank"
-                      className="!px-0 text-muted-foreground"
-                      aria-label={
-                        isCopied ? 'Address copied' : 'Copy wallet address'
-                      }
-                      onClick={() => setCopied(address)}
-                    >
-                      {shortenAddress(address)}
-                      {isCopied ? (
-                        <CheckIcon className="size-3.5" />
-                      ) : (
-                        <DocumentDuplicateIcon className="size-3.5" />
-                      )}
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom">
-                    {isCopied ? 'Copied!' : 'Copy'}
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-          </ClipboardController>
-        ) : (
-          <p className="mt-1 text-sm text-muted-foreground">
-            {isRestoring
-              ? 'Connecting wallet…'
-              : 'Connect a wallet to view your portfolio.'}
-          </p>
-        )}
+        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+          {walletCount > 1 ? (
+            <p className="text-sm text-muted-foreground">
+              {walletCount} connected wallets
+            </p>
+          ) : address ? (
+            <ClipboardController hideTooltip>
+              {({ isCopied, setCopied }) => (
+                <TooltipProvider delayDuration={0} disableHoverableContent>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        size="xs"
+                        variant="blank"
+                        className="!px-0 text-muted-foreground"
+                        aria-label={
+                          isCopied ? 'Address copied' : 'Copy wallet address'
+                        }
+                        onClick={() => setCopied(address)}
+                      >
+                        {shortenAddress(address)}
+                        {isCopied ? (
+                          <CheckIcon className="size-3.5" />
+                        ) : (
+                          <DocumentDuplicateIcon className="size-3.5" />
+                        )}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom">
+                      {isCopied ? 'Copied!' : 'Copy'}
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              )}
+            </ClipboardController>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {isRestoring
+                ? 'Connecting wallet…'
+                : 'Connect a wallet to view your portfolio.'}
+            </p>
+          )}
+
+          <PortfolioCurrencySelector
+            address={address}
+            isRestoring={isRestoring}
+          />
+        </div>
       </div>
 
       <TabsList

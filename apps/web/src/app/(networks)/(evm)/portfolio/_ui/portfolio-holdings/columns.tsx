@@ -1,6 +1,4 @@
 import type { ColumnDef } from '@tanstack/react-table'
-import { formatUSD } from 'sushi'
-import { formatPortfolioUSD } from '../../_lib/format-portfolio-usd'
 import {
   PortfolioTokenActions,
   PortfolioTokenAmount,
@@ -29,17 +27,9 @@ export function getHoldingsColumns(
       id: 'price',
       header: 'Price',
       meta: NUMBER_META,
-      cell: ({
-        row: {
-          original: { token },
-        },
-      }) => {
-        const { price } = token
-        if (price === null) return '—'
-        return price > 0 && price < 0.01
-          ? formatUSD(price)
-          : formatPortfolioUSD(price)
-      },
+      cell: ({ row }) => (
+        <PortfolioTokenValue value={row.original.token.price} kind="price" />
+      ),
     },
     {
       id: 'change',

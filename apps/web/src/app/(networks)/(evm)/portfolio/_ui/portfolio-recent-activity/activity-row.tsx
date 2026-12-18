@@ -17,10 +17,10 @@ import {
   LockKeyholeOpen,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import { getChainById, isChainId } from 'sushi'
 import { isEvmChainId, shortenHash } from 'sushi/evm'
 import { isHash } from 'viem'
-import { formatPortfolioUSD } from '../../_lib/format-portfolio-usd'
 
 const ACTIVITY_DETAILS = {
   SWAP: { label: 'Swap', icon: ArrowDownUp },
@@ -111,6 +111,7 @@ export function ActivityRow({
 }: {
   event: PortfolioActivityEvent
 }): ReactNode {
+  const { currency, formatFiat } = useFiatCurrency()
   const { label, icon: Icon } = ACTIVITY_DETAILS[event.action]
   const description = getActivityDescription(event)
   const date = fromUnixTime(event.timestamp)
@@ -136,10 +137,10 @@ export function ActivityRow({
           {event.valueUSD === null ? (
             <>
               <span aria-hidden="true">—</span>
-              <span className="sr-only">USD value unavailable</span>
+              <span className="sr-only">{currency} value unavailable</span>
             </>
           ) : (
-            formatPortfolioUSD(event.valueUSD)
+            formatFiat(event.valueUSD)
           )}
         </div>
         <time

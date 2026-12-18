@@ -13,7 +13,7 @@ import {
 } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import { type ReactElement, useState } from 'react'
-import { formatPortfolioUSD } from '../../_lib/format-portfolio-usd'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import { PortfolioValuePlot } from './portfolio-value-plot'
 
 const PERIODS = [
@@ -52,6 +52,7 @@ export function PortfolioValueChart({
 }: {
   wallets: GetPortfolioValueHistory['wallets']
 }): ReactElement {
+  const { formatFiat } = useFiatCurrency()
   const [period, setPeriod] = useState<PortfolioPeriod>(PERIODS[0])
   const hasWallet = Boolean(
     wallets.evmAddress || wallets.svmAddress || wallets.stellarAddress,
@@ -106,7 +107,7 @@ export function PortfolioValueChart({
       ) : (
         <div className="flex flex-col gap-1">
           <p className="break-words text-3xl font-medium leading-none tracking-tight text-primary sm:text-[42px]">
-            {total == null ? '—' : formatPortfolioUSD(total)}
+            {formatFiat(total)}
           </p>
           {change != null && (
             <p
@@ -118,7 +119,7 @@ export function PortfolioValueChart({
               )}
             >
               {change > 0 ? '+' : ''}
-              {formatPortfolioUSD(change)}
+              {formatFiat(change)}
               {percent == null
                 ? ''
                 : ` (${percentFormatter.format(percent / 100)})`}{' '}

@@ -1,5 +1,8 @@
+'use client'
+
 import { classNames, SkeletonText } from '@sushiswap/ui'
-import { useMemo } from 'react'
+import { type ReactElement, useMemo } from 'react'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import { Amount, ZERO } from 'sushi'
 import type { BalanceChainId } from '~evm/_common/ui/balance-provider/types'
 import {
@@ -24,7 +27,8 @@ export function PricePanel<TChainId extends BalanceChainId>({
   priceImpact,
   error,
   className,
-}: PricePanel<TChainId>) {
+}: PricePanel<TChainId>): ReactElement {
+  const { currency: fiatCurrency, formatFiat } = useFiatCurrency()
   const isEmptyValue = value === ''
   const parsedValue = useMemo(
     () => (currency ? Amount.tryFromHuman(currency, value) : undefined),
@@ -32,14 +36,11 @@ export function PricePanel<TChainId extends BalanceChainId>({
   )
   const hasPrice = price !== undefined && price !== 0
   const isPriceUnavailable = !isEmptyValue && !hasPrice
-  const [big, portion] = (
+  const amountUSD =
     !isEmptyValue && parsedValue && hasPrice
-      ? `${(
-          (price * Number(parsedValue.amount)) /
-            10 ** parsedValue.currency.decimals
-        ).toFixed(2)}`
-      : '0.00'
-  ).split('.')
+      ? (price * Number(parsedValue.amount)) /
+        10 ** parsedValue.currency.decimals
+      : 0
 
   if (loading && !isEmptyValue)
     return (
@@ -61,15 +62,16 @@ export function PricePanel<TChainId extends BalanceChainId>({
     >
       {isPriceUnavailable ? (
         <span
-          aria-label="USD estimate unavailable"
-          title="USD estimate unavailable"
+          role="status"
+          aria-label={`${fiatCurrency} estimate unavailable`}
+          title={`${fiatCurrency} estimate unavailable`}
         >
-          $ -
+          {fiatCurrency === 'USD' ? '$ -' : `${fiatCurrency} -`}
         </span>
+      ) : fiatCurrency === 'USD' ? (
+        `$ ${amountUSD.toFixed(2)}`
       ) : (
-        <>
-          $ {big}.<span className="text-xs">{portion}</span>
-        </>
+        formatFiat(amountUSD)
       )}
       {!isEmptyValue && !isPriceUnavailable && priceImpact && (
         <span

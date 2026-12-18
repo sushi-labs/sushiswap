@@ -9,7 +9,7 @@ import {
   type NetworkFilterType,
 } from 'src/app/(networks)/_ui/user-portfolio/portfolio-tokens/network-filter'
 import type { usePortfolioWallet } from 'src/app/(networks)/_ui/user-portfolio/portfolio-tokens/use-portfolio-wallet'
-import { formatPortfolioUSD } from '../../_lib/format-portfolio-usd'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import { PortfolioHoldingsSearch } from './portfolio-holdings-search'
 import {
   DESKTOP_PREVIEW_SIZE,
@@ -29,6 +29,7 @@ export function PortfolioHoldings({
   onViewAll,
 }: PortfolioHoldingsProps): ReactElement {
   const { data, isLoading, isError, refetch } = wallet
+  const { formatFiat } = useFiatCurrency()
   const [showSearch, setShowSearch] = useState(false)
   const [search, setSearch] = useState('')
   const [network, setNetwork] = useState<NetworkFilterType>('All')
@@ -78,7 +79,7 @@ export function PortfolioHoldings({
               />
             </div>
             <span className="col-start-3 row-start-1 justify-self-end rounded-full border border-accent bg-background px-2 py-2 text-sm font-semibold tabular-nums xs:px-3">
-              {formatPortfolioUSD(
+              {formatFiat(
                 isFiltered
                   ? getPortfolioTokenTotals(tokens).totalUSD
                   : data.totalUSD,

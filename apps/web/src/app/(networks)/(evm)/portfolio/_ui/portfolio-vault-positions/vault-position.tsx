@@ -1,6 +1,7 @@
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import { getNetworkName } from 'src/lib/network'
 import type { RobinhoodStockToken } from 'src/lib/robinhood/stock-tokens'
 import type { useMultiChainSteerVaultPositions } from 'src/lib/steer/hooks/use-multi-chain-steer-vault-positions'
@@ -10,7 +11,6 @@ import {
 } from '~evm/[chainId]/vaults/_lib/vaults'
 import { VaultIdentityIcon } from '~evm/[chainId]/vaults/_ui/vault-identity-icon'
 import { VaultPositionActions } from '~evm/[chainId]/vaults/_ui/vaults-portfolio-columns'
-import { formatPortfolioUSD } from '../../_lib/format-portfolio-usd'
 
 export function VaultPosition({
   position,
@@ -22,6 +22,7 @@ export function VaultPosition({
   stockTokens?: readonly RobinhoodStockToken[]
 }): ReactElement {
   const identity = getVaultIdentity(position.vault, stockTokens)
+  const { formatFiat } = useFiatCurrency()
 
   return (
     <li className="flex items-center gap-2 py-2.5">
@@ -52,9 +53,9 @@ export function VaultPosition({
           </div>
         </div>
         <span className="shrink-0 text-right text-sm font-semibold tabular-nums">
-          {position.hasCompleteValue
-            ? formatPortfolioUSD(position.totalAmountUSD)
-            : '—'}
+          {formatFiat(
+            position.hasCompleteValue ? position.totalAmountUSD : null,
+          )}
         </span>
       </Link>
       <VaultPositionActions position={position} />

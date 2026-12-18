@@ -20,6 +20,14 @@ export const graphRequest = z.object({
   variables: z.record(z.string(), z.unknown()).default({}),
 })
 
+export function isLokiPush(method: string, url: URL): boolean {
+  return (
+    method === 'POST' &&
+    ['loki.invalid', 'loki.analytics.sushi.com'].includes(url.hostname) &&
+    url.pathname === '/loki/api/v1/push'
+  )
+}
+
 export function installApiMocks(mocks: NetworkMocks, fork: Fork): void {
   installWalletConnectMocks(mocks)
   const native = EvmNative.fromChainId(chainId)
@@ -79,11 +87,7 @@ export function installApiMocks(mocks: NetworkMocks, fork: Fork): void {
       }
       return Response.json(prices)
     }
-    if (
-      request.method === 'POST' &&
-      url.hostname === 'loki.analytics.sushi.com' &&
-      url.pathname === '/loki/api/v1/push'
-    )
+    if (isLokiPush(request.method, url))
       return new Response(null, { status: 204 })
     // The Edge Config SDK reads the complete config in development, while
     // production requests the individual /item/swap endpoint.

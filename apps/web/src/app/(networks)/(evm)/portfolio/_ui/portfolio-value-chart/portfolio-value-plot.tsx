@@ -8,11 +8,11 @@ import { CanvasRenderer } from 'echarts/renderers'
 import ReactEchartsCore from 'echarts-for-react/lib/core'
 import { useTheme } from 'next-themes'
 import { type ReactElement, useMemo } from 'react'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import {
   getStatsChartTooltip,
   getStatsLineStyle,
 } from '~evm/[chainId]/_ui/stats-chart-options'
-import { formatPortfolioUSD } from '../../_lib/format-portfolio-usd'
 
 echarts.use([CanvasRenderer, LineChart, GridComponent, TooltipComponent])
 
@@ -26,6 +26,7 @@ export function PortfolioValuePlot({
   dateFormat: string
 }): ReactElement {
   const { resolvedTheme } = useTheme()
+  const { formatFiat } = useFiatCurrency()
   const option = useMemo<EChartsOption>(() => {
     const isDark = resolvedTheme === 'dark' || resolvedTheme === 'black'
     const first = points[0].timestamp * 1000
@@ -39,7 +40,7 @@ export function PortfolioValuePlot({
           const item = Array.isArray(params) ? params[0] : params
           const point = item && points[item.dataIndex]
           return point
-            ? `${format(point.timestamp * 1000, 'MMM d, yyyy p')} · ${formatPortfolioUSD(point.totalUSD)}`
+            ? `${format(point.timestamp * 1000, 'MMM d, yyyy p')} · ${formatFiat(point.totalUSD)}`
             : ''
         }),
         confine: true,
@@ -91,7 +92,7 @@ export function PortfolioValuePlot({
         },
       ],
     }
-  }, [points, dateFormat, resolvedTheme])
+  }, [points, dateFormat, resolvedTheme, formatFiat])
 
   return (
     <div className="h-full" role="img" aria-label="Portfolio value over time">

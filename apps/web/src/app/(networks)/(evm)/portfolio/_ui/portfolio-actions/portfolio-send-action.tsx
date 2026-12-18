@@ -14,8 +14,9 @@ import {
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { type ReactElement, useState } from 'react'
 import { getPortfolioTokenCurrency } from 'src/app/(networks)/_ui/user-portfolio/portfolio-tokens/get-portfolio-token-currency'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
-import { Amount, formatUSD } from 'sushi'
+import { Amount } from 'sushi'
 import type { PortfolioHoldingCurrency } from '../portfolio-holdings'
 
 export function PortfolioSendAction({
@@ -34,6 +35,7 @@ export function PortfolioSendAction({
   onSend(currency: PortfolioHoldingCurrency): void
 }): ReactElement {
   const [sendOpen, setSendOpen] = useState(false)
+  const { formatFiat } = useFiatCurrency()
 
   if (!hasWallet) {
     return (
@@ -114,7 +116,7 @@ export function PortfolioSendAction({
                       {new Amount(currency, token.balance).toSignificant(6)}
                     </div>
                     <div className="text-muted-foreground text-xs">
-                      {formatUSD(token.amountUSD || '0')}
+                      {formatFiat(token.amountUSD)}
                     </div>
                   </div>
                 </Button>

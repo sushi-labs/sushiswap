@@ -10,6 +10,7 @@ export default defineConfig({
   testDir: '.',
   testMatch: [
     'pool.test.ts',
+    'portfolio.test.ts',
     'simple.test.ts',
     'failure.test.ts',
     'cow-limit.test.ts',
@@ -48,8 +49,8 @@ export default defineConfig({
       NEXT_PUBLIC_APP_ENV: 'test',
       NEXT_PUBLIC_CHAIN_ID: process.env.NEXT_PUBLIC_CHAIN_ID ?? '137',
       NEXT_TELEMETRY_DISABLED: '1',
-      // Disable optional server-side telemetry in fork tests.
-      GRAFANA_LOKI_API_URL: '',
+      // Let the test proxy inspect drilldown logs without contacting live Loki.
+      GRAFANA_LOKI_API_URL: 'https://loki.invalid/loki/api/v1/push',
     },
   },
 })

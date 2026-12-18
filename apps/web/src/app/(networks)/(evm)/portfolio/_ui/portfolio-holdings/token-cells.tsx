@@ -14,9 +14,9 @@ import {
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import { formatPercent, getChainById } from 'sushi'
 import { formatUnits } from 'viem'
-import { formatPortfolioUSD } from '../../_lib/format-portfolio-usd'
 import type { PortfolioHolding, PortfolioHoldingCurrency } from './types'
 
 export function PortfolioTokenLabel({
@@ -98,12 +98,20 @@ export function PortfolioTokenAmount({
 
 export function PortfolioTokenValue({
   value,
+  kind,
 }: {
   value: number | null
+  kind?: 'price'
 }): ReactElement {
+  const { formatFiat } = useFiatCurrency()
   return (
-    <div className="font-semibold">
-      {value === null ? '—' : formatPortfolioUSD(value)}
+    <div
+      className={classNames(
+        'whitespace-nowrap',
+        kind !== 'price' && 'font-semibold',
+      )}
+    >
+      {formatFiat(value, kind)}
     </div>
   )
 }

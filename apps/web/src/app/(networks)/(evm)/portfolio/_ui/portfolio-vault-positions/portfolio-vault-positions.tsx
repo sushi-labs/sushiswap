@@ -3,11 +3,11 @@
 import { ChevronRightIcon } from '@heroicons/react/24/outline'
 import { Button, Card, Chip, SkeletonBox } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
+import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
 import { useRobinhoodStockTokens } from 'src/lib/robinhood/use-robinhood-stock-tokens'
 import { useMultiChainSteerVaultPositions } from 'src/lib/steer/hooks/use-multi-chain-steer-vault-positions'
 import type { EvmAddress } from 'sushi/evm'
 import { isRobinhoodVault } from '~evm/[chainId]/vaults/_lib/vaults'
-import { formatPortfolioUSD } from '../../_lib/format-portfolio-usd'
 import { VaultPosition } from './vault-position'
 
 const PREVIEW_SIZE = 3
@@ -50,6 +50,7 @@ function ConnectedVaultPositions({
 }: Omit<PortfolioVaultPositionsProps, 'account'> & {
   account: EvmAddress
 }): ReactElement {
+  const { formatFiat } = useFiatCurrency()
   const { positions, isLoading, isPricing, isPartial, hasResults } =
     useMultiChainSteerVaultPositions(account)
   const { data: stockTokens } = useRobinhoodStockTokens(
@@ -111,8 +112,8 @@ function ConnectedVaultPositions({
           ) : (
             (pricedPositions.length > 0 ||
               (hasResults && !isPartial && !hasUnpricedPositions)) && (
-              <p className="mt-1 text-3xl font-medium tracking-tight sm:text-[2.5rem] sm:leading-tight">
-                {formatPortfolioUSD(totalUSD)}
+              <p className="mt-1 break-words text-3xl font-medium tracking-tight sm:text-[2.5rem] sm:leading-tight">
+                {formatFiat(totalUSD)}
               </p>
             )
           )}

@@ -56,7 +56,7 @@ export function PortfolioHoldingsTable({
               pageSize: Math.max(desktopRows.length, 1),
             },
           }}
-          scrollClassName="!border-t-0 [&_table]:table-fixed"
+          scrollClassName="!border-t-0 [&_td]:!w-auto [&_td:first-child]:max-w-0"
           thClassName="!h-7 !w-auto !px-2 !font-normal first:!w-[34%] first:!pl-0 last:!w-8 last:!pr-0"
           trClassName="relative isolate [&>td]:!h-[52px]"
           estimateSize={52}
