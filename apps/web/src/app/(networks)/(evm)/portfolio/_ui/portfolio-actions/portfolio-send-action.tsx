@@ -13,9 +13,9 @@ import {
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { type ReactElement, useState } from 'react'
+import { useSidebar } from 'src/app/(networks)/_ui/sidebar/sidebar-provider'
 import { getPortfolioTokenCurrency } from 'src/app/(networks)/_ui/user-portfolio/portfolio-tokens/get-portfolio-token-currency'
 import { useFiatCurrency } from 'src/lib/fiat-currency/fiat-currency-context'
-import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import { Amount } from 'sushi'
 import type { PortfolioHoldingCurrency } from '../portfolio-holdings'
 
@@ -36,16 +36,20 @@ export function PortfolioSendAction({
 }): ReactElement {
   const [sendOpen, setSendOpen] = useState(false)
   const { formatFiat } = useFiatCurrency()
-
-  if (!hasWallet) {
-    return (
-      <ConnectButton loading={isRestoring} className="flex-1 lg:flex-none" />
-    )
-  }
+  const { open } = useSidebar()
 
   return (
-    <Dialog open={sendOpen} onOpenChange={setSendOpen}>
-      <DialogTrigger asChild>
+    <Dialog
+      open={sendOpen}
+      onOpenChange={(bool) => {
+        if (!hasWallet) {
+          open('connect')
+          return
+        }
+        setSendOpen(bool)
+      }}
+    >
+      <DialogTrigger asChild disabled={isLoading || isError || isRestoring}>
         <Button
           className="flex-1  lg:hover:!bg-muted lg:min-w-28"
           icon={PaperAirplaneIcon}
