@@ -23,6 +23,7 @@ import { getChainById } from 'sushi'
 import { EvmChainId, EvmNative, EvmToken } from 'sushi/evm'
 import { SvmChainId, SvmNative, SvmToken, svmAddress } from 'sushi/svm'
 import { useActiveAccountState } from '~evm/perps/active-account-provider'
+import { PerpsChecker } from '../../perps-checker'
 import { AnyTokenDeposit } from './any-token-deposit'
 import { ANY_TOKEN_ANY_CHAIN_DEPOSIT_CHAIN_IDS } from './any-token-deposit-config'
 // import { FiatDeposit } from './fiat-deposit'
@@ -171,17 +172,6 @@ const DEPOSIT_OPTIONS = [
     }),
   },
   {
-    label: 'MON (Monad)',
-    value: 'mon' as const,
-    chainName: 'monad' as const,
-    token: 'mon',
-    tokenType: 'monad' as const,
-    type: 'hyperunit' as const,
-    minDeposit: '450',
-    chainId: EvmChainId.MONAD,
-    asset: EvmNative.fromChainId(EvmChainId.MONAD),
-  },
-  {
     label: 'XPL (Plasma)',
     value: 'xpl' as const,
     chainName: 'plasma' as const,
@@ -301,7 +291,7 @@ export const DepositDialog = ({
     return DEPOSIT_OPTIONS.filter((option) => option.chainId === selectedChain)
   }, [selectedChain])
 
-  return (
+  const dialog = (
     <PerpsDialog open={resolvedOpen} onOpenChange={handleOpenChange}>
       <PerpsDialogTrigger asChild disabled={activeAccount?.type === 'sub'}>
         {trigger ? (
@@ -424,6 +414,17 @@ export const DepositDialog = ({
         </PerpsDialogInnerContent>
       </PerpsDialogContent>
     </PerpsDialog>
+  )
+
+  return (
+    <PerpsChecker.Legal
+      size="sm"
+      variant="perps-default"
+      fullWidth={!trigger}
+      customText="Deposit"
+    >
+      {dialog}
+    </PerpsChecker.Legal>
   )
 }
 

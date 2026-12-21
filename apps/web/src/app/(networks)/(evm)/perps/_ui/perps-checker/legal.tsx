@@ -24,8 +24,9 @@ import { useAccount } from 'src/lib/wallet'
 
 // import { parseSignature } from 'viem'
 
-const Legal: FC<ButtonProps> = ({
+const Legal: FC<ButtonProps & { customText?: string }> = ({
   children,
+  customText,
   fullWidth = true,
   size = 'xl',
   ...props
@@ -73,7 +74,7 @@ const Legal: FC<ButtonProps> = ({
         disabled
         {...props}
       >
-        Jurisdiction Not Allowed
+        {customText || 'Jurisdiction Not Allowed'}
       </Button>
     )
 
