@@ -24,6 +24,16 @@ import {
   type HyperunitDepositOption,
 } from './deposit-dialog'
 
+const useLegalCheck = vi.hoisted(() =>
+  vi.fn(() => ({ data: { ipAllowed: true, userAllowed: true } })),
+)
+vi.mock('src/lib/perps', () => ({ useLegalCheck }))
+vi.mock('src/lib/wallet', () => ({ useAccount: () => undefined }))
+vi.mock('@sushiswap/hooks', () => ({ useIsMounted: () => true }))
+vi.mock('../../perps-checker', async () => ({
+  PerpsChecker: await import('../../perps-checker/legal'),
+}))
+
 vi.mock('@sushiswap/ui', () => {
   const DialogContext = createContext({
     open: false,
@@ -241,6 +251,23 @@ describe('DepositDialog account scope', () => {
     ).toBe('<button type="button" disabled="">Fund account</button>')
   })
 
+  it('blocks a controlled dialog and its custom trigger when the wallet is denied', () => {
+    selectAccount('master')
+    useLegalCheck.mockReturnValueOnce({
+      data: { ipAllowed: true, userAllowed: false },
+    })
+
+    const markup = renderToStaticMarkup(
+      <DepositDialog
+        isOpen
+        trigger={<button type="button">Fund account</button>}
+      />,
+    )
+    expect(markup).toContain('User Not Allowed')
+    expect(markup).not.toContain('Fund account')
+    expect(markup).not.toContain('role="dialog"')
+  })
+
   it.each(['master', 'vault'] as const)(
     'preserves an enabled deposit trigger for %s accounts',
     (type) => {
@@ -326,6 +353,22 @@ describe('DepositDialog chain selection', () => {
     expect(
       container.querySelector('[data-testid="unit-deposit"]')?.textContent,
     ).toBe('BTC (Bitcoin)')
+  })
+
+  it('hides Unit deposit details if eligibility changes while open', () => {
+    selectChain('Bitcoin')
+    expect(
+      container.querySelector('[data-testid="unit-deposit"]'),
+    ).not.toBeNull()
+
+    useLegalCheck.mockReturnValueOnce({
+      data: { ipAllowed: false, userAllowed: true },
+    })
+    act(() => root.render(<DepositDialog isOpen />))
+    expect(container.querySelector('button:disabled')?.textContent).toBe(
+      'Deposit',
+    )
+    expect(container.querySelector('[role="dialog"]')).toBeNull()
   })
 
   it('resets the deposit flow when switching between cross-chain sources', () => {
