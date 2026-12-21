@@ -17,10 +17,7 @@ import {
   PERPS_TRANSACTION_HASH,
 } from './wallet'
 
-async function openDeposit(
-  page: Page,
-  sourceChainId: AnyTokenAnyChainDepositChainId,
-): Promise<Locator> {
+async function connectWallet(page: Page): Promise<void> {
   await page.goto('/perps', { waitUntil: 'domcontentloaded' })
   const connect = page.locator('[testdata-id=connect-button]:visible').first()
   const connected = page
@@ -29,6 +26,13 @@ async function openDeposit(
   await expect(connect.or(connected).first()).toBeVisible({ timeout: 60_000 })
   if (await connect.isVisible()) await connect.click()
   await expect(connected).toBeVisible()
+}
+
+async function openDeposit(
+  page: Page,
+  sourceChainId: AnyTokenAnyChainDepositChainId,
+): Promise<Locator> {
+  await connectWallet(page)
   await page
     .getByRole('button', { name: 'Deposit', exact: true })
     .first()
@@ -55,6 +59,53 @@ async function openDeposit(
   if (await switchNetwork.isVisible()) await switchNetwork.click()
   await expect(deposit).toBeEnabled()
   return dialog
+}
+
+for (const { restrictions, userAllowed, message } of [
+  { restrictions: 'a', userAllowed: true, message: 'Deposit' },
+  { restrictions: 'n', userAllowed: false, message: 'User Not Allowed' },
+]) {
+  test(`blocks perps deposits when legalCheck denies the ${userAllowed ? 'jurisdiction' : 'wallet'}`, async ({
+    page,
+    mocks,
+    wallet,
+  }) => {
+    mocks.add(async (request) => {
+      const url = new URL(request.url)
+      if (url.hostname !== 'api.hyperliquid.xyz' || url.pathname !== '/info')
+        return
+      const body: unknown = await request.json()
+      if (
+        body &&
+        typeof body === 'object' &&
+        'type' in body &&
+        body.type === 'legalCheck'
+      ) {
+        return Response.json({ acceptedTerms: true, userAllowed, restrictions })
+      }
+    })
+
+    await connectWallet(page)
+    await expect(
+      page.getByRole('button', { name: 'Withdraw', exact: true }),
+    ).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: message, exact: true }).first(),
+    ).toBeDisabled()
+    await expect(
+      page.getByRole('button', {
+        name: 'Deposit',
+        exact: true,
+        disabled: false,
+      }),
+    ).toHaveCount(0)
+    expect(
+      mocks.requests.filter(({ url }) =>
+        url.startsWith('https://api.hyperunit.xyz/'),
+      ),
+    ).toHaveLength(0)
+    expect(wallet.transactions).toHaveLength(0)
+  })
 }
 
 for (const sourceChainId of ANY_TOKEN_ANY_CHAIN_DEPOSIT_CHAIN_IDS) {

@@ -24,7 +24,6 @@ type DialogAction =
   | 'perp-spot-transfer'
   | 'evm-core-transfer'
   | 'withdraw'
-  | 'deposit'
   | 'swap-stables'
 
 export const DialogRow = () => {
@@ -130,9 +129,9 @@ export const DialogRow = () => {
       <Button variant="perps-secondary" onClick={() => openModal('withdraw')}>
         Withdraw
       </Button>
-      <Button variant="sushi-gradient" onClick={() => openModal('deposit')}>
-        Deposit
-      </Button>
+      <DepositDialog
+        trigger={<Button variant="sushi-gradient">Deposit</Button>}
+      />
       <SharedPositionModal activeModal={activeModal} onClose={closeModal} />
     </div>
   )
@@ -155,16 +154,6 @@ const SharedPositionModal = ({
   if (!open || !action) return null
 
   switch (action) {
-    case 'deposit':
-      return (
-        <DepositDialog
-          isOpen={open}
-          onOpenChange={(nextOpen) => {
-            if (!nextOpen) onClose()
-          }}
-          trigger={<div className="hidden" />}
-        />
-      )
     case 'withdraw':
       return (
         <WithdrawDialog
