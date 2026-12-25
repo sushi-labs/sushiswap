@@ -1,9 +1,27 @@
 import { getCache } from '@vercel/functions'
 import { checkBotId } from 'botid/server'
+import { RPC_URL as STELLAR_RPC_URL } from 'src/app/(networks)/(non-evm)/stellar/_common/lib/constants'
 import { getRpcHeaders, getRpcUrl } from 'src/lib/rpc'
+import { SVM_RPC_URL } from 'src/lib/svm/config'
+import { publicTransports } from 'src/lib/wagmi/config/viem'
 import { z } from 'zod'
 
 export const preferredRegion = ['iad1', 'fra1', 'hkg1']
+
+// Derived from the app's own RPC config, so new chains are allowed automatically
+// and the proxy can't be used to reach networks we don't support.
+const drpcBaseUrl = getRpcUrl('')
+const supportedNetworks = new Set(
+  [
+    ...Object.values(publicTransports).map(
+      (transport) => transport({ chain: undefined }).value?.url,
+    ),
+    SVM_RPC_URL,
+    STELLAR_RPC_URL,
+  ].flatMap((url) =>
+    url?.startsWith(drpcBaseUrl) ? [url.slice(drpcBaseUrl.length)] : [],
+  ),
+)
 
 const rpcEnvelope = z.object({
   jsonrpc: z.literal('2.0'),
@@ -68,8 +86,8 @@ export async function POST(
   { params }: { params: Promise<{ network: string }> },
 ): Promise<Response> {
   const { network } = await params
-  if (!/^[a-z0-9-]+$/.test(network)) {
-    return Response.json({ error: 'Invalid network' }, { status: 400 })
+  if (!supportedNetworks.has(network)) {
+    return Response.json({ error: 'Unsupported network' }, { status: 400 })
   }
 
   try {

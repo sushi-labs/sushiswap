@@ -116,9 +116,33 @@ it.each([
   'ethereum?network=solana',
   'https://example.com',
   'ethereum/other-key',
-])('rejects an invalid network path: %s', async (network) => {
+  '',
+  'elysium',
+  'solana-devnet',
+  'base-mainnet',
+  // Supported by the app, but not through DRPC
+  'sepolia',
+  'filecoin',
+])('rejects an unsupported network: %s', async (network) => {
   expect((await request('{}', network)).status).toBe(400)
+  expect(checkBotId).not.toHaveBeenCalled()
   expect(fetch).not.toHaveBeenCalled()
+})
+
+it('accepts every DRPC network the app is configured to use', async () => {
+  const { publicTransports } = await import('src/lib/wagmi/config/viem')
+  const networks = Object.values(publicTransports).flatMap((transport) => {
+    const url = transport({ chain: undefined }).value?.url
+    return url?.startsWith('https://lb.drpc.live/')
+      ? [url.slice('https://lb.drpc.live/'.length)]
+      : []
+  })
+  expect(networks).toContain('hyperliquid')
+  fetch.mockImplementation(() => Response.json({}))
+
+  for (const network of [...networks, 'solana', 'stellar']) {
+    expect((await request('{}', network)).status).toBe(200)
+  }
 })
 
 it('does not expose upstream failures or credentials', async () => {
@@ -152,14 +176,7 @@ it.each(['base', 'bsc', 'avalanche', 'robinhood'])(
   },
 )
 
-it.each([
-  'ethereum',
-  'optimism',
-  'polygon',
-  'katana',
-  'arbitrum',
-  'base-mainnet',
-])(
+it.each(['ethereum', 'optimism', 'polygon', 'katana', 'arbitrum'])(
   'forwards block numbers without cache access for network %s',
   async (network) => {
     cache.get.mockResolvedValue({
