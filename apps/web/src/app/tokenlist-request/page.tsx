@@ -489,7 +489,7 @@ export default function TokenListing() {
                     request{' '}
                     <LinkExternal
                       href={'/pending-tokens'}
-                      className="text-blue"
+                      className="text-pink"
                     >
                       here
                     </LinkExternal>

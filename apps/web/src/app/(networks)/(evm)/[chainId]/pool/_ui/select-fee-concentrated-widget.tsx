@@ -124,7 +124,7 @@ export const SelectFeeConcentratedWidget: FC<SelectFeeConcentratedWidget> =
                 </Chip>
               ) : null
               return disableIfNotExists && !tvlShare ? (
-                <HoverCard key={option.value} openDelay={0} closeDelay={0}>
+                <HoverCard key={option.value} openDelay={0}>
                   <HoverCardTrigger>
                     <FeeTierCard
                       fee={option.value}

@@ -329,6 +329,14 @@ test.describe('direct perps recovery', () => {
       exact: true,
     })
     await expect(approve).toBeEnabled()
+    await approve.locator('[data-slot="hover-card-trigger"]').hover()
+    const learnMore = page
+      .locator('[data-slot="hover-card-content"]')
+      .getByRole('link', { name: 'Learn more' })
+    await learnMore.hover()
+    await learnMore.click({ trial: true })
+    expect(wallet.transactions).toHaveLength(0)
+
     await approve.click()
     await expect.poll(() => wallet.transactions.length).toBe(1)
     expect(wallet.transactions[0].transaction).toMatchObject({

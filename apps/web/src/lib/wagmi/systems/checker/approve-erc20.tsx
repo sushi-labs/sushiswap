@@ -93,7 +93,7 @@ function _ApproveERC20({
 
   return (
     <Select value={`${max}`} onValueChange={(val) => setMax(val === 'true')}>
-      <HoverCard openDelay={0} closeDelay={0}>
+      <HoverCard openDelay={0}>
         <Button
           appearance={appearance}
           disabled={state !== ApprovalState.NOT_APPROVED || !write}

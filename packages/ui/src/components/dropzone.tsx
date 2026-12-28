@@ -61,7 +61,7 @@ export const Dropzone: FC<Dropzone> = ({
                     isDragReject
                       ? 'text-red'
                       : isDragActive
-                        ? 'text-blue'
+                        ? 'text-pink'
                         : 'text-[color:color-mix(in_srgb,var(--muted-foreground)_65%,black)]'
                   }
                 />
@@ -78,7 +78,7 @@ export const Dropzone: FC<Dropzone> = ({
                     isDragReject
                       ? 'text-red hover:text-red-400'
                       : isDragActive
-                        ? 'text-blue hover:text-blue-400'
+                        ? 'text-pink hover:text-pink-400'
                         : 'text-accent-foreground',
                     'flex flex-col gap-1 outline-none relative cursor-pointer rounded-md font-medium hover:purple focus-within:outline-none',
                   )}
@@ -94,7 +94,7 @@ export const Dropzone: FC<Dropzone> = ({
                       isDragReject
                         ? 'text-red-200'
                         : isDragActive
-                          ? 'text-blue-200'
+                          ? 'text-pink-200'
                           : 'text-muted-foreground',
                       'text-xs',
                     )}

@@ -13,7 +13,7 @@ export function BackButton({ className }: { className?: string }) {
       onKeyUp={router.back}
       className={classNames(
         className,
-        'cursor-pointer text-blue-500 hover:text-blue-600 focus:text-blue-600 flex flex-row items-center space-x-2',
+        'cursor-pointer text-pink-500 hover:text-pink-600 focus:text-pink-600 flex flex-row items-center space-x-2',
       )}
     >
       <ArrowLeftIcon width={20} height={20} />

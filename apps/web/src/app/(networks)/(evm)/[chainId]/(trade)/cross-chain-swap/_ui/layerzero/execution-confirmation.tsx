@@ -68,7 +68,7 @@ export function LayerZeroExecutionConfirmation({
           href={bridgeUrl}
           target="_blank"
           rel="noreferrer"
-          className="text-blue text-sm text-center"
+          className="text-pink text-sm text-center"
         >
           Track transfer ↗
         </a>

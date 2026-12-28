@@ -84,7 +84,7 @@ export const ListMenuItem: ListMenuItemComponent = ({
             height: 18,
             strokeWidth: 2,
             ...iconProps,
-            className: classNames(iconProps?.className, 'text-blue-500'),
+            className: classNames(iconProps?.className, 'text-pink-500'),
           })}
         </div>
       )}
@@ -123,7 +123,7 @@ export const ListMenuItem: ListMenuItemComponent = ({
               height={hoverIconProps?.height ?? 24}
               strokeWidth={hoverIconProps?.strokeWidth ?? 5}
               fill="currentColor"
-              className={classNames(hoverIconProps?.className, '!text-blue')}
+              className={classNames(hoverIconProps?.className, '!text-pink')}
             />
           )}
         </div>

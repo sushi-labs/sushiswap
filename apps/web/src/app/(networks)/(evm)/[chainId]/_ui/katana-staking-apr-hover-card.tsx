@@ -84,7 +84,7 @@ export const KatanaStakingAPRHoverCard: FC<KatanaStakingAPRHoverCardProps> = ({
       <>
         <span className="text-muted-foreground">/</span>
         <div className="hidden sm:block">
-          <HoverCard openDelay={300} closeDelay={0}>
+          <HoverCard openDelay={300}>
             <HoverCardTrigger asChild className="cursor-pointer">
               {trigger}
             </HoverCardTrigger>

@@ -10,7 +10,6 @@ import {
   classNames,
   HoverCard,
   HoverCardContent,
-  HoverCardPrimitive,
   HoverCardTrigger,
   IconButton,
   Label,
@@ -41,7 +40,7 @@ export const SimpleSwapErrorMessage: FC<{
   })
 
   return (
-    <HoverCard openDelay={0} closeDelay={0}>
+    <HoverCard openDelay={0}>
       <Collapsible open={show}>
         <div className="pt-4">
           <div className="relative rounded-xl overflow-hidden">
@@ -83,29 +82,26 @@ export const SimpleSwapErrorMessage: FC<{
                     <HoverCardTrigger>
                       <InformationCircleIcon width={16} height={16} />
                     </HoverCardTrigger>
-                    <HoverCardPrimitive.Portal>
-                      <HoverCardContent className="!p-0 max-w-[320px] z-[1080]">
-                        <CardHeader>
-                          <CardTitle>Slippage</CardTitle>
-                          <CardDescription className="prose">
-                            <p>
-                              Slippage is the difference between the expected
-                              value of output from a trade and the actual value
-                              due to asset volatility and liquidity depth. If
-                              the actual slippage falls outside of the
-                              user-designated range, the transaction will
-                              revert.
-                            </p>
-                            <LinkExternal
-                              className="text-blue hover:underline"
-                              href="https://www.sushi.com/academy/articles/what-is-slippage-price-impact"
-                            >
-                              Learn more
-                            </LinkExternal>
-                          </CardDescription>
-                        </CardHeader>
-                      </HoverCardContent>
-                    </HoverCardPrimitive.Portal>
+                    <HoverCardContent className="!p-0 max-w-[320px] z-[1080]">
+                      <CardHeader>
+                        <CardTitle>Slippage</CardTitle>
+                        <CardDescription className="prose">
+                          <p>
+                            Slippage is the difference between the expected
+                            value of output from a trade and the actual value
+                            due to asset volatility and liquidity depth. If the
+                            actual slippage falls outside of the user-designated
+                            range, the transaction will revert.
+                          </p>
+                          <LinkExternal
+                            className="text-pink hover:underline"
+                            href="https://www.sushi.com/academy/articles/what-is-slippage-price-impact"
+                          >
+                            Learn more
+                          </LinkExternal>
+                        </CardDescription>
+                      </CardHeader>
+                    </HoverCardContent>
                   </Label>
                   <TextField
                     type="percent"

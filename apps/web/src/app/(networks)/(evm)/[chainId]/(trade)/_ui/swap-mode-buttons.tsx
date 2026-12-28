@@ -176,7 +176,7 @@ export const SwapModeButtons = ({
           Swap
         </SwapModeButton>
 
-        <HoverCard openDelay={150} closeDelay={100}>
+        <HoverCard openDelay={150}>
           <HoverCardTrigger asChild>
             {advancedSupported ? (
               advancedTrigger

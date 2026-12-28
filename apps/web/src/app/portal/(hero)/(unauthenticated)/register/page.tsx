@@ -15,7 +15,7 @@ export default function Page() {
           <Link
             href="/portal"
             prefetch={true}
-            className="text-blue font-medium hover:text-blue-600"
+            className="text-pink font-medium hover:text-pink-600"
           >
             <span>{`Sign In`}</span>
           </Link>

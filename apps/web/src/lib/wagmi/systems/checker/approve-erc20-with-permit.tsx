@@ -149,7 +149,7 @@ function _ApproveERC20WithPermit({
       value={approvalType}
       onValueChange={(value: ApprovalType) => setApprovalType(value)}
     >
-      <HoverCard openDelay={0} closeDelay={0}>
+      <HoverCard openDelay={0}>
         <Button
           disabled={disabled}
           className={classNames(className, 'group relative')}

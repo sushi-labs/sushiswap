@@ -29,7 +29,7 @@ export const Default = {
             We need your approval to execute this transaction on your behalf.
             <a
               target="_blank"
-              className="flex items-center gap-1 text-blue dark:text-blue dark:font-semibold hover:text-blue-700"
+              className="flex items-center gap-1 text-pink dark:text-pink dark:font-semibold hover:text-pink-700"
               href="https://www.sushi.com/academy/articles/what-is-token-approval"
               rel="noreferrer"
             >

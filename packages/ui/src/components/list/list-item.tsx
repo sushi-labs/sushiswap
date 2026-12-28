@@ -80,7 +80,7 @@ export const ListItem: ListItemComponent = ({
                 strokeWidth: 2,
                 ...iconProps,
                 className: classNames(
-                  'text-blue-500 rounded-full',
+                  'text-pink-500 rounded-full',
                   iconProps?.className,
                 ),
               })}

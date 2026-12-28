@@ -37,7 +37,8 @@ function HoverCardContent({
           appearance === 'perps'
             ? 'rounded-xl paper bg-white/50 dark:bg-slate-800/50 shadow-md'
             : 'rounded-2xl bg-background shadow-sm',
-          'black:bg-black/50',
+          // Dialogs disable pointer events on the body where cards are portaled.
+          'has-[a[href]]:pointer-events-auto black:bg-black/50',
           className,
         )}
         {...props}

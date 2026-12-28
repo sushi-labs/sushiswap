@@ -11,12 +11,7 @@ import { type FC, useCallback, useEffect, useState } from 'react'
 import { DEFAULT_SLIPPAGE } from 'sushi/evm'
 import { Collapsible } from '../animation'
 import { CardDescription, CardHeader, CardTitle } from '../card'
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardPrimitive,
-  HoverCardTrigger,
-} from '../hover-card'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '../hover-card'
 import { Label } from '../label'
 import { Separator } from '../separator'
 import { Switch } from '../switch'
@@ -70,7 +65,7 @@ export const SlippageTolerance: FC<{
       +slippageTolerance > 0)
 
   return (
-    <HoverCard openDelay={0} closeDelay={0}>
+    <HoverCard openDelay={0}>
       <div className={classNames(className, 'p-4 rounded-lg')}>
         {showAutoSelector ? (
           <>
@@ -126,41 +121,40 @@ export const SlippageTolerance: FC<{
               <HoverCardTrigger>
                 <InformationCircleIcon width={16} height={16} />
               </HoverCardTrigger>
-              <HoverCardPrimitive.Portal>
-                <HoverCardContent
-                  className={classNames(
-                    '!p-0 max-w-[320px] z-[1080]',
-                    isPerps &&
-                      '!border-white/[0.07] !bg-perps-background/95 !text-perps-muted backdrop-blur-2xl',
-                  )}
-                >
-                  <CardHeader>
-                    <CardTitle>Slippage</CardTitle>
-                    <CardDescription
-                      className={classNames(
-                        'prose',
-                        isPerps && '!text-perps-muted-50',
-                      )}
+              <HoverCardContent
+                className={classNames(
+                  '!p-0 max-w-[320px] z-[1080]',
+                  isPerps &&
+                    '!border-white/[0.07] !bg-perps-background/95 !text-perps-muted backdrop-blur-2xl',
+                )}
+              >
+                <CardHeader>
+                  <CardTitle>Slippage</CardTitle>
+                  <CardDescription
+                    className={classNames(
+                      'prose',
+                      isPerps && '!text-perps-muted-50',
+                    )}
+                  >
+                    <p>
+                      Slippage is the difference between the expected value of
+                      output from a trade and the actual value due to asset
+                      volatility and liquidity depth. If the actual slippage
+                      falls outside of the user-designated range, the
+                      transaction will revert.
+                    </p>
+                    <a
+                      aria-label="Learn more about slippage"
+                      className="text-pink hover:underline"
+                      target="_blank"
+                      href="https://www.sushi.com/academy/articles/what-is-slippage-price-impact"
+                      rel="noreferrer"
                     >
-                      <p>
-                        Slippage is the difference between the expected value of
-                        output from a trade and the actual value due to asset
-                        volatility and liquidity depth. If the actual slippage
-                        falls outside of the user-designated range, the
-                        transaction will revert.
-                      </p>
-                      <a
-                        className="text-blue hover:underline"
-                        target="_blank"
-                        href="https://www.sushi.com/academy/articles/what-is-slippage-price-impact"
-                        rel="noreferrer"
-                      >
-                        Learn more
-                      </a>
-                    </CardDescription>
-                  </CardHeader>
-                </HoverCardContent>
-              </HoverCardPrimitive.Portal>
+                      Learn more
+                    </a>
+                  </CardDescription>
+                </CardHeader>
+              </HoverCardContent>
             </Label>
             <span className="text-sm text-red mb-2">
               {+slippageTolerance <= 0.05 && +slippageTolerance >= 0
@@ -194,7 +188,7 @@ export const SlippageTolerance: FC<{
                 {TABS.map((tab, i) => (
                   <RadioGroup.Option
                     className={classNames(
-                      'h-[40px]',
+                      'h-[40px] data-[state=on]:!border-pink !rounded-xl',
                       isPerps &&
                         '!text-perps-muted-50 hover:!bg-white/[0.05] data-[state=on]:!bg-perps-blue/15 data-[state=on]:!text-perps-blue',
                     )}

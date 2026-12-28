@@ -48,7 +48,7 @@ export function CowOrderFills({
         >
           {fill.txHash ? (
             <LinkExternal
-              className="text-blue hover:underline"
+              className="text-pink hover:underline"
               href={getEvmChainById(chainId).getTransactionUrl(fill.txHash)}
             >
               {formatCowTokenAmount(sell, fill.sellAmount)} →{' '}

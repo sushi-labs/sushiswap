@@ -33,7 +33,7 @@ re-themes automatically under `.dark` / `.black`. Use these instead of raw palet
 | Family | Real class names |
 |---|---|
 | surfaces | `bg-background`, `bg-secondary`, `bg-muted`, `bg-accent` |
-| text | `text-muted-foreground`, `text-accent-foreground`, `text-white`, `text-blue` |
+| text | `text-muted-foreground`, `text-accent-foreground`, `text-white`, `text-pink` |
 | borders / rings | `border-accent`, `ring-blue` |
 | brand / status | `bg-blue`, `bg-red` (also `pink`, `green`, `yellow`, and the `perps-*` set) |
 | radii used by the DS | `rounded-lg`, `rounded-xl`, `rounded-2xl` |

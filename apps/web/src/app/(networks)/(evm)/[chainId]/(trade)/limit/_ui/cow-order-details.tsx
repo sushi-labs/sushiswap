@@ -81,7 +81,7 @@ export function CowOrderDetails({
             </List.KeyValue>
             <List.KeyValue title="Explorer">
               <LinkExternal
-                className="text-blue hover:underline"
+                className="text-pink hover:underline"
                 href={getCowOrderLink(chainId, order.uid)}
               >
                 CoW Explorer

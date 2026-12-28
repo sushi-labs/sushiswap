@@ -60,11 +60,11 @@ function Calendar({
       components={{
         Chevron: (props) => {
           if (props.orientation === 'left') {
-            return <ChevronLeftIcon {...props} className="h-4 w-4 text-blue" />
+            return <ChevronLeftIcon {...props} className="h-4 w-4 text-pink" />
           }
 
           if (props.orientation === 'right') {
-            return <ChevronRightIcon {...props} className="h-4 w-4 text-blue" />
+            return <ChevronRightIcon {...props} className="h-4 w-4 text-pink" />
           }
 
           return <></>

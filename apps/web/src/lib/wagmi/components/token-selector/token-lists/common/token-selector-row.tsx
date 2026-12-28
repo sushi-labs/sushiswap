@@ -140,7 +140,7 @@ function TokenSelectorRowBase<TChainId extends TokenSelectorChainId>({
                         height={20}
                         className={classNames(
                           'rounded-full',
-                          isPerps ? 'text-perps-blue' : 'text-blue',
+                          isPerps ? 'text-perps-blue' : 'text-pink',
                         )}
                       />
                     </div>

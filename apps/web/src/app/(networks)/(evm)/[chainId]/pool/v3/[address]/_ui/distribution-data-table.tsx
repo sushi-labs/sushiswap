@@ -78,7 +78,7 @@ function KatanaStakeRequirementCell({
 
   return (
     <div className="flex justify-center">
-      <HoverCard openDelay={150} closeDelay={0}>
+      <HoverCard openDelay={150}>
         <HoverCardTrigger asChild>
           <InformationCircleIcon width={24} height={24} />
         </HoverCardTrigger>
@@ -90,7 +90,7 @@ function KatanaStakeRequirementCell({
               href="https://app.katana.network/portfolio"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue hover:underline"
+              className="text-pink hover:underline"
             >
               app.katana.network/portfolio
             </a>{' '}

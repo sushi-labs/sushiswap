@@ -185,7 +185,7 @@ export const SimpleSwapTokenNotFoundDialog = () => {
                       href={getChainById(token0.chainId)?.getTokenUrl(
                         token0.wrap().address,
                       )}
-                      className="text-blue font-medium"
+                      className="text-pink font-medium"
                       rel="noreferrer"
                     >
                       {shortenAddress(token0.wrap().address)}
@@ -283,7 +283,7 @@ export const SimpleSwapTokenNotFoundDialog = () => {
                       href={getChainById(token1.chainId)?.getTokenUrl(
                         token1.wrap().address,
                       )}
-                      className="text-blue font-medium"
+                      className="text-pink font-medium"
                       rel="noreferrer"
                     >
                       {shortenAddress(token1.wrap().address)}

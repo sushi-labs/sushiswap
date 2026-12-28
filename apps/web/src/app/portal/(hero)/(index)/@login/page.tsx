@@ -18,7 +18,7 @@ export default function Page() {
             <Link
               href="/portal/forgot-password"
               prefetch={true}
-              className="text-blue font-medium hover:text-blue-600"
+              className="text-pink font-medium hover:text-pink-600"
             >
               <span>{`Forgot password?`}</span>
             </Link>
@@ -27,7 +27,7 @@ export default function Page() {
               <Link
                 href="/portal/register"
                 prefetch={true}
-                className="text-blue font-medium hover:text-blue-600"
+                className="text-pink font-medium hover:text-pink-600"
               >
                 <span>{`Sign Up`}</span>
               </Link>

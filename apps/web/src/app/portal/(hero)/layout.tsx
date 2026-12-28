@@ -23,7 +23,7 @@ function Hero() {
         <Card className="w-full">
           <CardContent className="!pt-6 flex items-center">
             <div>
-              <GlobeIcon width={32} height={32} className="text-blue-500" />
+              <GlobeIcon width={32} height={32} className="pink-500" />
             </div>
             <div className="flex flex-col items-center">
               <span className="font-semibold">40+</span>
@@ -34,7 +34,7 @@ function Hero() {
         <Card className="w-full">
           <CardContent className="!pt-6 flex items-center">
             <div>
-              <BeakerIcon width={32} height={32} className="text-blue-500" />
+              <BeakerIcon width={32} height={32} className="text-pink-500" />
             </div>
             <div className="flex flex-col items-center">
               <span className="font-semibold">195</span>
@@ -46,7 +46,7 @@ function Hero() {
         </Card>
         <Card className="w-full">
           <CardContent className="!pt-6 flex items-center">
-            <ClockIcon width={32} height={32} className="text-blue-500" />
+            <ClockIcon width={32} height={32} className="text-pink-500" />
             <div className="flex flex-col items-center">
               <span className="font-semibold">{`<170ms`}</span>
               <span className="text-sm text-gray-500 whitespace-nowrap">

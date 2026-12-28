@@ -274,7 +274,7 @@ function DepositTab({
           </span>
           {address && (
             <span
-              className="text-blue-500 cursor-pointer text-sm font-medium"
+              className="text-pink cursor-pointer text-sm font-medium"
               onKeyUp={() => disconnect()}
               onClick={() => disconnect()}
             >
