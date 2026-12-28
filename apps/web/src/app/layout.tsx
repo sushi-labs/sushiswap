@@ -39,10 +39,10 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: 'https://cdn.sushi.com/image/upload/v1731498183/sushi-assets/embed-web-visuals/default.jpg',
-        width: 1920,
-        height: 1080,
-        alt: 'Sushi 🍣',
+        url: '/sushi-share.jpg',
+        width: 2400,
+        height: 1260,
+        alt: 'Swap, bridge and trade crypto across 30+ chains with Sushi.',
       },
     ],
   },
