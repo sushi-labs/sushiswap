@@ -5,8 +5,6 @@ import {
   OnramperProvider as OnramperProviderInternal,
 } from '@sushiswap/ui'
 import { type FC, type ReactNode, useCallback } from 'react'
-import { SidebarProvider } from 'src/app/(networks)/_ui/sidebar'
-import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import type { EvmAddress } from 'sushi/evm'
 import type { Hex } from 'viem'
 import { useAccount, useSignMessage } from 'wagmi'
@@ -59,14 +57,6 @@ export const OnramperProvider: FC<{
       createOnramperUrl={createUrl}
       requireWalletVerification
       address={address}
-      connectButton={
-        // The Onramper panel renders outside the network layouts' sidebars.
-        <SidebarProvider>
-          <ConnectButton namespace="evm" fullWidth>
-            Connect Ethereum Wallet
-          </ConnectButton>
-        </SidebarProvider>
-      }
     >
       {children}
     </OnramperProviderInternal>

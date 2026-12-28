@@ -78,7 +78,6 @@ interface OnramperPanelProps {
   createOnramperUrl: CreateOnramperUrlFn
   defaultCrypto?: string
   requireWalletVerification?: boolean
-  connectButton?: ReactNode
 }
 
 export const OnramperPanel: FC<OnramperPanelProps> = ({
@@ -87,9 +86,6 @@ export const OnramperPanel: FC<OnramperPanelProps> = ({
   createOnramperUrl,
   defaultCrypto = 'ETH',
   requireWalletVerification,
-  connectButton = (
-    <p className="text-sm">Connect an Ethereum wallet to buy crypto.</p>
-  ),
 }) => {
   const { open, setOpen } = useOnramperContext()
   const [src, setSrc] = useState<string | undefined>(undefined)
@@ -176,7 +172,9 @@ export const OnramperPanel: FC<OnramperPanelProps> = ({
               />
             ) : requireWalletVerification && !urlError ? (
               !address ? (
-                connectButton
+                <p className="text-sm">
+                  Connect an Ethereum wallet to buy crypto.
+                </p>
               ) : (
                 <div className="flex flex-col gap-4 text-center">
                   <p className="text-sm">
@@ -229,7 +227,6 @@ export const OnramperProvider: FC<ProviderProps> = ({
   namespace,
   createOnramperUrl,
   requireWalletVerification,
-  connectButton,
 }) => {
   const [open, setOpen] = useState(false)
   const [defaultCrypto, setDefaultCrypto] = useState('ETH')
@@ -240,7 +237,6 @@ export const OnramperProvider: FC<ProviderProps> = ({
       <OnramperPanel
         key={address}
         requireWalletVerification={requireWalletVerification}
-        connectButton={connectButton}
         defaultCrypto={defaultCrypto}
         createOnramperUrl={createOnramperUrl}
         address={address}
