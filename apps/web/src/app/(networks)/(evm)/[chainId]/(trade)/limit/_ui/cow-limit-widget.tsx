@@ -2,6 +2,7 @@
 
 import { Message } from '@sushiswap/ui'
 import type { CowLimitChainId } from 'src/lib/swap/cow/chains'
+import { StockTokenRegion } from 'src/lib/wagmi/systems/checker/stock-token-region'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { EvmAddress } from 'sushi/evm'
 import { useDerivedStateSimpleSwap } from '../../swap/_ui/derivedstate-simple-swap-provider'
@@ -33,7 +34,7 @@ function CowLimitForm({
   owner?: EvmAddress
 }): React.JSX.Element {
   const {
-    state: { token0 },
+    state: { token0, token1 },
   } = useDerivedStateSimpleSwap<CowLimitChainId>()
 
   const action = useCowOrderAction(chainId, owner)
@@ -61,23 +62,25 @@ function CowLimitForm({
           {draft.error}
         </Message>
       )}
-      <CowOrderReviewDialog
-        chainId={chainId}
-        action={action}
-        marketPrice={pricing.marketPrice}
-        onPlaced={draft.discard}
-      >
-        <CowLimitReviewButton
+      <StockTokenRegion token0={token0} token1={token1}>
+        <CowOrderReviewDialog
           chainId={chainId}
-          owner={owner}
-          sell={token0}
-          sellAmount={sellAmount}
-          replacedUid={draft.editing?.uid}
-          loading={draft.reviewing}
-          disabled={!canReview}
-          onReview={draft.review}
-        />
-      </CowOrderReviewDialog>
+          action={action}
+          marketPrice={pricing.marketPrice}
+          onPlaced={draft.discard}
+        >
+          <CowLimitReviewButton
+            chainId={chainId}
+            owner={owner}
+            sell={token0}
+            sellAmount={sellAmount}
+            replacedUid={draft.editing?.uid}
+            loading={draft.reviewing}
+            disabled={!canReview}
+            onReview={draft.review}
+          />
+        </CowOrderReviewDialog>
+      </StockTokenRegion>
       <CowOrders
         chainId={chainId}
         owner={owner}

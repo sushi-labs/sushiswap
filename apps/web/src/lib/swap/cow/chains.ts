@@ -10,8 +10,8 @@ export const COW_LIMIT_CHAIN_IDS = [
   EvmChainId.POLYGON,
   EvmChainId.AVALANCHE,
   EvmChainId.BSC,
-  EvmChainId.LINEA,
   EvmChainId.PLASMA,
+  EvmChainId.ROBINHOOD,
 ] as const
 
 export type CowLimitChainId = (typeof COW_LIMIT_CHAIN_IDS)[number]
@@ -39,8 +39,8 @@ const EXPLORER_NETWORKS: Record<CowLimitChainId, string> = {
   [EvmChainId.POLYGON]: 'polygon',
   [EvmChainId.AVALANCHE]: 'avalanche',
   [EvmChainId.BSC]: 'bnb',
-  [EvmChainId.LINEA]: 'linea',
   [EvmChainId.PLASMA]: 'plasma',
+  [EvmChainId.ROBINHOOD]: 'robinhood',
 }
 
 export function getCowOrderLink(chainId: CowLimitChainId, uid: string): string {

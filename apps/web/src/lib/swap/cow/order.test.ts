@@ -1,11 +1,17 @@
 import { OrderStatus } from '@cowprotocol/cow-sdk'
 import { EvmChainId } from 'sushi/evm'
+import { isAddress } from 'viem'
 import { describe, expect, it } from 'vitest'
 import { getRemainingSellAmount } from './amounts'
-import { COW_LIMIT_CHAIN_IDS, isCowLimitChainId } from './chains'
+import {
+  COW_LIMIT_CHAIN_IDS,
+  getCowOrderLink,
+  isCowLimitChainId,
+} from './chains'
 import {
   assertEditableCowOrder,
   getCowSettlement,
+  getCowSpender,
   isSushiCowOrder,
 } from './order'
 import { getCowTypedData } from './signing'
@@ -17,6 +23,8 @@ describe('CoW payloads and attribution', () => {
     async (chainId) => {
       const prepared = await preparedOrder(chainId)
       const typedData = await getCowTypedData(prepared)
+      expect(isAddress(getCowSettlement(chainId))).toBe(true)
+      expect(isAddress(getCowSpender(chainId))).toBe(true)
       expect(typedData.domain.chainId).toBe(chainId)
       expect(typedData.domain.verifyingContract).toBe(getCowSettlement(chainId))
       expect(prepared.order).toMatchObject({
@@ -34,8 +42,14 @@ describe('CoW payloads and attribution', () => {
       expect(await owner.signTypedData(typedData)).toMatch(/^0x[0-9a-f]{130}$/)
     },
   )
-  it('does not include Ink or legacy-only Katana in new order networks', () => {
-    expect(COW_LIMIT_CHAIN_IDS).toHaveLength(9)
+  it('supports Robinhood orders and links to their CoW Explorer page', () => {
+    expect(isCowLimitChainId(EvmChainId.ROBINHOOD)).toBe(true)
+    expect(getCowOrderLink(EvmChainId.ROBINHOOD, '0x1234')).toBe(
+      'https://explorer.cow.fi/robinhood/orders/0x1234',
+    )
+  })
+  it('excludes Linea, Ink and legacy-only Katana from new orders', () => {
+    expect(isCowLimitChainId(EvmChainId.LINEA)).toBe(false)
     expect(isCowLimitChainId(57073)).toBe(false)
     expect(isCowLimitChainId(EvmChainId.KATANA)).toBe(false)
   })

@@ -22,6 +22,33 @@ async function approveForCow(page: Page): Promise<void> {
   await expect(approve).toBeHidden()
 }
 
+function cowQuote(buyAmount: string): Response {
+  return Response.json({
+    quote: { sellAmount: '1000000000000000000', buyAmount, feeAmount: '0' },
+    expiration: new Date(Date.now() + 60_000).toISOString(),
+  })
+}
+
+test('Robinhood opens Limit from Advanced and quotes through its CoW order book', async ({
+  page,
+  mocks,
+}) => {
+  mocks.add((request) => {
+    if (request.url === 'https://api.cow.fi/robinhood/api/v1/quote')
+      return cowQuote('2500000000')
+  })
+  await page.goto('/robinhood/swap')
+  await page.getByRole('button', { name: 'Advanced', exact: true }).hover()
+  await page.getByRole('link', { name: 'Limit', exact: true }).click()
+  await expect(page).toHaveURL(/\/robinhood\/limit(?:\?|$)/)
+  await page.locator('[testdata-id=cow-sell-input]').fill('1')
+  await expect(page.getByText('Market: 2500', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Market', exact: true }).click()
+  await expect(page.getByLabel('Limit price (USDG per ETH)')).toHaveValue(
+    '2500',
+  )
+})
+
 const hexSchema = z.templateLiteral(['0x', z.string()])
 
 // What the app must post to the orderbook for a Sushi limit order.
@@ -59,15 +86,7 @@ test('CoW creates, edits and cancels an order with a real token approval', async
   mocks.add(async (request) => {
     const url = new URL(request.url)
     if (url.hostname !== 'api.cow.fi') return
-    if (url.pathname.endsWith('/quote'))
-      return Response.json({
-        quote: {
-          sellAmount: '1000000000000000000',
-          buyAmount: '2000000',
-          feeAmount: '0',
-        },
-        expiration: new Date(Date.now() + 60_000).toISOString(),
-      })
+    if (url.pathname.endsWith('/quote')) return cowQuote('2000000')
     if (url.pathname.endsWith('/orders') && request.method === 'POST') {
       const submission = submissionSchema.parse(await request.json())
       const order = unsignedOrderSchema.parse({
@@ -337,15 +356,7 @@ test('CoW native sell wraps only the shortfall and does not wrap again on retry'
   mocks.add(async (request) => {
     const url = new URL(request.url)
     if (url.hostname !== 'api.cow.fi') return
-    if (url.pathname.endsWith('/quote'))
-      return Response.json({
-        quote: {
-          sellAmount: '1000000000000000000',
-          buyAmount: '2000000',
-          feeAmount: '0',
-        },
-        expiration: new Date(Date.now() + 60_000).toISOString(),
-      })
+    if (url.pathname.endsWith('/quote')) return cowQuote('2000000')
     if (/\/account\/.*\/orders$/.test(url.pathname)) return Response.json([])
     if (url.pathname.endsWith('/orders') && request.method === 'POST') {
       // Record the wrapped balance at submission; the order itself is rejected.

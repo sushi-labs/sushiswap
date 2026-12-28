@@ -5,6 +5,7 @@ import {
   type EvmToken,
   SUSHI,
   USDC,
+  USDG,
   USDT,
   WBTC,
 } from 'sushi/evm'
@@ -43,7 +44,14 @@ export function installApiMocks(mocks: NetworkMocks, fork: Fork): void {
     EvmChainId.BASE,
     EvmChainId.ETHEREUM,
     EvmChainId.KATANA,
+    EvmChainId.ROBINHOOD,
   ] as const
+
+  function browseStablecoin(
+    network: (typeof browseNetworks)[number],
+  ): EvmToken {
+    return network === EvmChainId.ROBINHOOD ? USDG[network] : USDC[network]
+  }
 
   function tokenFixture(requestedChainId: unknown): {
     native: EvmNative
@@ -58,7 +66,7 @@ export function installApiMocks(mocks: NetworkMocks, fork: Fork): void {
     const browseNative = EvmNative.fromChainId(browseChain)
     return {
       native: browseNative,
-      tokens: [browseNative.wrap(), USDC[browseChain]],
+      tokens: [browseNative.wrap(), browseStablecoin(browseChain)],
       forkBalances: false,
     }
   }
@@ -72,7 +80,7 @@ export function installApiMocks(mocks: NetworkMocks, fork: Fork): void {
       const prices = {
         [NativeAddress]: 3000,
         [EvmNative.fromChainId(priceChain).wrap().address]: 3000,
-        [USDC[priceChain].address]: 1,
+        [browseStablecoin(priceChain).address]: 1,
       }
       if (request.headers.get('accept')?.includes('application/octet-stream')) {
         const entries = Object.entries(prices)

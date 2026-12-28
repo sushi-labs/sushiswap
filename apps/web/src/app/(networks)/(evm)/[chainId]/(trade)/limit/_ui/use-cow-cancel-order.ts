@@ -8,6 +8,7 @@ import { getCowOrdersQueryKey } from 'src/lib/swap/cow/query-keys'
 import type { CowOrder } from 'src/lib/swap/cow/schema'
 import { getCowCancellationTypedData } from 'src/lib/swap/cow/signing'
 import { getCowInvalidateTransaction } from 'src/lib/swap/cow/transactions'
+import { getRobinhoodTransactionFees } from 'src/lib/wagmi/transactions/get-robinhood-transaction-fees'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
 import { usePublicClient, useSendTransaction, useSignTypedData } from 'wagmi'
 import { toastCowOrder } from './cow-toast'
@@ -33,6 +34,7 @@ export function useCowCancelOrder(
       if (onchain) {
         const hash = await sendTransactionAsync({
           ...getCowInvalidateTransaction(chainId, order.uid),
+          ...(await getRobinhoodTransactionFees(chainId, client)),
           account: order.owner,
           chainId,
         })

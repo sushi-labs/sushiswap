@@ -23,6 +23,7 @@ import {
   getCowPresignTransaction,
   getCowWrapTransaction,
 } from 'src/lib/swap/cow/transactions'
+import { getRobinhoodTransactionFees } from 'src/lib/wagmi/transactions/get-robinhood-transaction-fees'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
 import type { EvmAddress } from 'sushi/evm'
 import { erc20Abi } from 'viem'
@@ -89,6 +90,7 @@ export function useCowOrderAction(
       async function send(transaction: CowTransactionRequest): Promise<void> {
         const hash = await sendTransactionAsync({
           ...transaction,
+          ...(await getRobinhoodTransactionFees(chainId, client)),
           account: owner,
           chainId,
         })
