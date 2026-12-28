@@ -81,7 +81,7 @@ function OrderPairCell({
         <Currency.Icon currency={sell} disableLink />
         <Currency.Icon currency={buy} disableLink />
       </Currency.IconList>
-      <div className="flex min-w-0 flex-col break-words">
+      <div className="flex min-w-0 flex-col whitespace-nowrap">
         <span>{formatCowTokenAmount(sell, order.sellAmount)}</span>
         <span className="text-xs text-muted-foreground">
           → {formatCowTokenAmount(buy, order.buyAmount)}
@@ -103,7 +103,7 @@ function LimitPriceCell({
   if (!sell || !buy) return <SkeletonText fontSize="sm" />
 
   return (
-    <div className="flex min-w-0 flex-col break-words">
+    <div className="flex min-w-0 flex-col whitespace-nowrap">
       <span>
         {getOrderPrice(order, sell, buy).toSignificant(6)} {buy.symbol}
       </span>
