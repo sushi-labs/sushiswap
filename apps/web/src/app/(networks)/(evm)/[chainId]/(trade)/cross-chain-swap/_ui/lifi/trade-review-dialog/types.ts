@@ -10,7 +10,7 @@ export type CrossChainSwapTradeReviewBase<
   TChainId0 extends LifiXSwapSupportedChainId = LifiXSwapSupportedChainId,
   TChainId1 extends LifiXSwapSupportedChainId = LifiXSwapSupportedChainId,
 > = {
-  step: UseCrossChainTradeStepReturn<TChainId0, TChainId1> | undefined
+  reviewStep: UseCrossChainTradeStepReturn<TChainId0, TChainId1> | undefined
   stepStates: { source: StepState; bridge: StepState; dest: StepState }
   hash: TxHashFor<TChainId0> | undefined
   routeRef: RefObject<UseLifiXSwapSelectedTradeRouteReturn<

@@ -327,6 +327,51 @@ test('clearing swap input does not refresh the page', async ({
     .toBe('alive')
 })
 
+test('swap review keeps its height while loading and refreshing a quote', async ({
+  page,
+  fork,
+  mocks,
+}) => {
+  const swap = new SwapPage(page, chainId, fork, mocks)
+  await swap.mockSwapApi(`test/swap/mock/${chainId}-native-to-usdc.json`)
+  const initial = Promise.withResolvers<void>()
+  const refresh = Promise.withResolvers<void>()
+  let requests = 0
+  mocks.add(async (request) => {
+    if (new URL(request.url).pathname !== `/swap/v7/${chainId}`) return
+    requests++
+    await (requests === 1 ? initial.promise : refresh.promise)
+    return undefined
+  })
+
+  await swap.goTo('/polygon/swap')
+  await swap.connect()
+  await swap.switchNetwork(chainId)
+  await swap.prepare(native, usdc, nativeAmount)
+  await page.locator('[testdata-id=swap-button]').click()
+  const review = page.getByRole('dialog', { name: 'Review Swap' })
+  const confirm = review.locator('[testdata-id=confirm-swap-button]')
+  function reviewHeight() {
+    return review.evaluate((dialog) => dialog.clientHeight)
+  }
+  try {
+    await expect.poll(() => requests).toBe(1)
+    await expect(confirm).toBeDisabled()
+    const loadingHeight = await reviewHeight()
+    initial.resolve()
+    await expect(confirm).toBeEnabled()
+    expect(await reviewHeight()).toBe(loadingHeight)
+
+    const details = await review.textContent()
+    await expect.poll(() => requests).toBeGreaterThan(1)
+    expect(await review.textContent()).toBe(details)
+    expect(await reviewHeight()).toBe(loadingHeight)
+  } finally {
+    initial.resolve()
+    refresh.resolve()
+  }
+})
+
 test('swap Native to USDC, then USDC to NATIVE', async ({
   page,
   fork,

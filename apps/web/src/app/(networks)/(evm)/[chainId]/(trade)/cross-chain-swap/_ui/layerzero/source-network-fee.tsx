@@ -1,7 +1,10 @@
 import { SkeletonText } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
 import { useCurrencyPrice } from 'src/app/(networks)/(evm)/_common/ui/price-provider/price-provider/use-currency-price'
-import { ReviewAmountValue } from 'src/lib/components/review-amount-value'
+import {
+  ReviewAmountSkeleton,
+  ReviewAmountValue,
+} from 'src/lib/components/review-amount-value'
 import type { ValueTransferChainId } from 'src/lib/swap/value-transfer/types'
 import { Amount, formatNumber, formatUSD } from 'sushi'
 import type { LayerZeroSourceNetworkFee } from './hooks/use-layerzero-source-network-fee'
@@ -34,7 +37,7 @@ export function SourceNetworkFee({
         amountUSD !== undefined ? (
           formatUSD(amountUSD)
         ) : price.isLoading ? (
-          <span aria-label="Loading gas price">
+          <span role="status" aria-label="Loading gas price">
             <SkeletonText fontSize="sm" className="!w-[60px]" />
           </span>
         ) : (
@@ -48,6 +51,7 @@ export function SourceNetworkFee({
           <ReviewAmountValue
             usdValue={amountUSD}
             isUsdLoading={price.isLoading}
+            reserveUsdSpace
           >
             {nativeFee}
           </ReviewAmountValue>
@@ -60,9 +64,13 @@ export function SourceNetworkFee({
     }
     case 'loading':
       return (
-        <span aria-label="Estimating source network gas">
-          <SkeletonText fontSize="sm" className="!w-[80px]" />
-        </span>
+        <div role="status" aria-label="Estimating source network gas">
+          {display === 'review' ? (
+            <ReviewAmountSkeleton />
+          ) : (
+            <SkeletonText fontSize="sm" className="!w-[80px]" />
+          )}
+        </div>
       )
     case 'connect-wallet':
     case 'approval-required':

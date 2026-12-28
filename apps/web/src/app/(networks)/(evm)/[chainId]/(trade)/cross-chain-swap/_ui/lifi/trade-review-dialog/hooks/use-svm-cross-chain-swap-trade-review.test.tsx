@@ -18,6 +18,7 @@ const mocks = vi.hoisted(() => ({
   confirm: vi.fn(),
   confirmOpen: false,
   selectedRoute: vi.fn(),
+  stepQuery: vi.fn(),
   onWriteSuccess: vi.fn(),
   onWriteError: vi.fn(),
   step: { transactionRequest: { data: 'AQID' } },
@@ -53,7 +54,7 @@ vi.mock('src/lib/transaction-dialog', () => ({
 vi.mock(
   'src/lib/hooks/react-query/cross-chain-trade/use-cross-chain-trade-step',
   () => ({
-    useCrossChainTradeStep: () => ({ data: mocks.step, isError: false }),
+    useCrossChainTradeStep: mocks.stepQuery,
   }),
 )
 vi.mock('../../confirmation-dialog', () => ({
@@ -104,19 +105,7 @@ describe('LI.FI Solana source confirmation', () => {
     return null
   }
 
-  beforeEach(() => {
-    vi.resetAllMocks()
-    mocks.confirmOpen = false
-    mocks.confirm.mockImplementation(() => {
-      mocks.confirmOpen = true
-    })
-    mocks.selectedRoute.mockReturnValue(route)
-    queryClient = new QueryClient({
-      defaultOptions: { mutations: { retry: false } },
-    })
-    container = document.createElement('div')
-    document.body.append(container)
-    root = createRoot(container)
+  function renderReview() {
     act(() => {
       root.render(
         <QueryClientProvider client={queryClient}>
@@ -124,6 +113,23 @@ describe('LI.FI Solana source confirmation', () => {
         </QueryClientProvider>,
       )
     })
+  }
+
+  beforeEach(() => {
+    vi.resetAllMocks()
+    mocks.confirmOpen = false
+    mocks.confirm.mockImplementation(() => {
+      mocks.confirmOpen = true
+    })
+    mocks.selectedRoute.mockReturnValue(route)
+    mocks.stepQuery.mockReturnValue({ data: mocks.step, isError: false })
+    queryClient = new QueryClient({
+      defaultOptions: { mutations: { retry: false } },
+    })
+    container = document.createElement('div')
+    document.body.append(container)
+    root = createRoot(container)
+    renderReview()
   })
 
   afterEach(() => {
@@ -131,6 +137,27 @@ describe('LI.FI Solana source confirmation', () => {
     queryClient.clear()
     container.remove()
     vi.restoreAllMocks()
+  })
+
+  it('shows the current route while preparing its step without enabling submission', () => {
+    const estimate = { executionDuration: 60, gasCosts: [] }
+    const amountOut = { amount: 123n }
+    mocks.selectedRoute.mockReturnValue({
+      step: { ...mocks.step, estimate },
+      amountOut,
+    })
+    mocks.stepQuery.mockReturnValue({ isLoading: true })
+    renderReview()
+
+    expect(review.reviewStep?.estimate).toBe(estimate)
+    expect(review.reviewStep?.amountOut).toBe(amountOut)
+    expect(review.reviewStep?.transactionRequest).toBeUndefined()
+    expect(review.write).toBeUndefined()
+
+    mocks.stepQuery.mockReturnValue({ data: mocks.step, isLoading: false })
+    renderReview()
+    expect(review.reviewStep).toBe(mocks.step)
+    expect(review.write).toBeDefined()
   })
 
   it('retains the submitted route during confirmation and stays closed after dismissal', async () => {

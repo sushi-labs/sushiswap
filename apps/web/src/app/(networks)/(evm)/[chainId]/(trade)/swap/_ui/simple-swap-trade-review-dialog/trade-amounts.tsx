@@ -1,8 +1,11 @@
 'use client'
 
-import { Currency, List, SkeletonText } from '@sushiswap/ui'
+import { Currency, List } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
-import { ReviewAmountValue } from 'src/lib/components/review-amount-value'
+import {
+  ReviewAmountSkeleton,
+  ReviewAmountValue,
+} from 'src/lib/components/review-amount-value'
 import { useAmountUsd } from 'src/lib/hooks/use-amount-usd'
 import type { Amount } from 'sushi'
 import type { EvmChainId } from 'sushi/evm'
@@ -83,15 +86,16 @@ function TradeAmount({
     enabled: usdValue === undefined,
   })
 
+  if (isLoading && !amount) return <ReviewAmountSkeleton fontSize="lg" />
+
   return (
     <ReviewAmountValue
       usdValue={amount ? (usdValue ?? usd.data) : undefined}
-      isUsdLoading={isLoading || usd.isLoading}
+      isUsdLoading={usd.isLoading}
+      reserveUsdSpace
     >
       <div className="flex items-center gap-1 text-lg">
-        {isLoading ? (
-          <SkeletonText align="right" fontSize="lg" className="!w-20" />
-        ) : amount ? (
+        {amount ? (
           <>
             <span className="truncate max-w-[220px]">
               {amount.toSignificant(6)}

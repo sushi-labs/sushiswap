@@ -17,6 +17,7 @@ import {
   useLifiXSwap,
   useLifiXSwapSelectedTradeRoute,
 } from '../../xswap-provider'
+import { getReviewStep } from '../get-review-step'
 import type { CrossChainSwapTradeReviewBase } from '../types'
 import { useCrossChainSwapTradeReviewPre } from './use-cross-chain-swap-trade-review-pre'
 import { useCrossChainSwapTradeReviewWriteHandlers } from './use-cross-chain-swap-trade-review-write-handlers'
@@ -47,7 +48,11 @@ export function useSvmCrossChainSwapTradeReview<
     TChainId1
   >()
 
-  const { data: step, isError: isStepQueryError } = useCrossChainTradeStep({
+  const {
+    data: step,
+    isError: isStepQueryError,
+    isLoading,
+  } = useCrossChainTradeStep({
     step: selectedRoute?.step,
     enabled: Boolean(
       enabled && address && (confirmDialogOpen || reviewDialogOpen),
@@ -126,7 +131,7 @@ export function useSvmCrossChainSwapTradeReview<
 
   if (!enabled) {
     return {
-      step: undefined,
+      reviewStep: undefined,
       stepStates: pre.stepStates,
       hash: undefined,
       routeRef: pre.routeRef,
@@ -145,7 +150,7 @@ export function useSvmCrossChainSwapTradeReview<
   }
 
   return {
-    step,
+    reviewStep: getReviewStep(step, isLoading ? selectedRoute : undefined),
     stepStates: pre.stepStates,
     hash,
     routeRef: pre.routeRef,

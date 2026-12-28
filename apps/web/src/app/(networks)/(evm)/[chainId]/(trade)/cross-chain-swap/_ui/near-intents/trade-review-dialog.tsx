@@ -16,7 +16,10 @@ import {
 } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ReviewAmountValue } from 'src/lib/components/review-amount-value'
+import {
+  ReviewAmountSkeleton,
+  ReviewAmountValue,
+} from 'src/lib/components/review-amount-value'
 import { ReviewDetailRow } from 'src/lib/components/review-detail-row'
 import { useSlippageTolerance } from 'src/lib/hooks/use-slippage-tolerance'
 import {
@@ -346,6 +349,7 @@ function NearIntentsTradeDetails({
         amountOut={outputAmount}
         amountInUSD={amountInUSD}
         amountOutUSD={amountOutUSD}
+        isLoading={!outputAmount}
       />
       <List className="!pt-0 !gap-0">
         <List.Control className="border-transparent !bg-transparent !px-0">
@@ -359,13 +363,17 @@ function NearIntentsTradeDetails({
             title="Minimum received"
             explanation="The minimum amount you are guaranteed to receive."
           >
-            <ReviewAmountValue usdValue={minimumOutputAmountUsd}>
-              {!minimumOutputAmount ? (
-                <SkeletonText align="right" fontSize="sm" />
-              ) : (
-                `${minimumOutputAmount.toSignificant(6)} ${minimumOutputAmount.currency.symbol}`
-              )}
-            </ReviewAmountValue>
+            {!minimumOutputAmount ? (
+              <ReviewAmountSkeleton />
+            ) : (
+              <ReviewAmountValue
+                usdValue={minimumOutputAmountUsd}
+                reserveUsdSpace
+              >
+                {minimumOutputAmount.toSignificant(6)}{' '}
+                {minimumOutputAmount.currency.symbol}
+              </ReviewAmountValue>
+            )}
           </ReviewDetailRow>
           <ReviewDetailRow
             title="Network fee"
@@ -374,7 +382,7 @@ function NearIntentsTradeDetails({
             {networkFeeAmountUsd === undefined ||
             !networkFeeAmount ||
             !networkFeeSymbol ? (
-              <SkeletonText align="right" fontSize="sm" />
+              <ReviewAmountSkeleton />
             ) : (
               <ReviewAmountValue usdValue={networkFeeAmountUsd}>
                 {networkFeeAmount} {networkFeeSymbol}
@@ -386,7 +394,7 @@ function NearIntentsTradeDetails({
             explanation="The fee charged by Sushi."
           >
             {feeUsd === undefined || !feeTokenAmount || !swapAmount ? (
-              <SkeletonText align="right" fontSize="sm" />
+              <ReviewAmountSkeleton />
             ) : (
               <ReviewAmountValue usdValue={feeUsd}>
                 {feeTokenAmount} {swapAmount.currency.symbol}

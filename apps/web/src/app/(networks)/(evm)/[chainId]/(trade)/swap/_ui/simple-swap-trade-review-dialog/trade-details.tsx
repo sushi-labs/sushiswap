@@ -10,7 +10,10 @@ import {
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { useMemo } from 'react'
 import type { SupportedChainId } from 'src/config'
-import { ReviewAmountValue } from 'src/lib/components/review-amount-value'
+import {
+  ReviewAmountSkeleton,
+  ReviewAmountValue,
+} from 'src/lib/components/review-amount-value'
 import { ReviewDetailRow } from 'src/lib/components/review-detail-row'
 import type {
   UseEvmTradeReturn,
@@ -53,6 +56,7 @@ export function TradeDetails<TChainId extends SupportedChainId>({
     amount: trade?.minAmountOut,
     enabled: isSwap,
   })
+  const isLoading = isSwapQueryFetching && !trade
 
   return (
     <div className="flex flex-col gap-2">
@@ -60,7 +64,7 @@ export function TradeDetails<TChainId extends SupportedChainId>({
         <TradeAmounts
           amountIn={trade?.amountIn}
           amountOut={trade?.amountOut}
-          isLoading={isSwapQueryFetching}
+          isLoading={isLoading}
         />
       ) : null}
       <List className="!pt-0 !gap-0">
@@ -88,7 +92,7 @@ export function TradeDetails<TChainId extends SupportedChainId>({
                   'text-right',
                 )}
               >
-                {isSwapQueryFetching ? (
+                {isLoading ? (
                   <SkeletonBox className="h-4 py-0.5 w-[60px] rounded-md" />
                 ) : trade?.priceImpact ? (
                   `${
@@ -141,7 +145,7 @@ export function TradeDetails<TChainId extends SupportedChainId>({
                   <div>
                     The minimum amount you are guaranteed to receive after
                     slippage:{' '}
-                    {isSwapQueryFetching ? (
+                    {isLoading ? (
                       <SkeletonText align="right" fontSize="sm" />
                     ) : trade?.minAmountOut ? (
                       `${trade?.minAmountOut?.toSignificant(6)} ${token1Symbol}`
@@ -151,53 +155,40 @@ export function TradeDetails<TChainId extends SupportedChainId>({
                   </div>
                 }
               >
-                <ReviewAmountValue
-                  usdValue={minimumUsd.data}
-                  isUsdLoading={isSwapQueryFetching || minimumUsd.isLoading}
-                >
-                  {isSwapQueryFetching ? (
-                    <SkeletonText align="right" fontSize="sm" />
-                  ) : trade?.minAmountOut ? (
+                {isLoading ? (
+                  <ReviewAmountSkeleton />
+                ) : trade?.minAmountOut ? (
+                  <ReviewAmountValue
+                    usdValue={minimumUsd.data}
+                    isUsdLoading={minimumUsd.isLoading}
+                    reserveUsdSpace
+                  >
                     <div className="flex items-center gap-1">
-                      {trade?.minAmountOut?.toSignificant(6)}
+                      {trade.minAmountOut.toSignificant(6)}
                       <Currency.Icon
-                        currency={trade?.minAmountOut?.currency}
+                        currency={trade.minAmountOut.currency}
                         width={16}
                         height={16}
                       />
                       {token1Symbol}
                     </div>
-                  ) : (
-                    '-'
-                  )}
-                </ReviewAmountValue>
+                  </ReviewAmountValue>
+                ) : (
+                  '-'
+                )}
               </ReviewDetailRow>
             </>
           )}
           <ReviewDetailRow title="Network fee">
-            <ReviewAmountValue
-              usdValue={
-                chainId === ChainId.SKALE_EUROPA
-                  ? undefined
-                  : trade?.gasSpentUsd
-              }
-              isUsdLoading={
-                chainId !== ChainId.SKALE_EUROPA &&
-                (isSwapQueryFetching ||
-                  !trade?.gasSpent ||
-                  trade.gasSpent === '0')
-              }
-            >
-              {chainId === ChainId.SKALE_EUROPA ? (
-                'FREE'
-              ) : isSwapQueryFetching ||
-                !trade?.gasSpent ||
-                trade.gasSpent === '0' ? (
-                <SkeletonText align="right" fontSize="sm" />
-              ) : (
-                `${trade.gasSpent} ${nativeSymbol}`
-              )}
-            </ReviewAmountValue>
+            {chainId === ChainId.SKALE_EUROPA ? (
+              'FREE'
+            ) : !trade?.gasSpent || trade.gasSpent === '0' ? (
+              <ReviewAmountSkeleton />
+            ) : (
+              <ReviewAmountValue usdValue={trade.gasSpentUsd} reserveUsdSpace>
+                {trade.gasSpent} {nativeSymbol}
+              </ReviewAmountValue>
+            )}
           </ReviewDetailRow>
         </List.Control>
       </List>

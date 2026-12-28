@@ -91,7 +91,11 @@ function LifiRouteView({
           <SendAction label="From" amount={fromAmount} />
         )
       }
-      bridge={<BridgeAction toolDetails={bridgeStep!.toolDetails} />}
+      bridge={
+        <BridgeAction
+          toolDetails={bridgeStep?.toolDetails ?? step.toolDetails}
+        />
+      }
       destination={
         dstStep ? (
           <SwapAction

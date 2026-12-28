@@ -29,7 +29,7 @@ export function useCrossChainSwapTradeReviewPost<
   } = useLifiXSwap<TChainId0, TChainId1>()
   const address = useAccount(chainId0)
 
-  const { tracking, step } = tradeReview
+  const { tracking, reviewStep: step } = tradeReview
   const { groupTs, reset } = tracking
   const sharedTracking = useSharedLifiTracking()
   const submittedSource = tradeReview.routeRef.current?.fromChainId ?? chainId0
@@ -57,12 +57,12 @@ export function useCrossChainSwapTradeReviewPost<
   }, [sharedTracking, tradeReview.hash, trackingId, reset])
 
   const { showPriceImpactWarning } = useMemo(() => {
-    const priceImpactSeverity = warningSeverity(tradeReview.step?.priceImpact)
+    const priceImpactSeverity = warningSeverity(step?.priceImpact)
     return {
       showPriceImpactWarning: priceImpactSeverity > 3,
       priceImpactSeverity,
     }
-  }, [tradeReview.step?.priceImpact])
+  }, [step?.priceImpact])
 
   const showSlippageWarning = useMemo(() => {
     return !tradeReview.slippagePercent.lt(SLIPPAGE_WARNING_THRESHOLD)
@@ -74,14 +74,14 @@ export function useCrossChainSwapTradeReviewPost<
   })
 
   const amountOutMinUSD = useMemo(() => {
-    const amountOutMin = tradeReview.step?.amountOutMin
+    const amountOutMin = step?.amountOutMin
     if (!price || !amountOutMin) return undefined
 
     return `${(
       (price * Number(amountOutMin.amount)) /
         10 ** amountOutMin.currency.decimals
     ).toFixed(2)}`
-  }, [price, tradeReview.step?.amountOutMin])
+  }, [price, step?.amountOutMin])
 
   const { executionDuration, feesBreakdown, totalFeesUSD, chainId0Fees } =
     useMemo(() => {

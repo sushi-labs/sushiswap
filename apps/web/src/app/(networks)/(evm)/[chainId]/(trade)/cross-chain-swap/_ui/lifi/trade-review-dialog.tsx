@@ -59,7 +59,7 @@ function CrossChainSwapTradeReviewDialogContent<
   TChainId1 extends LifiXSwapSupportedChainId,
 >({ children }: { children: ReactNode }) {
   const {
-    step,
+    reviewStep,
     stepStates,
     lifiData,
     hash,
@@ -109,7 +109,7 @@ function CrossChainSwapTradeReviewDialogContent<
                 />
                 <TradeDetails
                   executionDuration={executionDuration}
-                  step={step}
+                  step={reviewStep}
                   feesBreakdown={feesBreakdown}
                   totalFeesUSD={totalFeesUSD}
                   amountOutMinUSD={amountOutMinUSD}

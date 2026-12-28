@@ -219,6 +219,24 @@ describe('LayerZero trade UI', () => {
     expect(container.querySelector('button')).toBeNull()
   })
 
+  it('keeps quoted amounts visible while refreshing the quote and network fee', () => {
+    act(() =>
+      root.render(
+        <LayerZeroTradeDetails
+          quote={quote}
+          amounts={getLayerZeroTradeAmounts(quote)}
+          sourceNetworkFee={{ status: 'loading' }}
+          isLoading
+        />,
+      ),
+    )
+    expect(container.textContent).toContain('You sell: 1USDT$2.00')
+    expect(container.textContent).toContain('Estimated received: 0.9USDT0$1.90')
+    expect(
+      container.querySelector('[aria-label="Estimating source network gas"]'),
+    ).not.toBeNull()
+  })
+
   it('renders the swap amounts, route, recipient, and all review details', () => {
     act(() =>
       root.render(

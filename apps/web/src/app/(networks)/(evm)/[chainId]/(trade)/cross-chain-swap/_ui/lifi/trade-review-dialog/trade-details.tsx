@@ -3,7 +3,10 @@
 import { Currency, List, SkeletonText } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
 import type { LifiXSwapSupportedChainId } from 'src/config'
-import { ReviewAmountValue } from 'src/lib/components/review-amount-value'
+import {
+  ReviewAmountSkeleton,
+  ReviewAmountValue,
+} from 'src/lib/components/review-amount-value'
 import { ReviewDetailRow } from 'src/lib/components/review-detail-row'
 import type { UseCrossChainTradeStepReturn } from 'src/lib/hooks/react-query'
 import type { FeesBreakdown } from 'src/lib/swap/cross-chain'
@@ -79,13 +82,14 @@ export function TradeDetails({
             title="Minimum received"
             explanation="The minimum amount you are guaranteed to receive after slippage."
           >
-            <ReviewAmountValue
-              usdValue={amountOutMinUSD}
-              isUsdLoading={isPriceLoading && !amountOutMinUSD}
-            >
-              {!step?.amountOutMin ? (
-                <SkeletonText align="right" fontSize="sm" />
-              ) : (
+            {!step?.amountOutMin ? (
+              <ReviewAmountSkeleton />
+            ) : (
+              <ReviewAmountValue
+                usdValue={amountOutMinUSD}
+                isUsdLoading={isPriceLoading && !amountOutMinUSD}
+                reserveUsdSpace
+              >
                 <span className="flex items-center gap-1">
                   {step.amountOutMin.toSignificant(6)}
                   <Currency.Icon
@@ -95,8 +99,8 @@ export function TradeDetails({
                   />
                   {step.amountOutMin.currency.symbol}
                 </span>
-              )}
-            </ReviewAmountValue>
+              </ReviewAmountValue>
+            )}
           </ReviewDetailRow>
           {feesBreakdown && feesBreakdown.gas.size > 0 ? (
             <ReviewDetailRow

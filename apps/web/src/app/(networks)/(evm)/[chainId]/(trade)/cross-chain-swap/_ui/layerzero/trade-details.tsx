@@ -85,6 +85,7 @@ export function LayerZeroTradeDetails({
               <ReviewAmountValue
                 usdValue={messagingFeeUSD.data}
                 isUsdLoading={messagingFeeUSD.isLoading}
+                reserveUsdSpace
               >
                 {amounts.messagingFee.toSignificant(6)}{' '}
                 {amounts.messagingFee.currency.symbol}

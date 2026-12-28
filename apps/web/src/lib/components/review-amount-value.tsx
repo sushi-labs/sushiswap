@@ -7,11 +7,13 @@ export function ReviewAmountValue({
   usdValue,
   secondaryValue,
   isUsdLoading = false,
+  reserveUsdSpace = false,
 }: {
   children: ReactNode
   usdValue?: string | number | null
   secondaryValue?: string
   isUsdLoading?: boolean
+  reserveUsdSpace?: boolean
 }): ReactElement {
   const value =
     usdValue === undefined ||
@@ -29,10 +31,29 @@ export function ReviewAmountValue({
     <div className="flex flex-col items-end gap-0.5">
       <div>{children}</div>
       {isUsdLoading ? (
-        <SkeletonText align="right" fontSize="xs" className="!w-16" />
+        <SkeletonText
+          align="right"
+          fontSize="xs"
+          className="!w-16"
+          style={{ height: '1rem' }}
+        />
       ) : secondary !== undefined ? (
         <span className="text-xs text-muted-foreground">{secondary}</span>
+      ) : reserveUsdSpace ? (
+        <span aria-hidden="true" className="h-4" />
       ) : null}
     </div>
+  )
+}
+
+export function ReviewAmountSkeleton({
+  fontSize = 'sm',
+}: {
+  fontSize?: 'sm' | 'lg'
+}): ReactElement {
+  return (
+    <ReviewAmountValue isUsdLoading>
+      <SkeletonText align="right" fontSize={fontSize} className="!w-20" />
+    </ReviewAmountValue>
   )
 }
