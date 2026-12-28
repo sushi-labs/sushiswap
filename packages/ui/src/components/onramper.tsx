@@ -17,6 +17,7 @@ import {
   useState,
 } from 'react'
 import { ChainId } from 'sushi'
+import { Button } from './button'
 import { Dialog, DialogOverlay, DialogPrimitive } from './dialog'
 import { IconButton } from './iconbutton'
 
@@ -62,10 +63,11 @@ export const OnramperButton: FC<{
 
 type OnramperNamespace = 'eth' // | 'btc'
 
-interface CreateOnramperUrlInput {
+export interface CreateOnramperUrlInput {
   address?: string
   defaultCrypto: string
   namespace: OnramperNamespace
+  signal?: AbortSignal
 }
 
 type CreateOnramperUrlFn = (input: CreateOnramperUrlInput) => Promise<string>
@@ -75,6 +77,8 @@ interface OnramperPanelProps {
   namespace?: OnramperNamespace
   createOnramperUrl: CreateOnramperUrlFn
   defaultCrypto?: string
+  requireWalletVerification?: boolean
+  connectButton?: ReactNode
 }
 
 export const OnramperPanel: FC<OnramperPanelProps> = ({
@@ -82,39 +86,59 @@ export const OnramperPanel: FC<OnramperPanelProps> = ({
   namespace = 'eth',
   createOnramperUrl,
   defaultCrypto = 'ETH',
+  requireWalletVerification,
+  connectButton = (
+    <p className="text-sm">Connect an Ethereum wallet to buy crypto.</p>
+  ),
 }) => {
   const { open, setOpen } = useOnramperContext()
   const [src, setSrc] = useState<string | undefined>(undefined)
   const [urlError, setUrlError] = useState(false)
-  const isUrlPending = Boolean(open && !src && !urlError)
+  const [verifying, setVerifying] = useState(false)
+  const isUrlPending = Boolean(
+    open && !src && !urlError && !requireWalletVerification,
+  )
 
   useEffect(() => {
     if (!open) {
       setSrc(undefined)
       setUrlError(false)
+      setVerifying(false)
       return
     }
+    if (requireWalletVerification && (!address || !verifying)) return
 
-    let cancelled = false
+    const controller = new AbortController()
     setSrc(undefined)
     setUrlError(false)
 
-    createOnramperUrl({ address, defaultCrypto, namespace })
+    createOnramperUrl({
+      address,
+      defaultCrypto,
+      namespace,
+      signal: requireWalletVerification ? controller.signal : undefined,
+    })
       .then((url) => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setSrc(url)
         }
       })
       .catch(() => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setUrlError(true)
         }
       })
 
-    return () => {
-      cancelled = true
-    }
-  }, [createOnramperUrl, namespace, address, defaultCrypto, open])
+    return () => controller.abort()
+  }, [
+    createOnramperUrl,
+    namespace,
+    address,
+    defaultCrypto,
+    open,
+    requireWalletVerification,
+    verifying,
+  ])
 
   return (
     <Dialog open={open && !isUrlPending} onOpenChange={() => {}}>
@@ -135,7 +159,12 @@ export const OnramperPanel: FC<OnramperPanelProps> = ({
               name="Close"
             />
           </div>
-          <div className="flex items-center justify-center w-full h-[75vh] sm:h-[620px] rounded-t-2xl sm:rounded-2xl overflow-hidden">
+          <div
+            className={classNames(
+              'flex items-center justify-center w-full rounded-2xl overflow-hidden',
+              src ? 'h-[75vh] sm:h-[620px]' : 'bg-white dark:bg-slate-800 p-6',
+            )}
+          >
             {src ? (
               <iframe
                 src={src}
@@ -145,6 +174,23 @@ export const OnramperPanel: FC<OnramperPanelProps> = ({
                 allow="accelerometer; autoplay; camera; gyroscope; payment"
                 sandbox="allow-scripts allow-popups allow-same-origin"
               />
+            ) : requireWalletVerification && !urlError ? (
+              !address ? (
+                connectButton
+              ) : (
+                <div className="flex flex-col gap-4 text-center">
+                  <p className="text-sm">
+                    Sign a message to verify your wallet before buying ETH with
+                    Onramper.
+                  </p>
+                  <Button
+                    loading={verifying}
+                    onClick={() => setVerifying(true)}
+                  >
+                    {verifying ? 'Confirm in your wallet' : 'Verify wallet'}
+                  </Button>
+                </div>
+              )
             ) : (
               <p role="alert" className="px-6 text-center text-sm">
                 Onramper could not be loaded. Close this dialog and try again.
@@ -165,10 +211,7 @@ interface OnramperContext {
 
 const OnramperContext = createContext<OnramperContext | undefined>(undefined)
 
-interface ProviderProps {
-  createOnramperUrl: CreateOnramperUrlFn
-  address?: string
-  namespace?: OnramperNamespace
+interface ProviderProps extends Omit<OnramperPanelProps, 'defaultCrypto'> {
   children:
     | (({
         open,
@@ -185,6 +228,8 @@ export const OnramperProvider: FC<ProviderProps> = ({
   address,
   namespace,
   createOnramperUrl,
+  requireWalletVerification,
+  connectButton,
 }) => {
   const [open, setOpen] = useState(false)
   const [defaultCrypto, setDefaultCrypto] = useState('ETH')
@@ -193,6 +238,9 @@ export const OnramperProvider: FC<ProviderProps> = ({
     <OnramperContext.Provider value={{ open, setOpen, setDefaultCrypto }}>
       {typeof children === 'function' ? children({ open, setOpen }) : children}
       <OnramperPanel
+        key={address}
+        requireWalletVerification={requireWalletVerification}
+        connectButton={connectButton}
         defaultCrypto={defaultCrypto}
         createOnramperUrl={createOnramperUrl}
         address={address}

@@ -18,6 +18,11 @@ if (process.env.NEXT_PUBLIC_APP_ENV !== 'test') {
   initBotId({
     protect: [
       {
+        path: '/api/onramper',
+        method: 'POST',
+        advancedOptions: { checkLevel: 'basic' },
+      },
+      {
         path: '/api/rpc/*',
         method: 'POST',
         advancedOptions: { checkLevel: 'basic' },
