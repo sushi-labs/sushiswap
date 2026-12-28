@@ -8,28 +8,34 @@ import {
   List,
   SkeletonText,
 } from '@sushiswap/ui'
+import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import { getOrderPrice, getRemainingSellAmount } from 'src/lib/swap/cow/amounts'
 import { type CowLimitChainId, getCowOrderLink } from 'src/lib/swap/cow/chains'
 import { isCowOrderOpen } from 'src/lib/swap/cow/order'
-import type { CowOrder } from 'src/lib/swap/cow/schema'
+import { getEvmChainById } from 'sushi/evm'
 import { DialogBody } from '../../swap/_ui/simple-swap-trade-review-dialog/dialog-body'
 import { CowCancelOrder } from './cow-cancel-order'
 import { formatCowTimestamp, formatCowTokenAmount } from './cow-format'
 import { CowOrderStatus } from './cow-limit-columns'
 import { CowOrderFills } from './cow-order-fills'
+import type { CowOrderRow } from './use-cow-orders'
 import { useCowTokens } from './use-cow-tokens'
 
 export function CowOrderDetails({
-  chainId,
+  formChainId,
   order,
+  reviewCancellation,
   onEdit,
   disabled,
 }: {
-  chainId: CowLimitChainId
-  order: CowOrder
-  onEdit(order: CowOrder): void
+  formChainId: CowLimitChainId
+  order: CowOrderRow
+  reviewCancellation?: boolean
+  onEdit(order: CowOrderRow): void
   disabled: boolean
 }): React.JSX.Element {
+  const { chainId } = order
+  const network = getEvmChainById(chainId).name
   const { sell, buy } = useCowTokens(chainId, order.sellToken, order.buyToken)
   const open = isCowOrderOpen(order)
 
@@ -38,6 +44,12 @@ export function CowOrderDetails({
       <DialogBody>
         <List className="!pt-0">
           <List.Control>
+            <List.KeyValue title="Network">
+              <span className="flex items-center gap-1.5">
+                <NetworkIcon chainId={chainId} width={16} height={16} />
+                {network}
+              </span>
+            </List.KeyValue>
             <List.KeyValue title="Status">
               <CowOrderStatus order={order} />
             </List.KeyValue>
@@ -102,10 +114,15 @@ export function CowOrderDetails({
               disabled={disabled || !sell || !buy}
               onClick={() => onEdit(order)}
             >
-              Edit order
+              {chainId === formChainId ? 'Edit order' : `Edit on ${network}`}
             </Button>
           )}
-          <CowCancelOrder chainId={chainId} order={order} disabled={disabled} />
+          <CowCancelOrder
+            chainId={chainId}
+            order={order}
+            disabled={disabled}
+            defaultReview={reviewCancellation}
+          />
         </DialogFooter>
       )}
     </>

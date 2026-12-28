@@ -3,9 +3,11 @@
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 import {
   Button,
+  Chip,
   DataTableVirtual,
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -18,67 +20,29 @@ import {
   TabsTrigger,
   useBreakpoint,
 } from '@sushiswap/ui'
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import ms from 'ms'
+import { flexRender, type Row } from '@tanstack/react-table'
 import { useMemo, useState } from 'react'
-import type { CowLimitChainId } from 'src/lib/swap/cow/chains'
-import { isCowOrderOpen } from 'src/lib/swap/cow/order'
+import { NetworkFilter } from 'src/app/(networks)/_ui/user-portfolio/portfolio-tokens/network-filter'
 import {
-  getCowOrdersPage,
-  getOpenCowOrders,
-} from 'src/lib/swap/cow/order-history'
-import {
-  getCowOpenOrdersQueryKey,
-  getCowOrdersQueryKey,
-} from 'src/lib/swap/cow/query-keys'
-import type { CowOrder } from 'src/lib/swap/cow/schema'
-import type { EvmAddress } from 'sushi/evm'
-import { getCowLimitColumns } from './cow-limit-columns'
+  COW_LIMIT_CHAIN_IDS,
+  type CowLimitChainId,
+} from 'src/lib/swap/cow/chains'
+import { type EvmAddress, getEvmChainById } from 'sushi/evm'
+import { type CowOrderSelection, getCowLimitColumns } from './cow-limit-columns'
 import { CowOrderDetails } from './cow-order-details'
+import {
+  type CowOrderNetwork,
+  type CowOrderRow,
+  useCowOrders,
+} from './use-cow-orders'
 
 type CowOrderFilter = 'open' | 'history'
 
 interface CowOrdersProps {
   chainId: CowLimitChainId
   owner?: EvmAddress
-  onEdit(order: CowOrder): void
+  onEdit(order: CowOrderRow): void
   disabled: boolean
-}
-
-// Fetch all open orders, including those beyond the first history page.
-function useOpenCowOrders({
-  chainId,
-  owner,
-}: Pick<CowOrdersProps, 'chainId' | 'owner'>) {
-  return useQuery({
-    queryKey: getCowOpenOrdersQueryKey(chainId, owner),
-    queryFn: () => {
-      if (!owner) throw new Error('Connect a wallet to view orders')
-      return getOpenCowOrders({ chainId, owner })
-    },
-    enabled: Boolean(owner),
-    refetchInterval: ms('20s'),
-    retry: 1,
-  })
-}
-
-function useCowOrderHistory({
-  chainId,
-  owner,
-  enabled,
-}: Pick<CowOrdersProps, 'chainId' | 'owner'> & { enabled: boolean }) {
-  return useInfiniteQuery({
-    queryKey: getCowOrdersQueryKey(chainId, owner),
-    queryFn: ({ pageParam }) => {
-      if (!owner) throw new Error('Connect a wallet to view orders')
-      return getCowOrdersPage({ chainId, owner, offset: pageParam })
-    },
-    initialPageParam: 0,
-    getNextPageParam: (page) => page.nextOffset,
-    enabled: Boolean(owner && enabled),
-    refetchInterval: ms('20s'),
-    retry: 1,
-  })
 }
 
 export function CowOrders(props: CowOrdersProps): React.JSX.Element {
@@ -91,10 +55,7 @@ export function CowOrders(props: CowOrdersProps): React.JSX.Element {
           View Orders
         </Button>
       </DialogTrigger>
-      <DialogContent
-        className="max-h-[85dvh] min-w-0 overflow-y-auto scroll md:!max-w-3xl"
-        aria-describedby={undefined}
-      >
+      <DialogContent className="max-h-[85dvh] min-w-0 grid-cols-1 overflow-y-auto scroll md:!max-w-[52rem] md:max-lg:!px-4">
         <CowOrdersContent
           {...props}
           onEdit={(order) => {
@@ -114,37 +75,38 @@ function CowOrdersContent({
   disabled,
 }: CowOrdersProps): React.JSX.Element {
   const [filter, setFilter] = useState<CowOrderFilter>('open')
-  const [selectedUid, setSelectedUid] = useState<CowOrder['uid']>()
+  const [network, setNetwork] = useState<CowOrderNetwork>('All')
+  const [networkMenuOpen, setNetworkMenuOpen] = useState(false)
+  const [selection, setSelection] = useState<CowOrderSelection>()
   const { isMd } = useBreakpoint('md')
   const showOpen = filter === 'open'
 
-  const open = useOpenCowOrders({ chainId, owner })
-  const history = useCowOrderHistory({ chainId, owner, enabled: !showOpen })
-  const query = showOpen ? open : history
-  const visible = useMemo(
-    () =>
-      showOpen
-        ? (open.data ?? [])
-        : (history.data?.pages
-            .flatMap((page) => page.orders)
-            .filter((order) => !isCowOrderOpen(order)) ?? []),
-    [showOpen, open.data, history.data],
-  )
-  const selected = selectedUid
-    ? visible.find((order) => order.uid === selectedUid)
+  const {
+    orders: visible,
+    openCount,
+    openCounts,
+    loading,
+    failedChains,
+    retry,
+    hasNextPage,
+    fetchingNextPage,
+    loadMore,
+  } = useCowOrders({ owner, network, showOpen, networkMenuOpen })
+  const selected = selection
+    ? visible.find(
+        (order) =>
+          order.chainId === selection.chainId && order.uid === selection.uid,
+      )
     : undefined
   const columns = useMemo(
     () =>
       getCowLimitColumns({
-        chainId,
         showOpen,
-        onSelect: (order) => setSelectedUid(order.uid),
+        disabled,
+        onSelect: setSelection,
       }),
-    [chainId, showOpen],
+    [showOpen, disabled],
   )
-  const openCount = open.data?.length ?? 0
-  const loading =
-    query.isPending || (query.isFetching && !query.isFetchedAfterMount)
   const showTable = loading || visible.length > 0
 
   return (
@@ -157,56 +119,91 @@ function CowOrdersContent({
               name="Back to orders"
               size="sm"
               variant="ghost"
-              onClick={() => setSelectedUid(undefined)}
+              onClick={() => setSelection(undefined)}
             />
           )}
-          {selected ? 'Limit order details' : 'Your limit orders'}
+          {selected ? 'Limit order details' : 'Limit Orders'}
         </DialogTitle>
+        <DialogDescription className={selected ? 'sr-only' : undefined}>
+          {selected
+            ? 'Review order amounts, price, and fills.'
+            : 'Track fills and manage your limit orders.'}
+        </DialogDescription>
       </DialogHeader>
       {selected ? (
         <CowOrderDetails
-          key={selected.uid}
-          chainId={chainId}
+          key={`${selected.chainId}:${selected.uid}`}
+          formChainId={chainId}
           order={selected}
+          reviewCancellation={selection?.action === 'cancel'}
           onEdit={onEdit}
           disabled={disabled}
         />
       ) : (
         <>
-          <Tabs
-            value={filter}
-            onValueChange={(value) => {
-              setSelectedUid(undefined)
-              setFilter(value === 'history' ? 'history' : 'open')
-            }}
-          >
-            <TabsList aria-label="Filter orders">
-              <TabsTrigger value="open">
-                {openCount ? `Open (${openCount})` : 'Open'}
-              </TabsTrigger>
-              <TabsTrigger value="history">History</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div className="flex items-end justify-between gap-2 border-b border-accent">
+            <Tabs
+              value={filter}
+              onValueChange={(value) => {
+                setSelection(undefined)
+                setFilter(value === 'history' ? 'history' : 'open')
+              }}
+            >
+              <TabsList
+                variant="underline"
+                className="!border-0"
+                aria-label="Filter orders"
+              >
+                <TabsTrigger
+                  variant="underline"
+                  className="text-sm"
+                  value="open"
+                >
+                  {openCount ? `Active (${openCount})` : 'Active'}
+                </TabsTrigger>
+                <TabsTrigger
+                  variant="underline"
+                  className="text-sm"
+                  value="history"
+                >
+                  History
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+            <NetworkFilter
+              showNetworkName
+              options={['All', ...COW_LIMIT_CHAIN_IDS]}
+              selectedChainId={network}
+              onOpenChange={setNetworkMenuOpen}
+              renderOptionSuffix={(option) =>
+                owner && <ActiveOrderCount count={openCounts[option]} />
+              }
+              onSelectChainId={(value) => {
+                setSelection(undefined)
+                setNetwork(value)
+              }}
+              triggerClassName="mb-1 !h-8 !min-h-8 !rounded-full"
+            />
+          </div>
           {!owner ? (
             <OrderListMessage>
               Connect your wallet to view orders.
             </OrderListMessage>
           ) : (
             <>
-              {query.isError && (
+              {failedChains.length > 0 && (
                 <Message variant="destructive" size="sm" role="alert">
-                  Unable to refresh CoW orders. Displayed statuses may be out of
-                  date.{' '}
-                  <Button
-                    variant="link"
-                    size="xs"
-                    onClick={() => void query.refetch()}
-                  >
+                  Unable to refresh orders on{' '}
+                  {failedChains
+                    .map((id) => getEvmChainById(id).name)
+                    .join(', ')}
+                  . Orders may be missing or out of date.{' '}
+                  <Button variant="link" size="xs" onClick={retry}>
                     Retry
                   </Button>
                 </Message>
               )}
-              {!showTable && !query.isError && (
+              {!showTable && !failedChains.length && !hasNextPage && (
                 <OrderListMessage>
                   {showOpen ? 'No open orders found.' : 'No past orders found.'}
                 </OrderListMessage>
@@ -223,8 +220,10 @@ function CowOrdersContent({
                         pageSize: Math.max(visible.length, 1),
                       },
                     }}
-                    scrollClassName="max-h-[60dvh] scroll"
-                    estimateSize={56}
+                    scrollClassName="-mt-3 max-h-[60dvh] scroll"
+                    thClassName="first:!pl-0 last:!pr-0"
+                    trClassName="[&>td]:py-3.5 [&>td:first-child]:!pl-0 [&>td:last-child]:!pr-0"
+                    estimateSize={89}
                   />
                 ) : (
                   <MobileTable
@@ -234,14 +233,15 @@ function CowOrdersContent({
                     sorting={[]}
                     isExpandedOverride
                     hideExpand
+                    rowRenderer={renderMobileOrder}
                     scrollClassName="max-h-[60dvh] !min-h-0 overflow-y-auto scroll"
                   />
                 ))}
-              {!showOpen && history.hasNextPage && (
+              {hasNextPage && (
                 <Button
                   variant="secondary"
-                  loading={history.isFetchingNextPage}
-                  onClick={() => void history.fetchNextPage()}
+                  loading={fetchingNextPage}
+                  onClick={loadMore}
                 >
                   Load more orders
                 </Button>
@@ -251,6 +251,35 @@ function CowOrdersContent({
         </>
       )}
     </>
+  )
+}
+
+function ActiveOrderCount({ count }: { count?: number }): React.JSX.Element {
+  return (
+    <Chip variant={count ? 'pink' : 'ghost'} className="ml-auto tabular-nums">
+      {count ?? '—'} active
+    </Chip>
+  )
+}
+
+function renderMobileOrder(row: Row<CowOrderRow>): React.JSX.Element {
+  return (
+    <List.Control className="grid grid-flow-row-dense grid-cols-2 gap-3 p-4 text-sm font-medium">
+      {row.getVisibleCells().map((cell) => {
+        const { id, columnDef } = cell.column
+        const compact = id === 'price' || id === 'time'
+        return (
+          <div key={cell.id} className={compact ? 'min-w-0' : 'col-span-2'}>
+            {compact && typeof columnDef.header === 'string' && (
+              <div className="mb-1 text-xs text-muted-foreground">
+                {columnDef.header}
+              </div>
+            )}
+            {flexRender(columnDef.cell, cell.getContext())}
+          </div>
+        )
+      })}
+    </List.Control>
   )
 }
 

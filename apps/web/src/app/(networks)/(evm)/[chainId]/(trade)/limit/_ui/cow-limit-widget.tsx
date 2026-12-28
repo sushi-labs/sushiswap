@@ -1,10 +1,14 @@
 'use client'
 
 import { Message } from '@sushiswap/ui'
+import { useQueryClient } from '@tanstack/react-query'
+import { useRouter } from 'next/navigation'
+import { useEffect, useEffectEvent } from 'react'
+import { getNetworkKey } from 'src/lib/network'
 import type { CowLimitChainId } from 'src/lib/swap/cow/chains'
 import { StockTokenRegion } from 'src/lib/wagmi/systems/checker/stock-token-region'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
-import type { EvmAddress } from 'sushi/evm'
+import { type EvmAddress, isEvmAddressEqual } from 'sushi/evm'
 import { useDerivedStateSimpleSwap } from '../../swap/_ui/derivedstate-simple-swap-provider'
 import { SimpleSwapTokenNotFoundDialog } from '../../swap/_ui/simple-swap-token-not-found-dialog'
 import { SimpleSwapWidgetFrame } from '../../swap/_ui/simple-swap-widget-frame'
@@ -15,6 +19,9 @@ import { CowOrders } from './cow-orders'
 import { useCowLimitDraft } from './use-cow-limit-draft'
 import { useCowLimitPrice } from './use-cow-limit-price'
 import { useCowOrderAction } from './use-cow-order-action'
+import type { CowOrderRow } from './use-cow-orders'
+
+const pendingEditKey = ['cow-pending-edit'] as const
 
 export function CowLimitWidget(): React.JSX.Element {
   const owner = useAccount('evm')
@@ -40,6 +47,26 @@ function CowLimitForm({
   const action = useCowOrderAction(chainId, owner)
   const pricing = useCowLimitPrice(chainId, owner, action.busy)
   const draft = useCowLimitDraft({ chainId, owner, action, pricing })
+  const router = useRouter()
+  const queryClient = useQueryClient()
+
+  // Changing the route remounts the form. Only the destination can edit this order.
+  const resumeEdit = useEffectEvent(draft.edit)
+  useEffect(() => {
+    const order = queryClient.getQueryData<CowOrderRow>(pendingEditKey)
+    if (!owner || order?.chainId !== chainId) return
+    queryClient.removeQueries({ queryKey: pendingEditKey, exact: true })
+    if (isEvmAddressEqual(owner, order.owner)) void resumeEdit(order)
+  }, [chainId, owner, queryClient])
+
+  function editOrder(order: CowOrderRow): void {
+    if (order.chainId === chainId) {
+      void draft.edit(order)
+      return
+    }
+    queryClient.setQueryData(pendingEditKey, order)
+    router.push(`/${getNetworkKey(order.chainId)}/limit`, { scroll: false })
+  }
 
   const { sellAmount, buyAmount, inputError, hasCurrentQuote } = pricing
   const isOrderActionPending = draft.reviewing || action.busy
@@ -84,7 +111,7 @@ function CowLimitForm({
       <CowOrders
         chainId={chainId}
         owner={owner}
-        onEdit={(order) => void draft.edit(order)}
+        onEdit={editOrder}
         disabled={isOrderActionPending}
       />
       <SimpleSwapTokenNotFoundDialog />

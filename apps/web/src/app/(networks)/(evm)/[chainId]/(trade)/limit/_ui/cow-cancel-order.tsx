@@ -12,18 +12,21 @@ export function CowCancelOrder({
   chainId,
   order,
   disabled,
+  defaultReview = false,
 }: {
   chainId: CowLimitChainId
   order: CowOrder
   disabled: boolean
+  defaultReview?: boolean
 }): React.JSX.Element {
-  const [review, setReview] = useState(false)
+  const [review, setReview] = useState(defaultReview)
   const { busy, error, cancel } = useCowCancelOrder(chainId, order)
 
   return (
     <div className="flex flex-col gap-2">
       {!review ? (
         <Button
+          size="xl"
           variant="secondary"
           disabled={disabled}
           onClick={() => setReview(true)}
@@ -38,23 +41,25 @@ export function CowCancelOrder({
           </Message>
           <Checker.Connect namespace="evm">
             <Checker.Network chainId={chainId}>
-              <div className="flex gap-2">
+              <div className="flex gap-2 w-full">
                 {isEcdsaCowOrder(order) && (
                   <Button
-                    size="sm"
+                    size="xl"
                     loading={busy}
                     disabled={busy || disabled}
                     onClick={() => cancel(false)}
+                    className="flex-1"
                   >
                     Cancel without gas
                   </Button>
                 )}
                 <Button
-                  size="sm"
+                  size="xl"
                   variant="secondary"
                   loading={busy}
                   disabled={busy || disabled}
                   onClick={() => cancel(true)}
+                  className="flex-1"
                 >
                   Cancel on-chain
                 </Button>

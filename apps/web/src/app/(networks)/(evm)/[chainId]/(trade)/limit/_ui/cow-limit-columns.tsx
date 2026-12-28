@@ -2,38 +2,88 @@
 
 import { OrderStatus } from '@cowprotocol/cow-sdk'
 import { ChevronRightIcon } from '@heroicons/react/24/outline'
-import { Currency, classNames, IconButton, SkeletonText } from '@sushiswap/ui'
+import {
+  Badge,
+  Button,
+  Currency,
+  classNames,
+  IconButton,
+  Progress,
+  SkeletonText,
+} from '@sushiswap/ui'
+import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type { ColumnDef } from '@tanstack/react-table'
 import { getOrderPrice } from 'src/lib/swap/cow/amounts'
 import type { CowLimitChainId } from 'src/lib/swap/cow/chains'
 import { isCowOrderOpen } from 'src/lib/swap/cow/order'
 import type { CowOrder } from 'src/lib/swap/cow/schema'
+import { getEvmChainById } from 'sushi/evm'
 import {
   formatCowDate,
-  formatCowRelativeTime,
+  formatCowExpiry,
   formatCowTimestamp,
   formatCowTokenAmount,
+  getCowFillProgress,
 } from './cow-format'
+import type { CowOrderRow } from './use-cow-orders'
 import { useCowTokens } from './use-cow-tokens'
 
-const STATUS: Record<OrderStatus, { label: string; className: string }> = {
+export interface CowOrderSelection {
+  chainId: CowLimitChainId
+  uid: CowOrder['uid']
+  action: 'details' | 'cancel'
+}
+
+interface OrderCellProps {
+  order: CowOrderRow
+}
+
+interface OrderActionsProps {
+  disabled: boolean
+  onSelect(selection: CowOrderSelection): void
+}
+
+const priceFormatter = new Intl.NumberFormat('en-US', {
+  maximumSignificantDigits: 6,
+})
+
+const STATUS: Record<
+  OrderStatus,
+  { label: string; color: string; badgeBackground: string }
+> = {
   [OrderStatus.PRESIGNATURE_PENDING]: {
     label: 'Awaiting authorization',
-    className: 'bg-yellow/20 text-yellow',
+    color: 'text-yellow',
+    badgeBackground: 'bg-yellow/20',
   },
-  [OrderStatus.OPEN]: { label: 'Open', className: 'bg-blue/20 text-blue' },
+  [OrderStatus.OPEN]: {
+    label: 'Open',
+    color: 'text-blue',
+    badgeBackground: 'bg-blue/20',
+  },
   [OrderStatus.FULFILLED]: {
     label: 'Filled',
-    className: 'bg-green/20 text-green',
+    color: 'text-green',
+    badgeBackground: 'bg-green/20',
   },
   [OrderStatus.CANCELLED]: {
     label: 'Cancelled',
-    className: 'bg-yellow/20 text-yellow',
+    color: 'text-yellow',
+    badgeBackground: 'bg-yellow/20',
   },
   [OrderStatus.EXPIRED]: {
     label: 'Expired',
-    className: 'bg-muted text-muted-foreground',
+    color: 'text-muted-foreground',
+    badgeBackground: 'bg-muted',
   },
+}
+
+function getStatusLabel(order: CowOrder): string {
+  if (order.status === OrderStatus.OPEN) {
+    const { filled, remaining } = getCowFillProgress(order)
+    if (filled > 0n && remaining > 0n) return 'Partially filled'
+  }
+  return STATUS[order.status].label
 }
 
 export function CowOrderStatus({
@@ -42,159 +92,228 @@ export function CowOrderStatus({
   order: CowOrder
 }): React.JSX.Element {
   const status = STATUS[order.status]
-  const filled = Number(
-    (BigInt(order.executedSellAmountBeforeFees) * 100n) /
-      BigInt(order.sellAmount),
-  )
+  const { percent } = getCowFillProgress(order)
 
   return (
     <div className="flex flex-col items-start gap-1">
       <span
         className={classNames(
           'rounded-full px-2 py-0.5 text-[10px] font-medium',
-          status.className,
+          status.color,
+          status.badgeBackground,
         )}
       >
         {status.label}
       </span>
-      {isCowOrderOpen(order) && filled > 0 && (
-        <span className="text-xs text-muted-foreground">{filled}% filled</span>
+      {isCowOrderOpen(order) && percent > 0 && (
+        <span className="text-xs text-muted-foreground">{percent}% filled</span>
       )}
     </div>
   )
 }
 
-function OrderPairCell({
-  chainId,
-  order,
-}: {
-  chainId: CowLimitChainId
-  order: CowOrder
-}): React.JSX.Element {
+function OrderPairCell({ order }: OrderCellProps): React.JSX.Element {
+  const { chainId } = order
   const { sell, buy } = useCowTokens(chainId, order.sellToken, order.buyToken)
 
-  if (!sell || !buy) return <SkeletonText fontSize="sm" />
-
   return (
-    <div className="flex min-w-0 flex-col gap-1 md:flex-row md:items-center md:gap-3">
-      <Currency.IconList iconWidth={24} iconHeight={24}>
-        <Currency.Icon currency={sell} disableLink />
-        <Currency.Icon currency={buy} disableLink />
-      </Currency.IconList>
-      <div className="flex min-w-0 flex-col whitespace-nowrap">
-        <span>{formatCowTokenAmount(sell, order.sellAmount)}</span>
-        <span className="text-xs text-muted-foreground">
-          → {formatCowTokenAmount(buy, order.buyAmount)}
+    <div className="flex items-start gap-3 md:min-w-44">
+      {sell && buy && (
+        <Badge
+          position="bottom-right"
+          className="!-bottom-1 !-right-1 !z-[11] rounded-full border-2 border-background bg-background"
+          badgeContent={
+            <NetworkIcon
+              chainId={chainId}
+              role="img"
+              aria-label={getEvmChainById(chainId).name}
+              width={14}
+              height={14}
+            />
+          }
+        >
+          <Currency.IconList iconWidth={32} iconHeight={32}>
+            <Currency.Icon currency={sell} disableLink />
+            <Currency.Icon currency={buy} disableLink />
+          </Currency.IconList>
+        </Badge>
+      )}
+      <div className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-muted-foreground [overflow-wrap:anywhere]">
+        {sell && buy ? (
+          <>
+            <span className="text-sm font-semibold text-primary">
+              {sell.symbol} → {buy.symbol}
+            </span>
+            <span>Sell {formatCowTokenAmount(sell, order.sellAmount, 2)}</span>
+          </>
+        ) : (
+          <SkeletonText fontSize="sm" />
+        )}
+        <span className="flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className={classNames(
+              'size-2 shrink-0 rounded-full bg-current',
+              STATUS[order.status].color,
+            )}
+          />
+          {getStatusLabel(order)}
         </span>
       </div>
     </div>
   )
 }
 
-function LimitPriceCell({
-  chainId,
-  order,
-}: {
-  chainId: CowLimitChainId
-  order: CowOrder
-}): React.JSX.Element {
-  const { sell, buy } = useCowTokens(chainId, order.sellToken, order.buyToken)
+function LimitPriceCell({ order }: OrderCellProps): React.JSX.Element {
+  const { sell, buy } = useCowTokens(
+    order.chainId,
+    order.sellToken,
+    order.buyToken,
+  )
 
   if (!sell || !buy) return <SkeletonText fontSize="sm" />
+  const price = getOrderPrice(order, sell, buy).toSignificant(6)
 
   return (
-    <div className="flex min-w-0 flex-col whitespace-nowrap">
-      <span>
-        {getOrderPrice(order, sell, buy).toSignificant(6)} {buy.symbol}
+    <div className="flex flex-col gap-1 [overflow-wrap:anywhere] md:min-w-24 md:text-right">
+      <span className="font-semibold">
+        {priceFormatter.format(Number(price))}
+      </span>{' '}
+      <span className="text-xs text-muted-foreground">
+        {buy.symbol} per {sell.symbol}
       </span>
-      <span className="text-xs text-muted-foreground">per {sell.symbol}</span>
     </div>
   )
 }
 
-function OrderDetailsButton({
-  chainId,
+function FillProgressCell({ order }: OrderCellProps): React.JSX.Element {
+  const { sell } = useCowTokens(order.chainId, order.sellToken, order.buyToken)
+  if (!sell) return <SkeletonText fontSize="sm" />
+
+  const { filled, remaining, percent } = getCowFillProgress(order)
+  const percentage = filled > 0n && !percent ? '<1%' : `${percent}%`
+
+  return (
+    <div className="flex flex-col gap-1 text-xs [overflow-wrap:anywhere] md:min-w-32">
+      <span>{formatCowTokenAmount(sell, filled, 2)} filled</span>
+      <div className="flex items-center gap-2">
+        <Progress
+          value={percent}
+          aria-label="Fill progress"
+          aria-valuenow={percent}
+          aria-valuetext={percentage}
+          className="!h-1.5 flex-1 !bg-accent [&>div]:rounded-full [&>div]:!bg-green"
+        />
+        <span className="min-w-8 text-sm font-semibold tabular-nums">
+          {percentage}
+        </span>
+      </div>
+      <span className="text-muted-foreground">
+        {formatCowTokenAmount(sell, remaining, 2)}{' '}
+        {isCowOrderOpen(order) ? 'remaining' : 'unfilled'}
+      </span>
+    </div>
+  )
+}
+
+function OrderActionsCell({
   order,
+  disabled,
   onSelect,
-}: {
-  chainId: CowLimitChainId
-  order: CowOrder
-  onSelect(order: CowOrder): void
-}): React.JSX.Element {
+}: OrderCellProps & OrderActionsProps): React.JSX.Element {
+  const { chainId, uid } = order
+  const network = getEvmChainById(chainId).name
   const { sell, buy } = useCowTokens(chainId, order.sellToken, order.buyToken)
   const pair = sell && buy ? ` ${sell.symbol} → ${buy.symbol}` : ''
 
   return (
-    <IconButton
-      icon={ChevronRightIcon}
-      name={`View order details${pair} (${STATUS[order.status].label})`}
-      variant="ghost"
-      size="sm"
-      onClick={() => onSelect(order)}
-    />
+    <div className="flex items-center justify-end gap-1">
+      {isCowOrderOpen(order) && (
+        <Button
+          variant="outline"
+          className="!text-xs max-md:flex-1"
+          disabled={disabled}
+          aria-label={`Cancel order${pair} on ${network}`}
+          onClick={() => onSelect({ chainId, uid, action: 'cancel' })}
+        >
+          Cancel order
+        </Button>
+      )}
+      <IconButton
+        icon={ChevronRightIcon}
+        name={`View order details${pair} on ${network} (${getStatusLabel(order)})`}
+        variant="ghost"
+        size="sm"
+        onClick={() => onSelect({ chainId, uid, action: 'details' })}
+      />
+    </div>
   )
 }
 
 export function getCowLimitColumns({
-  chainId,
   showOpen,
+  disabled,
   onSelect,
 }: {
-  chainId: CowLimitChainId
   showOpen: boolean
-  onSelect(order: CowOrder): void
-}): ColumnDef<CowOrder>[] {
+} & OrderActionsProps): ColumnDef<CowOrderRow>[] {
   return [
     {
       id: 'order',
       header: 'Order',
-      size: 180,
-      cell: ({ row }) => (
-        <OrderPairCell chainId={chainId} order={row.original} />
-      ),
-      meta: { body: { skeleton: <SkeletonText fontSize="sm" /> } },
+      size: 218,
+      cell: ({ row }) => <OrderPairCell order={row.original} />,
+      meta: {
+        body: { className: '!pr-2', skeleton: <SkeletonText fontSize="sm" /> },
+      },
     },
     {
       id: 'price',
       header: 'Limit price',
-      size: 136,
-      cell: ({ row }) => (
-        <LimitPriceCell chainId={chainId} order={row.original} />
-      ),
-      meta: { body: { skeleton: <SkeletonText fontSize="sm" /> } },
+      size: 126,
+      cell: ({ row }) => <LimitPriceCell order={row.original} />,
+      meta: {
+        header: { className: 'text-right' },
+        body: {
+          className: '!pl-0 !align-top',
+          skeleton: <SkeletonText fontSize="sm" />,
+        },
+      },
     },
     {
-      id: 'status',
-      header: 'Status',
-      size: 136,
-      cell: ({ row }) => <CowOrderStatus order={row.original} />,
+      id: 'progress',
+      header: 'Fill progress',
+      size: 196,
+      cell: ({ row }) => <FillProgressCell order={row.original} />,
       meta: { body: { skeleton: <SkeletonText fontSize="sm" /> } },
     },
     {
       id: 'time',
       header: showOpen ? 'Expires' : 'Placed',
-      size: 110,
+      size: showOpen ? 90 : 110,
       cell: ({ row: { original: order } }) => (
         <span
+          className="whitespace-nowrap"
           title={formatCowTimestamp(
             showOpen ? order.validTo : order.creationDate,
           )}
         >
           {showOpen
-            ? formatCowRelativeTime(order.validTo)
+            ? formatCowExpiry(order.validTo)
             : formatCowDate(order.creationDate)}
         </span>
       ),
       meta: { body: { skeleton: <SkeletonText fontSize="sm" /> } },
     },
     {
-      id: 'details',
-      header: 'Details',
-      size: 72,
+      id: 'actions',
+      header: 'Actions',
+      size: showOpen ? 152 : 52,
+      meta: { header: { className: 'sr-only' } },
       cell: ({ row }) => (
-        <OrderDetailsButton
-          chainId={chainId}
+        <OrderActionsCell
           order={row.original}
+          disabled={disabled}
           onSelect={onSelect}
         />
       ),

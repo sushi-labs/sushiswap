@@ -1,7 +1,9 @@
-import { OrderSigningUtils } from '@cowprotocol/cow-sdk'
+import { OrderSigningUtils, OrderStatus } from '@cowprotocol/cow-sdk'
 import type { Page } from '@playwright/test'
+import { COW_NATIVE_BUY_ADDRESS } from 'src/lib/swap/cow/chains'
 import { getCowSettlement, getCowSpender } from 'src/lib/swap/cow/order'
-import { EvmNative, evmAddress, USDC } from 'sushi/evm'
+import { historyOrder } from 'src/lib/swap/cow/test-fixtures'
+import { EvmChainId, EvmNative, evmAddress, USDC, USDG } from 'sushi/evm'
 import {
   concatHex,
   erc20Abi,
@@ -47,6 +49,116 @@ test('Robinhood opens Limit from Advanced and quotes through its CoW order book'
   await expect(page.getByLabel('Limit price (USDG per ETH)')).toHaveValue(
     '2500',
   )
+})
+
+test('CoW filters orders locally and edits on the order network', async ({
+  page,
+  fork,
+  mocks,
+}) => {
+  // Reuse the same UID on both networks to exercise chain-specific selection.
+  const active = {
+    ...(await historyOrder()),
+    owner: account.address,
+    receiver: account.address,
+    buyToken: COW_NATIVE_BUY_ADDRESS,
+    sellToken: USDC[EvmChainId.ETHEREUM].address,
+    creationDate: '2026-01-03T00:00:00Z',
+  }
+  const past = {
+    ...active,
+    uid: toHex(1, { size: 56 }),
+    status: OrderStatus.CANCELLED,
+    creationDate: '2026-01-01T00:00:00Z',
+  }
+  const sellToken = USDG[EvmChainId.ROBINHOOD].address
+  mocks.add((request) => {
+    const url = new URL(request.url)
+    if (url.hostname !== 'api.cow.fi') return
+    if (url.pathname.endsWith('/quote')) return cowQuote('2000000000000000000')
+    if (url.pathname === `/mainnet/api/v1/orders/${active.uid}`)
+      return Response.json(active)
+    if (request.method !== 'GET') return
+    if (url.pathname.endsWith('/trades')) return Response.json([])
+    if (!/\/account\/.*\/orders$/.test(url.pathname)) return
+    if (url.pathname.startsWith('/mainnet/'))
+      return Response.json([active, past])
+    if (url.pathname.startsWith('/robinhood/'))
+      return Response.json([
+        { ...active, sellToken, creationDate: '2026-01-04T00:00:00Z' },
+        { ...past, sellToken, creationDate: '2026-01-02T00:00:00Z' },
+      ])
+    return Response.json([])
+  })
+  await page.goto('/polygon/limit')
+  await new BaseActions(page, fork).connect()
+  await page.getByRole('button', { name: 'View Orders' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Limit Orders' })
+  const network = dialog.getByRole('combobox', { name: 'Filter by network' })
+  const rows = dialog.getByRole('row').filter({
+    has: page.getByRole('button', { name: /View order details/ }),
+  })
+  async function selectNetwork(
+    name: 'All' | 'Ethereum' | 'Robinhood',
+  ): Promise<void> {
+    await network.click()
+    await expect(page.getByRole('option', { name: 'All' })).toContainText(
+      '2 active',
+    )
+    for (const chain of ['Ethereum', 'Robinhood']) {
+      await expect(page.getByRole('option', { name: chain })).toContainText(
+        '1 active',
+      )
+    }
+    await expect(page.getByRole('option', { name: 'Polygon' })).toContainText(
+      '0 active',
+    )
+    await page.getByRole('option', { name }).click()
+    await expect(network).toContainText(name)
+  }
+
+  await expect(network).toContainText('All')
+  await expect(rows).toHaveText([
+    /USDG.*Partially filled/,
+    /USDC.*Partially filled/,
+  ])
+  await rows
+    .nth(1)
+    .getByRole('button', { name: /View order details/ })
+    .click()
+  const details = page.getByRole('dialog', { name: 'Limit order details' })
+  await expect(details.getByText('Ethereum', { exact: true })).toBeVisible()
+  await expect(
+    details.getByRole('link', { name: 'CoW Explorer' }),
+  ).toHaveAttribute(
+    'href',
+    `https://explorer.cow.fi/mainnet/orders/${active.uid}`,
+  )
+  await details.getByRole('button', { name: 'Back to orders' }).click()
+  await selectNetwork('Ethereum')
+  await expect(rows).toHaveText([/USDC.*Partially filled/])
+  await dialog.getByRole('tab', { name: 'History' }).click()
+  await expect(rows).toHaveText([/USDC.*Cancelled/])
+  await selectNetwork('All')
+  await expect(rows).toHaveText([/USDG.*Cancelled/, /USDC.*Cancelled/])
+  await selectNetwork('Robinhood')
+  await expect(rows).toHaveText([/USDG.*Cancelled/])
+  await dialog.getByRole('tab', { name: /^Active/ }).click()
+  await expect(rows).toHaveText([/USDG.*Partially filled/])
+  await rows.getByRole('button', { name: /Cancel order/ }).click()
+  await expect(
+    details.getByRole('button', { name: /Switch to Robinhood/ }),
+  ).toBeVisible()
+  await details.getByRole('button', { name: 'Back to orders' }).click()
+  await expect(page).toHaveURL(/\/polygon\/limit(?:\?|$)/)
+  await selectNetwork('Ethereum')
+  await rows.getByRole('button', { name: /View order details/ }).click()
+  await details.getByRole('button', { name: 'Edit on Ethereum' }).click()
+  await expect(page).toHaveURL(/\/ethereum\/limit(?:\?|$)/)
+  await expect(page.getByRole('button', { name: 'Stop editing' })).toBeVisible()
+  await expect(
+    page.getByRole('textbox', { name: 'Remaining sell amount' }),
+  ).toHaveValue('0.75')
 })
 
 const hexSchema = z.templateLiteral(['0x', z.string()])
@@ -161,7 +273,7 @@ test('CoW creates, edits and cancels an order with a real token approval', async
       return Response.json({})
     }
     if (/\/account\/.*\/orders$/.test(url.pathname))
-      return Response.json(orders)
+      return Response.json(url.pathname.startsWith('/polygon/') ? orders : [])
     if (url.pathname.includes('/orders/')) {
       const order = orders.find(
         (item) => item.uid === url.pathname.split('/').at(-1),
@@ -242,7 +354,7 @@ test('CoW creates, edits and cancels an order with a real token approval', async
     name: 'View Orders',
     exact: true,
   })
-  const history = page.getByRole('dialog', { name: 'Your limit orders' })
+  const history = page.getByRole('dialog', { name: 'Limit Orders' })
   await expect(history).toBeHidden()
   await viewOrders.click()
   await expect(history.getByRole('table')).toBeVisible()
@@ -253,6 +365,20 @@ test('CoW creates, edits and cancels an order with a real token approval', async
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(history.getByRole('table')).toBeHidden()
   await expect(openOrder).toBeVisible()
+  const network = history.getByRole('combobox', { name: 'Filter by network' })
+  const polygon = page.getByRole('option', { name: 'Polygon' })
+  await network.click()
+  await expect(polygon).toContainText('1 active')
+  await page.keyboard.press('Escape')
+  await expect(history.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuenow',
+    '0',
+  )
+  await history.getByRole('button', { name: 'Cancel order' }).click()
+  await expect(
+    page.getByRole('button', { name: 'Cancel without gas' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Back to orders' }).click()
   await page.setViewportSize(desktopViewport)
   await expect(history.getByRole('table')).toBeVisible()
   await openOrder.click()
@@ -275,7 +401,10 @@ test('CoW creates, edits and cancels an order with a real token approval', async
   await expect(
     history.getByRole('button', { name: /FT.*Cancelled/ }),
   ).toBeVisible()
-  await filters.getByRole('tab', { name: /^Open/ }).click()
+  await expect(
+    history.getByRole('button', { name: 'Cancel order' }),
+  ).toHaveCount(0)
+  await filters.getByRole('tab', { name: /^Active/ }).click()
   const replacement = history
     .getByRole('row')
     .filter({ hasText: '4 USDC' })
@@ -297,6 +426,8 @@ test('CoW creates, edits and cancels an order with a real token approval', async
   await page.getByRole('button', { name: 'Cancel without gas' }).click()
   await expect.poll(() => orders[0]?.status).toBe('cancelled')
   await expect(page.getByText('No open orders found.')).toBeVisible()
+  await network.click()
+  await expect(polygon).toContainText('0 active')
 })
 
 test('CoW reports unavailable quotes without exposing an order submission', async ({
