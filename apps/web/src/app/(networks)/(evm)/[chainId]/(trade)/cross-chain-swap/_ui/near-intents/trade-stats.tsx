@@ -25,6 +25,7 @@ import {
 } from 'src/lib/swap/near-intents'
 import type { NearIntentsSupportedChainId } from 'src/lib/swap/near-intents/types'
 import { AddressToEnsResolver } from 'src/lib/wagmi/components/account/address-to-ens-resolver'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, formatUSD, getChainById, Price, shortenAddress } from 'sushi'
 import { type EvmAddress, isEvmAddress } from 'sushi/evm'
@@ -271,12 +272,16 @@ function Recipient({
           rel="noreferrer"
         >
           {isStellar ? (
-            <>{shortenAddress(recipient)}</>
+            <>{shortenAddress(getDisplayAddress(recipient))}</>
           ) : (
             <AddressToEnsResolver address={recipient as EvmAddress}>
               {({ isLoading, data }) => {
                 return (
-                  <>{isLoading || !data ? shortenAddress(recipient) : data}</>
+                  <>
+                    {isLoading || !data
+                      ? shortenAddress(getDisplayAddress(recipient))
+                      : data}
+                  </>
                 )
               }}
             </AddressToEnsResolver>

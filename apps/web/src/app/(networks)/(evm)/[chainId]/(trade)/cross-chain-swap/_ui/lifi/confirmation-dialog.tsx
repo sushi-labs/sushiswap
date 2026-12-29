@@ -4,10 +4,9 @@ import { CheckMarkIcon } from '@sushiswap/ui/icons/check-mark-icon'
 import { FailedMarkIcon } from '@sushiswap/ui/icons/failed-mark-icon'
 import { type FC, type ReactNode, type RefObject, useMemo } from 'react'
 import type { LifiXSwapSupportedChainId } from 'src/config'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { getChainById, shortenAddress } from 'sushi'
-import { getEvmChainById } from 'sushi/evm'
 import type { StellarChainId } from 'sushi/stellar'
-import type { Hex } from 'viem'
 import {
   type UseLifiXSwapSelectedTradeRouteReturn,
   useLifiXSwap,
@@ -223,7 +222,7 @@ export function CrossChainSwapConfirmationContent({
               rel="noreferrer noopener noreferer"
               href={chain1.getAccountUrl(recipient)}
             >
-              <Dots>{shortenAddress(recipient)}</Dots>
+              <Dots>{shortenAddress(getDisplayAddress(recipient))}</Dots>
             </a>
           </Button>
         ) : (
@@ -272,7 +271,10 @@ export function CrossChainSwapConfirmationContent({
               {amountOut} {token1Symbol}
             </a>
           </Button>{' '}
-          to {recipient ? shortenAddress(recipient) : 'recipient'}
+          to{' '}
+          {recipient
+            ? shortenAddress(getDisplayAddress(recipient))
+            : 'recipient'}
         </>
       )
     }

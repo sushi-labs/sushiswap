@@ -2,6 +2,7 @@
 
 import { Container } from '@sushiswap/ui'
 import type { ComponentType } from 'react'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { truncateString } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
 import { GeoBlockedMessage, PerpsCard } from '../_ui/_common'
@@ -109,7 +110,7 @@ export function ViewAllPage({ href, address }: ViewAllPageProps) {
                 {title}
               </h1>
               <div className="text-sm text-perps-muted">
-                {truncateString(address, 10, 'middle')}
+                {truncateString(getDisplayAddress(address), 10, 'middle')}
               </div>
             </div>
             <ExportCsvButton

@@ -1,9 +1,9 @@
 import type { ISupportedWallet } from '@creit.tech/stellar-wallets-kit'
-import type { StellarAddress } from 'sushi/stellar'
+import type { StellarAccountAddress } from 'sushi/stellar'
 import { getStellarWalletKit } from './config'
 
 export interface StellarWalletConnection {
-  account: StellarAddress
+  account: StellarAccountAddress
   moduleId: string
   wallet: ISupportedWallet | undefined
 }
@@ -39,7 +39,7 @@ export async function getStellarWalletConnection(): Promise<
   ])
 
   return {
-    account: address as StellarAddress,
+    account: address as StellarAccountAddress,
     moduleId,
     wallet: supportedWallets.find((wallet) => wallet.id === moduleId),
   }
@@ -76,11 +76,11 @@ export async function subscribeToStellarWallet({
 
 export async function connectStellarWallet(
   moduleId: string,
-): Promise<StellarAddress> {
+): Promise<StellarAccountAddress> {
   const kit = await getStellarWalletKit()
   kit.setWallet(moduleId)
   const { address } = await kit.fetchAddress()
-  return address as StellarAddress
+  return address as StellarAccountAddress
 }
 
 export async function disconnectStellarWallet(): Promise<void> {

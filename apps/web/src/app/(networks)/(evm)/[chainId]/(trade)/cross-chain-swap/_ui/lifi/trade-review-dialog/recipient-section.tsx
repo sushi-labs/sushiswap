@@ -1,6 +1,7 @@
 'use client'
 
 import { List } from '@sushiswap/ui'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { getChainById, shortenAddress } from 'sushi'
 import { useLifiXSwap } from '../xswap-provider'
 
@@ -21,7 +22,7 @@ export function RecipientSection() {
             className="flex items-center gap-2 cursor-pointer text-blue"
             rel="noreferrer"
           >
-            {shortenAddress(recipient)}
+            {shortenAddress(getDisplayAddress(recipient))}
           </a>
         </List.KeyValue>
       </List.Control>

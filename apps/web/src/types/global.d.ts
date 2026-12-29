@@ -12,14 +12,16 @@ import type {
   StellarChainId,
   StellarContractAddress,
 } from 'sushi/stellar'
-import type { SvmChainId, SvmCurrency, SvmToken } from 'sushi/svm'
+import type { SvmAddress, SvmChainId, SvmCurrency, SvmToken } from 'sushi/svm'
 
 export declare global {
   type WalletAddressFor<
     TChainId extends EvmChainId | SvmChainId | StellarChainId,
-  > = TChainId extends StellarChainId
-    ? StellarAccountAddress
-    : _AddressFor<TChainId>
+  > = TChainId extends EvmChainId
+    ? EvmAddress<'n'>
+    : TChainId extends StellarChainId
+      ? StellarAccountAddress
+      : SvmAddress
 
   type ContractAddressFor<
     TChainId extends EvmChainId | SvmChainId | StellarChainId,

@@ -1,14 +1,17 @@
-import type { EvmAddress } from 'sushi/evm'
+import { type EvmAddress, normalizeEvmAddress } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
 import {
   type ActiveAccount,
   getMasterAccount,
+  normalizeActiveAccount,
   reconcileActiveAccountWithAccounts,
   reconcileActiveAccountWithLeaderVaults,
   reconcileActiveAccountWithWallet,
 } from './active-account-state'
 
-const walletAddress: EvmAddress = '0x52908400098527886E0F7030069857D2E4169EE7'
+const checksummedWalletAddress: EvmAddress =
+  '0x52908400098527886E0F7030069857D2E4169EE7'
+const walletAddress = normalizeEvmAddress(checksummedWalletAddress)
 const otherWalletAddress: EvmAddress<'n'> =
   '0xde709f2102306220921060314715629080e2fb77'
 const accountAddress: EvmAddress<'n'> =
@@ -27,6 +30,29 @@ const vaultAccount: ActiveAccount = {
   type: 'vault',
   name: 'Trading vault',
 }
+
+describe('normalizeActiveAccount', () => {
+  it('keeps a selection persisted with checksummed addresses', () => {
+    const persisted = JSON.parse(
+      JSON.stringify({
+        ...subAccount,
+        address: uppercaseAccountAddress,
+        walletAddress: checksummedWalletAddress,
+      }),
+    )
+
+    const account = normalizeActiveAccount(persisted)
+
+    expect(account).toEqual(subAccount)
+    expect(reconcileActiveAccountWithWallet(account, walletAddress)).toBe(
+      account,
+    )
+  })
+
+  it('drops an empty selection', () => {
+    expect(normalizeActiveAccount(null)).toBeNull()
+  })
+})
 
 describe('reconcileActiveAccountWithWallet', () => {
   it.each([subAccount, vaultAccount])(

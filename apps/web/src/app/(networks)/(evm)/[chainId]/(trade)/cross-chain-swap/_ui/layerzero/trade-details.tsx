@@ -3,6 +3,7 @@
 import { Button, List, SelectIcon } from '@sushiswap/ui'
 import { type ReactNode, useId, useState } from 'react'
 import type { ValueTransferTrade } from 'src/lib/swap/value-transfer/trade'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { formatUSD, getChainById, shortenAddress } from 'sushi'
 import { SendAction, VerticalDivider } from '../lifi/route-view'
 import type { LayerZeroTradeAmounts } from './get-trade-amounts'
@@ -121,7 +122,7 @@ export function LayerZeroTradeDetails({
                 className="flex items-center gap-2 cursor-pointer text-blue"
                 rel="noreferrer"
               >
-                {shortenAddress(quote.recipient)}
+                {shortenAddress(getDisplayAddress(quote.recipient))}
               </a>
             </List.KeyValue>
           </List.Control>
