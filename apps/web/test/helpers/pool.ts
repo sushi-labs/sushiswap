@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 import { isZapSupportedChainId } from 'src/config'
 import { NativeAddress } from 'src/lib/constants'
 import {
@@ -318,10 +318,11 @@ export class PoolPage extends BaseActions {
     return receipt
   }
 
-  async removeLiquidityV3(
-    fakeToken: EvmToken,
-    positionId: bigint,
-  ): Promise<void> {
+  get notOwnerWarning(): Locator {
+    return this.page.getByText('You are not the owner of this LP position')
+  }
+
+  async openPositionV3(fakeToken: EvmToken, positionId: bigint): Promise<void> {
     const poolAddress = computeSushiSwapV3PoolAddress({
       factoryAddress:
         SUSHISWAP_V3_FACTORY_ADDRESS[this.chainId as SushiSwapV3ChainId],
@@ -332,6 +333,13 @@ export class PoolPage extends BaseActions {
     const url = `/${this.chainId.toString()}/pool/v3/${poolAddress.toLowerCase()}/${positionId}`
     await this.page.goto(url)
     await this.connect()
+  }
+
+  async removeLiquidityV3(
+    fakeToken: EvmToken,
+    positionId: bigint,
+  ): Promise<void> {
+    await this.openPositionV3(fakeToken, positionId)
 
     const removeLiquidityTabSelector = this.page.locator(
       '[testdata-id=remove-tab]',
