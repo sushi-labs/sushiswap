@@ -84,10 +84,10 @@ export function isDirectPoolPair({
   )
     return false
 
-  const from = fromToken.wrap().address.toLowerCase()
-  const to = toToken.wrap().address.toLowerCase()
-  const quote = directPool.quoteTokenAddress.toLowerCase()
-  const launch = directPool.launchTokenAddress.toLowerCase()
+  const from = fromToken.wrap().address
+  const to = toToken.wrap().address
+  const quote = directPool.quoteTokenAddress
+  const launch = directPool.launchTokenAddress
 
   return (from === quote && to === launch) || (from === launch && to === quote)
 }
@@ -247,7 +247,7 @@ export function encodeDirectPoolSwap({
   const tokenIn = fromToken.wrap().address
   const tokenOut = toToken.wrap().address
   const feeAmount = (amountOut * getFeeBips(fee)) / 10_000n
-  const zeroForOne = tokenIn.toLowerCase() < tokenOut.toLowerCase() ? 1 : 0
+  const zeroForOne = tokenIn < tokenOut ? 1 : 0
 
   const routeTypes: ('uint8' | 'uint16' | 'uint40' | 'uint48' | 'address')[] = [
     'uint8',

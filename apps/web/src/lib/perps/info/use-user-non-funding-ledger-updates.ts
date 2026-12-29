@@ -432,7 +432,7 @@ function parseHyperliquidTx(
       }
     }
     case 'vaultCreate': {
-      const isVault = me.toLowerCase() === d.vault.toLowerCase()
+      const isVault = me === d.vault.toLowerCase()
 
       return {
         action: 'Vault Create',

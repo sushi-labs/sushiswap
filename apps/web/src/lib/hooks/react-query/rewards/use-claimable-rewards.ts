@@ -62,7 +62,7 @@ export const useClaimableRewards = ({
           if (unclaimed === 0n) return accum
 
           const chainId = reward.token.chainId as MerklChainId
-          const tokenAddress = reward.token.address.toLowerCase()
+          const tokenAddress = reward.token.address
           const token = new EvmToken({ ...reward.token, name: '' })
           const unclaimedAmount = new Amount(token, unclaimed)
 

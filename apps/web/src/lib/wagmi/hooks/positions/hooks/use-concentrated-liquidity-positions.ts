@@ -48,8 +48,7 @@ const getPoolKey = ({
   token0: EvmToken
   token1: EvmToken
   fee: number
-}) =>
-  `${chainId}:${token0.address.toLowerCase()}:${token1.address.toLowerCase()}:${fee}`
+}) => `${chainId}:${token0.address}:${token1.address}:${fee}`
 
 export const useConcentratedLiquidityPositions = ({
   account,

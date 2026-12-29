@@ -55,8 +55,7 @@ export const SingleAssetWithdrawal: FC<SingleAssetWithdrawalProps> = ({
     }
 
     const tokenMismatch =
-      selectedToken.wrap().address !==
-      withdrawRequest.data.asset_address.toLowerCase()
+      selectedToken.wrap().address !== withdrawRequest.data.asset_address
 
     if (tokenMismatch) {
       return { singleAssetData: null, hasTokenMismatch: true }

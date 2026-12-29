@@ -24,7 +24,7 @@ export function getTokenParams(
 ): string {
   if (
     hasSushiToken(token.chainId) &&
-    token.address.toLowerCase() === SUSHI[token.chainId].address.toLowerCase()
+    token.address.toLowerCase() === SUSHI[token.chainId].address
   ) {
     return new URLSearchParams({
       token1: SUSHI[token.chainId].address,
@@ -35,7 +35,7 @@ export function getTokenParams(
 
   if (
     token.chainId === EvmChainId.ARC &&
-    token.address.toLowerCase() === evmNativeAddress.toLowerCase()
+    token.address.toLowerCase() === evmNativeAddress
   ) {
     token0 = USDC[token.chainId].address
   } else if (

@@ -24,7 +24,7 @@ export function getPoolTokensGrouped(pool: BladePool): BladePoolTokensGrouped {
     (acc, tokenData) => {
       if (tokenData.targetWeight === 0) return acc
       const token =
-        tokenData.token.address.toLowerCase() ===
+        tokenData.token.address ===
         EvmNative.fromChainId(chainId).wrap().address
           ? EvmNative.fromChainId(chainId)
           : new EvmToken({
@@ -35,7 +35,7 @@ export function getPoolTokensGrouped(pool: BladePool): BladePoolTokensGrouped {
               name: tokenData.token.name,
             })
 
-      if (stablecoinSet.has(tokenData.token.address.toLowerCase())) {
+      if (stablecoinSet.has(tokenData.token.address)) {
         acc.stablecoinUsdTokens.push(token)
       } else {
         acc.tokens.push(token)
@@ -69,10 +69,7 @@ export function getPoolAssets(
   const stablecoinAssetMap = new Map<'USD', BladePoolStablecoinAsset>()
 
   for (const { token: tokenData, ...rest } of pool.tokens) {
-    if (
-      !showStableTypes &&
-      stablecoinSet.has(tokenData.address.toLowerCase())
-    ) {
+    if (!showStableTypes && stablecoinSet.has(tokenData.address)) {
       let stablecoinAsset = stablecoinAssetMap.get('USD')
       if (!stablecoinAsset) {
         stablecoinAsset = {
@@ -90,8 +87,7 @@ export function getPoolAssets(
       stablecoinAssetMap.set('USD', stablecoinAsset)
     } else {
       const token =
-        tokenData.address.toLowerCase() ===
-        EvmNative.fromChainId(chainId).wrap().address
+        tokenData.address === EvmNative.fromChainId(chainId).wrap().address
           ? EvmNative.fromChainId(chainId)
           : new EvmToken({
               chainId,
@@ -204,7 +200,7 @@ export function getOnchainPriceFromPool(
   pool: BladePool,
 ): number | null {
   const tokenData = pool.tokens.find(
-    (t) => t.token.address.toLowerCase() === token.wrap().address.toLowerCase(),
+    (t) => t.token.address === token.wrap().address,
   )
   return tokenData?.priceUSD ?? null
 }

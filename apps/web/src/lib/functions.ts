@@ -40,10 +40,7 @@ export function isSushiToken(currency: Currency | undefined): boolean {
     return false
   }
 
-  return (
-    SUSHI[currency.chainId].address.toLowerCase() ===
-    currency.address.toLowerCase()
-  )
+  return SUSHI[currency.chainId].address === currency.address.toLowerCase()
 }
 
 export const isSushiSwapV2Pool = (

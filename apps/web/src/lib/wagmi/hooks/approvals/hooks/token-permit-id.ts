@@ -5,7 +5,7 @@ export function getTokenPermitId(
   chainId: EvmChainId | undefined,
   tokenAddress: EvmAddress<'n'> | undefined,
 ): string {
-  return `${tag}:${chainId ?? 'unknown'}:${tokenAddress?.toLowerCase() ?? 'unknown'}`
+  return `${tag}:${chainId ?? 'unknown'}:${tokenAddress ?? 'unknown'}`
 }
 
 export function isTokenPermitChainValid({

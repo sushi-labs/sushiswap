@@ -143,9 +143,7 @@ export const useV3Zap = ({ query, ...params }: UseV3ZapParams) => {
       const parsed = zapResponseSchema.parse(await response.json())
 
       const liquidity =
-        parsed.amountsOut[
-          SUSHISWAP_V3_POSITION_MANAGER[params.chainId].toLowerCase()
-        ]
+        parsed.amountsOut[SUSHISWAP_V3_POSITION_MANAGER[params.chainId]]
 
       if (!liquidity || liquidity === 0n)
         throw new Error('Liquidity is zero or missing')

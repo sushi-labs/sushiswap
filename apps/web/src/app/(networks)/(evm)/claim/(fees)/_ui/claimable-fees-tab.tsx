@@ -121,7 +121,7 @@ export const ClaimableFeesTab: FC = () => {
           (prev, [key, amount]) => {
             const price = prices
               ?.get(chainId)
-              ?.get(amount.currency.wrap().address.toLowerCase())
+              ?.get(amount.currency.wrap().address)
 
             if (!price) {
               return prev
