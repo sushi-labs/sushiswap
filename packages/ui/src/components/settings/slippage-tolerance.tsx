@@ -188,7 +188,7 @@ export const SlippageTolerance: FC<{
                 {TABS.map((tab, i) => (
                   <RadioGroup.Option
                     className={classNames(
-                      'h-[40px] data-[state=on]:!border-pink !rounded-xl',
+                      'h-[40px] data-[state=on]:!border-pink !rounded-lg',
                       isPerps &&
                         '!text-perps-muted-50 hover:!bg-white/[0.05] data-[state=on]:!bg-perps-blue/15 data-[state=on]:!text-perps-blue',
                     )}
