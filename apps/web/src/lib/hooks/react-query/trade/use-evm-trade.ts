@@ -12,6 +12,7 @@ import {
   getFeeString,
   isAddressFeeWhitelisted,
 } from 'src/lib/swap/fee'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, Fraction, Percent, Price, subtractSlippage, ZERO } from 'sushi'
 import {
   addGasMargin,
@@ -23,7 +24,6 @@ import {
   UI_FEE_COLLECTOR_ADDRESS,
 } from 'sushi/evm'
 import { type Hex, stringify, zeroAddress } from 'viem'
-import { useConnection } from 'wagmi'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { apiAdapter02To01 } from './api-adapter'
 import { EVM_TRADE_GAS_MARGIN_PERCENT } from './evm-trade-gas-margin'
@@ -47,7 +47,7 @@ export const useEvmTradeQuery = (
   select: UseEvmTradeQuerySelect,
 ) => {
   const trace = useTrace()
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   return useQuery({
     queryKey: [

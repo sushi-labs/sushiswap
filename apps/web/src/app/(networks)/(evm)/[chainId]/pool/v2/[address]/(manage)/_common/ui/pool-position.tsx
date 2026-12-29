@@ -11,8 +11,8 @@ import {
 } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatUSD } from 'sushi'
-import { useConnection } from 'wagmi'
 import { usePoolPosition } from '../../../_common/ui/pool-position-provider'
 import { PoolPositionDesktop } from './pool-position-desktop'
 
@@ -48,7 +48,7 @@ const PoolPositionConnected = () => {
 }
 
 export const PoolPosition = () => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   if (!address) {
     return <PoolPositionDisconnected />

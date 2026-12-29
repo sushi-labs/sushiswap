@@ -35,14 +35,11 @@ import {
 } from 'src/lib/transaction-dialog'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, formatUSD } from 'sushi'
 import { type BladeChainId, type EvmCurrency, getEvmChainById } from 'sushi/evm'
 import type { Hex } from 'viem'
-import {
-  useConnection,
-  usePublicClient,
-  useWaitForTransactionReceipt,
-} from 'wagmi'
+import { usePublicClient, useWaitForTransactionReceipt } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { useBladePoolOnchainData } from '../../../_ui/blade-pool-onchain-data-provider'
@@ -94,7 +91,7 @@ const _BladeAddLiquidityReviewModal: FC<BladeAddLiquidityReviewModalProps> = ({
 }) => {
   const { open } = useDialog(DialogType.Review)
   const router = useRouter()
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { approved } = useApproved(APPROVE_TAG_ADD_LEGACY)
   const client = usePublicClient()
   const { refetch: refetchPosition } = useBladePoolPosition()

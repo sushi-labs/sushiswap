@@ -45,10 +45,8 @@ vi.mock('../../hooks/approvals/hooks/use-token-approval', () => ({
     { write: approve },
   ],
 }))
-vi.mock('wagmi', () => ({
-  useConnection: () => ({
-    address: '0x0000000000000000000000000000000000000001',
-  }),
+vi.mock('src/lib/wallet/hooks/use-account', () => ({
+  useAccount: () => '0x0000000000000000000000000000000000000001',
 }))
 vi.mock('@sushiswap/ui', () => {
   function Block({ children }: PropsWithChildren) {

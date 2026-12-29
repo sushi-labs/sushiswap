@@ -11,6 +11,7 @@ import type { ColumnDef, PaginationState } from '@tanstack/react-table'
 import { type FC, useMemo, useState } from 'react'
 import type { ClaimableRewards } from 'src/lib/hooks/react-query'
 import { useClaimableRewards } from 'src/lib/hooks/react-query/rewards/use-claimable-rewards'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { useConnection } from 'wagmi'
 import {
   REWARDS_ACTION_COLUMN,
@@ -25,7 +26,8 @@ const COLUMNS = [
 ] satisfies ColumnDef<ClaimableRewards, unknown>[]
 
 export const ClaimableRewardsTab: FC = () => {
-  const { address, isConnecting } = useConnection()
+  const address = useAccount('evm')
+  const { isConnecting } = useConnection()
   const { data: _data, isLoading } = useClaimableRewards({ account: address })
 
   const [paginationState, setPaginationState] = useState<PaginationState>({

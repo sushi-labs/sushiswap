@@ -14,9 +14,8 @@ import type { DirectPool } from 'src/lib/swap/direct-pool'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, type Percent } from 'sushi'
-import { EvmChainId, normalizeEvmAddress } from 'sushi/evm'
+import { EvmChainId } from 'sushi/evm'
 import { isSvmChainId } from 'sushi/svm'
-import { useConnection } from 'wagmi'
 import {
   getDefaultCurrency,
   getNativeIfNativeAndWNativeSupported,
@@ -91,7 +90,7 @@ function DerivedstateSimpleSwapProvider<
   slippageToleranceOptions,
 }: DerivedStateSimpleSwapProviderProps<TChainId>) {
   const { chainId: routeChainId } = useParams()
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const svmAddress = useAccount('svm')
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -350,11 +349,9 @@ function DerivedstateSimpleSwapProvider<
           token1Param,
         )
 
-        const recipient = (
-          isSvmChainId(chainId)
-            ? svmAddress
-            : address && normalizeEvmAddress(address)
-        ) as AddressFor<TChainId> | undefined
+        const recipient = (isSvmChainId(chainId) ? svmAddress : address) as
+          | AddressFor<TChainId>
+          | undefined
 
         return {
           mutate: {

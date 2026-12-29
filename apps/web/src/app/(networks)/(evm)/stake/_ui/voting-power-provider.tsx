@@ -8,6 +8,7 @@ import {
   useContext,
   useMemo,
 } from 'react'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, ChainId, Fraction } from 'sushi'
 import {
   type EvmCurrency,
@@ -78,7 +79,8 @@ const Context = createContext<VotingPowerContext | undefined>(undefined)
 export const VotingPowerProvider: FC<{
   children: ReactNode
 }> = ({ children }) => {
-  const { address, isConnected } = useConnection()
+  const address = useAccount('evm')
+  const { isConnected } = useConnection()
 
   const {
     data: votingPowerData,

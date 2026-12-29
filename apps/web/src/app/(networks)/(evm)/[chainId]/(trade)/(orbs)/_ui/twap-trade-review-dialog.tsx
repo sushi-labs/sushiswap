@@ -32,15 +32,16 @@ import {
   DialogReview,
 } from 'src/lib/transaction-dialog'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { type EvmAddress, type EvmChainId, getEvmChainById } from 'sushi/evm'
 import { numberToHex, parseSignature } from 'viem'
-import { useConnection, useSignTypedData } from 'wagmi'
+import { useSignTypedData } from 'wagmi'
 import { useDerivedStateSimpleSwap } from '../../swap/_ui/derivedstate-simple-swap-provider'
 import { getTwapOrderTitle, isLimitPriceOrder } from './helper'
 import { TwapOrderDetails } from './twap-order-details'
 
 const useSignAndSendMutation = () => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { mutateAsync: signTypedDataAsync } = useSignTypedData()
   const { rePermitData } = useDerivedOrder()
   const { refetchOrders } = useOrderHistoryPanel()

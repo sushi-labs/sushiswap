@@ -11,6 +11,7 @@ import { SelectSmartPoolStrategyWidget } from 'src/lib/steer/components/select-s
 import { SmartPoolLiquidityWidget } from 'src/lib/steer/components/smart-pool-liquidity-widget'
 import { useVaults } from 'src/lib/steer/hooks'
 import { useConcentratedPositionInfo } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-position-info'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import {
   computeSushiSwapV3PoolAddress,
   type EvmAddress,
@@ -20,7 +21,6 @@ import {
   SUSHISWAP_V3_SUPPORTED_CHAIN_IDS,
   type SushiSwapV3ChainId,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { ConcentratedLiquidityProvider } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import { SelectPricesWidget } from '~evm/[chainId]/_ui/select-prices-widget'
 import {
@@ -49,7 +49,7 @@ export default function Page(props: { params: Promise<{ chainId: string }> }) {
 }
 
 const _Add: FC = () => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const {
     chainId,
     token0,

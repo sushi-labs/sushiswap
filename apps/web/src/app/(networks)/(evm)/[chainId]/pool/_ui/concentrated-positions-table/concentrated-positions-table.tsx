@@ -17,12 +17,12 @@ import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
 import { Checker } from 'src/lib/wagmi/systems/checker'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import {
   type EvmChainId,
   getEvmChainById,
   isSushiSwapV3ChainId,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { ConcentratedLiquidityCollectAllDialog } from '~evm/_ui/concentrated-liquidity-collect-all-dialog'
 import {
   NAME_COLUMN_V3,
@@ -63,7 +63,7 @@ export const ConcentratedPositionsTable: FC<
   hideCollectAllButton = false,
   actions,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { tokenSymbols } = usePoolFilters()
 
   const chainIds = useMemo(() => {

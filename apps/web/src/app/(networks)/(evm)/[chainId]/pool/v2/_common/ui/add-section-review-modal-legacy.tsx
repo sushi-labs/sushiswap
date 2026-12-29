@@ -36,6 +36,7 @@ import {
   useTransactionDeadline,
 } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { type Amount, subtractSlippage, ZERO } from 'sushi'
 import {
   addGasMargin,
@@ -50,7 +51,6 @@ import {
 import type { SendTransactionReturnType } from 'viem'
 import {
   type UseSimulateContractParameters,
-  useConnection,
   usePublicClient,
   useSimulateContract,
   useWaitForTransactionReceipt,
@@ -308,7 +308,7 @@ export const AddSectionReviewModalLegacy: FC<
     storageKey: TTLStorageKey.AddLiquidity,
     chainId,
   })
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { approved } = useApproved(APPROVE_TAG_ADD_LEGACY)
   const [slippageTolerance] = useSlippageTolerance(
     SlippageToleranceStorageKey.AddLiquidity,

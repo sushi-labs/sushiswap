@@ -50,6 +50,7 @@ import {
   useDialog,
 } from 'src/lib/transaction-dialog'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import {
   type EvmAddress,
   type EvmChainId,
@@ -58,7 +59,6 @@ import {
   shortenHash,
 } from 'sushi/evm'
 import { type Hex, zeroAddress } from 'viem'
-import { useConnection } from 'wagmi'
 import { useDerivedStateSimpleSwap } from '../../swap/_ui/derivedstate-simple-swap-provider'
 import { getTwapOrderTitle } from './helper'
 import { TwapCancelOrderButton } from './twap-cancel-order-button'
@@ -685,7 +685,7 @@ const TwapOrderCard = ({
 }
 
 export const TwapOrdersDialogTriggerButton = () => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   return (
     <TwapOrdersDialog>
       <DialogTrigger asChild>

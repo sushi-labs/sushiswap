@@ -4,8 +4,8 @@ import type { SmartPoolChainId } from '@sushiswap/graph-client/data-api'
 import { Card, CardHeader, CardTitle, DataTable } from '@sushiswap/ui'
 import type { ColumnDef, PaginationState } from '@tanstack/react-table'
 import { type FC, useMemo, useState } from 'react'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { getEvmChainById } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import {
   type SteerAccountPositionExtended,
   useSteerAccountPositionsExtended,
@@ -29,7 +29,7 @@ const tableState = { sorting: [{ id: 'positionSize', desc: true }] }
 export const SteerSmartPositionsTable: FC<{ chainId: SmartPoolChainId }> = ({
   chainId,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const [paginationState, setPaginationState] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,

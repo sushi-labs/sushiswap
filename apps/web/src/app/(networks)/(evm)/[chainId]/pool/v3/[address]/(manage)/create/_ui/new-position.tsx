@@ -10,13 +10,13 @@ import {
 } from '@sushiswap/ui'
 import { type FC, useMemo, useState } from 'react'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { getChainById } from 'sushi'
 import {
   type EvmAddress,
   type SushiSwapV3ChainId,
   unwrapEvmToken,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { SelectPricesWidget } from '~evm/[chainId]/_ui/select-prices-widget'
 import { ConcentratedLiquidityWidget } from '~evm/[chainId]/pool/v3/_ui/concentrated-liquidity-widget'
 
@@ -26,7 +26,7 @@ interface NewPositionProps {
 }
 
 export const NewPosition: FC<NewPositionProps> = ({ address, chainId }) => {
-  const { address: account } = useConnection()
+  const account = useAccount('evm')
 
   const [invertTokens, setInvertTokens] = useState(false)
 

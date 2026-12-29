@@ -21,9 +21,9 @@ import {
   getPoolTokensGrouped,
 } from 'src/lib/pool/blade'
 import { useBladeUserPositions } from 'src/lib/pool/blade/use-blade-user-positions'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatPercent, formatUSD } from 'sushi'
 import { type BladeChainId, getEvmChainById } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 
 interface BladePositionsTableProps {
   chainId: BladeChainId
@@ -170,7 +170,7 @@ const tableState = { sorting: [{ id: 'positionSize', desc: true }] }
 export const BladePositionsTable: FC<BladePositionsTableProps> = ({
   chainId,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const [showStablecoinTypes, setShowStablecoinTypes] = useState(false)
   const [paginationState, setPaginationState] = useState<PaginationState>({
     pageIndex: 0,

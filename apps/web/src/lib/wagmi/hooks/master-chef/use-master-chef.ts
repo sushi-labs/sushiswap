@@ -4,6 +4,7 @@ import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { keepPreviousData, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo } from 'react'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount } from 'sushi'
 import {
   ChefType,
@@ -25,7 +26,6 @@ import {
 import { encodeFunctionData } from 'viem'
 import {
   useBlockNumber,
-  useConnection,
   usePublicClient,
   useReadContracts,
   useSendTransaction,
@@ -62,7 +62,7 @@ export const useMasterChef: UseMasterChef = ({
   token,
   enabled = true,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const client = usePublicClient()
   const contract = useMasterChefContract(chainId, chef)
 

@@ -1,8 +1,8 @@
 import type { V2Position } from '@sushiswap/graph-client/data-api'
 import type { FC, ReactNode } from 'react'
 import { useSushiV2UserPositions } from 'src/lib/hooks/api/use-sushi-v2-user-positions'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { SushiSwapV2ChainId } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 
 interface PositionCardList {
   chainId: SushiSwapV2ChainId
@@ -24,7 +24,7 @@ export const PositionCardList: FC<PositionCardList> = ({
   children,
   chainId,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { data: userPositions, isLoading } = useSushiV2UserPositions({
     user: address,
     chainId,

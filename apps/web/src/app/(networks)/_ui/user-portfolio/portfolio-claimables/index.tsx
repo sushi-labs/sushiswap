@@ -6,9 +6,9 @@ import { Accordion, SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
 import { useMemo } from 'react'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatUSD } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { PortfolioFarmClaimables } from './portfolio-farm-claimables'
 import { PortfolioFuroClaimables } from './portfolio-furo-claimables'
 
@@ -29,7 +29,7 @@ function usePortfolioClaimables(
 }
 
 export const PortfolioClaimables = () => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { data, isLoading, isError } = usePortfolioClaimables(address)
 
   const farmClaimables: PortfolioFarmClaim[] = useMemo(

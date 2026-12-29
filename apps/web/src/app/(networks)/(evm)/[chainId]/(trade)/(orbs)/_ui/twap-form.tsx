@@ -5,11 +5,12 @@ import { Module, Partners, SpotProvider } from '@orbs-network/spot-react'
 import { useParams } from 'next/navigation'
 import { type ReactNode, useMemo } from 'react'
 import { TWAP_MIN_CHUNK_SIZE_USD } from 'src/lib/swap/twap'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { CurrencyMetadata } from 'sushi'
 import type { EvmCurrency } from 'sushi/evm'
 import type { SvmCurrency } from 'sushi/svm'
 import { zeroAddress } from 'viem'
-import { useConnection, useWalletClient } from 'wagmi'
+import { useWalletClient } from 'wagmi'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
 import { usePrice } from '~evm/_common/ui/price-provider/price-provider/use-price'
 import { SwapModeButtons } from '../../_ui/swap-mode-buttons'
@@ -56,7 +57,7 @@ export function TwapForm({
 }) {
   const { chainId: _chainId } = useParams()
   const chainId = _chainId ? +_chainId : undefined
-  const { address } = useConnection() as { address?: string }
+  const address = useAccount('evm')
   const { data: walletClient } = useWalletClient({ chainId })
   const [priceProtection] = usePriceProtection()
   const priceProtectionValue = Number.isFinite(Number(priceProtection))

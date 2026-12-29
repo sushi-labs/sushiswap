@@ -35,6 +35,7 @@ import { Bound, Field } from 'src/lib/constants'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
 import { useTokenAmountDollarValues } from 'src/lib/hooks/use-token-amount-dollar-values'
 import { useConcentratedLiquidityPositionsFromTokenId } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-positions-from-token-id'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, Fraction, formatPercent } from 'sushi'
 import {
   type EvmAddress,
@@ -46,7 +47,6 @@ import {
   TICK_SPACINGS,
   tickToPrice,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import {
   useConcentratedDerivedMintInfo,
   useConcentratedMintActionHandlers,
@@ -109,7 +109,7 @@ export const SelectPricesWidget: FC<SelectPricesWidget> = ({
   showStartPrice = true,
 }) => {
   const isMounted = useIsMounted()
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const [invert, setInvert] = useState(false)
   const [yieldRate, setYieldRate] = useState<YieldRatePeriod>(
     YieldRatePeriod.ANNUALLY,
