@@ -12,6 +12,7 @@ export default defineConfig({
     'pool.test.ts',
     'simple.test.ts',
     'failure.test.ts',
+    'cow-limit.test.ts',
     'direct-perps.test.ts',
   ],
   timeout: 120_000,
