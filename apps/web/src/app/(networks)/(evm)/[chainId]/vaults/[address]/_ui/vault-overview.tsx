@@ -121,12 +121,12 @@ export function VaultOverview({
       </Suspense>
       <Card variant="outline" className="space-y-3 p-4 sm:p-6">
         <h2 className="text-xl font-semibold">About this vault</h2>
-        <p className="break-words text-sm text-muted-foreground sm:text-base">
+        <p className="break-words text-sm text-muted-foreground">
           {vault.description?.trim() ||
             `Provide liquidity to the ${pair} pool. The vault manages liquidity ranges on your behalf.`}
         </p>
         <a
-          className="inline-block text-sm font-semibold text-pink hover:underline sm:text-base"
+          className="inline-block text-sm font-semibold text-pink hover:underline"
           href="https://www.sushi.com/blog/faq-smart-pools"
           target="_blank"
           rel="noopener noreferrer"
@@ -136,7 +136,7 @@ export function VaultOverview({
       </Card>
       <Card variant="outline" className="space-y-2 p-4 sm:p-6">
         <h2 className="text-xl font-semibold">Vault details</h2>
-        <dl className="divide-y divide-accent text-sm text-muted-foreground sm:text-base">
+        <dl className="divide-y divide-accent text-sm text-muted-foreground">
           {rows.map(([label, value]) => (
             <div key={label} className="flex justify-between gap-4 py-3">
               <dt className="shrink-0">{label}</dt>
