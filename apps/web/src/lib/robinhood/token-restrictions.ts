@@ -1,9 +1,10 @@
-import { EvmChainId, type EvmToken } from 'sushi/evm'
+import { type EvmAddress, EvmChainId, type EvmToken } from 'sushi/evm'
 import { isAddressEqual } from 'viem'
 import { ROBINHOOD_STOCK_TOKEN_RESTRICTED_COUNTRIES } from './restricted-countries'
 import { isRobinhoodStockToken, type RobinhoodStockToken } from './stock-tokens'
 
-type TokenRestriction = Pick<EvmToken, 'chainId' | 'address'> & {
+type TokenRestriction = Pick<EvmToken, 'chainId'> & {
+  address: EvmAddress
   countries: ReadonlySet<string>
 }
 

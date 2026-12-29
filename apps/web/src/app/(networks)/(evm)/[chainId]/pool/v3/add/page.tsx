@@ -169,7 +169,7 @@ const _Add: FC = () => {
         <>
           <SelectSmartPoolStrategyWidget
             chainId={chainId as SmartPoolChainId}
-            poolAddress={poolAddress as EvmAddress}
+            poolAddress={poolAddress as EvmAddress<'n'>}
             vaults={vaults}
             vaultIndex={vaultIndex}
             setVaultIndex={setVaultIndex}

@@ -263,7 +263,7 @@ const COLUMNS = [
 interface PoolsTableProps {
   chainId: PoolChainId
   onRowClick?(row: Pools[number]): void
-  forcedTokenAddresses?: EvmAddress[]
+  forcedTokenAddresses?: EvmAddress<'n'>[]
 }
 
 export const PoolsTable: FC<PoolsTableProps> = ({

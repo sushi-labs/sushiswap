@@ -6,14 +6,13 @@ import type {
   TxHashFor as _TxHashFor,
   CurrencyMetadata,
 } from 'sushi'
-import type { EvmChainId, EvmCurrency, EvmToken } from 'sushi/evm'
+import type { EvmAddress, EvmChainId, EvmCurrency, EvmToken } from 'sushi/evm'
 import type {
   StellarAccountAddress,
   StellarChainId,
   StellarContractAddress,
 } from 'sushi/stellar'
 import type { SvmChainId, SvmCurrency, SvmToken } from 'sushi/svm'
-import type { Address } from 'viem'
 
 export declare global {
   type WalletAddressFor<
@@ -50,6 +49,8 @@ export declare global {
     _TxHashFor<TChainId>
 
   interface String {
-    toLowerCase<T extends string>(this: T): T extends Address ? Address : string
+    toLowerCase<T extends string>(
+      this: T,
+    ): T extends EvmAddress ? EvmAddress<'n'> : string
   }
 }

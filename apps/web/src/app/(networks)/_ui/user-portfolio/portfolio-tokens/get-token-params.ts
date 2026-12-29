@@ -8,7 +8,7 @@ import {
   USDC,
 } from 'sushi/evm'
 
-const nativeAddressAliases: Partial<Record<ChainId, EvmAddress>> = {
+const nativeAddressAliases: Partial<Record<ChainId, EvmAddress<'n'>>> = {
   [EvmChainId.CELO]: '0x471ece3750da237f93b8e339c536989b8978a438',
   [EvmChainId.MANTLE]: '0xdeaddeaddeaddeaddeaddeaddeaddeaddead0000',
   [EvmChainId.POLYGON]: '0x0000000000000000000000000000000000001010',

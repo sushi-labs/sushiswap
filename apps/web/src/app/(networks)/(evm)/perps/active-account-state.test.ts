@@ -9,9 +9,10 @@ import {
 } from './active-account-state'
 
 const walletAddress: EvmAddress = '0x52908400098527886E0F7030069857D2E4169EE7'
-const otherWalletAddress: EvmAddress =
+const otherWalletAddress: EvmAddress<'n'> =
   '0xde709f2102306220921060314715629080e2fb77'
-const accountAddress: EvmAddress = '0x27b1fdb04752bbc536007a920d24acb045561c26'
+const accountAddress: EvmAddress<'n'> =
+  '0x27b1fdb04752bbc536007a920d24acb045561c26'
 const uppercaseAccountAddress: EvmAddress =
   '0x27B1FDB04752BBC536007A920D24ACB045561C26'
 

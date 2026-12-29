@@ -21,7 +21,7 @@ export function useFeeDistribution({
   token,
 }: {
   chainId: LaunchpadV2ChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
   token:
     | Pick<LaunchpadToken, '__typename' | 'factoryAddress' | 'symbol'>
     | null

@@ -43,7 +43,7 @@ export async function getTrendingTokens<TChainId extends TrendingTokensChainId>(
 
   if (result) {
     return result.trendingTokens.map((token) => {
-      const address = token.address as AddressFor<TChainId>
+      const address = token.address as AddressFor<TChainId, 'n'>
 
       return {
         ...token,

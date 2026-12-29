@@ -33,7 +33,7 @@ export function useNearIntentsSourceNetworkFee({
   const isNative = Boolean(isEvmSource && token?.type === 'native')
   const tokenAddress =
     isEvmSource && token && token.type !== 'native'
-      ? (token.wrap().address as EvmAddress)
+      ? (token.wrap().address as EvmAddress<'n'>)
       : undefined
 
   const { data: gasPrice, isLoading: isGasPriceLoading } = useGasPrice({

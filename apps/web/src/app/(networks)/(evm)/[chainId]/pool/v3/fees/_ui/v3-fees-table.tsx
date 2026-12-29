@@ -158,7 +158,7 @@ const VOLUME_COLUMN: ColumnDef<V3Pool, unknown> = {
 }
 
 const EnableProtocolFeeButton: FC<{
-  pool: EvmAddress
+  pool: EvmAddress<'n'>
   chainId: EvmChainId
 }> = ({ pool, chainId }) => {
   const { mutateAsync: switchChainAsync } = useSwitchChain()

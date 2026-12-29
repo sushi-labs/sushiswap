@@ -182,7 +182,7 @@ const txHash =
   '0x0000000000000000000000000000000000000000000000000000000000000001'
 const replacementTxHash =
   '0x0000000000000000000000000000000000000000000000000000000000000002'
-let connectedAddress: EvmAddress = walletAddress
+let connectedAddress: EvmAddress<'n'> = walletAddress
 const freshFees = {
   type: 'eip1559',
   gasPrice: undefined,

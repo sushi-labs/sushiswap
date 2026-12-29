@@ -36,7 +36,7 @@ const weth = EvmNative.fromChainId(EvmChainId.ROBINHOOD).wrap()
 const native = EvmNative.fromChainId(EvmChainId.ROBINHOOD)
 const recipient = '0x56d1670070C8f015c5c5ADF717b8B04012d353C2'
 const directPool: DirectPool = {
-  address: '0x0da374E5fEFb5cCBCaBd2113Bd7700232fC5B84F',
+  address: '0x0da374e5fefb5ccbcabd2113bd7700232fc5b84f',
   quoteTokenAddress: weth.address,
   launchTokenAddress: launchToken.address,
   feeTier: 10_000,

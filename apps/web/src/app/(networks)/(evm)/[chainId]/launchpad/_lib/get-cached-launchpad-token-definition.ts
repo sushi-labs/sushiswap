@@ -12,7 +12,7 @@ export async function getCachedLaunchpadTokenDefinition({
   address,
 }: {
   chainId: LaunchpadV2ChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
 }) {
   'use cache'
   cacheLife({ revalidate: LAUNCHPAD_TOKEN_DEFINITION_REVALIDATE_SECONDS })

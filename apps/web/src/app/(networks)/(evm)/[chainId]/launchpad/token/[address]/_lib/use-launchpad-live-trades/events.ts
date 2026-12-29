@@ -133,7 +133,7 @@ function parseLaunchpadTradeResetStreamEvent(
 function isExpectedStream(
   chainId: LaunchpadV2ChainId,
   tokenAddress: EvmAddress,
-  event: { chainId: number; tokenAddress: EvmAddress },
+  event: { chainId: number; tokenAddress: EvmAddress<'n'> },
 ): boolean {
   return (
     event.chainId === chainId &&

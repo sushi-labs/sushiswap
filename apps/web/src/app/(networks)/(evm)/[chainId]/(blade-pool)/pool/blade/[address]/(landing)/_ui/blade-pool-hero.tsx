@@ -32,7 +32,7 @@ export const BladePoolHero: FC<BladePoolHeroProps> = ({ pool }) => {
   )
 
   const poolExplorerLink = getEvmChainById(pool.chainId).getAccountUrl(
-    pool.id as EvmAddress,
+    pool.id as EvmAddress<'n'>,
   )
 
   const baseApr = pool.totalApr1d - pool.incentiveApr

@@ -39,7 +39,7 @@ export interface PriceChartData {
   createdAt: string
   decimals: number
   initialSupply: string
-  tokenAddress: EvmAddress
+  tokenAddress: EvmAddress<'n'>
   symbol: string
   price: number | null | undefined
 }

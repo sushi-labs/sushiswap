@@ -48,8 +48,8 @@ export function getDirectPoolQuoteContractParameters({
   amount: bigint
   chainId: SushiSwapV3ChainId
   feeTier: number
-  tokenIn: EvmAddress
-  tokenOut: EvmAddress
+  tokenIn: EvmAddress<'n'>
+  tokenOut: EvmAddress<'n'>
 }) {
   return {
     address: SUSHISWAP_V3_QUOTER[chainId],
@@ -233,7 +233,7 @@ export function encodeDirectPoolSwap({
   chainId: LaunchpadV2ChainId
   fee: number
   fromToken: EvmCurrency
-  poolAddress: EvmAddress
+  poolAddress: EvmAddress<'n'>
   recipient: EvmAddress
   toToken: EvmCurrency
 }): { data: Hex; value: bigint } {

@@ -1,7 +1,6 @@
 import type { VariablesOf } from 'gql.tada'
 import { type RequestOptions, request } from 'src/lib/request.js'
 import type { EvmID } from 'sushi/evm'
-import type { Address } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
@@ -91,7 +90,7 @@ export async function getVaults(
         apr1d: v.apr1d,
         chainId: v.chainId as SmartPoolChainId,
         id: v.id as EvmID,
-        address: v.address as Address,
+        address: v.address,
         reserve0: BigInt(v.reserve0),
         reserve1: BigInt(v.reserve1),
         fees0: BigInt(v.fees0),
@@ -99,13 +98,13 @@ export async function getVaults(
         token0: {
           ...v.token0,
           id: `${v.chainId}:${v.token0.address}` as EvmID,
-          address: v.token0.address as Address,
+          address: v.token0.address,
           chainId: v.chainId as SmartPoolChainId,
         },
         token1: {
           ...v.token1,
           id: `${v.chainId}:${v.token1.address}` as EvmID,
-          address: v.token1.address as Address,
+          address: v.token1.address,
           chainId: v.chainId as SmartPoolChainId,
         },
       } satisfies VaultV1

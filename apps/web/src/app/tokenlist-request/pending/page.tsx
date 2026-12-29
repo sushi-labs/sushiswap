@@ -26,12 +26,7 @@ import React, { useMemo, useState } from 'react'
 import { usePendingTokens } from 'src/lib/hooks/api/use-pending-token-listings'
 import { TokenSecurityView } from 'src/lib/wagmi/components/token-security-view'
 import { formatNumber, formatUSD, shortenAddress } from 'sushi'
-import {
-  type EvmAddress,
-  type EvmChainId,
-  EvmToken,
-  getEvmChainById,
-} from 'sushi/evm'
+import { type EvmChainId, EvmToken, getEvmChainById } from 'sushi/evm'
 import { NavigationItems } from '../navigation-items'
 import { getPendingTokenSecurity } from './token-security'
 
@@ -73,7 +68,7 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
             target="_blank"
             href={getEvmChainById(
               props.row.original.token.chainId as EvmChainId,
-            )?.getTokenUrl(props.row.original.token.address as EvmAddress)}
+            )?.getTokenUrl(props.row.original.token.address)}
           >
             <span className="flex items-center gap-1 flex-nowrap">
               {shortenAddress(props.row.original.token.address)}{' '}
@@ -193,7 +188,7 @@ const COLUMNS: ColumnDef<PendingTokens[number], unknown>[] = [
                     token={
                       new EvmToken({
                         ...props.row.original.token,
-                        address: props.row.original.token.address as EvmAddress,
+                        address: props.row.original.token.address,
                         chainId: props.row.original.token.chainId as EvmChainId,
                       })
                     }

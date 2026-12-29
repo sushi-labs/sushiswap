@@ -150,7 +150,7 @@ function CopyableExplorerAddress({
   linkClassName = 'font-medium text-perps-blue hover:underline',
 }: {
   label: string
-  address: EvmAddress
+  address: EvmAddress<'n'>
   href: string
   visibleCharacters: number
   linkClassName?: string
@@ -299,7 +299,7 @@ export function TokenDetailPage({
   definition,
 }: {
   chainId: LaunchpadV2ChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
   definition: LaunchpadTokenDefinition
 }) {
   const chain = getEvmChainById(chainId)

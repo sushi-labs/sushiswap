@@ -35,6 +35,7 @@ import { type FC, useMemo, useState } from 'react'
 import { usePoolFilters } from 'src/app/(networks)/_ui/pools-filters-provider'
 import { formatPercent, formatUSD } from 'sushi'
 import {
+  type EvmAddress,
   EvmToken,
   getEvmChainById,
   SushiSwapProtocol,
@@ -245,7 +246,7 @@ const COLUMNS = [
         <APRHoverCard
           pool={{
             id: props.row.original.id,
-            address: props.row.original.poolAddress as `0x${string}`,
+            address: props.row.original.poolAddress as EvmAddress<'n'>,
             chainId: props.row.original.chainId,
             protocol: SushiSwapProtocol.SUSHISWAP_V3,
             feeApr1d: props.row.original.feeApr1d,

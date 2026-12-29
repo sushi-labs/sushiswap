@@ -3,7 +3,7 @@ import type { EvmAddress, EvmChainId } from 'sushi/evm'
 export function getTokenPermitId(
   tag: string,
   chainId: EvmChainId | undefined,
-  tokenAddress: EvmAddress | undefined,
+  tokenAddress: EvmAddress<'n'> | undefined,
 ): string {
   return `${tag}:${chainId ?? 'unknown'}:${tokenAddress?.toLowerCase() ?? 'unknown'}`
 }

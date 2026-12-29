@@ -1,13 +1,12 @@
-import type { VariablesOf } from 'gql.tada'
-
 import { type RequestOptions, request } from 'src/lib/request.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
 
 export const TokenInfoQuery = graphql(
   `
-  query TokenInfoQuery($chainId: SushiSwapChainId!, $address: Bytes!) {
+  query TokenInfoQuery($chainId: SushiSwapChainId!, $address: EvmAddress!) {
     exploreTokenInfo(chainId: $chainId, address: $address) {
       description
       website

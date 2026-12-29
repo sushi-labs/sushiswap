@@ -16,7 +16,7 @@ export type BladePoolTokensGrouped = {
 
 export function getPoolTokensGrouped(pool: BladePool): BladePoolTokensGrouped {
   const chainId = pool.chainId as BladeChainId
-  const stablecoinSet = new Set<EvmAddress>(
+  const stablecoinSet = new Set<EvmAddress<'n'>>(
     BLADE_STABLES[chainId]?.map((s) => s.address) || [],
   )
 
@@ -29,15 +29,13 @@ export function getPoolTokensGrouped(pool: BladePool): BladePoolTokensGrouped {
           ? EvmNative.fromChainId(chainId)
           : new EvmToken({
               chainId,
-              address: tokenData.token.address as EvmAddress,
+              address: tokenData.token.address,
               decimals: tokenData.token.decimals,
               symbol: tokenData.token.symbol,
               name: tokenData.token.name,
             })
 
-      if (
-        stablecoinSet.has(tokenData.token.address.toLowerCase() as EvmAddress)
-      ) {
+      if (stablecoinSet.has(tokenData.token.address.toLowerCase())) {
         acc.stablecoinUsdTokens.push(token)
       } else {
         acc.tokens.push(token)
@@ -63,7 +61,7 @@ export function getPoolAssets(
 ): BladePoolAsset[] {
   const { showStableTypes = true } = options ?? {}
   const chainId = pool.chainId
-  const stablecoinSet = new Set<EvmAddress>(
+  const stablecoinSet = new Set<EvmAddress<'n'>>(
     BLADE_STABLES[chainId]?.map((s) => s.address) || [],
   )
 
@@ -73,7 +71,7 @@ export function getPoolAssets(
   for (const { token: tokenData, ...rest } of pool.tokens) {
     if (
       !showStableTypes &&
-      stablecoinSet.has(tokenData.address.toLowerCase() as EvmAddress)
+      stablecoinSet.has(tokenData.address.toLowerCase())
     ) {
       let stablecoinAsset = stablecoinAssetMap.get('USD')
       if (!stablecoinAsset) {
@@ -97,7 +95,7 @@ export function getPoolAssets(
           ? EvmNative.fromChainId(chainId)
           : new EvmToken({
               chainId,
-              address: tokenData.address as EvmAddress,
+              address: tokenData.address,
               decimals: tokenData.decimals,
               symbol: tokenData.symbol,
               name: tokenData.name,
@@ -156,7 +154,7 @@ export const byte32 = (value: string | bigint): Hex => {
  */
 export const packAddressAndAmount = (
   amount: string,
-  address: EvmAddress,
+  address: EvmAddress<'n'>,
 ): bigint => {
   const addressBn = BigInt(address)
   const amountBn = BigInt(amount)

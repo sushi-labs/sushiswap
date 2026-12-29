@@ -25,7 +25,7 @@ const statisticsChart = [
 ]
 
 interface Charts {
-  address: EvmAddress
+  address: EvmAddress<'n'>
   chainId: SushiSwapV3ChainId
   pool: V3Pool
 }

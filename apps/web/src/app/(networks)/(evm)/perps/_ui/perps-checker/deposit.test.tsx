@@ -71,7 +71,8 @@ vi.mock('@sushiswap/ui', () => {
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
-const accountAddress: EvmAddress = '0x1111111111111111111111111111111111111111'
+const accountAddress: EvmAddress<'n'> =
+  '0x1111111111111111111111111111111111111111'
 const defaultAssetState = {
   asset: { dex: '', marketType: 'perp' },
   availableToLong: '0',

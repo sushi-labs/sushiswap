@@ -25,7 +25,7 @@ enum CHART_DURATION {
 
 interface PriceChartProps {
   chainId: SushiSwapChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
 }
 
 export const PriceChart: FC<PriceChartProps> = ({ chainId, address }) => {
