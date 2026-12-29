@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import type { EvmChainId, EvmCurrency } from 'sushi/evm'
-import { type Address, zeroAddress } from 'viem'
+import type { EvmAddress, EvmChainId, EvmCurrency } from 'sushi/evm'
+import { zeroAddress } from 'viem'
 
 import { serialize, useBalance, useConfig } from 'wagmi'
 import { useWatchByInterval } from '../watch/use-watch-by-interval'
@@ -9,7 +9,7 @@ import { queryFnUseBalances } from './use-balances-web3'
 interface UseBalanceParams {
   chainId: EvmChainId | undefined
   currency: EvmCurrency | undefined
-  account: Address | undefined
+  account: EvmAddress | undefined
   enabled?: boolean
 }
 

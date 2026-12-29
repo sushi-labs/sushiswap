@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test'
 import {
   computeSushiSwapV2PoolAddress,
+  type EvmAddress,
   EvmNative,
   type EvmTxHash,
   nonfungiblePositionManagerAbi_createAndInitializePoolIfNecessary,
@@ -54,6 +55,22 @@ export async function positionLiquidity(
     args: [tokenId],
   })
   return position[7]
+}
+
+export async function transferPosition(
+  fork: Fork,
+  tokenId: bigint,
+  recipient: EvmAddress,
+): Promise<void> {
+  await settled(
+    fork,
+    await fork.client.writeContract({
+      address: manager,
+      abi: parseAbi(['function transferFrom(address, address, uint256)']),
+      functionName: 'transferFrom',
+      args: [account.address, recipient, tokenId],
+    }),
+  )
 }
 
 export async function lpBalance(fork: Fork): Promise<bigint> {

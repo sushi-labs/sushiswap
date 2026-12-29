@@ -132,7 +132,7 @@ async function fetchGoPlusResponse(currency: EvmToken): Promise<TokenSecurity> {
 
   const { result } = goPlusResponseSchema.parse(await response.json())
 
-  return tokenSecuritySchema.parse(result[currency.address.toLowerCase()])
+  return tokenSecuritySchema.parse(result[currency.address])
 }
 
 async function fetchGoPlusSolanaResponse(

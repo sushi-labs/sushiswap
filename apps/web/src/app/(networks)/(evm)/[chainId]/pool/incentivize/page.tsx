@@ -46,6 +46,7 @@ import {
   useApproved,
   withCheckerRoot,
 } from 'src/lib/wagmi/systems/checker/provider'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount } from 'sushi'
 import {
   type EvmAddress,
@@ -61,7 +62,7 @@ import {
   SushiSwapV3Pool,
 } from 'sushi/evm'
 import { zeroAddress } from 'viem'
-import { useConnection, useWaitForTransactionReceipt } from 'wagmi'
+import { useWaitForTransactionReceipt } from 'wagmi'
 import { ConcentratedLiquidityProvider } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import {
   ConcentratedLiquidityURLStateProvider,
@@ -96,7 +97,7 @@ export default function Page(props: { params: Promise<{ chainId: string }> }) {
 }
 
 const Incentivize = withCheckerRoot(() => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const {
     chainId,
     token0,

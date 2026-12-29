@@ -7,6 +7,7 @@ import {
   isSushiSwapV4ChainId,
   type Pool,
   type V3PoolBuckets as PoolBuckets,
+  type RawV4Pool,
 } from '@sushiswap/graph-client/data-api'
 import {
   keepPreviousData,
@@ -15,7 +16,6 @@ import {
 } from '@tanstack/react-query'
 import ms from 'ms'
 import {
-  type EvmAddress,
   type EvmChainId,
   isSushiSwapV2ChainId,
   isSushiSwapV3ChainId,
@@ -23,7 +23,7 @@ import {
 } from 'sushi/evm'
 
 interface UsePoolGraphDataParams {
-  poolAddress: EvmAddress
+  poolAddress: Pool['address'] | RawV4Pool['address']
   chainId: EvmChainId
   protocol: Pool['protocol']
   enabled?: boolean
@@ -32,7 +32,7 @@ interface UsePoolGraphDataParams {
 async function getPoolBuckets(
   protocol: Pool['protocol'],
   chainId: EvmChainId,
-  poolAddress: EvmAddress,
+  poolAddress: UsePoolGraphDataParams['poolAddress'],
 ): Promise<PoolBuckets> {
   if (
     protocol === SushiSwapProtocol.SUSHISWAP_V2 &&

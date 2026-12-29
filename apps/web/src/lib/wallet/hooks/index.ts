@@ -1,6 +1,7 @@
 export * from './use-account'
 export * from './use-accounts'
 export * from './use-chain-ids'
+export * from './use-connection'
 export * from './use-privy-embedded'
 export * from './use-recent-wallets'
 export * from './use-wallet'

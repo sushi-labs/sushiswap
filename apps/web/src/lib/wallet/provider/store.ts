@@ -69,12 +69,15 @@ export function setActiveWalletConnection(connection: WalletConnection) {
     return
   }
 
-  connections = [
-    ...connections.filter(
-      (candidate) => candidate.namespace !== connection.namespace,
-    ),
-    connection,
-  ]
+  // Keep the namespace's position: unfiltered lookups read the first connection.
+  const index = connections.findIndex(
+    (candidate) => candidate.namespace === connection.namespace,
+  )
+  const next = connections.filter(
+    (candidate) => candidate.namespace !== connection.namespace,
+  )
+  next.splice(index === -1 ? next.length : index, 0, connection)
+  connections = next
   emit(connectionListeners)
 }
 

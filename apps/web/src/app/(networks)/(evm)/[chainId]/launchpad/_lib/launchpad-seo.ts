@@ -106,7 +106,7 @@ const getCachedLaunchpadCreator = unstable_cache(
 )
 
 const getCachedLaunchpadDayCandles = unstable_cache(
-  async (chainId: LaunchpadV2ChainId, address: EvmAddress) => {
+  async (chainId: LaunchpadV2ChainId, address: EvmAddress<'n'>) => {
     const to = Math.floor(Date.now() / 1000)
     const { nodes } = await getLaunchpadCandles({
       input: {
@@ -157,7 +157,7 @@ export async function getLaunchpadCreatorForSeo(
 
 export async function getLaunchpadDayCandlesForSeo(
   chainId: LaunchpadV2ChainId,
-  address: EvmAddress,
+  address: EvmAddress<'n'>,
 ): Promise<LaunchpadCandle[] | null> {
   try {
     return await getCachedLaunchpadDayCandles(chainId, address)

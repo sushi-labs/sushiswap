@@ -13,8 +13,10 @@ const mocks = vi.hoisted(() => ({
   connection: { address: '0x00000000000000000000000000000000000000aa' },
 }))
 
+vi.mock('src/lib/wallet/hooks/use-account', () => ({
+  useAccount: () => mocks.connection.address,
+}))
 vi.mock('wagmi', () => ({
-  useConnection: () => mocks.connection,
   useConfig: () => mocks.config,
 }))
 

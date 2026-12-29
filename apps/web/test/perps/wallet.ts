@@ -23,7 +23,7 @@ import type { NetworkMocks } from '../intercept-anvil'
 // Public Anvil account used by the app's existing Wagmi test connector.
 export const PERPS_TEST_ADDRESS: EvmAddress =
   '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266'
-export const PERPS_ROUTER_ADDRESS: EvmAddress =
+export const PERPS_ROUTER_ADDRESS: EvmAddress<'n'> =
   '0x0000000000000000000000000000000000000002'
 export const PERPS_TRANSACTION_HASH: EvmTxHash = `0x${'1'.repeat(64)}`
 const BLOCK_HASH: EvmTxHash = `0x${'2'.repeat(64)}`

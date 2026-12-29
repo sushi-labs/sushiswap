@@ -17,8 +17,8 @@ import {
   useSteerAccountPositionsExtended,
 } from 'src/lib/steer/hooks'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { EvmAddress } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { getVaultHref, matchesVaultSearch } from '../_lib/vaults'
 import {
   VAULT_POSITION_COLUMNS,
@@ -75,7 +75,7 @@ export function VaultsPortfolio({
   chainId,
   search,
 }: VaultsPortfolioProps): ReactNode {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const isMounted = useIsMounted()
 
   if (isMounted && address) {

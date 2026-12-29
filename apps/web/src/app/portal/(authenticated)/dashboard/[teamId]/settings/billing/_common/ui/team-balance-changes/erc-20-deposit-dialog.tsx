@@ -10,8 +10,12 @@ import {
 } from '@sushiswap/ui'
 import type React from 'react'
 import { shortenAddress } from 'sushi'
-import { type EvmChainId, getEvmChainById, shortenHash } from 'sushi/evm'
-import type { Address } from 'viem'
+import {
+  type EvmAddress,
+  type EvmChainId,
+  getEvmChainById,
+  shortenHash,
+} from 'sushi/evm'
 import { CopyTokenAddress } from './copy-token-address'
 import type { Erc20Deposit } from './team-balance-changes-table'
 
@@ -53,11 +57,11 @@ export function Erc20DepositDialog({
               >
                 {shortenHash(erc20Deposit.txHash)}
               </LinkExternal>
-              <CopyTokenAddress address={erc20Deposit.txHash as Address} />
+              <CopyTokenAddress address={erc20Deposit.txHash as EvmAddress} />
             </List.KeyValue>
             <List.KeyValue flex title="Token" className="whitespace-nowrap">
               {shortenAddress(erc20Deposit.token)}
-              <CopyTokenAddress address={erc20Deposit.token as Address} />
+              <CopyTokenAddress address={erc20Deposit.token as EvmAddress} />
             </List.KeyValue>
             <List.KeyValue flex title="Amount" className="whitespace-nowrap">
               <span className="text-green-500">

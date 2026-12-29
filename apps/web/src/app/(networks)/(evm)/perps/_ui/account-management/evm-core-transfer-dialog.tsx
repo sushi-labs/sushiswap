@@ -76,7 +76,8 @@ export const EvmCoreTransferDialog = ({
       sendableAssets
         ?.map((a) => a.evmAddressData?.address)
         .filter(
-          (addr): addr is EvmAddress => addr !== undefined && addr !== null,
+          (addr): addr is EvmAddress<'n'> =>
+            addr !== undefined && addr !== null,
         ) || []
     )
   }, [sendableAssets])

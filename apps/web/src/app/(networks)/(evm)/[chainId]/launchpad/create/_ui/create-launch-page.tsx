@@ -14,6 +14,7 @@ import { TOAST_AUTOCLOSE_TIME } from 'src/lib/constants'
 import { useTokenAmountDollarValues } from 'src/lib/hooks/use-token-amount-dollar-values'
 import { VALUE_TRANSFER_PENDING_HYPE_DEPLOYMENTS } from 'src/lib/swap/value-transfer/config'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, formatUSD, Percent } from 'sushi'
 import {
   type EvmAddress,
@@ -30,7 +31,6 @@ import {
 } from 'sushi/evm'
 import { formatEther, isAddressEqual, parseEventLogs } from 'viem'
 import {
-  useConnection,
   usePublicClient,
   useReadContracts,
   useSignTypedData,
@@ -232,7 +232,7 @@ export function SushiV2CreateLaunchPage({
   const launchpadAddress = getSushiV2LaunchpadAddress(chainId)
   const chain = getEvmChainById(chainId)
   const router = useRouter()
-  const { address: account } = useConnection()
+  const account = useAccount('evm')
   const publicClient = usePublicClient({ chainId })
   const { mutateAsync: signTypedDataAsync } = useSignTypedData()
   const { mutateAsync: writeContractAsync } = useWriteContract()
@@ -725,7 +725,7 @@ export function SushiV2CreateLaunchPage({
         )
       }
 
-      const tokenAddress = launchEvent.args.token as EvmAddress
+      const tokenAddress = launchEvent.args.token
       setLaunchedTokenAddress(tokenAddress)
       setIsWaitingForIndexing(true)
 

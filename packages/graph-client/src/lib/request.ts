@@ -2,6 +2,7 @@ import {
   request as _request,
   type RequestExtendedOptions,
 } from 'graphql-request'
+import type { WithAnyAddressCasing } from './types/variables.js'
 
 export interface RequestOptions {
   retries?: number
@@ -49,8 +50,14 @@ async function requestWithTimeout<T, V extends object = object>(
   return res as Awaited<T>
 }
 
+type RequestParams<V extends object, T> =
+  | RequestExtendedOptions<V, T>
+  | (Omit<RequestExtendedOptions<V, T>, 'variables'> & {
+      variables: WithAnyAddressCasing<V>
+    })
+
 export async function request<T, V extends object = object>(
-  params: RequestExtendedOptions<V, T>,
+  params: RequestParams<V, T>,
   options: RequestOptions = {},
 ): Promise<T> {
   let remainingRetries = options.retries ?? 1
@@ -58,9 +65,12 @@ export async function request<T, V extends object = object>(
   while (remainingRetries > 0) {
     try {
       if (options.timeout) {
-        return await requestWithTimeout(params, options.timeout)
+        return await requestWithTimeout(
+          params as RequestExtendedOptions<V, T>,
+          options.timeout,
+        )
       } else {
-        return await _request(params)
+        return await _request(params as RequestExtendedOptions<V, T>)
       }
     } catch (err: unknown) {
       remainingRetries--

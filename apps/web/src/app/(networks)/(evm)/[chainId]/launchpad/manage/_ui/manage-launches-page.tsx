@@ -7,6 +7,7 @@ import {
 } from '@heroicons/react/24/outline'
 import { Button, Container, LinkInternal, Message } from '@sushiswap/ui'
 import { useMemo } from 'react'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { getEvmChainById, type LaunchpadV2ChainId } from 'sushi/evm'
 import { formatUsd, shortenAddress } from '../../_lib/format'
@@ -87,7 +88,7 @@ export function ManageLaunchesPage({
                     Creator wallet
                   </div>
                   <div className="mt-0.5 text-sm font-medium text-primary">
-                    {shortenAddress(address, 7)}
+                    {shortenAddress(getDisplayAddress(address), 7)}
                   </div>
                 </div>
               </div>

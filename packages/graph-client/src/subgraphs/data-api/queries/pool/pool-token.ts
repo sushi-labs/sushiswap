@@ -18,7 +18,7 @@ export type RawPoolToken<TChainId extends EvmChainId = EvmChainId> = Omit<
 > & { chainId: TChainId }
 
 export function toRawPoolToken<TChainId extends EvmChainId>(
-  token: { address: string; name: string; symbol: string; decimals: number },
+  token: Omit<RawPoolToken, 'chainId'>,
   chainId: TChainId,
 ): RawPoolToken<TChainId> {
   if (!isAddress(token.address, { strict: false })) {

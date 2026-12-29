@@ -2,13 +2,14 @@ import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { isZapSupportedChainId } from 'src/config'
 import { type Amount, Fraction, type Percent, sz } from 'sushi'
 import {
+  type EvmAddress,
   type EvmCurrency,
   Position,
   SUSHISWAP_V3_POSITION_MANAGER,
   type SushiSwapV3ChainId,
   type SushiSwapV3Pool,
 } from 'sushi/evm'
-import { type Address, stringify } from 'viem'
+import { stringify } from 'viem'
 import * as z from 'zod'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { NativeAddress } from '../constants'
@@ -83,8 +84,8 @@ export type V3ZapResponse = z.infer<typeof zapResponseSchema> & {
 
 type UseV3ZapParams = {
   chainId: SushiSwapV3ChainId
-  sender: Address | undefined
-  receiver?: Address
+  sender: EvmAddress | undefined
+  receiver?: EvmAddress
   pool: SushiSwapV3Pool | undefined
   amountIn: Amount<EvmCurrency>
   slippage: Percent
@@ -142,9 +143,7 @@ export const useV3Zap = ({ query, ...params }: UseV3ZapParams) => {
       const parsed = zapResponseSchema.parse(await response.json())
 
       const liquidity =
-        parsed.amountsOut[
-          SUSHISWAP_V3_POSITION_MANAGER[params.chainId].toLowerCase()
-        ]
+        parsed.amountsOut[SUSHISWAP_V3_POSITION_MANAGER[params.chainId]]
 
       if (!liquidity || liquidity === 0n)
         throw new Error('Liquidity is zero or missing')

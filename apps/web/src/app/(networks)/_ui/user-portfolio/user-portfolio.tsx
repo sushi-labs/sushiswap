@@ -14,9 +14,11 @@ import { useMemo } from 'react'
 import { useSidebar } from 'src/app/(networks)/_ui/sidebar'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import { useWalletConnection, type WalletNamespace } from 'src/lib/wallet'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useWallets } from 'src/lib/wallet/hooks/use-wallets'
 import { type ChainId, shortenAddress } from 'sushi'
 import { EvmChainId } from 'sushi/evm'
+// biome-ignore lint/style/noRestrictedImports: the header shows the saved address while the wallet reconnects
 import { useConnection, useEnsAvatar, useEnsName } from 'wagmi'
 import { SidebarTrigger } from '../sidebar/sidebar-trigger'
 import { getUserPortfolioWallet } from './get-user-portfolio-wallet'
@@ -92,7 +94,9 @@ export function UserPortfolio({
               ) : (
                 <WalletIcon width={16} height={16} />
               )}
-              <span className="hidden lg:block">{shortenAddress(address)}</span>
+              <span className="hidden lg:block">
+                {shortenAddress(getDisplayAddress(address))}
+              </span>
               {walletCount > 1 ? (
                 <div
                   className={classNames(

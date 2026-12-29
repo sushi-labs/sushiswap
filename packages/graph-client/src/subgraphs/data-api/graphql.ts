@@ -8,8 +8,8 @@ import type { introspection } from './data-api-env.js'
 export const graphql = initGraphQLTada<{
   introspection: introspection
   scalars: Scalars & {
-    Address: EvmAddress | Address | StellarAddress
-    ContractAddress: EvmAddress | Address | StellarContractAddress
+    Address: EvmAddress<'n'> | Address | StellarAddress
+    ContractAddress: EvmAddress<'n'> | Address | StellarContractAddress
     StellarContractAddress: StellarContractAddress
     SvmAddress: Address
   }

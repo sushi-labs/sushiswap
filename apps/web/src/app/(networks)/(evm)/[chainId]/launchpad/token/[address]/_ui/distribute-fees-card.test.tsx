@@ -32,8 +32,10 @@ vi.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: mocks.invalidate }),
   useQuery: mocks.simulation,
 }))
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: mocks.connection,
+}))
+vi.mock('wagmi', () => ({
   useReadContracts: mocks.rate,
   usePublicClient: () => ({
     simulateContract: mocks.simulate,

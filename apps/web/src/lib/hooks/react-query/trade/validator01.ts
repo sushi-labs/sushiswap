@@ -1,6 +1,4 @@
 import { sz } from 'sushi'
-import { isEvmAddress } from 'sushi/evm'
-import type { Address } from 'viem'
 import * as z from 'zod'
 
 export const tokenValidator = z.object({

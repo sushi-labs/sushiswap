@@ -28,6 +28,7 @@ import {
 } from 'src/lib/transaction-dialog'
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount } from 'sushi'
 import {
   type EvmAddress,
@@ -35,7 +36,6 @@ import {
   type SushiSwapV3ChainId,
   SushiSwapV3ChainIds,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { useMultiChainPrices } from '~evm/_common/ui/price-provider/price-provider/use-multi-chain-prices'
 import { ConcentratedLiquidityCollectAllDialogContent } from '~evm/_ui/concentrated-liquidity-collect-all-dialog'
 import { V4ClaimFeesDialogContent } from '~evm/[chainId]/pool/_ui/v4-claim-fees-dialog'

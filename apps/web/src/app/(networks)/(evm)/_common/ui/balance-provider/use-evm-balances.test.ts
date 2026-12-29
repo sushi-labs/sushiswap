@@ -3,8 +3,7 @@
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { LowercaseMap } from 'sushi'
-import { EvmChainId, evmNativeAddress } from 'sushi/evm'
-import type { Address } from 'viem'
+import { type EvmAddress, EvmChainId, evmNativeAddress } from 'sushi/evm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Provider, ProviderChainState, UseBalancesReturn } from './types'
 
@@ -16,7 +15,7 @@ vi.mock('./balance-provider', () => ({
 
 import { useEvmBalances } from './use-evm-balances'
 
-const tokenAddresses: Address[] = [evmNativeAddress]
+const tokenAddresses: EvmAddress[] = [evmNativeAddress]
 
 function createChain(): ProviderChainState {
   return {
@@ -27,7 +26,7 @@ function createChain(): ProviderChainState {
       message: 'RPC unavailable',
       timestamp: Date.now(),
     },
-    activeTokens: new LowercaseMap<Address, number>(),
+    activeTokens: new LowercaseMap<EvmAddress, number>(),
     balanceMap: new LowercaseMap(),
   }
 }

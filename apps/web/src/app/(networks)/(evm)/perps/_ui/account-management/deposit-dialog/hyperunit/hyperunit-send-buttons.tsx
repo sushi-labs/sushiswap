@@ -91,7 +91,7 @@ export function EvmNativeSendButton({
 
   const onClick = useCallback(async () => {
     const hash = await sendTransactionAsync({
-      to: depositAddress as EvmAddress,
+      to: depositAddress,
       value: amount,
     })
     const promise = client.waitForTransactionReceipt({ hash })
@@ -141,7 +141,7 @@ export function EvmTokenSendButton({
       address: tokenAddress,
       abi: erc20Abi_transfer,
       functionName: 'transfer',
-      args: [depositAddress as EvmAddress, amount],
+      args: [depositAddress, amount],
     })
     const promise = client.waitForTransactionReceipt({ hash })
     emitEvmSendToast({

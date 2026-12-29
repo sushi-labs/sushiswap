@@ -20,11 +20,11 @@ import {
   SelectPrimitive,
 } from '@sushiswap/ui'
 import { useEffect, useState } from 'react'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import type { EvmChainId, EvmCurrency } from 'sushi/evm'
 import { isSvmChainId, type SvmChainId } from 'sushi/svm'
-import type { Address } from 'viem'
-import { useBytecode, useConnection } from 'wagmi'
+import { useBytecode } from 'wagmi'
 import { getTokenPermitId } from '../../hooks/approvals/hooks/token-permit-id'
 import {
   ApprovalState,
@@ -87,7 +87,7 @@ function _ApproveERC20WithPermit({
 }: ApproveERC20WithPermitProps<EvmChainId>) {
   const [approvalType, setApprovalType] = useState(ApprovalType.Permit)
 
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   const { data: bytecode } = useBytecode({
     address,

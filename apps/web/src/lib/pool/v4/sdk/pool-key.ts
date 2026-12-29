@@ -45,7 +45,7 @@ const HOOKS_REGISTRATION_MASK = 0xffffn
 /** The address the pool manager knows a currency by; native is the zero address. */
 export function getSushiSwapV4CurrencyAddress(
   currency: EvmCurrency,
-): EvmAddress {
+): EvmAddress<'n'> {
   return currency.type === 'native' ? zeroAddress : currency.address
 }
 
@@ -55,8 +55,8 @@ export function sushiSwapV4CurrencySortsBefore(
   b: EvmCurrency,
 ): boolean {
   invariant(a.chainId === b.chainId, 'CHAIN_IDS')
-  const addressA = getSushiSwapV4CurrencyAddress(a).toLowerCase()
-  const addressB = getSushiSwapV4CurrencyAddress(b).toLowerCase()
+  const addressA = getSushiSwapV4CurrencyAddress(a)
+  const addressB = getSushiSwapV4CurrencyAddress(b)
   invariant(addressA !== addressB, 'ADDRESSES')
   return addressA < addressB
 }

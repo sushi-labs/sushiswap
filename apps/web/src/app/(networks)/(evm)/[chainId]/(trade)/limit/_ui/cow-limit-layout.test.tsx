@@ -19,7 +19,6 @@ vi.mock('next/navigation', () => ({
   usePathname: () => window.location.pathname,
   useSearchParams: () => new URLSearchParams(window.location.search),
 }))
-vi.mock('wagmi', () => ({ useConnection: () => ({}) }))
 vi.mock('src/lib/wallet/hooks/use-account', () => ({
   useAccount: () => undefined,
 }))

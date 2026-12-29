@@ -1,8 +1,7 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { isZapSupportedChainId } from 'src/config'
 import { type Percent, sz } from 'sushi'
-import type { EvmChainId } from 'sushi/evm'
-import type { Address } from 'viem'
+import type { EvmAddress, EvmChainId } from 'sushi/evm'
 import * as z from 'zod'
 
 const txSchema = z.object({
@@ -15,9 +14,9 @@ const txSchema = z.object({
 type Route = {
   action: string
   protocol: string
-  tokenIn: Address[]
-  tokenOut: Address[]
-  primary?: Address
+  tokenIn: EvmAddress[]
+  tokenOut: EvmAddress[]
+  primary?: EvmAddress
   internalRoutes?: Route[][]
 }
 
@@ -25,9 +24,9 @@ const routeSchema: z.ZodType<Route> = z.lazy(() =>
   z.object({
     action: z.string(),
     protocol: z.string(),
-    tokenIn: z.array(z.custom<Address>()),
-    tokenOut: z.array(z.custom<Address>()),
-    primary: z.custom<Address>().optional(),
+    tokenIn: z.array(z.custom<EvmAddress>()),
+    tokenOut: z.array(z.custom<EvmAddress>()),
+    primary: z.custom<EvmAddress>().optional(),
     internalRoutes: z.array(z.array(routeSchema)).optional(),
   }),
 )
@@ -51,11 +50,11 @@ export type V2ZapResponse = Omit<
 
 type UseV2ZapParams = {
   chainId: EvmChainId
-  fromAddress: Address | undefined
-  receiver?: Address
+  fromAddress: EvmAddress | undefined
+  receiver?: EvmAddress
   amountIn: string | string[]
-  tokenIn: Address | Address[]
-  tokenOut: (Address | Address[]) | undefined
+  tokenIn: EvmAddress<'n'> | EvmAddress<'n'>[]
+  tokenOut: (EvmAddress<'n'> | EvmAddress<'n'>[]) | undefined
   slippage: Percent
   query?: Omit<UseQueryOptions<V2ZapResponse>, 'queryKey' | 'queryFn'>
 }

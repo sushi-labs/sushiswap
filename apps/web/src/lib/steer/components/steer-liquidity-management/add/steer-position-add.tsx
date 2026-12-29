@@ -24,6 +24,7 @@ import { Network } from 'src/lib/wagmi/systems/checker/network'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { StockTokenRegion } from 'src/lib/wagmi/systems/checker/stock-token-region'
 import { Success } from 'src/lib/wagmi/systems/checker/success'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount } from 'sushi'
 import {
   type EvmCurrency,
@@ -31,7 +32,6 @@ import {
   isEvmWNativeSupported,
   WNATIVE,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import {
   useSteerPositionAddActions,
   useSteerPositionAddDerivedInfo,

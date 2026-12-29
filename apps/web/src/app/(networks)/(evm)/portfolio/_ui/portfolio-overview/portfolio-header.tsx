@@ -11,6 +11,7 @@ import {
   TooltipTrigger,
 } from '@sushiswap/ui'
 import type { ReactElement, ReactNode } from 'react'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { shortenAddress } from 'sushi'
 import { PortfolioCurrencySelector } from './portfolio-currency-selector'
 
@@ -56,9 +57,9 @@ export function PortfolioHeader({
                         aria-label={
                           isCopied ? 'Address copied' : 'Copy wallet address'
                         }
-                        onClick={() => setCopied(address)}
+                        onClick={() => setCopied(getDisplayAddress(address))}
                       >
-                        {shortenAddress(address)}
+                        {shortenAddress(getDisplayAddress(address))}
                         {isCopied ? (
                           <CheckIcon className="size-3.5" />
                         ) : (

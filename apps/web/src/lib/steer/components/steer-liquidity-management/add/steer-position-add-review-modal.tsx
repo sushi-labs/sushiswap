@@ -30,16 +30,12 @@ import {
 } from 'src/lib/transaction-dialog'
 import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, formatUSD, subtractSlippage } from 'sushi'
 import { getEvmChainById } from 'sushi/evm'
-import {
-  type Address,
-  type SendTransactionReturnType,
-  UserRejectedRequestError,
-} from 'viem'
+import { type SendTransactionReturnType, UserRejectedRequestError } from 'viem'
 import {
   type UseSimulateContractParameters,
-  useConnection,
   usePublicClient,
   useSimulateContract,
   useWriteContract,
@@ -186,7 +182,7 @@ export const SteerPositionAddReviewModal: FC<
       chainId: vault.chainId,
       functionName: 'deposit',
       args: [
-        vault.address as Address,
+        vault.address,
         parsedAmounts.CURRENCY_A.amount,
         parsedAmounts.CURRENCY_B.amount,
         subtractSlippage(parsedAmounts.CURRENCY_A, slippagePercent.toNumber())

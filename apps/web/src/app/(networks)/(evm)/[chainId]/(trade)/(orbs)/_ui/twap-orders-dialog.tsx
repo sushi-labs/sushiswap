@@ -50,6 +50,7 @@ import {
   useDialog,
 } from 'src/lib/transaction-dialog'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import {
   type EvmAddress,
   type EvmChainId,
@@ -57,8 +58,7 @@ import {
   EvmNative,
   shortenHash,
 } from 'sushi/evm'
-import { type Address, type Hex, zeroAddress } from 'viem'
-import { useConnection } from 'wagmi'
+import { type Hex, zeroAddress } from 'viem'
 import { useDerivedStateSimpleSwap } from '../../swap/_ui/derivedstate-simple-swap-provider'
 import { getTwapOrderTitle } from './helper'
 import { TwapCancelOrderButton } from './twap-cancel-order-button'
@@ -494,7 +494,7 @@ const TwapOrderDialogContent = ({
                       valueClassName="text-muted-foreground"
                     />
                     <TwapOrderDetails.Recipient
-                      recipient={selectedOrder.recipient as Address}
+                      recipient={selectedOrder.recipient as EvmAddress}
                       chainId={chainId}
                       valueClassName="text-muted-foreground hover:underline"
                     />
@@ -641,12 +641,12 @@ const TwapOrderCard = ({
 }) => {
   const { data: token0 } = useTokenWithCache({
     chainId,
-    address: order.srcTokenAddress as Address,
+    address: order.srcTokenAddress as EvmAddress,
   })
 
   const { data: _token1 } = useTokenWithCache({
     chainId,
-    address: order.dstTokenAddress as Address,
+    address: order.dstTokenAddress as EvmAddress,
     enabled: order.dstTokenAddress !== zeroAddress,
   })
 
@@ -710,7 +710,7 @@ const TwapOrderCard = ({
 }
 
 export const TwapOrdersDialogTriggerButton = () => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   return (
     <TwapOrdersDialog>
       <DialogTrigger asChild>

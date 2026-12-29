@@ -25,13 +25,15 @@ const mocks = vi.hoisted(() => ({
   simulate: vi.fn(() => ({ isError: false })),
   waitForTransactionReceipt: vi.fn(),
 }))
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({
     address: mocks.connected
       ? '0x0000000000000000000000000000000000000001'
       : undefined,
     chain: mocks.connected ? { id: EvmChainId.ROBINHOOD } : undefined,
   }),
+}))
+vi.mock('wagmi', () => ({
   useCall: mocks.simulate,
   usePublicClient: () => ({
     waitForTransactionReceipt: mocks.waitForTransactionReceipt,

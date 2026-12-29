@@ -2,9 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { createConfig, getBalance } from '@wagmi/core'
-import { EvmChainId } from 'sushi/evm'
-import type { Address } from 'viem'
-import { useConnection } from 'wagmi'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
+import { type EvmAddress, EvmChainId } from 'sushi/evm'
 import { publicWagmiConfig } from '../../wagmi/config/public'
 
 const MAX_BALANCE_AMOUNT = 100000000000n // '0.0000001'
@@ -19,7 +18,7 @@ export const useSkaleEuropaFaucet = () => {
 
       const balance = await getBalance(config, {
         chainId: EvmChainId.SKALE_EUROPA,
-        address: address as Address,
+        address: address as EvmAddress,
       })
 
       if (balance.value > MAX_BALANCE_AMOUNT) return false

@@ -55,7 +55,7 @@ const timeframes = {
 
 interface PriceChartProps {
   chainId: SushiSwapChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
 }
 
 export function PriceChart({

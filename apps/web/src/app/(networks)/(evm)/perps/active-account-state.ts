@@ -1,12 +1,13 @@
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { truncateString } from 'sushi'
-import type { EvmAddress } from 'sushi/evm'
+import { type EvmAddress, isEvmAddress, normalizeEvmAddress } from 'sushi/evm'
 
 export type AccountType = 'vault' | 'master' | 'sub'
 
 export type ActiveAccount = {
-  address: EvmAddress
+  address: EvmAddress<'n'>
   type: AccountType
-  walletAddress: EvmAddress
+  walletAddress: EvmAddress<'n'>
   name: string
 }
 
@@ -21,18 +22,38 @@ function areAddressesEqual(
   return Boolean(left && right && left.toLowerCase() === right.toLowerCase())
 }
 
-export function getMasterAccount(address: EvmAddress): ActiveAccount {
+/** Selections persisted by earlier releases contain checksummed addresses. */
+export function normalizeActiveAccount(
+  activeAccount: ActiveAccount | null,
+): ActiveAccount | null {
+  if (
+    typeof activeAccount?.address !== 'string' ||
+    !isEvmAddress(activeAccount.address) ||
+    typeof activeAccount.walletAddress !== 'string' ||
+    !isEvmAddress(activeAccount.walletAddress)
+  ) {
+    return null
+  }
+
+  return {
+    ...activeAccount,
+    address: normalizeEvmAddress(activeAccount.address),
+    walletAddress: normalizeEvmAddress(activeAccount.walletAddress),
+  }
+}
+
+export function getMasterAccount(address: EvmAddress<'n'>): ActiveAccount {
   return {
     address,
     type: 'master',
     walletAddress: address,
-    name: truncateString(address, 10, 'middle'),
+    name: truncateString(getDisplayAddress(address), 10, 'middle'),
   }
 }
 
 export function reconcileActiveAccountWithWallet(
   activeAccount: ActiveAccount | null,
-  walletAddress: EvmAddress | undefined,
+  walletAddress: EvmAddress<'n'> | undefined,
 ): ActiveAccount | null {
   if (!walletAddress) {
     return null
@@ -55,8 +76,8 @@ export function reconcileActiveAccountWithWallet(
 
 export function reconcileActiveAccountWithAccounts(
   activeAccount: ActiveAccount | null,
-  walletAddress: EvmAddress | undefined,
-  accounts: readonly Pick<ActiveAccount, 'address' | 'type'>[],
+  walletAddress: EvmAddress<'n'> | undefined,
+  accounts: readonly { address: EvmAddress; type: AccountType }[],
 ): ActiveAccount | null {
   const account = reconcileActiveAccountWithWallet(activeAccount, walletAddress)
 
@@ -75,7 +96,7 @@ export function reconcileActiveAccountWithAccounts(
 
 export function reconcileActiveAccountWithLeaderVaults(
   activeAccount: ActiveAccount | null,
-  walletAddress: EvmAddress | undefined,
+  walletAddress: EvmAddress<'n'> | undefined,
   leaderVaults: readonly LeaderVault[],
 ): ActiveAccount | null {
   if (!walletAddress) {

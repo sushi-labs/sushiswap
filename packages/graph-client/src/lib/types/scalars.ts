@@ -23,7 +23,7 @@ export interface JSONObject {
 interface JSONArray extends Array<JSONValue> {}
 
 export type Scalars = {
-  EvmAddress: EvmAddress
+  EvmAddress: EvmAddress<'n'>
   PortfolioChainId: ChainId
   PortfolioTokenId: string
   StellarAccountAddress: StellarAccountAddress

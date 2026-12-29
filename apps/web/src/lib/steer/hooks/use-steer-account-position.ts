@@ -1,8 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo } from 'react'
 import { useWatchByInterval } from 'src/lib/wagmi/hooks/watch/use-watch-by-interval'
-import type { EvmID } from 'sushi/evm'
-import type { Address } from 'viem'
+import type { EvmAddress, EvmID } from 'sushi/evm'
 import { useReadContracts } from 'wagmi'
 import {
   getBalanceOfsContracts,
@@ -17,7 +16,7 @@ import {
 } from '../utils'
 
 interface UseSteerAccountPositions {
-  account: Address | undefined
+  account: EvmAddress | undefined
   vaultIds: EvmID[] | undefined
   enabled?: boolean
 }
@@ -163,7 +162,7 @@ export const useSteerAccountPositions = ({
 }
 
 interface UseSteerAccountPosition {
-  account: Address | undefined
+  account: EvmAddress | undefined
   vaultId: EvmID | undefined
   enabled?: boolean
 }

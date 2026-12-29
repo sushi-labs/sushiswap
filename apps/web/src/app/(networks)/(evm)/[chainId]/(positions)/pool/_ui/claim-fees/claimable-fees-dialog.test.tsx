@@ -62,12 +62,17 @@ const mocks = vi.hoisted(() => ({
   receiptStatus: 'pending' as 'pending' | 'success',
 }))
 
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-account', () => ({
+  useAccount: () => mocks.account,
+}))
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({
     address: mocks.account,
     isConnecting: false,
     chain: { id: EvmChainId.ETHEREUM },
   }),
+}))
+vi.mock('wagmi', () => ({
   useCall: () => ({ isError: false }),
   usePublicClient: () => ({ waitForTransactionReceipt: mocks.waitForReceipt }),
   useWaitForTransactionReceipt: mocks.useReceipt,

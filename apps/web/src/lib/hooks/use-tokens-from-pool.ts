@@ -23,15 +23,15 @@ export function getLiquidityTokenFromPool(pool: PoolId) {
 }
 
 export const getTokensFromPool = (pool: {
-  id: EvmID | EvmAddress
+  id: EvmID | EvmAddress<'n'>
   token0: {
-    address: EvmAddress
+    address: EvmAddress<'n'>
     name: string
     decimals: number
     symbol: string
   }
   token1: {
-    address: EvmAddress
+    address: EvmAddress<'n'>
     name: string
     decimals: number
     symbol: string
@@ -66,7 +66,7 @@ export const getTokensFromPool = (pool: {
     new EvmToken({
       address: pool.id.includes(':')
         ? getChainIdAddressFromId(pool.id as EvmID).address
-        : (pool.id as EvmAddress),
+        : (pool.id as EvmAddress<'n'>),
       name: 'SLP Token',
       decimals: 18,
       symbol: 'SLP',
@@ -82,15 +82,15 @@ export const getTokensFromPool = (pool: {
 }
 
 export const useTokensFromPool = (pool: {
-  id: EvmID | EvmAddress
+  id: EvmID | EvmAddress<'n'>
   token0: {
-    address: EvmAddress
+    address: EvmAddress<'n'>
     name: string
     decimals: number
     symbol: string
   }
   token1: {
-    address: EvmAddress
+    address: EvmAddress<'n'>
     name: string
     decimals: number
     symbol: string

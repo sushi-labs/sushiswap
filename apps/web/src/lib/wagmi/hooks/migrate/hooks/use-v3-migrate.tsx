@@ -10,8 +10,13 @@ import { useCallback, useMemo } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import type { Amount } from 'sushi'
-import type { EvmCurrency, EvmToken, SushiSwapV3FeeAmount } from 'sushi/evm'
-import { type Address, encodeFunctionData } from 'viem'
+import type {
+  EvmAddress,
+  EvmCurrency,
+  EvmToken,
+  SushiSwapV3FeeAmount,
+} from 'sushi/evm'
+import { encodeFunctionData } from 'viem'
 import {
   type UseSimulateContractParameters,
   usePublicClient,
@@ -25,10 +30,10 @@ import type { V3MigrateChainId } from '../types'
 
 interface UseV3Migrate {
   chainId: V3MigrateChainId
-  account: Address | undefined
+  account: EvmAddress | undefined
   enabled?: boolean
   args: {
-    pair: Address
+    pair: EvmAddress<'n'>
     liquidityToMigrate: Amount<EvmCurrency> | null | undefined
     percentageToMigrate: number
     token0: EvmToken | undefined
@@ -38,7 +43,7 @@ interface UseV3Migrate {
     tickUpper: number | undefined
     amount0Min: bigint | undefined
     amount1Min: bigint | undefined
-    recipient: Address | undefined
+    recipient: EvmAddress | undefined
     deadline: bigint | undefined
     refundAsETH: boolean
     noLiquidity: boolean | undefined
@@ -47,7 +52,7 @@ interface UseV3Migrate {
 }
 
 export const V3MigrateContractConfig = (chainId: V3MigrateChainId) => ({
-  address: V3MigrateAddress[chainId] as Address,
+  address: V3MigrateAddress[chainId] as EvmAddress,
   abi: V3Migrator,
 })
 
@@ -91,8 +96,8 @@ export const useV3Migrate = ({
                   abi: V3Migrator,
                   functionName: 'createAndInitializePoolIfNecessary',
                   args: [
-                    args.token0.address as Address,
-                    args.token1.address as Address,
+                    args.token0.address,
+                    args.token1.address,
                     args.fee,
                     args.sqrtPrice,
                   ],

@@ -2,12 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { shortenAddress } from 'sushi'
-import {
-  type EvmAddress,
-  getEvmChainById,
-  isEvmAddress,
-  isLaunchpadV2ChainId,
-} from 'sushi/evm'
+import { getEvmChainById, isEvmAddress, isLaunchpadV2ChainId } from 'sushi/evm'
 import {
   getLaunchpadCreatorDescription,
   getLaunchpadCreatorForSeo,
@@ -30,7 +25,7 @@ async function getCreatorFromParams(params: LaunchpadCreatorPageParams) {
     return null
   }
 
-  return { address: address as EvmAddress, chainId }
+  return { address, chainId }
 }
 
 export async function generateMetadata({

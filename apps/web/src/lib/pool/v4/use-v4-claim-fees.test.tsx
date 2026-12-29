@@ -41,9 +41,11 @@ vi.mock('@wagmi/core', () => ({
     address: mocks.changeWallet ? otherOwner : owner,
   }),
 }))
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
+  useConnection: () => wallet,
+}))
 vi.mock('wagmi', () => ({
   useConfig: () => ({}),
-  useConnection: () => wallet,
   usePublicClient: () => ({
     getBlock: mocks.getBlock,
     call: mocks.call,

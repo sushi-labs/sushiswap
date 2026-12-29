@@ -34,11 +34,13 @@ const mocks = vi.hoisted(() => ({
   loggerError: vi.fn(),
 }))
 
+vi.mock('src/lib/wallet/hooks/use-account', () => ({
+  useAccount: () => mocks.address,
+}))
 vi.mock('wagmi', async () => {
   const { useMutation } = await import('@tanstack/react-query')
 
   return {
-    useConnection: () => ({ address: mocks.address }),
     usePublicClient: ({ chainId }: { chainId: EvmChainId }) => ({
       waitForTransactionReceipt:
         chainId === EvmChainId.BASE ? mocks.waitOnBase : mocks.waitOnEthereum,

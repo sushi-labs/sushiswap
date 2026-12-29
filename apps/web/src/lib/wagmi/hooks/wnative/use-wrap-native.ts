@@ -6,14 +6,10 @@ import { useCallback, useMemo } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import { type EvmCurrency, weth9Abi_deposit } from 'sushi/evm'
-import {
-  useConnection,
-  usePublicClient,
-  useSimulateContract,
-  useWriteContract,
-} from 'wagmi'
+import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 
 interface UseWrapNativeParams {
@@ -27,7 +23,7 @@ export const useWrapNative = ({
   enabled = true,
   onConfirmed,
 }: UseWrapNativeParams) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const client = usePublicClient({ chainId: amount?.currency.chainId })
   const { refetchChain } = useRefetchBalances()
 

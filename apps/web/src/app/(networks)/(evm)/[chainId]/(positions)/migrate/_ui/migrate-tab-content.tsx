@@ -11,8 +11,8 @@ import {
 } from '@sushiswap/ui'
 import type { FC } from 'react'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { isSushiSwapV3ChainId, type SushiSwapV2ChainId } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { PositionCard, PositionCardSkeleton } from './position-card'
 import { PositionCardList } from './position-card-list'
 

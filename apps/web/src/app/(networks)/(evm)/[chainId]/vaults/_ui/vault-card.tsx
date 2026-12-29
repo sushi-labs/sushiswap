@@ -7,7 +7,6 @@ import { buttonVariants, Card, classNames, LinkInternal } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
 import type { RobinhoodStockToken } from 'src/lib/robinhood/stock-tokens'
 import { formatPercent, formatUSD } from 'sushi'
-import { SushiSwapProtocol } from 'sushi/evm'
 import { APRHoverCard } from '~evm/[chainId]/_ui/apr-hover-card'
 import { getVaultHref, getVaultIdentity } from '../_lib/vaults'
 import { VaultIdentityIcon } from './vault-identity-icon'
@@ -94,19 +93,7 @@ function VaultCardMetrics({ vault }: { vault: Vault }): ReactElement {
   return (
     <div className="col-span-2 flex flex-wrap gap-x-6 gap-y-1 md:col-span-1 md:gap-x-4 xl:gap-x-10">
       <div className="flex items-center gap-1.5 md:min-w-[5rem] md:flex-col md:items-start">
-        <APRHoverCard
-          pool={{
-            id: vault.id,
-            address: vault.poolAddress,
-            chainId: vault.chainId,
-            protocol: SushiSwapProtocol.SUSHISWAP_V3,
-            feeApr1d: vault.feeApr1d,
-            incentiveApr: vault.incentiveApr,
-            isIncentivized: vault.isIncentivized,
-            wasIncentivized: vault.wasIncentivized,
-          }}
-          smartPoolAPR={vault.stakedApr1d}
-        >
+        <APRHoverCard pool={vault} smartPoolAPR={vault.stakedApr1d}>
           <button
             type="button"
             aria-label="Estimated APR breakdown"

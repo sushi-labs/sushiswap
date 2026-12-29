@@ -10,6 +10,7 @@ import {
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
 import {
   currencyFromShortCurrencyName,
+  type EvmAddress,
   EvmChainId,
   type EvmCurrency,
   EvmNative,
@@ -20,7 +21,7 @@ import {
   type SushiSwapV3ChainId,
   SushiSwapV3FeeAmount,
 } from 'sushi/evm'
-import { type Address, isAddress } from 'viem'
+import { isAddress } from 'viem'
 import * as z from 'zod'
 import { getFeeOptions, isFeeTierEnabled } from './fee-tier-config'
 import { usePoolFormSearchParams } from './use-pool-form-search-params'
@@ -127,14 +128,14 @@ export const ConcentratedLiquidityURLStateProvider: FC<
   const { data: tokenFrom, isInitialLoading: isTokenFromLoading } =
     useTokenWithCache({
       chainId: _chainId,
-      address: fromCurrency as Address,
+      address: fromCurrency as EvmAddress,
       enabled: isAddress(fromCurrency, { strict: false }),
     })
 
   const { data: tokenTo, isInitialLoading: isTokenToLoading } =
     useTokenWithCache({
       chainId: _chainId,
-      address: toCurrency as Address,
+      address: toCurrency as EvmAddress,
       enabled: isAddress(toCurrency, { strict: false }),
     })
 

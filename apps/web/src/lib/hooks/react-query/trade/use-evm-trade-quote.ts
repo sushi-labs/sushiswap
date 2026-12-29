@@ -20,7 +20,7 @@ import { EVM_TRADE_GAS_MARGIN_PERCENT } from './evm-trade-gas-margin'
 import type { UseEvmTradeParams, UseEvmTradeQuerySelect } from './types'
 import { tradeValidator02 } from './validator02'
 
-const excludePoolsByToken: Partial<Record<EvmID<true>, EvmAddress[]>> = {
+const excludePoolsByToken: Partial<Record<EvmID<true>, EvmAddress<'n'>[]>> = {
   '1:0x9ea3b5b4ec044b70375236a281986106457b20ef': [
     '0x7d7e813082ef6c143277c71786e5be626ec77b20',
   ],

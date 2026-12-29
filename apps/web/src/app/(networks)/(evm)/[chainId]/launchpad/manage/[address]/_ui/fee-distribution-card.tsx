@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import type { LaunchpadV2ChainId } from 'sushi/evm'
 import { formatRawAmount, shortenAddress } from '../../../_lib/format'
+import type { ManagedLaunchpadToken } from '../../../_providers/provider-types'
 import type { DistributionPreview } from '../../../_providers/sushi-v2/contract'
 import {
   getSushiV2FeeRoutes,
@@ -11,7 +12,6 @@ import {
   type SushiV2FeeDestination,
 } from '../../../_providers/sushi-v2/contract'
 import { LaunchpadCard } from '../../../_ui/_common/launchpad-card'
-import type { LaunchpadToken } from '../../../types'
 
 const DESTINATION_LABELS = {
   SUSHI: 'Sushi',
@@ -37,7 +37,7 @@ export function FeeDistributionCard({
   error,
   onDistribute,
 }: {
-  token: LaunchpadToken
+  token: ManagedLaunchpadToken
   chainId: LaunchpadV2ChainId
   preview: DistributionPreview | null
   isSimulating: boolean

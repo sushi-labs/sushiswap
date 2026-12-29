@@ -26,6 +26,7 @@ import {
 import { useLeadingVaults } from 'src/lib/perps/info/use-leading-vaults'
 import { useSubAccounts } from 'src/lib/perps/info/use-sub-accounts'
 import { useAccount } from 'src/lib/wallet'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { truncateString } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
 import { useActiveAccountState } from '../../active-account-provider'
@@ -66,7 +67,7 @@ export const ActiveAccountSelector = () => {
     if (address) {
       accountOptions.push({
         label: 'Master',
-        name: truncateString(address, 10, 'middle'),
+        name: truncateString(getDisplayAddress(address), 10, 'middle'),
         address: address,
         icon: <WalletIcon className="w-4 h-4 text-perps-muted" />,
         type: 'master',
@@ -190,11 +191,11 @@ export const ActiveAccountSelector = () => {
                 <div
                   onKeyDown={(e) => {
                     e.stopPropagation()
-                    staticCopy(option.address)
+                    staticCopy(getDisplayAddress(option.address))
                   }}
                   onClick={(e) => {
                     e.stopPropagation()
-                    staticCopy(option.address)
+                    staticCopy(getDisplayAddress(option.address))
                   }}
                 >
                   {isCopied ? (

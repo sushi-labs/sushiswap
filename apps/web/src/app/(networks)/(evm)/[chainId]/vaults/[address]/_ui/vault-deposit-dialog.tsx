@@ -16,6 +16,7 @@ import {
   SteerPositionAdd,
   SteerPositionAddProvider,
 } from 'src/lib/steer/components/steer-liquidity-management/add'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { type Amount, formatUSD, shortenAddress } from 'sushi'
 import { type EvmChainId, type EvmCurrency, getEvmChainById } from 'sushi/evm'
@@ -34,7 +35,8 @@ export function VaultDepositDialog({
   pair,
   icon,
 }: VaultActionIdentity): ReactNode {
-  const address = useAccount('evm')
+  const account = useAccount('evm')
+  const address = account && getDisplayAddress(account)
   const chainName = getEvmChainById(vault.chainId).name
   const searchParams = useSearchParams()
   const open = searchParams?.get('action') === 'deposit' && !vault.isDeprecated

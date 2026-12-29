@@ -67,8 +67,8 @@ export function getV4CreationPoolKey({
     return undefined
   }
 
-  const addressA = getSushiSwapV4CurrencyAddress(currencyA).toLowerCase()
-  const addressB = getSushiSwapV4CurrencyAddress(currencyB).toLowerCase()
+  const addressA = getSushiSwapV4CurrencyAddress(currencyA)
+  const addressB = getSushiSwapV4CurrencyAddress(currencyB)
   if (
     addressA === addressB ||
     (addressA === zeroAddress && currencyA.isToken) ||

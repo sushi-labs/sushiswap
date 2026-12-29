@@ -4,9 +4,9 @@ import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useCallback, useMemo, useState } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import type { SendTransactionReturnType } from 'viem'
 import {
-  useConnection,
   usePublicClient,
   useReadContract,
   useSimulateContract,

@@ -12,7 +12,7 @@ import {
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
 import type { ColumnDef } from '@tanstack/react-table'
 import { formatPercent, formatUSD } from 'sushi'
-import { type EvmID, SushiSwapProtocol, unwrapEvmToken } from 'sushi/evm'
+import { SushiSwapProtocol, unwrapEvmToken } from 'sushi/evm'
 import { APRHoverCard } from '~evm/[chainId]/_ui/apr-hover-card'
 import { ProtocolBadge } from '~evm/[chainId]/_ui/protocol-badge'
 import type { SteerAccountPositionExtended } from '../../hooks'
@@ -175,16 +175,7 @@ export const STEER_APR_COLUMN: ColumnDef<
   cell: (props) => {
     return (
       <APRHoverCard
-        pool={{
-          id: props.row.original.id as EvmID,
-          address: props.row.original.vault.poolAddress,
-          chainId: props.row.original.vault.chainId,
-          protocol: SushiSwapProtocol.SUSHISWAP_V3,
-          feeApr1d: props.row.original.vault.feeApr1d,
-          incentiveApr: props.row.original.vault.incentiveApr,
-          isIncentivized: props.row.original.vault.isIncentivized,
-          wasIncentivized: props.row.original.vault.wasIncentivized,
-        }}
+        pool={props.row.original.vault}
         smartPoolAPR={props.row.original.vault.stakedApr1d}
       >
         <span className="underline decoration-dotted underline-offset-2">

@@ -125,9 +125,9 @@ export class SushiSwapV4Pool {
   }): SushiSwapV4Pool {
     const [currency0, currency1] = sortSushiSwapV4Currencies(...currencies)
     invariant(
-      getSushiSwapV4CurrencyAddress(currency0).toLowerCase() ===
+      getSushiSwapV4CurrencyAddress(currency0) ===
         poolKey.currency0.toLowerCase() &&
-        getSushiSwapV4CurrencyAddress(currency1).toLowerCase() ===
+        getSushiSwapV4CurrencyAddress(currency1) ===
           poolKey.currency1.toLowerCase(),
       'CURRENCIES',
     )

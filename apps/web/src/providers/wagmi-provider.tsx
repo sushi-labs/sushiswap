@@ -4,6 +4,7 @@ import { faro } from '@grafana/faro-web-sdk'
 import { type FC, type ReactNode, useEffect } from 'react'
 import { WagmiStoreVersionCheck } from 'src/lib/wagmi/components/wagmi-store-version-check'
 import { getWagmiConfig } from 'src/lib/wagmi/config'
+// biome-ignore lint/style/noRestrictedImports: these trackers render above WalletProvider
 import { WagmiProvider as _WagmiProvider, useConnection } from 'wagmi'
 import { QueryClientProvider } from './query-client-provider'
 

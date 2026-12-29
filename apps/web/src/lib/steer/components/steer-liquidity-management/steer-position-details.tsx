@@ -12,9 +12,9 @@ import {
 } from '@sushiswap/ui'
 import { type FC, type ReactNode, useMemo } from 'react'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, formatUSD } from 'sushi'
 import { EvmToken } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { useTokenAmountDollarValues } from '../../../../lib/hooks'
 import { useSteerAccountPosition } from '../../hooks'
 
@@ -31,7 +31,7 @@ export const SteerPositionDetails: FC<SteerPositionDetails> = ({
   emptyState,
   unavailableState,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { data: position, isLoading: isPositionLoading } =
     useSteerAccountPosition({
       account: address,

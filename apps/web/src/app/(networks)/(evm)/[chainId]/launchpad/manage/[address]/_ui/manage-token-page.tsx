@@ -27,6 +27,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { Checker } from 'src/lib/wagmi/systems/checker'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import {
   type EvmAddress,
   getEvmChainById,
@@ -35,7 +36,6 @@ import {
 import { isAddress, isAddressEqual } from 'viem'
 import {
   useBytecode,
-  useConnection,
   usePublicClient,
   useReadContract,
   useSignTypedData,
@@ -110,7 +110,7 @@ export function ManageTokenPage({
   initialToken,
 }: {
   chainId: LaunchpadV2ChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
   initialToken: LaunchpadToken
 }) {
   const chainKey = getEvmChainById(chainId).key
@@ -283,7 +283,7 @@ export function ManageTokenPage({
 
   async function writeSushiV2Management(
     functionName: 'setFeeDisposition' | 'setFeeReceiver' | 'transferCreator',
-    args: readonly [EvmAddress, number | EvmAddress],
+    args: readonly [EvmAddress<'n'>, number | EvmAddress],
   ): Promise<void> {
     if (!connectedAddress || !publicClient || !token || !isSushiV2) {
       throw new Error('Connect your wallet to manage this launch')

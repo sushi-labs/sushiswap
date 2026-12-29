@@ -7,6 +7,7 @@ import { TOAST_AUTOCLOSE_TIME } from 'src/lib/constants'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import { type EvmAddress, type EvmCurrency, erc20Abi_approve } from 'sushi/evm'
 import {
@@ -14,12 +15,7 @@ import {
   maxUint256,
   type SendTransactionReturnType,
 } from 'viem'
-import {
-  useConnection,
-  usePublicClient,
-  useSimulateContract,
-  useWriteContract,
-} from 'wagmi'
+import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import {
   type ERC20ApproveABI,
   type ERC20ApproveArgs,
@@ -51,7 +47,7 @@ export const useTokenApproval = ({
   approveMax,
   variant = 'default',
 }: UseTokenApprovalParams) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const [pending, setPending] = useState(false)
   const client = usePublicClient()
   const {

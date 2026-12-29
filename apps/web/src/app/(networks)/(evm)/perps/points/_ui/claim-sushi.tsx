@@ -18,11 +18,11 @@ import { extractGraphQLErrorMessage } from 'src/lib/perps/sushi-referral'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import { useAccount } from 'src/lib/wallet'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { formatNumber } from 'sushi'
 import { type EvmAddress, SUSHI } from 'sushi/evm'
 import { zeroAddress } from 'viem'
 import {
-  useConnection,
   usePublicClient,
   useReadContracts,
   useSimulateContract,

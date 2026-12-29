@@ -6,19 +6,20 @@ import {
   LowercaseMap,
   withoutScientificNotation,
 } from 'sushi'
-import { type Address, parseUnits } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
+import { parseUnits } from 'viem'
 
-const hydrate = (data: Record<Address, number>) => {
-  const chainPriceMap = new Map<ChainId, LowercaseMap<Address, Fraction>>()
+const hydrate = (data: Record<EvmAddress, number>) => {
+  const chainPriceMap = new Map<ChainId, LowercaseMap<EvmAddress, Fraction>>()
 
   Object.entries(data).forEach(([chainId, addresses]) => {
-    const priceMap = new LowercaseMap<Address, Fraction>()
+    const priceMap = new LowercaseMap<EvmAddress, Fraction>()
 
     Object.entries(addresses).forEach(([address, _price]) => {
       const price = withoutScientificNotation(_price.toFixed(18))
       if (typeof price !== 'undefined') {
         priceMap.set(
-          address as Address,
+          address as EvmAddress,
           new Fraction({
             numerator: parseUnits(price, 18).toString(),
             denominator: parseUnits('1', 18).toString(),

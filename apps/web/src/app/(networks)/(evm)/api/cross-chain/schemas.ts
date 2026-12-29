@@ -140,8 +140,8 @@ export function isSushiToSushi({
   const toSushi = SUSHI?.[_toChainId]
 
   return (
-    fromSushi?.address.toLowerCase() === fromTokenAddress.toLowerCase() &&
-    toSushi?.address.toLowerCase() === toTokenAddress.toLowerCase()
+    fromSushi?.address === fromTokenAddress.toLowerCase() &&
+    toSushi?.address === toTokenAddress.toLowerCase()
   )
 }
 

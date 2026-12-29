@@ -8,6 +8,7 @@ import {
 } from '@sushiswap/telemetry'
 import { classNames, Explainer, SkeletonText } from '@sushiswap/ui'
 import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatUSD, getChainById, Price, shortenAddress } from 'sushi'
 import { useDetailsInteractionTracker } from '../../../_ui/details-interaction-tracker-provider'
@@ -181,7 +182,7 @@ export function LayerZeroTradeStats(): ReactNode {
               'transition-all flex gap-1 items-center',
             )}
           >
-            {shortenAddress(recipient)}
+            {shortenAddress(getDisplayAddress(recipient))}
           </a>
         </div>
       ) : null}

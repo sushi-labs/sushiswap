@@ -28,10 +28,12 @@ function Passthrough({ children }: PropsWithChildren) {
   return children
 }
 
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
+  useConnection: () => ({ address: account, chain: { id: chainId } }),
+}))
 vi.mock('wagmi', async () => {
   const { useMutation } = await import('@tanstack/react-query')
   return {
-    useConnection: () => ({ address: account, chain: { id: chainId } }),
     usePublicClient: () => ({
       waitForTransactionReceipt: mocks.waitForReceipt,
     }),

@@ -15,10 +15,10 @@ import {
   useDialog,
 } from 'src/lib/transaction-dialog'
 import { Checker } from 'src/lib/wagmi/systems/checker'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import type { EvmAddress, EvmCurrency } from 'sushi/evm'
 import { isAddressEqual } from 'viem'
-import { useConnection } from 'wagmi'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { ClaimFeesReview } from '~evm/_ui/claim-fees-review'
 
@@ -49,7 +49,7 @@ export function V4ClaimFeesDialogContent({
 }: V4ClaimFeesDialogProps): ReactElement {
   const { open: isReviewOpen } = useDialog(DialogType.Review)
   const { open: isConfirmOpen } = useDialog(DialogType.Confirm)
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const wrongWallet = Boolean(
     address && owner && !isAddressEqual(address, owner),
   )

@@ -49,6 +49,7 @@ import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { usePermit2PermitBatch } from 'src/lib/wagmi/hooks/approvals/hooks/use-permit2-permit-batch'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, formatPercent, type Percent, shortenAddress } from 'sushi'
 import {
   type EvmCurrency,
@@ -69,12 +70,7 @@ import {
   type SendTransactionReturnType,
   zeroAddress,
 } from 'viem'
-import {
-  useConfig,
-  useConnection,
-  usePublicClient,
-  useSendTransaction,
-} from 'wagmi'
+import { useConfig, usePublicClient, useSendTransaction } from 'wagmi'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import type { V4DerivedMintInfo } from './use-v4-derived-mint-info'

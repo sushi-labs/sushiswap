@@ -17,6 +17,7 @@ import type { SendTransactionReturnType } from '@wagmi/core'
 import { useRouter } from 'next/navigation'
 import type { GetServicesErc20DepositsConfig200Response } from 'node_modules/@sushiswap/styro-client/dist/generated'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { SidebarProvider } from 'src/app/(networks)/_ui/sidebar'
 import { useStyroClient } from 'src/app/portal/_common/ui/auth-provider/auth-provider'
 import { logger } from 'src/lib/logger'
 import { getNetworkName } from 'src/lib/network'
@@ -28,15 +29,21 @@ import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Guard } from 'src/lib/wagmi/systems/checker/guard'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { useSwitchChain } from 'src/lib/wallet/namespaces/evm/hooks/use-switch-chain'
-import { WagmiProvider } from 'src/providers/wagmi-provider'
+import { WalletProvider } from 'src/providers/wallet-provider'
 import { Amount, shortenAddress } from 'sushi'
-import { type EvmChainId, EvmToken, erc20Abi_transfer } from 'sushi/evm'
-import type { Address, Hex } from 'viem'
+import {
+  type EvmAddress,
+  type EvmChainId,
+  EvmToken,
+  erc20Abi_transfer,
+} from 'sushi/evm'
+import type { Hex } from 'viem'
 import { encodePacked } from 'viem/utils'
 import {
   useChainId,
-  useConnection,
   useDisconnect,
   usePublicClient,
   useSimulateContract,
@@ -64,14 +71,14 @@ function useErc20BillingServiceConfig() {
           chainId: chain.chainId as EvmChainId,
           stables: chain.stables.reduce(
             (acc, token) => {
-              acc[token.address.toLowerCase() as Address] = new EvmToken({
+              acc[token.address.toLowerCase()] = new EvmToken({
                 ...token,
                 chainId: chain.chainId as EvmChainId,
               })
 
               return acc
             },
-            {} as Record<Address, EvmToken>,
+            {} as Record<EvmAddress, EvmToken>,
           ),
         })),
       }),
@@ -86,7 +93,7 @@ function Deposit({
   amount,
   onTxConfirmed,
 }: {
-  treasury: Address
+  treasury: EvmAddress
   teamId: string
   amount: Amount<EvmToken>
   onTxConfirmed: (txData: TxData) => void
@@ -270,7 +277,9 @@ function DepositTab({
                 address ? 'bg-green-500' : 'bg-red-500',
               )}
             />
-            <span>{address ? shortenAddress(address) : 'None'}</span>
+            <span>
+              {address ? shortenAddress(getDisplayAddress(address)) : 'None'}
+            </span>
           </span>
           {address && (
             <span
@@ -449,18 +458,20 @@ export function Crypto({ teamId }: { teamId: string }) {
   const [txData, setTxData] = useState<TxData | undefined>()
 
   return (
-    <WagmiProvider>
+    <WalletProvider>
       <Tabs value={tab}>
         <TabsContent value="deposit">
           <BalanceProvider>
             <PriceProvider>
-              <DepositTab
-                teamId={teamId}
-                onTxConfirmed={(txData) => {
-                  setTxData(txData)
-                  setTab('wait')
-                }}
-              />
+              <SidebarProvider>
+                <DepositTab
+                  teamId={teamId}
+                  onTxConfirmed={(txData) => {
+                    setTxData(txData)
+                    setTab('wait')
+                  }}
+                />
+              </SidebarProvider>
             </PriceProvider>
           </BalanceProvider>
         </TabsContent>
@@ -468,6 +479,6 @@ export function Crypto({ teamId }: { teamId: string }) {
           {txData && <WaitTab txData={txData} />}
         </TabsContent>
       </Tabs>
-    </WagmiProvider>
+    </WalletProvider>
   )
 }

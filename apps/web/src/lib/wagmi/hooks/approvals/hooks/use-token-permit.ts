@@ -4,10 +4,16 @@ import type { TTLStorageKey } from '@sushiswap/hooks'
 import { createErrorToast } from '@sushiswap/notifications'
 import { useCallback, useMemo, useState } from 'react'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import type { Amount } from 'sushi'
-import { EvmChainId, type EvmCurrency, eip2612Abi_nonces } from 'sushi/evm'
-import { type Address, hexToSignature } from 'viem'
-import { useConnection, useReadContract, useSignTypedData } from 'wagmi'
+import {
+  type EvmAddress,
+  EvmChainId,
+  type EvmCurrency,
+  eip2612Abi_nonces,
+} from 'sushi/evm'
+import { hexToSignature } from 'viem'
+import { useReadContract, useSignTypedData } from 'wagmi'
 import {
   useApprovedActions,
   useSignature,
@@ -58,7 +64,7 @@ const PERMIT_ALLOWED_TYPE = [
 ]
 
 interface UseTokenPermitParams {
-  spender: Address | undefined
+  spender: EvmAddress | undefined
   amount: Amount<EvmCurrency> | undefined
   enabled?: boolean
   permitInfo: PermitInfo

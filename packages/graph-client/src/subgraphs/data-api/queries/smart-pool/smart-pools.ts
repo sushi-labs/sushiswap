@@ -2,7 +2,6 @@ import type { VariablesOf } from 'gql.tada'
 
 import { type RequestOptions, request } from 'src/lib/request.js'
 import type { EvmChainId, EvmID } from 'sushi/evm'
-import type { Address } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
@@ -82,7 +81,7 @@ export async function getSmartPools(
       strategy: pool.strategy,
       token0: {
         id: pool.token0.id as EvmID,
-        address: pool.token0.address as Address,
+        address: pool.token0.address,
         chainId: pool.token0.chainId as EvmChainId,
         decimals: pool.token0.decimals,
         name: pool.token0.name,
@@ -90,7 +89,7 @@ export async function getSmartPools(
       },
       token1: {
         id: pool.token1.id as EvmID,
-        address: pool.token1.address as Address,
+        address: pool.token1.address,
         chainId: pool.token1.chainId as EvmChainId,
         decimals: pool.token1.decimals,
         name: pool.token1.name,

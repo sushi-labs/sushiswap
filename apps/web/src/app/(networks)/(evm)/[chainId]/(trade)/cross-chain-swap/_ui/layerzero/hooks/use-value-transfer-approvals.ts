@@ -31,8 +31,7 @@ export function getValueTransferApprovals(
     return []
   if (
     quote.token0.chainId !== quote.fromChainId ||
-    quote.token0.address.toLowerCase() !==
-      quote.quoteRequest.srcTokenAddress.toLowerCase()
+    quote.token0.address !== quote.quoteRequest.srcTokenAddress.toLowerCase()
   )
     throw new Error('The approval token does not match the selected token')
   validateValueTransferUserSteps(quote, steps, metadata)

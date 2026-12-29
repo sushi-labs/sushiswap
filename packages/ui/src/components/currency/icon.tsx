@@ -134,7 +134,7 @@ export const Icon: FC<IconProps> = ({
     <LinkExternal
       href={getChainById(currency.chainId).getTokenUrl(
         // Ugly cast but will work fine
-        currency.wrap().address as EvmAddress,
+        currency.wrap().address as EvmAddress<'n'>,
       )}
     >
       {avatar}

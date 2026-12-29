@@ -3,6 +3,7 @@
 import {
   isTokenListChainId,
   isTrendingTokensChainId,
+  type TokenListChainId,
   type TrendingTokensChainId,
 } from '@sushiswap/graph-client/data-api'
 import { useMemo } from 'react'
@@ -62,7 +63,7 @@ export function TokenSelectorStates<TChainId extends TokenSelectorChainId>(
   }
 
   // Ensure that the user's tokens are loaded
-  useMyTokens({
+  useMyTokens<TokenListChainId & TChainId>({
     chainId: isTokenListChainId(chainId) ? chainId : undefined,
     account,
     includeNative,

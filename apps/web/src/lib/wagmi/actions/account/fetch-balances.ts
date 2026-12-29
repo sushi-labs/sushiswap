@@ -1,6 +1,6 @@
 import { type Config, readContracts } from '@wagmi/core'
-import type { EvmChainId } from 'sushi/evm'
-import { type Address, erc20Abi } from 'viem'
+import type { EvmAddress, EvmChainId } from 'sushi/evm'
+import { erc20Abi } from 'viem'
 
 export async function fetchBalances(
   args: { token: string; user: string; chainId: EvmChainId }[],
@@ -11,9 +11,9 @@ export async function fetchBalances(
     contracts: args.map(
       ({ token, user, chainId }) =>
         ({
-          address: token as Address,
+          address: token as EvmAddress,
           functionName: 'balanceOf',
-          args: [user as Address],
+          args: [user as EvmAddress],
           chainId,
           abi: erc20Abi,
         }) as const,

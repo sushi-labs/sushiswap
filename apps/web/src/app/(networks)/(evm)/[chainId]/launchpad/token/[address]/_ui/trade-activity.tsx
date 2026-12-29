@@ -167,7 +167,7 @@ export function TradeActivity({
   tokenAddress,
 }: {
   chainId: LaunchpadV2ChainId
-  tokenAddress: EvmAddress
+  tokenAddress: EvmAddress<'n'>
 }) {
   const [windowKey, setWindowKey] = useState<LaunchpadMarketStatsWindowKey>(
     DEFAULT_LAUNCHPAD_MARKET_STATS_WINDOW,

@@ -1,9 +1,8 @@
-import type { Address } from 'viem'
 import { describe, expect, it } from 'vitest'
 import { isBalanceResponseCurrent } from './balance-request'
 
-const accountA = '0x0000000000000000000000000000000000000001' as Address
-const accountB = '0x0000000000000000000000000000000000000002' as Address
+const accountA = '0x0000000000000000000000000000000000000001'
+const accountB = '0x0000000000000000000000000000000000000002'
 
 describe('isBalanceResponseCurrent', () => {
   it('accepts a response for the current account generation', () => {

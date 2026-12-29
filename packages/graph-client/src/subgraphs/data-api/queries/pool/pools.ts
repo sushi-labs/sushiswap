@@ -80,9 +80,9 @@ export async function getPools(variables: GetPools, options?: RequestOptions) {
         count: result.pools.count,
         data: result.pools.data.map((pool) => ({
           ...pool,
-          address: pool.address as EvmAddress,
-          token0Address: pool.token0Address as EvmAddress,
-          token1Address: pool.token1Address as EvmAddress,
+          address: pool.address as EvmAddress<'n'>,
+          token0Address: pool.token0Address,
+          token1Address: pool.token1Address,
           chainId: variables.chainId,
           incentives: pool.incentives.map((incentive) => {
             // Shouldn't happen, just to make typescript happy
@@ -94,7 +94,7 @@ export async function getPools(variables: GetPools, options?: RequestOptions) {
               ...incentive,
               rewardToken: new EvmToken({
                 ...incentive.rewardToken,
-                address: incentive.rewardToken.address as EvmAddress,
+                address: incentive.rewardToken.address,
                 chainId: incentive.rewardToken.chainId,
               }),
             }

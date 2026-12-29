@@ -1,11 +1,10 @@
-import type { VariablesOf } from 'gql.tada'
-
 import { type RequestOptions, request } from 'src/lib/request.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 
 export const SushiV2SwapsQuery = graphql(`
-query V2Swaps($address: Bytes!, $chainId: SushiSwapV2ChainId!) {
+query V2Swaps($address: EvmAddress!, $chainId: SushiSwapV2ChainId!) {
   v2Swaps(address: $address, chainId: $chainId) {
     transaction {
       createdAtBlock

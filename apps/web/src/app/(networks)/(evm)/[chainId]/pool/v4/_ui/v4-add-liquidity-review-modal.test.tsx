@@ -34,9 +34,11 @@ vi.mock('@wagmi/core', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@wagmi/core')>()),
   getConnection: () => connection,
 }))
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
+  useConnection: () => ({ ...connection, chain: { id: chainId } }),
+}))
 vi.mock('wagmi', () => ({
   useConfig: () => ({}),
-  useConnection: () => ({ ...connection, chain: { id: chainId } }),
   usePublicClient: () => ({
     call: mocks.simulate,
     readContract: mocks.readSlot0,

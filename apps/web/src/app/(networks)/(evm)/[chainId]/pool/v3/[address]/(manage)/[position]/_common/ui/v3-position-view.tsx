@@ -27,6 +27,7 @@ import { useIsTickAtLimit } from 'src/lib/pool/v3/use-is-tick-at-limit'
 import { useConcentratedPositionInfo } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-position-info'
 import { useConcentratedLiquidityPositionsFromTokenId } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-positions-from-token-id'
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatPercent, type Price } from 'sushi'
 import {
   type EvmAddress,
@@ -37,7 +38,6 @@ import {
   type SushiSwapV3ChainId,
   unwrapEvmToken,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import {
   ConcentratedLiquidityProvider,
   useConcentratedDerivedMintInfo,
@@ -82,7 +82,7 @@ const Component: FC<{
   address: EvmAddress
   position: string
 }> = ({ chainId, address: poolAddress, position: tokenId }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const [invert, setInvert] = useState(false)
 
   const {

@@ -8,14 +8,13 @@ import {
   MASTERCHEF_V2_ADDRESS,
   MINICHEF_ADDRESS,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 
 export const _getMasterChefContractConfig = (
   chainId: keyof typeof MASTERCHEF_ADDRESS,
 ) =>
   ({
     chainId,
-    address: MASTERCHEF_ADDRESS[chainId] as Address,
+    address: MASTERCHEF_ADDRESS[chainId],
   }) as const
 
 export const getMasterChefContractV2Config = (
@@ -23,7 +22,7 @@ export const getMasterChefContractV2Config = (
 ) =>
   ({
     chainId,
-    address: MASTERCHEF_V2_ADDRESS[chainId] as Address,
+    address: MASTERCHEF_V2_ADDRESS[chainId],
   }) as const
 
 export const getMiniChefContractConfig = (
@@ -31,7 +30,7 @@ export const getMiniChefContractConfig = (
 ) => {
   return {
     chainId,
-    address: MINICHEF_ADDRESS[chainId] as Address,
+    address: MINICHEF_ADDRESS[chainId],
   } as const
 }
 

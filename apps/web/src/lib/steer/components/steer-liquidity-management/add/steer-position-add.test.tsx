@@ -24,7 +24,7 @@ function Passthrough({ children }: PropsWithChildren) {
 let hasSufficientBalance: boolean
 
 vi.mock('@sushiswap/hooks', () => ({ useIsMounted: () => true }))
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({
     address: '0x0000000000000000000000000000000000000001',
     chainId: EvmChainId.BASE,

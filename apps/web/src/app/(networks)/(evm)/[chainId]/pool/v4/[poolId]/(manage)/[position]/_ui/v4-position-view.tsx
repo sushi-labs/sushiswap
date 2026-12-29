@@ -13,9 +13,9 @@ import {
   useV4PositionFees,
 } from 'src/lib/pool/v4'
 import { SushiSwapV4Position } from 'src/lib/pool/v4/sdk'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount } from 'sushi'
 import { type Hex, isAddressEqual } from 'viem'
-import { useConnection } from 'wagmi'
 import { ConcentratedLiquidityProvider } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import {
   PositionClaimCard,
@@ -86,7 +86,7 @@ export function V4PositionView({
   tokenId,
 }: V4PositionViewProps): ReactElement {
   const { chainId } = rawPool
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const [invert, setInvert] = useState(false)
   const [removeOpen, setRemoveOpen] = useState(false)
   const [removePending, setRemovePending] = useState(false)

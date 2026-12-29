@@ -2,6 +2,7 @@ import type { ResultOf } from 'gql.tada'
 
 import { type RequestOptions, request } from 'src/lib/request.js'
 import { type EvmAddress, EvmChainId } from 'sushi/evm'
+import { zeroAddress } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
@@ -45,16 +46,14 @@ const V4PositionFragment = graphql(`
         symbol
         decimals
       }
-      fee {
-        __typename
-        ... on TerminalStaticFee {
-          rate
-        }
-      }
+      fee
       ... on TerminalPancakeSwapInfinityPool {
         protocolPoolId
         manager
-        hooks
+        hook {
+          address
+          capabilities
+        }
         parameters
         tickSpacing
       }
@@ -114,10 +113,13 @@ function parseV4Position(chainId: SushiSwapV4ChainId, raw: RawV4Position) {
       symbol1: pool.token1.symbol,
       decimals0: pool.token0.decimals,
       decimals1: pool.token1.decimals,
-      hooks: pool.hooks,
+      hooks: pool.hook?.address ?? zeroAddress,
       parameters: pool.parameters,
       tickSpacing: pool.tickSpacing,
-      fee: pool.fee,
+      // Terminal reports 0 for hook-set fees, but a fixed fee can also be 0.
+      fee: pool.hook?.capabilities.includes('SET_SWAP_FEE')
+        ? { __typename: 'TerminalDynamicFee' as const }
+        : { __typename: 'TerminalStaticFee' as const, rate: pool.fee },
     },
   }
 }

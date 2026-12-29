@@ -36,8 +36,8 @@ import {
 import type { PrivyEvmWallet, PrivyRuntimeOperationHandlers } from './types'
 import { WaitForValueTimeoutError } from './wait-for-value'
 
-const firstAddress = '0x0000000000000000000000000000000000000001' as EvmAddress
-const secondAddress = '0x0000000000000000000000000000000000000002' as EvmAddress
+const firstAddress = '0x0000000000000000000000000000000000000001'
+const secondAddress = '0x0000000000000000000000000000000000000002'
 
 interface ProviderHarness {
   emit(event: string, value: unknown): void

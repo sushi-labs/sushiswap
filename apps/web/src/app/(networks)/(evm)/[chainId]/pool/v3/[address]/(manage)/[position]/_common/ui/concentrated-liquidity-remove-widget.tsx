@@ -32,6 +32,7 @@ import type { ConcentratedLiquidityPosition } from 'src/lib/wagmi/hooks/position
 import { useTransactionDeadline } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { Checker } from 'src/lib/wagmi/systems/checker'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, Percent } from 'sushi'
 import {
   type EvmAddress,
@@ -46,12 +47,7 @@ import {
   unwrapEvmToken,
 } from 'sushi/evm'
 import type { Hex, SendTransactionReturnType } from 'viem'
-import {
-  useCall,
-  useConnection,
-  usePublicClient,
-  useSendTransaction,
-} from 'wagmi'
+import { useCall, usePublicClient, useSendTransaction } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { LiquidityPercentageInput } from '~evm/[chainId]/pool/_ui/liquidity-percentage-input'
 

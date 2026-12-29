@@ -7,7 +7,7 @@ import {
   type SushiSwapV3FeeAmount,
   SushiSwapV3Pool,
 } from 'sushi/evm'
-import { type Address, createClient } from 'viem'
+import { createClient } from 'viem'
 import { multicall } from 'viem/actions'
 
 const abiShard = [
@@ -69,7 +69,7 @@ export const getPool = async ({
     tokenA: token0,
     tokenB: token1,
     fee: feeAmount,
-  }) as Address
+  })
 
   const [slot0, liquidity] = await multicall(client, {
     allowFailure: false,

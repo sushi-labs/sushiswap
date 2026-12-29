@@ -10,9 +10,9 @@ import {
   HoverCardTrigger,
 } from '@sushiswap/ui'
 import type { ReactNode } from 'react'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { useSwitchChain } from 'src/lib/wallet/namespaces/evm/hooks/use-switch-chain'
 import { type EvmChainId, getEvmChainById, isEvmChainId } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import type { BalanceChainId } from '~evm/_common/ui/balance-provider/types'
 
 interface NetworkProps<TChainId extends BalanceChainId> extends ButtonProps {

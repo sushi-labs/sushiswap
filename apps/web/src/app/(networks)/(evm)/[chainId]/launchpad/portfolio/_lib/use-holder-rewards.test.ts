@@ -20,9 +20,10 @@ import { createConfig, WagmiContext } from 'wagmi'
 import { readContractsQueryKey } from 'wagmi/query'
 import { useHolderRewards } from './use-holder-rewards'
 
-const token: EvmAddress = '0x0000000000000000000000000000000000000001'
-const distributor: EvmAddress = '0x0000000000000000000000000000000000000002'
-const holder: EvmAddress = '0x0000000000000000000000000000000000000003'
+const token: EvmAddress<'n'> = '0x0000000000000000000000000000000000000001'
+const distributor: EvmAddress<'n'> =
+  '0x0000000000000000000000000000000000000002'
+const holder: EvmAddress<'n'> = '0x0000000000000000000000000000000000000003'
 const precision = 10n ** 36n
 const chain = defineChain({
   id: EvmChainId.ROBINHOOD,

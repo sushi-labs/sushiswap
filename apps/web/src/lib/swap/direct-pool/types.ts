@@ -6,9 +6,9 @@ import type { Amount, Fraction } from 'sushi'
 import type { EvmAddress, EvmChainId, EvmCurrency } from 'sushi/evm'
 
 export interface DirectPool {
-  address: EvmAddress
-  quoteTokenAddress: EvmAddress
-  launchTokenAddress: EvmAddress
+  address: EvmAddress<'n'>
+  quoteTokenAddress: EvmAddress<'n'>
+  launchTokenAddress: EvmAddress<'n'>
   feeTier: number
 }
 

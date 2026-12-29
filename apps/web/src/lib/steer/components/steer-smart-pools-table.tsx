@@ -243,16 +243,7 @@ const COLUMNS = [
     cell: (props) => {
       return (
         <APRHoverCard
-          pool={{
-            id: props.row.original.id,
-            address: props.row.original.poolAddress as `0x${string}`,
-            chainId: props.row.original.chainId,
-            protocol: SushiSwapProtocol.SUSHISWAP_V3,
-            feeApr1d: props.row.original.feeApr1d,
-            incentiveApr: props.row.original.incentiveApr,
-            isIncentivized: props.row.original.isIncentivized,
-            wasIncentivized: props.row.original.wasIncentivized,
-          }}
+          pool={props.row.original}
           smartPoolAPR={props.row.original.stakedApr1d}
         >
           <span className="underline decoration-dotted underline-offset-2">

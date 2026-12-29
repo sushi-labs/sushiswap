@@ -19,7 +19,9 @@ import { SelectPricesWidget } from './index'
 const mocks = vi.hoisted(() => ({
   pool: vi.fn<() => SushiSwapV3Pool | null>(() => null),
 }))
-vi.mock('wagmi', () => ({ useConnection: () => ({ address: undefined }) }))
+vi.mock('src/lib/wallet/hooks/use-account', () => ({
+  useAccount: () => undefined,
+}))
 vi.mock(
   'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool',
   () => ({

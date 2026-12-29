@@ -36,7 +36,7 @@ vi.mock('next/navigation', () => {
   const params = new URLSearchParams()
   return { useSearchParams: () => params }
 })
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({ address: account, isConnecting: false }),
 }))
 vi.mock('src/lib/wallet/hooks/use-account', () => ({

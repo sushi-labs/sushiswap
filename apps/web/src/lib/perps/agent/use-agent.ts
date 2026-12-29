@@ -20,6 +20,7 @@ import { useAccount } from '../../wallet'
 import { TOAST_AUTOCLOSE_TIME } from '../config'
 import { useExtraAgents } from '../info'
 import { hlHttpTransport } from '../transports'
+import { getAgentStorageKey } from './agent-storage-key'
 
 const SUSHI_AGENT_NAME = 'sushi.agent'
 
@@ -44,7 +45,7 @@ export const useAgent = () => {
         userAddress: `0x${string}`
       }
     | undefined
-  >(`sushi.perps.agent.${address}`, undefined)
+  >(getAgentStorageKey(address), undefined)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: only run after agents loaded
   useEffect(() => {

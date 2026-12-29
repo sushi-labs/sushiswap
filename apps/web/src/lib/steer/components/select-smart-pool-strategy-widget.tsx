@@ -26,7 +26,7 @@ import { APRHoverCard } from '~evm/[chainId]/_ui/apr-hover-card'
 
 interface SelectSmartPoolStrategyWidgetProps {
   chainId: SmartPoolChainId
-  poolAddress: EvmAddress
+  poolAddress: EvmAddress<'n'>
   vaults: VaultV1[]
   vaultIndex: number
   setVaultIndex: Dispatch<SetStateAction<number>>

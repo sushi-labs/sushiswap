@@ -8,8 +8,10 @@ import { type CowOrder, cowOrderSchema, type PreparedCowOrder } from './schema'
 export const owner = privateKeyToAccount(
   '0x0000000000000000000000000000000000000000000000000000000000000001',
 )
-export const token0: EvmAddress = '0x0000000000000000000000000000000000000010'
-export const token1: EvmAddress = '0x0000000000000000000000000000000000000020'
+export const token0: EvmAddress<'n'> =
+  '0x0000000000000000000000000000000000000010'
+export const token1: EvmAddress<'n'> =
+  '0x0000000000000000000000000000000000000020'
 
 export function preparedOrder(
   chainId: CowLimitChainId = 1,
@@ -42,7 +44,10 @@ export async function historyOrder(): Promise<CowOrder> {
   })
 }
 
-export function token(decimals: number, address = token0): EvmToken {
+export function token(
+  decimals: number,
+  address: EvmAddress = token0,
+): EvmToken {
   return new EvmToken({
     chainId: EvmChainId.ETHEREUM,
     address,

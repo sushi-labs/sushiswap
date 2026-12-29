@@ -4,8 +4,8 @@ import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useCallback, useMemo, useState } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
-import { type EvmToken, erc20Abi_approve } from 'sushi/evm'
-import { type Address, ContractFunctionZeroDataError } from 'viem'
+import { type EvmAddress, type EvmToken, erc20Abi_approve } from 'sushi/evm'
+import { ContractFunctionZeroDataError } from 'viem'
 import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import type { SendTransactionReturnType } from 'wagmi/actions'
 import {
@@ -16,8 +16,8 @@ import {
 } from './types'
 
 interface UseTokenRevokeApproval {
-  account: Address | undefined
-  spender: Address | undefined
+  account: EvmAddress | undefined
+  spender: EvmAddress | undefined
   token: Omit<EvmToken, 'wrapped'> | undefined
   enabled?: boolean
 }
@@ -42,11 +42,11 @@ export const useTokenRevokeApproval = ({
     'approve',
     ERC20ApproveArgs
   >({
-    address: token?.address as Address,
+    address: token?.address as EvmAddress,
     abi: erc20Abi_approve,
     chainId: token?.chainId,
     functionName: 'approve',
-    args: [spender as Address, 0n],
+    args: [spender as EvmAddress, 0n],
     scopeKey: 'revoke-std',
     query: {
       enabled: simulationEnabled && !fallback,
@@ -68,11 +68,11 @@ export const useTokenRevokeApproval = ({
     'approve',
     ERC20ApproveArgs
   >({
-    address: token?.address as Address,
+    address: token?.address as EvmAddress,
     abi: old_erc20Abi_approve,
     chainId: token?.chainId,
     functionName: 'approve',
-    args: [spender as Address, 0n],
+    args: [spender as EvmAddress, 0n],
     scopeKey: 'revoke-fallback',
     query: {
       enabled: simulationEnabled && fallback,

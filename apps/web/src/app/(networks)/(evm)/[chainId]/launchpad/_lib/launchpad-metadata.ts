@@ -75,7 +75,7 @@ export interface UpdateMetadataTypedData {
     name: 'Sushi Launchpad API'
     version: '1'
     chainId: LaunchpadV2ChainId
-    verifyingContract: EvmAddress
+    verifyingContract: EvmAddress<'n'>
   }
   types: typeof metadataTypes
   primaryType: 'UpdateMetadata'
@@ -121,7 +121,7 @@ export function buildLaunchpadMetadataDocument(
 
 export function buildUpdateMetadataTypedData(input: {
   chainId: LaunchpadV2ChainId
-  factoryAddress: EvmAddress
+  factoryAddress: EvmAddress<'n'>
   tokenAddress: EvmAddress
   expectedRevision: number
   metadata: LaunchpadMetadataDocument
@@ -176,7 +176,7 @@ async function prepareLaunchpadLogo(file: File): Promise<{
 
 export async function saveLaunchpadMetadata(input: {
   chainId: LaunchpadV2ChainId
-  factoryAddress: EvmAddress
+  factoryAddress: EvmAddress<'n'>
   tokenAddress: EvmAddress
   expectedRevision: number
   values: LaunchpadMetadataFormValues

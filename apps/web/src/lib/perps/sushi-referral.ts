@@ -44,7 +44,7 @@ export function buildSushiReferralRedemptionMessage({
   code: string
   expiresAt: string
 }): string {
-  const normalizedAddress = address.toLowerCase() as EvmAddress
+  const normalizedAddress = address.toLowerCase()
 
   return [
     'Sushi Perps Referral Redemption',

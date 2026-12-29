@@ -14,6 +14,7 @@ import {
   warningSeverity,
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { type Amount, formatUSD, Percent, ZERO } from 'sushi'
 import {
   type EvmCurrency,
@@ -22,7 +23,6 @@ import {
   SUSHISWAP_V3_POSITION_MANAGER,
   type SushiSwapV3Pool,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { ZapRouteDialog } from '../../_ui/zap-route-dialog'
 
@@ -53,7 +53,7 @@ export const V3ZapInfoCard: FC<V3ZapInfoCardProps> = memo(
         !zapResponse ||
         !pool ||
         typeof zapResponse.amountsOut[
-          SUSHISWAP_V3_POSITION_MANAGER[pool.chainId].toLowerCase()
+          SUSHISWAP_V3_POSITION_MANAGER[pool.chainId]
         ] === 'undefined'
       ) {
         return {
@@ -81,9 +81,7 @@ export const V3ZapInfoCard: FC<V3ZapInfoCardProps> = memo(
       })
 
       const liquidity =
-        zapResponse.amountsOut[
-          SUSHISWAP_V3_POSITION_MANAGER[pool.chainId].toLowerCase()
-        ]!
+        zapResponse.amountsOut[SUSHISWAP_V3_POSITION_MANAGER[pool.chainId]]!
 
       const depositAction = (
         zapResponse.bundle[4]?.action === 'depositclmm'

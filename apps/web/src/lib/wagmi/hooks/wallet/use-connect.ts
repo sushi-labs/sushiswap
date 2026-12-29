@@ -6,7 +6,8 @@ import {
   WalletConnectionResult,
 } from '@sushiswap/telemetry'
 import { useState } from 'react'
-import { useConnection, useConnect as useWagmiConnect } from 'wagmi'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
+import { useConnect as useWagmiConnect } from 'wagmi'
 
 export const useConnect = (props?: Parameters<typeof useWagmiConnect>[0]) => {
   const [pending, setPending] = useState(false)

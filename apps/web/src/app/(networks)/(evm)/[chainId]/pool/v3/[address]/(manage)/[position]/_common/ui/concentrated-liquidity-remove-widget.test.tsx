@@ -13,8 +13,10 @@ const mocks = vi.hoisted(() => ({
   send: vi.fn(),
   receipt: vi.fn(),
 }))
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({ chain: { id: EvmChainId.POLYGON } }),
+}))
+vi.mock('wagmi', () => ({
   usePublicClient: () => ({ waitForTransactionReceipt: mocks.receipt }),
   useCall: mocks.simulate,
   useSendTransaction: ({

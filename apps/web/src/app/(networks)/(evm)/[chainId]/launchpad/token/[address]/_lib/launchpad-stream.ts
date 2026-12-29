@@ -271,7 +271,7 @@ export function removeLaunchpadCandle(
 export function applyLaunchpadCandleStreamMutations(
   input: {
     chainId: LaunchpadV2ChainId
-    tokenAddress: EvmAddress
+    tokenAddress: EvmAddress<'n'>
   },
   interval: LaunchpadCandleStreamInterval,
   snapshot: LaunchpadCandleSnapshot,
@@ -313,7 +313,7 @@ export function launchpadEventsUrl(input: {
 export function publishLaunchpadCandleSnapshot(
   input: {
     chainId: LaunchpadV2ChainId
-    tokenAddress: EvmAddress
+    tokenAddress: EvmAddress<'n'>
   },
   streamCursor: string,
 ): void {
@@ -353,7 +353,7 @@ export function subscribeToLaunchpadCandleSnapshot(
 
 export function clearLaunchpadCandleSnapshot(input: {
   chainId: LaunchpadV2ChainId
-  tokenAddress: EvmAddress
+  tokenAddress: EvmAddress<'n'>
 }): void {
   const key = getStreamIdentityKey(input.chainId, input.tokenAddress)
   candleSnapshotCursors.delete(key)
@@ -366,7 +366,7 @@ export function clearLaunchpadCandleSnapshot(input: {
 export function subscribeToLaunchpadTradeStream(
   input: {
     chainId: LaunchpadV2ChainId
-    tokenAddress: EvmAddress
+    tokenAddress: EvmAddress<'n'>
   },
   subscriber: LaunchpadTradeStreamSubscriber,
 ): () => void {
@@ -410,7 +410,7 @@ export function publishLaunchpadTradeStreamReset(input: {
 export function subscribeToLaunchpadCandleStream(
   input: {
     chainId: LaunchpadV2ChainId
-    tokenAddress: EvmAddress
+    tokenAddress: EvmAddress<'n'>
   },
   subscriber: LaunchpadCandleStreamSubscriber,
 ): () => void {
@@ -465,7 +465,7 @@ export function publishLaunchpadCandleRemove(
 export async function refetchLaunchpadCandleSnapshots(
   input: {
     chainId: LaunchpadV2ChainId
-    tokenAddress: EvmAddress
+    tokenAddress: EvmAddress<'n'>
   },
   fresh: boolean,
 ): Promise<string | null> {

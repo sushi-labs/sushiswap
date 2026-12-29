@@ -1,13 +1,12 @@
 import { useEffect, useMemo } from 'react'
-import type { EvmChainId } from 'sushi/evm'
-import type { Address } from 'viem'
+import type { EvmAddress, EvmChainId } from 'sushi/evm'
 import { useBalanceProvider } from './balance-provider'
 import type { UseBalancesReturn } from './types'
 import { isBalanceStaleWhileRevalidate } from './utils'
 
 export function useEvmBalances(
   chainId: EvmChainId | undefined,
-  tokenAddresses: Address[] | undefined,
+  tokenAddresses: EvmAddress[] | undefined,
 ): UseBalancesReturn<EvmChainId> {
   const { state, mutate } = useBalanceProvider()
 
@@ -46,7 +45,7 @@ export function useEvmBalances(
       }
     }
 
-    const balanceMap = new Map<Address, bigint>()
+    const balanceMap = new Map<EvmAddress, bigint>()
 
     tokenAddresses.forEach((address) => {
       const balance = chain.balanceMap.get(address)
@@ -81,7 +80,7 @@ export function useEvmBalances(
     }
 
     return {
-      data: balanceMap as ReadonlyMap<Address, bigint>,
+      data: balanceMap as ReadonlyMap<EvmAddress, bigint>,
       isError,
       isLoading: false,
       isFetching: chain.isFetching,

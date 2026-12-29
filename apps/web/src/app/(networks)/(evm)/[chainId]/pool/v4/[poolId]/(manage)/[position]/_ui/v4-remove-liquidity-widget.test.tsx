@@ -33,8 +33,10 @@ const mocks = vi.hoisted(() => ({
   chainId: 4663,
 }))
 
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({ address: owner, chain: { id: mocks.chainId } }),
+}))
+vi.mock('wagmi', () => ({
   usePublicClient: () => ({ waitForTransactionReceipt: mocks.receipt }),
   useCall: mocks.simulate,
   useSendTransaction: ({

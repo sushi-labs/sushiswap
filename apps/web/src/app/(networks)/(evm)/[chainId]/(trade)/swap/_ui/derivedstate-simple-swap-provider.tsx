@@ -17,7 +17,6 @@ import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, type Percent } from 'sushi'
 import { EvmChainId } from 'sushi/evm'
 import { isSvmChainId } from 'sushi/svm'
-import { useConnection } from 'wagmi'
 import {
   getDefaultCurrency,
   getNativeIfNativeAndWNativeSupported,
@@ -92,7 +91,7 @@ function DerivedstateSimpleSwapProvider<
   slippageToleranceOptions,
 }: DerivedStateSimpleSwapProviderProps<TChainId>) {
   const { chainId: routeChainId } = useParams()
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const svmAddress = useAccount('svm')
   const unifiedSwap = useUnifiedSwap()
   const pathname = usePathname()

@@ -1,4 +1,4 @@
-import type { Pool } from '@sushiswap/graph-client/data-api'
+import type { Pool, RawV4Pool } from '@sushiswap/graph-client/data-api'
 import { getEvmChainById, SushiSwapProtocol } from 'sushi/evm'
 
 const POOL_PATH_SEGMENTS = {
@@ -11,6 +11,6 @@ export function getPoolHref({
   chainId,
   protocol,
   address,
-}: Pick<Pool, 'chainId' | 'protocol' | 'address'>): string {
+}: Pick<Pool | RawV4Pool, 'chainId' | 'protocol' | 'address'>): string {
   return `/${getEvmChainById(chainId).key}/pool/${POOL_PATH_SEGMENTS[protocol]}/${address}`
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@sushiswap/ui'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, getChainById, shortenAddress } from 'sushi'
 import {
@@ -189,7 +190,8 @@ export function NearIntentsConfirmationDialogContent({
         ) : (
           `${amountOut ?? ''} ${token1?.symbol ?? ''}`
         )}{' '}
-        to {recipient ? shortenAddress(recipient) : 'recipient'}
+        to{' '}
+        {recipient ? shortenAddress(getDisplayAddress(recipient)) : 'recipient'}
       </>
     )
   }

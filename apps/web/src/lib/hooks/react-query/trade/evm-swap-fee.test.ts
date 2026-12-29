@@ -28,10 +28,8 @@ vi.mock('@sushiswap/telemetry', () => ({
   sendAnalyticsEvent: vi.fn(),
   useTrace: () => ({}),
 }))
-vi.mock('wagmi', () => ({
-  useConnection: () => ({
-    address: '0x1111111111111111111111111111111111111111',
-  }),
+vi.mock('src/lib/wallet/hooks/use-account', () => ({
+  useAccount: () => '0x1111111111111111111111111111111111111111',
 }))
 vi.mock('~evm/_common/ui/price-provider/price-provider/use-prices', () => ({
   usePrices: () => ({ data: undefined }),

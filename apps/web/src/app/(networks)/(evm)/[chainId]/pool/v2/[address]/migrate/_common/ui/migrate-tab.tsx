@@ -57,6 +57,7 @@ import {
   useApproved,
   withCheckerRoot,
 } from 'src/lib/wagmi/systems/checker/provider'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, type Fraction, formatUSD, Price, ZERO } from 'sushi'
 import {
   getEvmChainById,
@@ -69,8 +70,7 @@ import {
   TickMath,
   unwrapEvmToken,
 } from 'sushi/evm'
-import type { Address } from 'viem'
-import { useConnection, useWaitForTransactionReceipt } from 'wagmi'
+import { useWaitForTransactionReceipt } from 'wagmi'
 import { useConcentratedDerivedMintInfo } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import { SelectPricesWidget } from '~evm/[chainId]/_ui/select-prices-widget'
 import { SelectFeeConcentratedWidget } from '~evm/[chainId]/pool/_ui/select-fee-concentrated-widget'
@@ -80,7 +80,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
   ({ pool: rawPool }) => {
     const pool = useMemo(() => hydrateV2Pool(rawPool), [rawPool])
 
-    const { address } = useConnection()
+    const address = useAccount('evm')
     const [feeAmount, setFeeAmount] = useState<SushiSwapV3FeeAmount>(
       SushiSwapV3FeeAmount.LOWEST,
     )
@@ -358,7 +358,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
     } = useV3Migrate({
       account: address,
       args: {
-        pair: pool.address as Address,
+        pair: pool.address,
         liquidityToMigrate: balance,
         percentageToMigrate: 100,
         token0: _token0?.wrap(),

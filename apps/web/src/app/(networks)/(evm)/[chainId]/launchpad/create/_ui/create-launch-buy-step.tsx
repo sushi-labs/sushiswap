@@ -121,7 +121,7 @@ export function CreateLaunchBuyStep({
   quoteTokenCount: number
   isQuoteTokenListPending: boolean
   isQuoteTokenListError: boolean
-  onQuoteTokenSelect: (address: EvmAddress) => void
+  onQuoteTokenSelect: (address: EvmAddress<'n'>) => void
   isSushiQuoteToken: boolean
   isWethQuoteToken: boolean
   wethPaymentMode: WethPaymentMode

@@ -18,7 +18,7 @@ export function getPoolMetadata({
   poolName,
 }: {
   chainId: EvmChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
   version: keyof typeof poolProtocolNames
   poolName: string
 }): Metadata {

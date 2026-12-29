@@ -3,11 +3,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@sushiswap/ui'
 import type { ReactElement } from 'react'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
-import { useConnection } from 'wagmi'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { PoolPositionDesktop } from './pool-position-desktop'
 
 export function PoolPosition(): ReactElement {
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   if (address) return <PoolPositionDesktop />
   return (

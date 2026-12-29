@@ -14,6 +14,7 @@ import {
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
 import { AddressToEnsResolver } from 'src/lib/wagmi/components/account/address-to-ens-resolver'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatUSD, getChainById, shortenAddress, ZERO } from 'sushi'
 import { type EvmAddress, EvmChainId, EvmNative, isEvmAddress } from 'sushi/evm'
@@ -72,12 +73,16 @@ function Recipient<TChainId extends EvmChainId | SvmChainId>({
           rel="noreferrer"
         >
           {isSvmChainId(chainId) ? (
-            <>{shortenAddress(recipient)}</>
+            <>{shortenAddress(getDisplayAddress(recipient))}</>
           ) : (
             <AddressToEnsResolver address={recipient as EvmAddress}>
               {({ isLoading, data }) => {
                 return (
-                  <>{isLoading || !data ? shortenAddress(recipient) : data}</>
+                  <>
+                    {isLoading || !data
+                      ? shortenAddress(getDisplayAddress(recipient))
+                      : data}
+                  </>
                 )
               }}
             </AddressToEnsResolver>

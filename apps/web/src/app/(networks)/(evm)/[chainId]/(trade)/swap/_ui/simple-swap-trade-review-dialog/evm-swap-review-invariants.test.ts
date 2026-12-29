@@ -1,9 +1,9 @@
-import type { EvmAddress, EvmChainId } from 'sushi/evm'
+import type { EvmChainId } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
 import { isEvmSwapReviewValid } from './evm-swap-review-invariants'
 
-const account = '0x0000000000000000000000000000000000000001' as EvmAddress
-const otherAccount = '0x0000000000000000000000000000000000000002' as EvmAddress
+const account = '0x0000000000000000000000000000000000000001'
+const otherAccount = '0x0000000000000000000000000000000000000002'
 const reviewChainId = 1 as EvmChainId
 
 describe('isEvmSwapReviewValid', () => {

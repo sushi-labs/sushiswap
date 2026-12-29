@@ -1,6 +1,5 @@
 import type { EvmAddress, SushiSwapV3ChainId } from 'sushi/evm'
 
-import type { Address } from 'viem'
 import type { useConcentratedLiquidityPositions } from './hooks/use-concentrated-liquidity-positions'
 
 export interface ConcentratedLiquidityPosition {
@@ -10,8 +9,8 @@ export interface ConcentratedLiquidityPosition {
   nonce: bigint
   tokenId: bigint
   operator: string
-  token0: Address
-  token1: Address
+  token0: EvmAddress
+  token1: EvmAddress
   fee: number
   fees: bigint[] | undefined
   tickLower: number

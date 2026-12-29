@@ -19,12 +19,8 @@ vi.mock('@sushiswap/ui', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@sushiswap/ui')>()),
   useBreakpoint: () => ({ isMd: mocks.isMd }),
 }))
-vi.mock('wagmi', () => ({
-  useConnection: () => ({
-    address: '0x0000000000000000000000000000000000000001',
-    chainId: EvmChainId.ETHEREUM,
-    isConnecting: false,
-  }),
+vi.mock('src/lib/wallet/hooks/use-account', () => ({
+  useAccount: () => '0x0000000000000000000000000000000000000001',
 }))
 vi.mock('src/lib/wagmi/systems/checker/connect', () => ({
   Connect: ({ children }: PropsWithChildren) => children,

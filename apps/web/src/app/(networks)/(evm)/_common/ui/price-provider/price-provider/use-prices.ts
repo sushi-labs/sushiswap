@@ -142,7 +142,7 @@ export function usePrices<TChainId extends PriceChainId>({
     ) {
       if (!isSvmChainId(chainId)) return
 
-      const requestAddress = address as ContractAddressFor<TChainId>
+      const requestAddress = address
       if (requestedRef.current.has(requestAddress)) return
 
       requestedRef.current.add(requestAddress)

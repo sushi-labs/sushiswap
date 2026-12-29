@@ -2,14 +2,14 @@ import { getPortfolioPositions } from '@sushiswap/graph-client/data-api'
 import { Accordion, SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { formatUSD } from 'sushi'
-import type { Address } from 'viem'
-import { useConnection } from 'wagmi'
+import type { EvmAddress } from 'sushi/evm'
 import { PortfolioV2Positions } from './portfolio-v2-positions'
 import { PortfolioV3Positions } from './portfolio-v3-positions'
 
 function usePortfolioPositions(
-  address: Address | undefined,
+  address: EvmAddress | undefined,
   refetchInterval = ms('10m'),
 ) {
   return useQuery({

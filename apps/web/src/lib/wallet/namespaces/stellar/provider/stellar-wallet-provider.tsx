@@ -18,7 +18,7 @@ import {
 import type { Wallet } from 'src/lib/wallet/types'
 import {
   isStellarAccountAddress,
-  type StellarAddress,
+  type StellarAccountAddress,
   StellarChainId,
 } from 'sushi/stellar'
 import type { WalletNamespaceContext } from '../../types'
@@ -61,7 +61,7 @@ export default function StellarWalletProvider({
 
 function _StellarWalletProvider({ children }: { children: React.ReactNode }) {
   const initialConnection = getInitialConnection()
-  const [account, setAccount] = useState<StellarAddress | undefined>(
+  const [account, setAccount] = useState<StellarAccountAddress | undefined>(
     initialConnection.account,
   )
   const [wallet, setWallet] = useState<Wallet | null>(initialConnection.wallet)
@@ -152,7 +152,10 @@ function _StellarWalletProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const connect = useCallback(
-    async (wallet: Wallet, onSuccess?: (address: StellarAddress) => void) => {
+    async (
+      wallet: Wallet,
+      onSuccess?: (address: StellarAccountAddress) => void,
+    ) => {
       const moduleId = getStellarModuleId(wallet.id)
       if (!moduleId) throw new Error('Invalid wallet id')
 
@@ -216,7 +219,7 @@ function _StellarWalletProvider({ children }: { children: React.ReactNode }) {
 }
 
 function getInitialConnection(): {
-  account: StellarAddress | undefined
+  account: StellarAccountAddress | undefined
   wallet: Wallet | null
   isHydrated: boolean
 } {

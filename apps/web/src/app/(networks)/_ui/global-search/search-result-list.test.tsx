@@ -7,7 +7,7 @@ import type {
 } from '@sushiswap/graph-client/data-api'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { getGlobalSearchPoolHref } from 'src/lib/global-search/result-href'
-import { type EvmAddress, EvmChainId } from 'sushi/evm'
+import { type EvmAddress, EvmChainId, normalizeEvmAddress } from 'sushi/evm'
 import { expect, it, vi } from 'vitest'
 import { SearchResultList } from './search-result-list'
 
@@ -24,8 +24,8 @@ vi.mock('./search-result-row', () => ({
   ),
 }))
 
-function addressFor(id: number): EvmAddress {
-  return `0x${id.toString(16).padStart(40, '0')}`
+function addressFor(id: number): EvmAddress<'n'> {
+  return normalizeEvmAddress(`0x${id.toString(16).padStart(40, '0')}`)
 }
 
 function tokenAtRank(rank: number): GlobalSearchToken {

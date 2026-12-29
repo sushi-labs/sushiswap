@@ -15,10 +15,8 @@ vi.mock('src/lib/wagmi/systems/checker/connect', () => ({
 vi.mock('src/lib/hooks', () => ({
   useTokenAmountDollarValues: () => [0, 0],
 }))
-vi.mock('wagmi', () => ({
-  useConnection: () => ({
-    address: '0x0000000000000000000000000000000000000001',
-  }),
+vi.mock('src/lib/wallet/hooks/use-account', () => ({
+  useAccount: () => '0x0000000000000000000000000000000000000001',
 }))
 
 const chainId = EvmChainId.ETHEREUM

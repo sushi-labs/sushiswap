@@ -15,9 +15,9 @@ import { useSearchParams } from 'next/navigation'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { useSushiV2UserPositions } from 'src/lib/hooks/api/use-sushi-v2-user-positions'
 import { isV3MigrateChainId } from 'src/lib/wagmi/hooks/migrate/types'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { getChainById } from 'sushi'
 import type { SushiSwapV2ChainId } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { APR_COLUMN, NAME_COLUMN_POOL, VALUE_COLUMN } from './columns'
 
 const COLUMNS = [
@@ -50,7 +50,7 @@ export function V2PositionsTable({
   onRowClick,
   rowLink,
 }: PositionsTableProps): ReactNode {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const searchParams = useSearchParams()
   const canMigrate = isV3MigrateChainId(chainId)
   const [sorting, setSorting] = useState<SortingState>([

@@ -18,7 +18,7 @@ export function useHolderRewards({
   holder,
 }: {
   chainId: LaunchpadV2ChainId
-  token: EvmAddress
+  token: EvmAddress<'n'>
   distributor: EvmAddress | undefined
   holder: EvmAddress
 }) {

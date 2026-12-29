@@ -10,11 +10,12 @@ import {
 import { useQuery } from '@tanstack/react-query'
 import { type FC, useMemo, useState } from 'react'
 import {
+  type EvmAddress,
   getEvmChainById,
   isSushiSwapV2ChainId,
   type SushiSwapV2ChainId,
 } from 'sushi/evm'
-import type { Address, Hex } from 'viem'
+import type { Hex } from 'viem'
 import {
   type PoolTransactionFilter,
   PoolTransactionsCard,
@@ -40,7 +41,10 @@ interface UseTransactionsV2Opts {
   skip?: number
 }
 
-const fetchMints = async (address: Address, chainId: SushiSwapV2ChainId) => {
+const fetchMints = async (
+  address: EvmAddress<'n'>,
+  chainId: SushiSwapV2ChainId,
+) => {
   const mints = await getSushiV2Mints({
     chainId,
     address,
@@ -54,7 +58,10 @@ const fetchMints = async (address: Address, chainId: SushiSwapV2ChainId) => {
   }))
 }
 
-const fetchBurns = async (address: Address, chainId: SushiSwapV2ChainId) => {
+const fetchBurns = async (
+  address: EvmAddress<'n'>,
+  chainId: SushiSwapV2ChainId,
+) => {
   const burns = await getSushiV2Burns({
     chainId,
     address,
@@ -68,7 +75,10 @@ const fetchBurns = async (address: Address, chainId: SushiSwapV2ChainId) => {
   }))
 }
 
-const fetchSwaps = async (address: Address, chainId: SushiSwapV2ChainId) => {
+const fetchSwaps = async (
+  address: EvmAddress<'n'>,
+  chainId: SushiSwapV2ChainId,
+) => {
   const swaps = await getSushiV2Swaps({
     chainId,
     address,
@@ -86,7 +96,7 @@ const fetchSwaps = async (address: Address, chainId: SushiSwapV2ChainId) => {
 // The fact that there are different subtransactions aggregated under one transaction makes paging a bit difficult
 function useTransactionsV2(
   pool: RawV2Pool | V2Pool | undefined | null,
-  poolAddress: Address,
+  poolAddress: EvmAddress<'n'>,
   opts: UseTransactionsV2Opts,
 ) {
   return useQuery({
@@ -176,7 +186,7 @@ function getTransactionUrl(row: Transaction): string {
 
 interface PoolTransactionsV2Props {
   pool: RawV2Pool
-  poolAddress: Address
+  poolAddress: EvmAddress<'n'>
 }
 
 const PoolTransactionsV2: FC<PoolTransactionsV2Props> = ({

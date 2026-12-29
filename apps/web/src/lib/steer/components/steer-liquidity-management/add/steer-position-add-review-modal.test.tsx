@@ -19,11 +19,13 @@ const mocks = vi.hoisted(() => ({
   refetchPosition: vi.fn<() => Promise<void>>(),
 }))
 
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({
     address: '0x0000000000000000000000000000000000000001',
     chain: { id: chainId },
   }),
+}))
+vi.mock('wagmi', () => ({
   usePublicClient: () => ({
     waitForTransactionReceipt: mocks.waitForTransactionReceipt,
   }),

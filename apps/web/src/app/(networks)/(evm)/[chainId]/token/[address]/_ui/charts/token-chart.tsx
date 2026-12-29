@@ -19,7 +19,7 @@ type ChartType = 'Price' // | 'Volume' | 'TVL'
 
 interface TokenChartProps {
   chainId: SushiSwapChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
 }
 
 export function TokenChart({

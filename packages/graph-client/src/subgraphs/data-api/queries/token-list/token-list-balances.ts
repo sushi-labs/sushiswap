@@ -1,7 +1,6 @@
-import type { VariablesOf } from 'gql.tada'
-
 import { type RequestOptions, request } from 'src/lib/request.js'
 import type { ChainIdVariable } from 'src/lib/types/chain-id.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import type { TokenListChainId } from 'src/subgraphs/data-api/types/TokenListChainId.js'
 import { type AddressFor, getIdFromChainIdAddress } from 'sushi'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
@@ -49,7 +48,7 @@ export async function getTokenListBalances<TChainId extends TokenListChainId>(
 
   if (result) {
     return result.tokenListBalances.map((token) => {
-      const address = token.address as AddressFor<TChainId>
+      const address = token.address as AddressFor<TChainId, 'n'>
 
       return {
         ...token,

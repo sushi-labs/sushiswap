@@ -12,7 +12,6 @@ import {
   type SushiSwapV3FeeAmount,
   TICK_SPACINGS,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import { useReadContracts } from 'wagmi'
 import type { util } from 'zod'
 
@@ -135,7 +134,7 @@ export function useTicks({
           abi: getPopulatedTicksInWordAbiShard,
           chainId,
           functionName: 'getPopulatedTicksInWord',
-          args: [poolAddress as Address, i],
+          args: [poolAddress, i],
         } as const)
       }
     }

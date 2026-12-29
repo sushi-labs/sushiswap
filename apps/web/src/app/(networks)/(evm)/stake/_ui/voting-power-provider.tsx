@@ -8,6 +8,7 @@ import {
   useContext,
   useMemo,
 } from 'react'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, ChainId, type CurrencyMetadata, Fraction } from 'sushi'
 import {
   type EvmCurrency,
@@ -20,7 +21,7 @@ import {
   XSUSHI,
   XSUSHI_ADDRESS,
 } from 'sushi/evm'
-import { useConnection, useReadContract, useReadContracts } from 'wagmi'
+import { useReadContract, useReadContracts } from 'wagmi'
 import { useAmountBalances } from '~evm/_common/ui/balance-provider/use-balances'
 
 const SnapshotStrategies = [

@@ -96,10 +96,10 @@ function indexedPosition(tokenId: string, closed: boolean) {
       token1: currency1,
       protocolPoolId: poolId,
       manager: poolManager,
-      hooks: poolKey.hooks,
+      hook: null,
       parameters: poolKey.parameters,
       tickSpacing: 60,
-      fee: { __typename: 'TerminalStaticFee', rate: poolKey.fee },
+      fee: poolKey.fee,
     },
   }
 }

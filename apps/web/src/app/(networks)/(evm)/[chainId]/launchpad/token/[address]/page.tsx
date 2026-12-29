@@ -35,7 +35,7 @@ async function LaunchpadTokenStructuredData({
   address,
 }: {
   chainId: LaunchpadV2ChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
 }) {
   const token = await getLaunchpadTokenForSeo(chainId, address)
   if (!token) return null

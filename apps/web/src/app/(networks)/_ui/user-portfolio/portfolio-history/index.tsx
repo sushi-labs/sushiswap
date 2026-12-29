@@ -2,15 +2,15 @@ import { getPortfolioHistory } from '@sushiswap/graph-client/data-api'
 import { SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
-import type { Address } from 'viem'
-import { useConnection } from 'wagmi'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
+import type { EvmAddress } from 'sushi/evm'
 import { PortfolioApproveTransaction } from './portfolio-approve-transaction'
 import { PortfolioOtherTransaction } from './portfolio-other-transaction'
 import { PortfolioReceiveTransaction } from './portfolio-receive-transaction'
 import { PortfolioSendTransaction } from './portfolio-send-transaction'
 
 function usePortfolioHistory(
-  address: Address | undefined,
+  address: EvmAddress | undefined,
   refetchInterval = ms('10m'),
 ) {
   return useQuery({
@@ -26,7 +26,7 @@ function usePortfolioHistory(
 }
 
 export const PortfolioHistory = () => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { data, isLoading } = usePortfolioHistory(address)
 
   return (

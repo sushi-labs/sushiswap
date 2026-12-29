@@ -12,6 +12,7 @@ import {
 } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
+// biome-ignore lint/style/noRestrictedImports: screening must target the exact account and connector Wagmi will disconnect
 import { useConnection, useDisconnect } from 'wagmi'
 
 export const SanctionedAddressDialog = () => {

@@ -20,6 +20,7 @@ import {
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
 import { AddressToEnsResolver } from 'src/lib/wagmi/components/account/address-to-ens-resolver'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatUSD, getChainById, shortenAddress, ZERO } from 'sushi'
 import { isAddress } from 'viem'
@@ -201,7 +202,11 @@ export function CrossChainSwapTradeStats<
               <AddressToEnsResolver address={recipient}>
                 {({ isLoading, data }) => {
                   return (
-                    <>{isLoading || !data ? shortenAddress(recipient) : data}</>
+                    <>
+                      {isLoading || !data
+                        ? shortenAddress(getDisplayAddress(recipient))
+                        : data}
+                    </>
                   )
                 }}
               </AddressToEnsResolver>

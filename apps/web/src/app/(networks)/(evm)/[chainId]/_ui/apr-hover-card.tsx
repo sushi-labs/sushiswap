@@ -16,7 +16,10 @@ import type {
   PoolWithIncentiveApr,
 } from 'sushi/evm'
 
-type RequiredPool = PoolIfIncentivized<PoolWithIncentiveApr<PoolWithFeeAprs>>
+type RequiredPool = Pick<
+  PoolIfIncentivized<PoolWithIncentiveApr<PoolWithFeeAprs>>,
+  'feeApr1d' | 'incentiveApr' | 'isIncentivized'
+>
 
 interface APRHoverCardProps {
   children: ReactNode

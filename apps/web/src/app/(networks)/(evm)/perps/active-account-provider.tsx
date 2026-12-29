@@ -11,18 +11,19 @@ import {
 } from 'react'
 
 import { useAccount } from 'src/lib/wallet'
-import type { EvmAddress } from 'sushi/evm'
+import { type EvmAddress, normalizeEvmAddress } from 'sushi/evm'
 import { getViewAllRouteFromPathname } from './[...viewAll]/view-all-hrefs'
 import {
   type AccountType,
   type ActiveAccount,
+  normalizeActiveAccount,
   reconcileActiveAccountWithWallet,
 } from './active-account-state'
 
 interface State {
   state: {
     activeAccount: ActiveAccount | null
-    activeAddress: EvmAddress | undefined
+    activeAddress: EvmAddress<'n'> | undefined
   }
   mutate: {
     setActiveAccount: (
@@ -49,9 +50,15 @@ const ActiveAccountProvider: FC<ActiveAccountProviderProps> = ({
     [pathname],
   )
   // Select the master account, a vault, or a subaccount for trading.
-  const [activeAccount, _setActiveAccount] =
+  const [storedActiveAccount, _setActiveAccount] =
     useLocalStorage<ActiveAccount | null>('sushi.perps.active-account', null)
-  const activeAddress = viewAllRoute?.address ?? activeAccount?.address
+  const activeAccount = useMemo(
+    () => normalizeActiveAccount(storedActiveAccount),
+    [storedActiveAccount],
+  )
+  const activeAddress = viewAllRoute
+    ? normalizeEvmAddress(viewAllRoute.address)
+    : activeAccount?.address
 
   const setActiveAccount = useCallback(
     (account: EvmAddress | null, accountType: AccountType, name: string) => {
@@ -59,7 +66,7 @@ const ActiveAccountProvider: FC<ActiveAccountProviderProps> = ({
         _setActiveAccount(null)
       } else {
         _setActiveAccount({
-          address: account,
+          address: normalizeEvmAddress(account),
           type: accountType,
           walletAddress: address,
           name,

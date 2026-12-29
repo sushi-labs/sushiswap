@@ -106,6 +106,39 @@ describe('wallet connection store', () => {
     ])
   })
 
+  it('keeps the namespace position when replacing its wallet', () => {
+    const evmConnection: WalletConnection<EvmChainId> = {
+      id: 'evm:walletconnect',
+      name: 'WalletConnect',
+      namespace: 'evm',
+      account,
+      chainId: EvmChainId.ETHEREUM,
+    }
+    setActiveWalletConnection(evmConnection)
+    setActiveWalletConnection({
+      id: 'svm:solflare',
+      name: 'Solflare',
+      namespace: 'svm',
+      account: '11111111111111111111111111111111' as SvmAddress,
+      chainId: SvmChainId.SOLANA,
+    })
+
+    setActiveWalletConnection({
+      ...evmConnection,
+      chainId: EvmChainId.ARBITRUM,
+    })
+    setActiveWalletConnection({
+      ...evmConnection,
+      id: 'evm:injected',
+      account: '0x0000000000000000000000000000000000000002',
+    })
+
+    expect(getConnections().map(({ id }) => id)).toEqual([
+      'evm:injected',
+      'svm:solflare',
+    ])
+  })
+
   it('does not re-enter initial restoration after it finishes', () => {
     const container = document.createElement('div')
     const root = createRoot(container)

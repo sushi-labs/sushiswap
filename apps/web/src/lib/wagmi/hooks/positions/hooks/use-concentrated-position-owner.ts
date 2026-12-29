@@ -1,4 +1,5 @@
 import {
+  normalizeEvmAddress,
   SUSHISWAP_V3_POSITION_MANAGER,
   type SushiSwapV3ChainId,
 } from 'sushi/evm'
@@ -42,6 +43,7 @@ export const useConcentratedPositionOwner = ({
     args: parsedTokenId ? [parsedTokenId] : undefined,
     query: {
       enabled: Boolean(chainId && parsedTokenId),
+      select: normalizeEvmAddress,
     },
   } as const)
 

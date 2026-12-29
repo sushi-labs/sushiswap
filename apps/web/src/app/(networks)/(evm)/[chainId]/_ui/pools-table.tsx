@@ -77,7 +77,7 @@ const SORT_OPTIONS = [
 interface PoolsTableProps {
   chainId: PoolChainId
   onRowClick?(row: Pools[number]): void
-  forcedTokenAddresses?: EvmAddress[]
+  forcedTokenAddresses?: EvmAddress<'n'>[]
 }
 
 export const PoolsTable: FC<PoolsTableProps> = ({
@@ -98,7 +98,7 @@ export const PoolsTable: FC<PoolsTableProps> = ({
   const args = useMemo<Omit<GetPools, 'page'>>(() => {
     const tokenSymbolsSet = new Set([
       ...tokenSymbols.map((symbol) => symbol.toLowerCase()),
-      ...(forcedTokenAddresses ?? []).map((address) => address.toLowerCase()),
+      ...(forcedTokenAddresses ?? []),
     ])
     return {
       chainId,

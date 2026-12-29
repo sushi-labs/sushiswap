@@ -1,9 +1,9 @@
 import { getChainIdAddressFromId } from 'sushi'
-import { type EvmID, erc20Abi_balanceOf } from 'sushi/evm'
-import { type Address, type PublicClient, zeroAddress } from 'viem'
+import { type EvmAddress, type EvmID, erc20Abi_balanceOf } from 'sushi/evm'
+import { type PublicClient, zeroAddress } from 'viem'
 
 interface GetBalanceOfsContracts {
-  account: Address
+  account: EvmAddress
   vaultIds: EvmID[]
 }
 
@@ -57,7 +57,7 @@ export function getBalanceOfsSelect(
 
 interface GetBalanceOf {
   client: PublicClient
-  account: Address
+  account: EvmAddress
   vaultId: EvmID
 }
 

@@ -6,8 +6,8 @@ import { type ReactNode, useState } from 'react'
 import { SteerPositionRemove } from 'src/lib/steer/components/steer-liquidity-management/remove'
 import { SteerPositionDetails } from 'src/lib/steer/components/steer-liquidity-management/steer-position-details'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { getEvmChainById } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import type { VaultActionIdentity } from './vault-deposit-dialog'
 import { VaultTransactionDialog } from './vault-transaction-dialog'
 
@@ -17,7 +17,7 @@ export function VaultBalance({
   icon,
 }: VaultActionIdentity): ReactNode {
   const isMounted = useIsMounted()
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   return (
     <Card variant="outline">

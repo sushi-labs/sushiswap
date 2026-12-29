@@ -6,8 +6,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import ms from 'ms'
 import { useEffect, useState } from 'react'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import type { EvmAddress, LaunchpadV2ChainId } from 'sushi/evm'
-import { useConnection, usePublicClient, useWriteContract } from 'wagmi'
+import { usePublicClient, useWriteContract } from 'wagmi'
 import { readContractsQueryKey } from 'wagmi/query'
 import { SUSHI_V1_LAUNCHPAD_ABI } from '../_providers/sushi-v1/contract'
 import {
@@ -21,7 +22,7 @@ export function useFeeDistribution({
   token,
 }: {
   chainId: LaunchpadV2ChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
   token:
     | Pick<LaunchpadToken, '__typename' | 'factoryAddress' | 'symbol'>
     | null

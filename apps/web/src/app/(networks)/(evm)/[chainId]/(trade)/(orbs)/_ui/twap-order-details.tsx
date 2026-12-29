@@ -8,8 +8,7 @@ import {
 } from '@sushiswap/ui'
 import { format, formatDistanceStrict } from 'date-fns'
 import { formatUSD, shortenAddress } from 'sushi'
-import { type EvmChainId, getEvmChainById } from 'sushi/evm'
-import type { Address } from 'viem'
+import { type EvmAddress, type EvmChainId, getEvmChainById } from 'sushi/evm'
 
 function fillDelayText(fillDelay?: number) {
   if (!fillDelay) return ''
@@ -199,7 +198,7 @@ const Recipient = ({
   chainId,
   valueClassName,
 }: {
-  recipient: Address
+  recipient: EvmAddress
   chainId: number
   valueClassName?: string
 }) => {

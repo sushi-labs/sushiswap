@@ -7,7 +7,6 @@ import { type ReactElement, useState } from 'react'
 import { getPoolHref } from 'src/lib/pool/pool-href'
 import { useWalletConnection } from 'src/lib/wallet'
 import type { Hex } from 'viem'
-import { useConnection } from 'wagmi'
 import { V4ConcentratedPositionsTable } from '~evm/[chainId]/pool/_ui/concentrated-positions-table/v4-concentrated-positions-table'
 
 export function V4PoolPositions({
@@ -17,8 +16,7 @@ export function V4PoolPositions({
   rawPool: RawV4Pool
   poolId: Hex
 }): ReactElement {
-  const { address } = useConnection()
-  const { isRestoring, isPending } = useWalletConnection('evm')
+  const { address, isRestoring, isPending } = useWalletConnection('evm')
   const [hideClosed, setHideClosed] = useState(true)
   const poolHref = getPoolHref(rawPool)
 

@@ -3,8 +3,8 @@
 import { useMemo } from 'react'
 import { usePrices } from 'src/app/(networks)/(evm)/_common/ui/price-provider/price-provider/use-prices'
 import { isAddressFeeWhitelisted } from 'src/lib/swap/fee'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { isLaunchpadV2ChainId, WNATIVE_ADDRESS } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import type { UseDirectPoolTradeParams } from './types'
 import { isDirectPoolPair } from './utils'
 
@@ -12,7 +12,7 @@ export function useDirectPoolContext(
   params: UseDirectPoolTradeParams,
   fee: number,
 ) {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { chainId, directPool, enabled, recipient } = params
   const eligible = isDirectPoolPair(params)
   const supportedChainId =

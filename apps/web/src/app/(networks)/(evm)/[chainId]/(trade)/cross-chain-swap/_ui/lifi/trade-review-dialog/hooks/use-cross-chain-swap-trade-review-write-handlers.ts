@@ -71,7 +71,7 @@ export function useCrossChainSwapTradeReviewWriteHandlers<
     mutate: { resetDetailsTrackedState },
   } = useDetailsInteractionTracker()
 
-  const address = useAccount(chainId0)
+  const address = useAccount<LifiXSwapSupportedChainId>(chainId0)
   const sharedTracking = useSharedLifiTracking()
   const { confirm } = useDialog(DialogType.Review)
 

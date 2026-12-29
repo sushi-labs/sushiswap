@@ -19,6 +19,7 @@ import {
 import { type ReactElement, useRef, useState } from 'react'
 import { SidebarView, useSidebar } from 'src/app/(networks)/_ui/sidebar'
 import type { WalletNamespace } from 'src/lib/wallet'
+import { getAddress } from 'viem'
 import { WalletAddressQrCode } from './wallet-address-qr-code'
 
 const RECEIVE_NETWORKS = [
@@ -86,7 +87,10 @@ export function PortfolioReceiveDialog({
             ))}
           </TabsList>
           {RECEIVE_NETWORKS.map(({ id, label, namespace }) => {
-            const address = wallets[id]
+            const address =
+              id === 'evmAddress' && wallets.evmAddress
+                ? getAddress(wallets.evmAddress)
+                : wallets[id]
 
             if (!address) {
               return (

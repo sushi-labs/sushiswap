@@ -22,9 +22,9 @@ import {
 import { useClaimRewards } from 'src/lib/wagmi/hooks/rewards/hooks/use-claim-rewards'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatUSD, type TxHashFor } from 'sushi'
 import { getEvmChainById, type MerklChainId } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 
 interface ClaimTransaction {
   hash: TxHashFor<MerklChainId>
@@ -37,7 +37,7 @@ export function ReviewRewardsClaim({
   rewards: ClaimableRewards
 }): ReactNode {
   const { chainId } = rewards
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { open: isReviewOpen, confirm } = useDialog(DialogType.Review)
   const [transaction, setTransaction] = useState<ClaimTransaction>()
   const claimButton = useRef<HTMLButtonElement>(null)

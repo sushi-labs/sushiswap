@@ -1,5 +1,6 @@
 import { EvmChainId, EvmToken } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
+import type * as z from 'zod'
 import {
   isRobinhoodStockToken,
   type RobinhoodStockToken,
@@ -7,13 +8,16 @@ import {
 } from './stock-tokens'
 
 const address = '0xd95B44124e475743a7589e68F3D74008A5536D44'
-const stockTokens: RobinhoodStockToken[] = [
+const rawStockTokens: z.input<typeof robinhoodStockTokensSchema>['assets'] = [
   {
     tokenSymbol: 'CRM',
     tokenName: 'Salesforce • Robinhood Token',
     deployments: [{ chainId: EvmChainId.ROBINHOOD, contractAddress: address }],
   },
 ]
+const stockTokens: RobinhoodStockToken[] = robinhoodStockTokensSchema.parse({
+  assets: rawStockTokens,
+}).assets
 
 describe('isRobinhoodStockToken', () => {
   it('matches an EvmToken by chain and address regardless of casing or name', () => {
@@ -53,7 +57,10 @@ describe('isRobinhoodStockToken', () => {
         {
           ...stockTokens[0],
           deployments: [
-            { chainId: EvmChainId.ETHEREUM, contractAddress: address },
+            {
+              chainId: EvmChainId.ETHEREUM,
+              contractAddress: address.toLowerCase(),
+            },
             ...stockTokens[0].deployments,
           ],
         },
@@ -70,7 +77,7 @@ describe('isRobinhoodStockToken', () => {
 
 describe('robinhoodStockTokensSchema', () => {
   it('parses the registry and normalizes deployment addresses', () => {
-    const parsed = robinhoodStockTokensSchema.parse({ assets: stockTokens })
+    const parsed = robinhoodStockTokensSchema.parse({ assets: rawStockTokens })
     expect(parsed.assets[0].deployments[0].contractAddress).toBe(
       address.toLowerCase(),
     )
@@ -82,7 +89,7 @@ describe('robinhoodStockTokensSchema', () => {
     {
       assets: [
         {
-          ...stockTokens[0],
+          ...rawStockTokens[0],
           deployments: [{ chainId: 4663, contractAddress: 'invalid' }],
         },
       ],
@@ -90,7 +97,7 @@ describe('robinhoodStockTokensSchema', () => {
     {
       assets: [
         {
-          ...stockTokens[0],
+          ...rawStockTokens[0],
           deployments: [{ chainId: '4663', contractAddress: address }],
         },
       ],

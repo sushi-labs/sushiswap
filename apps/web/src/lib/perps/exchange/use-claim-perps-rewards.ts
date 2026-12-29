@@ -3,13 +3,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
-import { EvmChainId } from 'sushi/evm'
-import {
-  useConnection,
-  usePublicClient,
-  useSimulateContract,
-  useWriteContract,
-} from 'wagmi'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
+import { EvmChainId, normalizeEvmAddress } from 'sushi/evm'
+import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import type { SendTransactionReturnType } from 'wagmi/actions'
 import type { usePerpsClaim } from '../info/use-perps-claim'
 import { sushiReferralQueryKeys } from '../sushi-referral'
@@ -105,7 +101,7 @@ export function useClaimPerpsRewards({
       const receipt = client.waitForTransactionReceipt({ hash: data })
       void receipt.then(async () => {
         await queryClient.invalidateQueries({
-          queryKey: sushiReferralQueryKeys.claim(address),
+          queryKey: sushiReferralQueryKeys.claim(normalizeEvmAddress(address)),
         })
         await onClaimSuccess?.()
       })

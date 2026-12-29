@@ -17,6 +17,7 @@ import {
   positionLiquidity,
   seedV2Pool,
   seedV3Position,
+  transferPosition,
 } from './state'
 import { mockV4Positions, v4PositionsFixture } from './v4-positions-fixture'
 
@@ -286,9 +287,35 @@ test.describe('V3', () => {
       amountBelongsToToken0: false,
     })
 
-    expect(
-      await positionLiquidity(fork, mintedPosition(added)),
-    ).toBeGreaterThan(0n)
+    const addedId = mintedPosition(added)
+    expect(await positionLiquidity(fork, addedId)).toBeGreaterThan(0n)
+
+    async function openDepositDialog(): Promise<void> {
+      await poolPage.goToV3Position(FAKE_TOKEN, addedId)
+      await poolPage.connect()
+      await page
+        .getByRole('button', { name: 'Add Liquidity', exact: true })
+        .click()
+    }
+
+    const notOwnerWarning = page.getByText(
+      'You are not the owner of this LP position',
+    )
+    await openDepositDialog()
+    // Wait for both the position and owner reads before checking the warning.
+    await expect(
+      page.getByText('Your position will not earn fees'),
+    ).toBeVisible()
+    await expect(
+      page.locator('[testdata-id=add-liquidity-token0-input]'),
+    ).toBeVisible()
+    await expect(notOwnerWarning).toBeHidden()
+
+    const newOwner = '0x52908400098527886E0F7030069857D2E4169EE7'
+    await transferPosition(fork, addedId, newOwner)
+    await openDepositDialog()
+    await expect(notOwnerWarning).toContainText(newOwner)
+
     await poolPage.removeLiquidityV3(FAKE_TOKEN, positionId)
     expect(await positionLiquidity(fork, positionId)).toBe(0n)
   })
