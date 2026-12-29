@@ -29,12 +29,12 @@ import {
   DialogReview,
 } from 'src/lib/transaction-dialog'
 import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, formatUSD, subtractSlippage } from 'sushi'
 import { type EvmAddress, getEvmChainById } from 'sushi/evm'
 import { type SendTransactionReturnType, UserRejectedRequestError } from 'viem'
 import {
   type UseSimulateContractParameters,
-  useConnection,
   usePublicClient,
   useSimulateContract,
   useWaitForTransactionReceipt,

@@ -27,6 +27,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { Checker } from 'src/lib/wagmi/systems/checker'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import {
   type EvmAddress,
   getEvmChainById,
@@ -35,7 +36,6 @@ import {
 import { isAddress, isAddressEqual } from 'viem'
 import {
   useBytecode,
-  useConnection,
   usePublicClient,
   useReadContract,
   useSignTypedData,

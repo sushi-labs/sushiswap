@@ -27,6 +27,7 @@ import {
   TransactionReplacedError,
   waitForSuccessfulReceipt,
 } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount } from 'sushi'
 import {
   addGasMargin,
@@ -38,7 +39,7 @@ import {
   isEvmChainId,
 } from 'sushi/evm'
 import { type SendTransactionReturnType, stringify } from 'viem'
-import { useConnection, usePublicClient, useSendTransaction } from 'wagmi'
+import { usePublicClient, useSendTransaction } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { useDetailsInteractionTracker } from '~evm/[chainId]/(trade)/_ui/details-interaction-tracker-provider'

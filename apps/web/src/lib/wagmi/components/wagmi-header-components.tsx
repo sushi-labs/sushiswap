@@ -8,9 +8,9 @@ import {
 } from '@sushiswap/telemetry'
 import { Suspense, useEffect } from 'react'
 import { UserPortfolio } from 'src/app/(networks)/_ui/user-portfolio'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import type { ChainId } from 'sushi'
 import type { EvmChainId } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { HeaderNetworkSelector } from './header-network-selector'
 
 interface WagmiHeaderComponentsProps {

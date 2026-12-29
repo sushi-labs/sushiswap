@@ -4,6 +4,7 @@ import type { TTLStorageKey } from '@sushiswap/hooks'
 import { createErrorToast } from '@sushiswap/notifications'
 import { useCallback, useMemo, useState } from 'react'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import type { Amount } from 'sushi'
 import {
   type EvmAddress,
@@ -12,7 +13,7 @@ import {
   eip2612Abi_nonces,
 } from 'sushi/evm'
 import { hexToSignature } from 'viem'
-import { useConnection, useReadContract, useSignTypedData } from 'wagmi'
+import { useReadContract, useSignTypedData } from 'wagmi'
 import {
   useApprovedActions,
   useSignature,

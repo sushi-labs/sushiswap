@@ -23,8 +23,10 @@ vi.mock('../_lib/use-holder-rewards', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../_lib/use-holder-rewards')>()),
   useHolderRewards: mocks.rewards,
 }))
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: mocks.connection,
+}))
+vi.mock('wagmi', () => ({
   usePublicClient: () => ({
     simulateContract: mocks.simulate,
     waitForTransactionReceipt: mocks.receipt,

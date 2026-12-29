@@ -101,11 +101,13 @@ vi.mock('../use-evm-simple-swap-trade', () => ({
     error: null,
   }),
 }))
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({
     address: '0x0000000000000000000000000000000000000001',
     chainId: mocks.chainId,
   }),
+}))
+vi.mock('wagmi', () => ({
   usePublicClient: () => mocks.client,
   useSendTransaction: ({
     mutation,

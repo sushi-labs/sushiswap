@@ -34,6 +34,7 @@ import {
   CheckerProvider,
   useApproved,
 } from 'src/lib/wagmi/systems/checker/provider'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, Percent } from 'sushi'
 import {
   defaultCurrency,
@@ -43,12 +44,7 @@ import {
   type SushiSwapV2Pool,
 } from 'sushi/evm'
 import type { SendTransactionReturnType } from 'viem'
-import {
-  useConnection,
-  useEstimateGas,
-  usePublicClient,
-  useSendTransaction,
-} from 'wagmi'
+import { useEstimateGas, usePublicClient, useSendTransaction } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { ToggleZapCard } from '~evm/[chainId]/pool/_ui/toggle-zap-card'
 import { V2ZapInfoCard } from '~evm/[chainId]/pool/v2/_common/ui/v2-zap-info-card'

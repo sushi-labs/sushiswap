@@ -70,11 +70,13 @@ vi.mock('./use-cross-chain-swap-trade-review-write-handlers', () => ({
     onWriteSuccess: mocks.onWriteSuccess,
   }),
 }))
-vi.mock('wagmi', () => ({
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
   useConnection: () => ({
     address: mocks.address,
     chain: { id: mocks.chainId },
   }),
+}))
+vi.mock('wagmi', () => ({
   usePublicClient: () => mocks.client,
   useEstimateGas: () => ({ data: 505_470n, isError: false, error: null }),
   useSendTransaction: ({

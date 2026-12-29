@@ -12,13 +12,9 @@ import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
 import { getRobinhoodTransactionFees } from 'src/lib/wagmi/transactions/get-robinhood-transaction-fees'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import type { EvmAddress, EvmChainId } from 'sushi/evm'
-import {
-  useConnection,
-  useEstimateGas,
-  usePublicClient,
-  useSendTransaction,
-} from 'wagmi'
+import { useEstimateGas, usePublicClient, useSendTransaction } from 'wagmi'
 import { StepState } from '../../confirmation-dialog'
 import {
   useLifiXSwap,

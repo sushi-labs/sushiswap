@@ -3,13 +3,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { EvmChainId, normalizeEvmAddress } from 'sushi/evm'
-import {
-  useConnection,
-  usePublicClient,
-  useSimulateContract,
-  useWriteContract,
-} from 'wagmi'
+import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import type { SendTransactionReturnType } from 'wagmi/actions'
 import type { usePerpsClaim } from '../info/use-perps-claim'
 import { sushiReferralQueryKeys } from '../sushi-referral'
