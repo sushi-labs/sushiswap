@@ -29,12 +29,6 @@ const PERIODS = [
   { label: 'All', days: Number.POSITIVE_INFINITY },
 ] as const
 const DAY_MS = 24 * 60 * 60 * 1000
-const historyDateFormatter = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
 
 export type VaultHistoryPoint = [timestamp: number, value: number]
 
@@ -170,9 +164,6 @@ export function VaultHistoryChart({
     >
       {latest !== undefined ? (
         <figure>
-          <figcaption className="text-xs text-muted-foreground">
-            {name} history through {historyDateFormatter.format(latest)}
-          </figcaption>
           <ReactEchartsCore
             echarts={echarts}
             option={option}

@@ -34,7 +34,7 @@ export function VaultTransactionDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto !px-4 md:!max-w-xl md:!px-7">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto !px-4 md:!max-w-xl md:!px-7 scroll">
         <DialogHeader className="!flex-row items-center gap-4 !space-y-0 pr-10">
           <div className="flex size-12 shrink-0 items-center justify-center md:size-14">
             {icon}
