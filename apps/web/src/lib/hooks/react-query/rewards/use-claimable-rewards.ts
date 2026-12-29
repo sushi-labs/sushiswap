@@ -21,7 +21,7 @@ export type ClaimableRewards = {
   rewardAmounts: Record<string, Amount<EvmCurrency>>
   rewardAmountsUSD: Record<string, number>
   totalRewardsUSD: number
-  claimArgs: [EvmAddress[], EvmAddress[], bigint[], Hex[][]]
+  claimArgs: [EvmAddress[], EvmAddress<'n'>[], bigint[], Hex[][]]
 }
 
 type UseClaimableRewardReturn = Record<MerklChainId, ClaimableRewards>

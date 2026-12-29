@@ -33,7 +33,7 @@ interface UseV3Migrate {
   account: EvmAddress | undefined
   enabled?: boolean
   args: {
-    pair: EvmAddress
+    pair: EvmAddress<'n'>
     liquidityToMigrate: Amount<EvmCurrency> | null | undefined
     percentageToMigrate: number
     token0: EvmToken | undefined

@@ -6,7 +6,7 @@ interface GetTokenRatiosProps {
     VaultV1,
     'chainId' | 'token0' | 'token1' | 'reserve0' | 'reserve1'
   >
-  prices: Pick<Map<EvmAddress, number>, 'get' | 'has'>
+  prices: Pick<Map<EvmAddress<'n'>, number>, 'get' | 'has'>
 }
 
 function getTokenRatios({ vault, prices }: GetTokenRatiosProps) {

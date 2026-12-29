@@ -53,8 +53,8 @@ type UseV2ZapParams = {
   fromAddress: EvmAddress | undefined
   receiver?: EvmAddress
   amountIn: string | string[]
-  tokenIn: EvmAddress | EvmAddress[]
-  tokenOut: (EvmAddress | EvmAddress[]) | undefined
+  tokenIn: EvmAddress<'n'> | EvmAddress<'n'>[]
+  tokenOut: (EvmAddress<'n'> | EvmAddress<'n'>[]) | undefined
   slippage: Percent
   query?: Omit<UseQueryOptions<V2ZapResponse>, 'queryKey' | 'queryFn'>
 }

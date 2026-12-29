@@ -5,7 +5,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import type { BladeChainId, EvmAddress } from 'sushi/evm'
 
 interface UsePoolPairsChartDataParams {
-  poolAddress: EvmAddress
+  poolAddress: EvmAddress<'n'>
   chainId: BladeChainId
   duration?: 'DAY' | 'WEEK' | 'MONTH' | 'ALL'
   enabled?: boolean
