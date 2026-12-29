@@ -8,23 +8,21 @@ export function CowLimitSkeleton(): React.JSX.Element {
   return (
     <Container maxWidth="xl" className="relative">
       <SimpleSwapWidgetFrame mode="limit" loading>
+        <SkeletonBox className="h-32 w-full !rounded-2xl" />
         <CurrencyInputSkeleton
-          label={<SwapInputLabel type="INPUT" chainId={1} />}
-          className="border border-field p-4 bg-field rounded-2xl"
+          label={<SwapInputLabel type="SELL" chainId={1} />}
+          className="rounded-2xl border border-field bg-muted p-4 sm:px-5"
         />
         <SwitchTokensButton disabled />
         <CurrencyInputSkeleton
-          label={<SwapInputLabel type="OUTPUT" chainId={1} />}
-          className="border border-field p-4 bg-field rounded-2xl"
+          label={<SwapInputLabel type="BUY" chainId={1} />}
+          className="rounded-2xl border border-field bg-muted p-4 sm:px-5"
         />
-        <SkeletonBox className="h-36 w-full !rounded-2xl" />
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-medium text-muted-foreground">
-            Expires in
-          </span>
-          <SkeletonBox className="h-9 w-64 max-w-full !rounded-full" />
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:px-2">
+          <span className="text-sm text-muted-foreground">Expiry</span>
+          <SkeletonBox className="h-7 w-64 max-w-full !rounded-full" />
         </div>
-        <SkeletonBox className="h-[52px] w-full !rounded-full" />
+        <SkeletonBox className="h-[52px] w-full !rounded-2xl" />
         <SkeletonBox className="h-[52px] w-full !rounded-full" />
       </SimpleSwapWidgetFrame>
     </Container>

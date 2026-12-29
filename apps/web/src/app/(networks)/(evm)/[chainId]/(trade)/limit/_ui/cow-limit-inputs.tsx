@@ -13,6 +13,9 @@ import { CowLimitTokenSelector } from './cow-limit-token-selector'
 import type { CowLimitDraft } from './use-cow-limit-draft'
 import type { CowLimitPricing } from './use-cow-limit-price'
 
+const amountClassName =
+  'rounded-2xl border border-field bg-muted p-4 sm:px-5 max-[360px]:[&_input]:!text-lg'
+
 export function CowLimitInputs({
   chainId,
   pricing,
@@ -34,10 +37,11 @@ export function CowLimitInputs({
 
   return (
     <SwapTokenSelectorContext.Provider value={CowLimitTokenSelector}>
+      <CowLimitPriceField pricing={pricing} />
       <CurrencyInput
         id="cow-sell"
         type="INPUT"
-        className="border border-field p-4 bg-field rounded-2xl"
+        className={amountClassName}
         value={swapAmountString}
         onChange={setSwapAmount}
         currency={token0}
@@ -56,7 +60,7 @@ export function CowLimitInputs({
       <CurrencyInput
         id="cow-buy"
         type="OUTPUT"
-        className="border border-field p-4 bg-field rounded-2xl"
+        className={amountClassName}
         value={buyAmountString}
         onChange={setBuyAmount}
         currency={token1}
@@ -66,7 +70,6 @@ export function CowLimitInputs({
         disableMaxButton
         label={<SwapInputLabel type="BUY" chainId={chainId} />}
       />
-      <CowLimitPriceField pricing={pricing} />
       <CowExpirySelect value={expiry} onChange={setExpiry} editing={editing} />
       {editing && (
         <CowEditOptions editing={editing} onStopEditing={draft.stopEditing} />

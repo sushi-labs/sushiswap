@@ -5,7 +5,6 @@ import {
   Button,
   Currency,
   IconButton,
-  Label,
   Message,
   TextField,
   Toggle,
@@ -47,28 +46,31 @@ export function CowLimitPriceField({
   const usdEstimate = marketSource === 'usd'
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-col gap-3 border border-field p-4 bg-field rounded-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Label
+    <>
+      <div className="relative flex flex-col gap-1.5 rounded-2xl border border-field bg-muted px-4 pb-3 pt-4 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 pr-7">
+          <label
             htmlFor="cow-limit-price"
-            className="text-sm font-medium text-muted-foreground"
+            className="flex min-w-0 items-center gap-1 whitespace-nowrap text-xs text-muted-foreground"
           >
-            When{' '}
             {base ? (
               <>
-                1{' '}
-                <span className="font-semibold text-foreground">
+                When 1
+                <Currency.Icon currency={base} width={14} height={14} />
+                <span
+                  className="truncate font-medium text-primary"
+                  title={base.symbol}
+                >
                   {base.symbol}
-                </span>{' '}
+                </span>
                 is worth
               </>
             ) : (
-              'you select a pair'
+              'When you select a pair'
             )}
-          </Label>
+          </label>
           <span
-            className="text-sm text-muted-foreground"
+            className="text-xs text-muted-foreground"
             title={
               usdEstimate
                 ? 'Estimated from USD prices; enter an amount for a CoW quote'
@@ -82,62 +84,47 @@ export function CowLimitPriceField({
                 ? 'Loading…'
                 : '—'}
           </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-secondary px-2 py-1">
-            {quoteToken && (
-              <div className="flex shrink-0 items-center gap-1.5">
-                <Currency.Icon
-                  currency={quoteToken}
-                  width={20}
-                  height={20}
-                  disableLink
-                />
-                {quoteToken.symbol}
-              </div>
-            )}
-            <TextField
-              id="cow-limit-price"
-              aria-label={`Limit price (${quoteToken?.symbol ?? 'buy token'} per ${base?.symbol ?? 'sell token'})`}
-              type="number"
-              variant="naked"
-              inputMode="decimal"
-              value={price}
-              onValueChange={setPrice}
-              disabled={!base || !quoteToken}
-              placeholder="0.0"
-              className="p-0 py-1 !text-2xl text-right"
-              wrapperClassName="min-w-0"
-            />
-          </div>
           <IconButton
             icon={ArrowsUpDownIcon}
             variant="ghost"
             size="sm"
-            className="shrink-0 transition-transform hover:rotate-180"
+            className="absolute right-1 top-1 text-muted-foreground transition-transform hover:rotate-180 hover:text-primary"
             name="Invert price"
             title="Invert price"
             disabled={!base || !quoteToken}
             onClick={invertPrice}
           />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {/* Always rendered so the row keeps its height while typing. */}
-          <div className="flex min-h-6 items-center gap-1.5 text-sm text-muted-foreground">
-            {limitPriceUsd !== undefined && (
-              <span>≈ {formatUSD(limitPriceUsd)}</span>
-            )}
-            {priceDifference !== undefined && (
-              <span
-                className={`text-sm font-medium ${belowMarket ? 'text-red' : 'text-green'}`}
-              >
-                {formatPriceDifference(priceDifference)} vs{' '}
-                {usdEstimate ? 'USD prices' : 'market'}
+        <div className="flex items-center gap-2">
+          <TextField
+            id="cow-limit-price"
+            aria-label={`Limit price (${quoteToken?.symbol ?? 'buy token'} per ${base?.symbol ?? 'sell token'})`}
+            type="number"
+            variant="naked"
+            inputMode="decimal"
+            value={price}
+            title={price}
+            onValueChange={setPrice}
+            disabled={!base || !quoteToken}
+            className="!h-12 !p-0 tabular-nums"
+            wrapperClassName="min-w-0 flex-1 [container-type:inline-size]"
+            // Allow about two thirds of an em per digit, down to 16px.
+            style={{
+              fontSize: `clamp(1rem, ${150 / Math.max(price.length, 4)}cqi, 2.5rem)`,
+            }}
+          />
+          {quoteToken && (
+            <div className="flex max-w-[45%] items-center gap-2 text-lg font-medium">
+              <Currency.Icon currency={quoteToken} width={28} height={28} />
+              <span className="truncate" title={quoteToken.symbol}>
+                {quoteToken.symbol}
               </span>
-            )}
-          </div>
+            </div>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div
-            className="ml-auto flex flex-wrap justify-end gap-2"
+            className="flex flex-wrap gap-1"
             role="group"
             aria-label="Price relative to market"
           >
@@ -147,6 +134,7 @@ export function CowLimitPriceField({
                 type="button"
                 variant="outline"
                 size="xs"
+                className="min-w-11 !px-2 text-muted-foreground data-[state=on]:!bg-control"
                 pressed={preset === percentage}
                 disabled={marketUnavailable}
                 title={
@@ -162,6 +150,19 @@ export function CowLimitPriceField({
               </Toggle>
             ))}
           </div>
+          {(limitPriceUsd !== undefined || priceDifference !== undefined) && (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+              {limitPriceUsd !== undefined && (
+                <span>≈ {formatUSD(limitPriceUsd)}</span>
+              )}
+              {priceDifference !== undefined && (
+                <span className={belowMarket ? 'text-red' : 'text-green'}>
+                  {formatPriceDifference(priceDifference)} vs{' '}
+                  {usdEstimate ? 'USD prices' : 'market'}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
       {quote.isError && (
@@ -179,6 +180,6 @@ export function CowLimitPriceField({
             : 'This limit may fill immediately because the market already offers a better rate.'}
         </Message>
       )}
-    </div>
+    </>
   )
 }

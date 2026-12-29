@@ -61,7 +61,12 @@ export function CowLimitReviewButton({
               }}
             >
               <Button fullWidth size="xl" loading={loading} disabled={disabled}>
-                Review {replacedUid ? 'changes' : 'limit order'}
+                Review{' '}
+                {replacedUid ? (
+                  'changes'
+                ) : (
+                  <span className="sr-only">limit order</span>
+                )}
               </Button>
             </DialogTrigger>
           </Checker.ApproveERC20>
