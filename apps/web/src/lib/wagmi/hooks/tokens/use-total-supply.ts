@@ -3,8 +3,8 @@
 import { keepPreviousData, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
 import { Amount } from 'sushi'
-import type { EvmToken } from 'sushi/evm'
-import { type Address, erc20Abi } from 'viem'
+import type { EvmAddress, EvmToken } from 'sushi/evm'
+import { erc20Abi } from 'viem'
 import { useReadContracts } from 'wagmi'
 
 function bigIntToCurrencyAmount(totalSupply?: bigint, token?: EvmToken) {
@@ -20,7 +20,7 @@ export const useMultipleTotalSupply = (
     return (
       tokens?.map((token) => {
         return {
-          address: token.wrap().address as Address,
+          address: token.wrap().address,
           chainId: token.chainId,
           abi: erc20Abi,
           functionName: 'totalSupply' as const,

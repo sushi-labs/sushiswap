@@ -221,9 +221,9 @@ function selectAccount(type: ActiveAccount['type']): void {
   const activeAccount: ActiveAccount = {
     address:
       type === 'master'
-        ? '0x52908400098527886E0F7030069857D2E4169EE7'
+        ? '0x52908400098527886e0f7030069857d2e4169ee7'
         : '0x27b1fdb04752bbc536007a920d24acb045561c26',
-    walletAddress: '0x52908400098527886E0F7030069857D2E4169EE7',
+    walletAddress: '0x52908400098527886e0f7030069857d2e4169ee7',
     type,
     name: 'Trading account',
   }

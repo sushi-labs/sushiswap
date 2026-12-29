@@ -8,7 +8,7 @@ import {
   USDC,
 } from 'sushi/evm'
 
-const nativeAddressAliases: Partial<Record<ChainId, EvmAddress>> = {
+const nativeAddressAliases: Partial<Record<ChainId, EvmAddress<'n'>>> = {
   [EvmChainId.CELO]: '0x471ece3750da237f93b8e339c536989b8978a438',
   [EvmChainId.MANTLE]: '0xdeaddeaddeaddeaddeaddeaddeaddeaddead0000',
   [EvmChainId.POLYGON]: '0x0000000000000000000000000000000000001010',
@@ -24,7 +24,7 @@ export function getTokenParams(
 ): string {
   if (
     hasSushiToken(token.chainId) &&
-    token.address.toLowerCase() === SUSHI[token.chainId].address.toLowerCase()
+    token.address.toLowerCase() === SUSHI[token.chainId].address
   ) {
     return new URLSearchParams({
       token1: SUSHI[token.chainId].address,
@@ -35,7 +35,7 @@ export function getTokenParams(
 
   if (
     token.chainId === EvmChainId.ARC &&
-    token.address.toLowerCase() === evmNativeAddress.toLowerCase()
+    token.address.toLowerCase() === evmNativeAddress
   ) {
     token0 = USDC[token.chainId].address
   } else if (

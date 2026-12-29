@@ -95,7 +95,7 @@ export function useDirectPoolTrade(
       })
       const estimateGas = client.estimateGas as (parameters: {
         account: EvmAddress
-        to: EvmAddress
+        to: EvmAddress<'n'>
         data: Hex
         value: bigint
       }) => Promise<bigint>

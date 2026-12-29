@@ -11,8 +11,7 @@ import { useTheme } from 'next-themes'
 import { useMemo, useState } from 'react'
 import { usePoolTransactionSourcesData } from 'src/lib/pool/blade/use-pool-transaction-sources-data'
 import { formatPercent, formatUSD } from 'sushi'
-import type { BladeChainId } from 'sushi/evm'
-import type { Address } from 'viem'
+import type { BladeChainId, EvmAddress } from 'sushi/evm'
 import {
   PoolChartPeriod,
   PoolChartPeriods,
@@ -42,7 +41,7 @@ const sourcesChartTypes = [
 ]
 
 interface BladePoolSourcesChartProps {
-  poolAddress: Address
+  poolAddress: EvmAddress<'n'>
   chainId: BladeChainId
 }
 

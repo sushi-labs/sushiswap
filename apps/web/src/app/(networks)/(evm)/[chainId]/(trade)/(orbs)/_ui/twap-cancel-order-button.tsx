@@ -7,17 +7,12 @@ import {
 import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { Button, Dots } from '@sushiswap/ui'
 import { useCallback, useMemo } from 'react'
-
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
-import type { EvmChainId } from 'sushi/evm'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
+import type { EvmAddress, EvmChainId } from 'sushi/evm'
+import { encodeFunctionData, type SendTransactionReturnType } from 'viem'
 import {
-  type Address,
-  encodeFunctionData,
-  type SendTransactionReturnType,
-} from 'viem'
-import {
-  useConnection,
   useEstimateGas,
   usePublicClient,
   useSendTransaction,
@@ -34,7 +29,7 @@ export const TwapCancelOrderButton = ({
 }) => {
   const client = usePublicClient()
 
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const { mutate: refetchOrders, isPending: isRefetchingOrders } =
     useCancelOrderRefetchUntilStatusSynced()
 
@@ -43,7 +38,7 @@ export const TwapCancelOrderButton = ({
       return {
         chainId,
         account: address,
-        to: order.twapAddress as Address,
+        to: order.twapAddress as EvmAddress,
         data: encodeFunctionData({
           abi: TWAP_ABI,
           functionName: 'cancel',

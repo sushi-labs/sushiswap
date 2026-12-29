@@ -39,6 +39,7 @@ import {
   ENABLED_WALLET_NAMESPACES,
   getNameFromNamespace,
 } from 'src/lib/wallet/config'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { usePrivyEmbeddedWallet } from 'src/lib/wallet/hooks/use-privy-embedded'
 import { useWallets } from 'src/lib/wallet/hooks/use-wallets'
 import { usePrivyRuntime } from 'src/lib/wallet/privy/use-privy-runtime'
@@ -149,7 +150,7 @@ const ConnectedWalletInfo = ({
             </div>
           ) : (
             <div className="font-semibold leading-tight cursor-default">
-              {shortenAddress(wallet.account)}
+              {shortenAddress(getDisplayAddress(wallet.account))}
             </div>
           )}
           {!wallet?.account ? (
@@ -163,10 +164,12 @@ const ConnectedWalletInfo = ({
                       <Button
                         asChild
                         variant="blank"
-                        onClick={() => setCopied(wallet.account)}
+                        onClick={() =>
+                          setCopied(getDisplayAddress(wallet.account))
+                        }
                         className="flex text-xs !justify-start items-center text-muted-foreground !p-0 !h-[unset] !min-h-[unset] leading-none"
                       >
-                        {shortenAddress(wallet.account)}
+                        {shortenAddress(getDisplayAddress(wallet.account))}
                         {isCopied ? (
                           <CheckIcon className="w-2.5 h-2.5" />
                         ) : (
@@ -421,7 +424,8 @@ const ConnectedWalletsPopover = ({
                   />
                   <div className="flex flex-col">
                     <span className="text-sm leading-tight">
-                      {displayName ?? shortenAddress(wallet.account)}
+                      {displayName ??
+                        shortenAddress(getDisplayAddress(wallet.account))}
                     </span>
                     <span className="text-muted-foreground text-xs leading-none">
                       {getChainById(wallet.chainId).name}
@@ -436,7 +440,9 @@ const ConnectedWalletsPopover = ({
                         size="xs"
                         variant="ghost"
                         icon={isCopied ? CheckIcon : DocumentDuplicateIcon}
-                        onClick={() => setCopied(wallet.account)}
+                        onClick={() =>
+                          setCopied(getDisplayAddress(wallet.account))
+                        }
                         description={isCopied ? 'Copied!' : 'Copy Address'}
                         name="Copy"
                         tabIndex={-1}

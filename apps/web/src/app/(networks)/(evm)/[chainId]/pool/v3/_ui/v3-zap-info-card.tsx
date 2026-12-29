@@ -53,7 +53,7 @@ export const V3ZapInfoCard: FC<V3ZapInfoCardProps> = memo(
         !zapResponse ||
         !pool ||
         typeof zapResponse.amountsOut[
-          SUSHISWAP_V3_POSITION_MANAGER[pool.chainId].toLowerCase()
+          SUSHISWAP_V3_POSITION_MANAGER[pool.chainId]
         ] === 'undefined'
       ) {
         return {
@@ -81,9 +81,7 @@ export const V3ZapInfoCard: FC<V3ZapInfoCardProps> = memo(
       })
 
       const liquidity =
-        zapResponse.amountsOut[
-          SUSHISWAP_V3_POSITION_MANAGER[pool.chainId].toLowerCase()
-        ]!
+        zapResponse.amountsOut[SUSHISWAP_V3_POSITION_MANAGER[pool.chainId]]!
 
       const depositAction = (
         zapResponse.bundle[4]?.action === 'depositclmm'

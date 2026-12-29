@@ -36,6 +36,7 @@ import {
   useApproved,
   withCheckerRoot,
 } from 'src/lib/wagmi/systems/checker/provider'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { Amount, Percent } from 'sushi'
 import {
   defaultCurrency,
@@ -136,7 +137,7 @@ export const ConcentratedLiquidityWidget: FC<ConcentratedLiquidityWidget> = (
         <Message size="sm" variant="destructive">
           You are not the owner of this LP position. You will not be able to
           withdraw the liquidity from this position unless you own the following
-          address: {owner}
+          address: {owner && getDisplayAddress(owner)}
         </Message>
       ) : null}
       {outOfRange ? (

@@ -13,9 +13,9 @@ import { useBladeWithdrawRequest } from 'src/lib/pool/blade/use-blade-withdraw-r
 import { getOnchainPriceFromPool } from 'src/lib/pool/blade/utils'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { SLIPPAGE_WARNING_THRESHOLD } from 'src/lib/wagmi/systems/checker/slippage'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, formatUSD, Percent } from 'sushi'
 import { type EvmCurrency, EvmNative } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import type { PriceMap } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 
 interface SingleAssetWithdrawalProps {
@@ -37,7 +37,7 @@ export const SingleAssetWithdrawal: FC<SingleAssetWithdrawalProps> = ({
   withdrawTransaction,
   estimatedValue,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   const onError = useCallback((e: Error) => {
     if (isUserRejectedError(e)) return
@@ -55,8 +55,7 @@ export const SingleAssetWithdrawal: FC<SingleAssetWithdrawalProps> = ({
     }
 
     const tokenMismatch =
-      selectedToken.wrap().address !==
-      withdrawRequest.data.asset_address.toLowerCase()
+      selectedToken.wrap().address !== withdrawRequest.data.asset_address
 
     if (tokenMismatch) {
       return { singleAssetData: null, hasTokenMismatch: true }

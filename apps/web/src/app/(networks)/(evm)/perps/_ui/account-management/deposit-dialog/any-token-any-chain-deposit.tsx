@@ -186,7 +186,7 @@ export function AnyTokenAnyChainDeposit({
     step.action.fromChainId === depositOption.chainId &&
     step.action.fromAddress.toLowerCase() === address?.toLowerCase() &&
     step.action.fromToken.address.toLowerCase() ===
-      (token?.type === 'native' ? zeroAddress : token?.address.toLowerCase()) &&
+      (token?.type === 'native' ? zeroAddress : token?.address) &&
     step.action.fromAmount === fromAmount?.amount.toString()
   const transaction = isCurrentStep ? step.transactionRequest : undefined
   const {

@@ -1,7 +1,6 @@
-import type { VariablesOf } from 'gql.tada'
 import { type RequestOptions, request } from 'src/lib/request.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import type { EvmID } from 'sushi/evm'
-import type { Address } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
@@ -9,7 +8,7 @@ import type { SmartPoolChainId } from '../../types/SmartPoolChainId.js'
 
 export const VaultQuery = graphql(
   `
-  query Vault($chainId: SmartPoolChainId!, $vaultAddress: Bytes!) {
+  query Vault($chainId: SmartPoolChainId!, $vaultAddress: EvmAddress!) {
     vault(chainId: $chainId, vaultAddress: $vaultAddress) {
       id
       address
@@ -87,7 +86,7 @@ export async function getVault(variables: GetVault, options?: RequestOptions) {
         apr1d: vault.apr1d,
         chainId: vault.chainId as SmartPoolChainId,
         id: vault.id as EvmID,
-        address: vault.address as Address,
+        address: vault.address,
         reserve0: BigInt(vault.reserve0),
         reserve1: BigInt(vault.reserve1),
         fees0: BigInt(vault.fees0),
@@ -95,13 +94,13 @@ export async function getVault(variables: GetVault, options?: RequestOptions) {
         token0: {
           ...vault.token0,
           id: `${vault.chainId}:${vault.token0.address}` as EvmID,
-          address: vault.token0.address as Address,
+          address: vault.token0.address,
           chainId: vault.chainId as SmartPoolChainId,
         },
         token1: {
           ...vault.token1,
           id: `${vault.chainId}:${vault.token1.address}` as EvmID,
-          address: vault.token1.address as Address,
+          address: vault.token1.address,
           chainId: vault.chainId as SmartPoolChainId,
         },
       }

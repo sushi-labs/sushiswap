@@ -10,6 +10,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from '@sushiswap/ui'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import {
   type EvmAddress,
@@ -19,7 +20,6 @@ import {
   LDO,
   USDT,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { useTokenAllowance } from '../../hooks/approvals/hooks/use-token-allowance'
 import { useTokenRevokeApproval } from '../../hooks/approvals/hooks/use-token-revoke-approval'
 
@@ -59,7 +59,7 @@ function RevokeApproveERC20({
     amount?.currency?.chainId &&
     isResetApprovalToken(amount.currency.wrap())
 
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   const { data: allowance, isLoading: isAllowanceLoading } = useTokenAllowance({
     token: amount?.currency?.wrap(),

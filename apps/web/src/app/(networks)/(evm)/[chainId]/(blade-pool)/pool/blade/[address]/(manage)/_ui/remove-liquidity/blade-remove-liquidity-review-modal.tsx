@@ -20,13 +20,10 @@ import {
   DialogReview,
 } from 'src/lib/transaction-dialog'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, Percent, withoutScientificNotation } from 'sushi'
 import type { Hex } from 'viem'
-import {
-  useConnection,
-  usePublicClient,
-  useWaitForTransactionReceipt,
-} from 'wagmi'
+import { usePublicClient, useWaitForTransactionReceipt } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { useBladePoolOnchainData } from '../../../_ui/blade-pool-onchain-data-provider'
@@ -49,7 +46,7 @@ export const BladeRemoveLiquidityReviewModal: FC<
   BladeRemoveLiquidityReviewModalProps
 > = ({ pool, percentage, children, onSuccess: _onSuccess }) => {
   const router = useRouter()
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const client = usePublicClient()
   const { balance } = useBladePoolPosition()
   const { refetchChain: refetchBalances } = useRefetchBalances()

@@ -1,6 +1,5 @@
-import type { VariablesOf } from 'gql.tada'
-
 import { type RequestOptions, request } from 'src/lib/request.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import {
   type ChefType,
   type EvmChainId,
@@ -16,14 +15,13 @@ import {
   type SerializedEvmToken,
   SushiSwapProtocol,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
 
 export const V2PoolQuery = graphql(
   `
-   query V2Pool($address: Bytes!, $chainId: SushiSwapV2ChainId!) {
+   query V2Pool($address: EvmAddress!, $chainId: SushiSwapV2ChainId!) {
     v2Pool(address: $address, chainId: $chainId) {
       id
       chainId
@@ -115,7 +113,7 @@ export async function getV2Pool(
       const pool = result.v2Pool
       return {
         id: pool.id as EvmID,
-        address: pool.address as Address,
+        address: pool.address,
         chainId,
         name: `${pool.token0.symbol}-${pool.token1.symbol}`,
         swapFee: pool.swapFee,
@@ -129,14 +127,14 @@ export async function getV2Pool(
         feesUSD: pool.volumeUSD * pool.swapFee,
 
         token0: {
-          address: pool.token0.address as Address,
+          address: pool.token0.address,
           chainId,
           decimals: pool.token0.decimals,
           name: pool.token0.name,
           symbol: pool.token0.symbol,
         } satisfies Omit<SerializedEvmToken, 'type' | 'metadata'>,
         token1: {
-          address: pool.token1.address as Address,
+          address: pool.token1.address,
           chainId,
           decimals: pool.token1.decimals,
           name: pool.token1.name,
@@ -166,7 +164,7 @@ export async function getV2Pool(
           chefType: incentive.chefType as ChefType,
           apr: incentive.apr,
           rewardToken: {
-            address: incentive.rewardToken.address as Address,
+            address: incentive.rewardToken.address,
             chainId,
             decimals: incentive.rewardToken.decimals,
             name: incentive.rewardToken.name,

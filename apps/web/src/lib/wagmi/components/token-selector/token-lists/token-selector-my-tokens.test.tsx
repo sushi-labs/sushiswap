@@ -55,7 +55,11 @@ vi.mock('./common/token-selector-row', () => ({
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
-function token(address: EvmAddress, symbol: string, decimals = 18): EvmToken {
+function token(
+  address: EvmAddress<'n'>,
+  symbol: string,
+  decimals = 18,
+): EvmToken {
   return new EvmToken({
     chainId: EvmChainId.ROBINHOOD,
     address,

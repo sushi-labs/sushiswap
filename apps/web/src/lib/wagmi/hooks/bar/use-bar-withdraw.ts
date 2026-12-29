@@ -4,6 +4,7 @@ import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useCallback, useMemo } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import {
   EvmChainId,
@@ -11,12 +12,7 @@ import {
   XSUSHI_ADDRESS,
   xsushiAbi_leave,
 } from 'sushi/evm'
-import {
-  useConnection,
-  usePublicClient,
-  useSimulateContract,
-  useWriteContract,
-} from 'wagmi'
+import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import type { SendTransactionReturnType } from 'wagmi/actions'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 
@@ -29,7 +25,7 @@ export function useBarWithdraw({
   amount,
   enabled = true,
 }: UseBarWithdrawParams) {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const client = usePublicClient()
 
   const { refetchChain: refetchBalances } = useRefetchBalances()

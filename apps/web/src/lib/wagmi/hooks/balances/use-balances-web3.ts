@@ -3,12 +3,13 @@ import { getBalance, readContracts } from '@wagmi/core'
 import { useEffect } from 'react'
 import { Amount } from 'sushi'
 import {
+  type EvmAddress,
   type EvmChainId,
   type EvmCurrency,
   EvmNative,
   type EvmToken,
 } from 'sushi/evm'
-import { type Address, erc20Abi, isAddress, zeroAddress } from 'viem'
+import { erc20Abi, isAddress, zeroAddress } from 'viem'
 import { type Config, serialize, useBalance, useConfig } from 'wagmi'
 import type { GetBalanceReturnType } from 'wagmi/actions'
 import { useWatchByInterval } from '../watch/use-watch-by-interval'
@@ -16,7 +17,7 @@ import { useWatchByInterval } from '../watch/use-watch-by-interval'
 interface QueryBalanceParams {
   chainId: EvmChainId | undefined
   currencies: (EvmCurrency | undefined)[]
-  account: Address | undefined
+  account: EvmAddress | undefined
   nativeBalance?: GetBalanceReturnType
   config: Config
 }
@@ -39,7 +40,7 @@ export const queryFnUseBalances = async ({
   }
 
   const [validatedTokens, validatedTokenAddresses] = currencies.reduce<
-    [EvmToken[], Address[]]
+    [EvmToken[], EvmAddress[]]
   >(
     (acc, currencies) => {
       if (chainId && currencies && isAddress(currencies.wrap().address)) {
@@ -84,7 +85,7 @@ export const queryFnUseBalances = async ({
 interface UseBalanceParams {
   chainId: EvmChainId | undefined
   currencies: (EvmCurrency | undefined)[]
-  account: Address | undefined
+  account: EvmAddress | undefined
   enabled?: boolean
 }
 

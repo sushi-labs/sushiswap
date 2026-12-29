@@ -19,11 +19,12 @@ import { useQuery } from '@tanstack/react-query'
 import type { PaginationState } from '@tanstack/react-table'
 import { type FC, useMemo, useState } from 'react'
 import {
+  type EvmAddress,
   getEvmChainById,
   isSushiSwapV3ChainId,
   type SushiSwapV3ChainId,
 } from 'sushi/evm'
-import type { Address, Hex } from 'viem'
+import type { Hex } from 'viem'
 import {
   TX_AMOUNT_IN_V3_COLUMN,
   TX_AMOUNT_OUT_V3_COLUMN,
@@ -46,7 +47,10 @@ interface UseTransactionsV3Opts {
   skip?: number
 }
 
-const fetchMints = async (address: Address, chainId: SushiSwapV3ChainId) => {
+const fetchMints = async (
+  address: EvmAddress<'n'>,
+  chainId: SushiSwapV3ChainId,
+) => {
   const mints = await getSushiV3Mints({
     address,
     chainId,
@@ -61,7 +65,10 @@ const fetchMints = async (address: Address, chainId: SushiSwapV3ChainId) => {
   }))
 }
 
-const fetchBurns = async (address: Address, chainId: SushiSwapV3ChainId) => {
+const fetchBurns = async (
+  address: EvmAddress<'n'>,
+  chainId: SushiSwapV3ChainId,
+) => {
   const burns = await getSushiV3Burns({
     chainId,
     address,
@@ -76,7 +83,10 @@ const fetchBurns = async (address: Address, chainId: SushiSwapV3ChainId) => {
   }))
 }
 
-const fetchSwaps = async (address: Address, chainId: SushiSwapV3ChainId) => {
+const fetchSwaps = async (
+  address: EvmAddress<'n'>,
+  chainId: SushiSwapV3ChainId,
+) => {
   const swaps = await getSushiV3Swaps({
     chainId,
     address,
@@ -91,7 +101,10 @@ const fetchSwaps = async (address: Address, chainId: SushiSwapV3ChainId) => {
   }))
 }
 
-const fetchCollects = async (address: Address, chainId: SushiSwapV3ChainId) => {
+const fetchCollects = async (
+  address: EvmAddress<'n'>,
+  chainId: SushiSwapV3ChainId,
+) => {
   const collects = await getSushiV3Collects({
     chainId,
     address,
@@ -110,7 +123,7 @@ const fetchCollects = async (address: Address, chainId: SushiSwapV3ChainId) => {
 // The fact that there are different subtransactions aggregated under one transaction makes paging a bit difficult
 function useTransactionsV3(
   pool: V3Pool | undefined | null,
-  poolAddress: Address,
+  poolAddress: EvmAddress<'n'>,
   opts: UseTransactionsV3Opts,
 ) {
   return useQuery({
@@ -204,7 +217,7 @@ type TransactionV3 = NonNullable<
 
 interface PoolTransactionsV3Props {
   pool: V3Pool | undefined | null
-  poolAddress: Address
+  poolAddress: EvmAddress<'n'>
 }
 
 const PoolTransactionsV3: FC<PoolTransactionsV3Props> = ({

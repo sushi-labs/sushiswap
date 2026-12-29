@@ -9,7 +9,7 @@ import type { EvmAddress } from 'sushi/evm'
 import { isAddressEqual } from 'viem'
 import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { shortenAddress } from '../../_lib/format'
-import type { LaunchpadTokenFor } from '../provider-types'
+import type { ManagedSushiV2LaunchpadToken } from '../provider-types'
 import {
   getSushiV2FeeDispositionTransitions,
   SUSHI_V2_FEE_DISPOSITION_DESCRIPTIONS,
@@ -33,7 +33,7 @@ export function SushiV2ManagementActions({
   onSetFeeReceiver,
   onSetFeeDisposition,
 }: {
-  token: LaunchpadTokenFor<'SUSHI_V2'>
+  token: ManagedSushiV2LaunchpadToken
   supportsHolderRewards: boolean
   connectedAddress: EvmAddress | undefined
   isLaunchpadOwner: boolean

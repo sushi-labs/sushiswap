@@ -312,7 +312,7 @@ export function useBestRoute({
   // Build additional tokens list from swap input/output
   // This ensures the pool graph includes routes for the selected tokens
   const additionalTokens = [tokenIn?.address, tokenOut?.address].filter(
-    (t): t is StellarContractAddress => !!t,
+    (t): t is StellarContractAddress<'n'> => !!t,
   )
 
   // Get the pool graph, augmented with input/output tokens

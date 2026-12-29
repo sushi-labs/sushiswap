@@ -6,8 +6,8 @@ import {
   type CreateConnectorFn,
 } from '@wagmi/core'
 import { findPersistedConnectorIdMatching } from 'src/lib/wagmi/config/persisted-connectors'
+import type { EvmAddress } from 'sushi/evm'
 import {
-  type Address,
   type EIP1193Provider,
   getAddress,
   numberToHex,
@@ -61,7 +61,7 @@ interface ConnectionAttempt {
 }
 
 interface ConnectedSession {
-  address: Address
+  address: EvmAddress
   chainId: number
   /**
    * Set when the held provider was switched but Privy's React chain state

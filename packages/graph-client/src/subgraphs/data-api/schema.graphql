@@ -25,14 +25,14 @@ type SushiDayBuckets {
 type Query {
   sushiDayBuckets(chainId: SushiSwapChainId!): SushiDayBuckets!
   bladePools(chainId: BladeChainId!): [BladePool!]!
-  bladePool(address: Bytes!, chainId: BladeChainId!): BladePool!
-  bladePoolPairsChart(address: Bytes!, chainId: BladeChainId!, duration: BladePoolPairsChartDuration!): [BladePoolPairStats!]!
-  bladePoolTxSourcesChart(address: Bytes!, chainId: BladeChainId!, duration: BladePoolPairsChartDuration!): [BladePoolTxSourcesStats!]!
-  bladePoolBuckets(address: Bytes!, chainId: BladeChainId!): PoolBuckets!
-  bladePositions(user: Bytes!, chainId: BladeChainId!): [BladePosition!]!
-  bladeMints(address: Bytes!, chainId: BladeChainId!): [BladeMint!]!
-  bladeBurns(address: Bytes!, chainId: BladeChainId!): [BladeBurn!]!
-  bladeSwaps(address: Bytes!, chainId: BladeChainId!): [BladeSwap!]!
+  bladePool(address: EvmAddress!, chainId: BladeChainId!): BladePool!
+  bladePoolPairsChart(address: EvmAddress!, chainId: BladeChainId!, duration: BladePoolPairsChartDuration!): [BladePoolPairStats!]!
+  bladePoolTxSourcesChart(address: EvmAddress!, chainId: BladeChainId!, duration: BladePoolPairsChartDuration!): [BladePoolTxSourcesStats!]!
+  bladePoolBuckets(address: EvmAddress!, chainId: BladeChainId!): PoolBuckets!
+  bladePositions(user: EvmAddress!, chainId: BladeChainId!): [BladePosition!]!
+  bladeMints(address: EvmAddress!, chainId: BladeChainId!): [BladeMint!]!
+  bladeBurns(address: EvmAddress!, chainId: BladeChainId!): [BladeBurn!]!
+  bladeSwaps(address: EvmAddress!, chainId: BladeChainId!): [BladeSwap!]!
 
   """
   Reserve holdings and all-time purchase metrics for a token on a Zerion-supported chain.
@@ -51,32 +51,32 @@ type Query {
   featuresByChainId(chainId: ChainId!): [ChainIdFeature!]!
   chainIdsByFeature(feature: ChainIdFeature!): [ChainId!]!
   exploreTokens(chainId: SushiSwapChainId!): [ExploreToken!]!
-  exploreTokenChart(chainId: SushiSwapChainId!, address: Bytes!, duration: ExploreTokenChartDuration!): [OHLC!]!
-  exploreTokenChartV2(chainId: SushiSwapChainId!, address: Bytes!, interval: ExploreTokenChartInterval!, from: Int!, to: Int!): [OHLC!]!
-  exploreTokenInfo(chainId: SushiSwapChainId!, address: Bytes!): ExploreTokenInfo
-  exploreTokenPools(chainId: PoolChainId!, address: Bytes!): Pools!
+  exploreTokenChart(chainId: SushiSwapChainId!, address: EvmAddress!, duration: ExploreTokenChartDuration!): [OHLC!]!
+  exploreTokenChartV2(chainId: SushiSwapChainId!, address: EvmAddress!, interval: ExploreTokenChartInterval!, from: Int!, to: Int!): [OHLC!]!
+  exploreTokenInfo(chainId: SushiSwapChainId!, address: EvmAddress!): ExploreTokenInfo
+  exploreTokenPools(chainId: PoolChainId!, address: EvmAddress!): Pools!
   launchpad: LaunchpadQueries!
   perps: PerpsQueries!
   pools(chainId: PoolChainId!, page: Int = 1, search: [String], protocols: [Protocol], onlyIncentivized: Boolean = false, onlySmartPools: Boolean = false, orderBy: PoolsOrderBy = liquidityUSD, orderDirection: OrderDirection = desc): Pools!
   poolAddresses(chainId: PoolChainId!, protocols: [Protocol]): [Bytes!]!
   topPools(chainId: ChainId!): [TopPool!]!
   stellarPools(chainId: ChainId!): [StellarPool!]!
-  v2Pool(address: Bytes!, chainId: SushiSwapV2ChainId!): V2Pool!
-  v3Pool(address: Bytes!, chainId: SushiSwapV3ChainId!): V3Pool!
-  v2PoolBuckets(address: Bytes!, chainId: SushiSwapV2ChainId!): PoolBuckets!
-  v3PoolBuckets(address: Bytes!, chainId: SushiSwapV3ChainId!): PoolBuckets!
-  v3PoolsByTokens(token0: Bytes!, token1: Bytes!, chainId: SushiSwapV3ChainId!): [V3BasePool!]!
+  v2Pool(address: EvmAddress!, chainId: SushiSwapV2ChainId!): V2Pool!
+  v3Pool(address: EvmAddress!, chainId: SushiSwapV3ChainId!): V3Pool!
+  v2PoolBuckets(address: EvmAddress!, chainId: SushiSwapV2ChainId!): PoolBuckets!
+  v3PoolBuckets(address: EvmAddress!, chainId: SushiSwapV3ChainId!): PoolBuckets!
+  v3PoolsByTokens(token0: EvmAddress!, token1: EvmAddress!, chainId: SushiSwapV3ChainId!): [V3BasePool!]!
   v3Pools(chainId: SushiSwapV3ChainId!): [V3BasePool!]!
-  v2LiquidityPositions(user: Bytes!, chainId: SushiSwapV2ChainId!): [V2LiquidityPosition!]!
-  v2Swaps(address: Bytes!, chainId: SushiSwapV2ChainId!): [V2Swap!]!
-  v2Burns(address: Bytes!, chainId: SushiSwapV2ChainId!): [V2Burn!]!
-  v2Mints(address: Bytes!, chainId: SushiSwapV2ChainId!): [V2Mint!]!
-  v2Transactions(address: Bytes!, chainId: SushiSwapV2ChainId!): [V2Transaction!]!
-  v3Swaps(address: Bytes!, chainId: SushiSwapV3ChainId!): [V3Swap!]!
-  v3Burns(address: Bytes!, chainId: SushiSwapV3ChainId!): [V3Burn!]!
-  v3Mints(address: Bytes!, chainId: SushiSwapV3ChainId!): [V3Mint!]!
-  v3Collects(address: Bytes!, chainId: SushiSwapV3ChainId!): [V3Collect!]!
-  v3Transactions(address: Bytes!, chainId: SushiSwapV3ChainId!): [V3Transaction!]!
+  v2LiquidityPositions(user: EvmAddress!, chainId: SushiSwapV2ChainId!): [V2LiquidityPosition!]!
+  v2Swaps(address: EvmAddress!, chainId: SushiSwapV2ChainId!): [V2Swap!]!
+  v2Burns(address: EvmAddress!, chainId: SushiSwapV2ChainId!): [V2Burn!]!
+  v2Mints(address: EvmAddress!, chainId: SushiSwapV2ChainId!): [V2Mint!]!
+  v2Transactions(address: EvmAddress!, chainId: SushiSwapV2ChainId!): [V2Transaction!]!
+  v3Swaps(address: EvmAddress!, chainId: SushiSwapV3ChainId!): [V3Swap!]!
+  v3Burns(address: EvmAddress!, chainId: SushiSwapV3ChainId!): [V3Burn!]!
+  v3Mints(address: EvmAddress!, chainId: SushiSwapV3ChainId!): [V3Mint!]!
+  v3Collects(address: EvmAddress!, chainId: SushiSwapV3ChainId!): [V3Collect!]!
+  v3Transactions(address: EvmAddress!, chainId: SushiSwapV3ChainId!): [V3Transaction!]!
   v4Pool(poolId: Bytes!, chainId: SushiSwapV4ChainId!): V4Pool!
   v4PoolBuckets(poolId: Bytes!, chainId: SushiSwapV4ChainId!): PoolBuckets!
 
@@ -89,11 +89,18 @@ type Query {
   """The latest 100 liquidity removes, newest first."""
   v4Burns(poolId: Bytes!, chainId: SushiSwapV4ChainId!): [V4LiquidityChange!]!
   portfolioWallet(evmAddress: EvmAddress, svmAddress: SvmAddress, stellarAddress: StellarAccountAddress, chainIds: [PortfolioChainId!], customTokens: [PortfolioTokenId!]): PortfolioWallet!
+  portfolioValueHistory(wallets: PortfolioWalletsInput!, range: PortfolioValueHistoryRange!): PortfolioValueHistory!
+  portfolioActivity(wallets: PortfolioWalletsInput!, first: Int!, after: String): PortfolioActivity!
   portfolioLiquidityPositions(id: ID!): PortfolioPositions!
   portfolioClaimables(id: ID!): PortfolioClaimables!
   portfolioHistory(id: ID!): [PortfolioTransaction!]!
+
+  """
+  Search the public token and pool catalogs, or browse trending tokens with a blank query.
+  """
+  globalSearch(query: String! = "", chainIds: [ChainId!], type: GlobalSearchType! = ALL, first: Int! = 6): GlobalSearchResult!
   smartPools(chainId: SmartPoolChainId!): [BasicSmartPool!]!
-  vault(chainId: SmartPoolChainId!, vaultAddress: Bytes!): Vault!
+  vault(chainId: SmartPoolChainId!, vaultAddress: EvmAddress!): Vault!
   vaults(chainId: SmartPoolChainId!, poolAddress: Bytes!): [Vault!]!
   sushiBarStats: SushiBarStats!
   sushiBarHistory: SushiBarHistory!
@@ -101,7 +108,7 @@ type Query {
   tokenList(chainId: TokenListChainId!, first: Int = 50, skip: Int, search: String, customTokens: [ContractAddress!], approvalStatuses: [TokenApprovalStatus!] = [APPROVED]): [TokenListEntry!]!
   tokenListBalances(chainId: TokenListChainId!, account: Address!, includeNative: Boolean = true, customTokens: [ContractAddress!]): [TokenListWithBalanceEntry!]!
   trendingTokens(chainId: TrendingTokensChainId!): [TrendingToken!]!
-  tokenAnalysis(chainId: Int!, address: Bytes!): TokenAnalysis!
+  tokenAnalysis(chainId: Int!, address: EvmAddress!): TokenAnalysis!
   pendingTokens: [PendingToken!]!
   approvedCommunityTokens: [ApprovedToken!]!
 }
@@ -142,7 +149,7 @@ enum BladePoolFarmVaultAbi {
 
 type BladePoolVault {
   id: ID!
-  address: Bytes!
+  address: EvmAddress!
   type: BladePoolVaultType!
   name: String
   farm: BladePoolFarmVault
@@ -152,17 +159,17 @@ type BladePoolVault {
 
 type BladePoolFarmVault {
   rewardToken: Token!
-  farmingHelper: Bytes!
+  farmingHelper: EvmAddress!
   abi: BladePoolFarmVaultAbi!
 }
 
 type BladePoolProtocolDepositVault {
-  transferHelper: Bytes!
+  transferHelper: EvmAddress!
 }
 
 type BladePool {
   id: ID!
-  address: Bytes!
+  address: EvmAddress!
   chainId: Int!
   abi: BladePoolAbi!
   tokens: [BladePoolToken!]!
@@ -183,15 +190,15 @@ type BladePool {
   incentives: [Incentive!]!
   isDeprecated: Boolean!
   isSingleAssetWithdrawEnabled: Boolean!
-  newPoolAddress: Bytes
+  newPoolAddress: EvmAddress
   lpTransfersFrom: [BladePoolLpTransfer!]!
   vaults: [BladePoolVault!]!
 }
 
 type BladePoolLpTransfer {
   id: ID!
-  oldPoolAddress: Bytes!
-  newPoolAddress: Bytes!
+  oldPoolAddress: EvmAddress!
+  newPoolAddress: EvmAddress!
 }
 
 type BladePoolPairStats {
@@ -222,7 +229,7 @@ enum BladePoolTxSourcesChartDuration {
 }
 
 type BladePosition {
-  user: Bytes!
+  user: EvmAddress!
   stakedBalance: BigInt!
   unstakedBalance: BigInt!
   vestingBalance: BigInt!
@@ -231,21 +238,21 @@ type BladePosition {
 
 type BladeBurn {
   txHash: Bytes!
-  user: Bytes!
+  user: EvmAddress!
   timestamp: Int!
   amountUSD: Float!
 }
 
 type BladeMint {
   txHash: Bytes!
-  user: Bytes!
+  user: EvmAddress!
   timestamp: Int!
   amountUSD: Float!
 }
 
 type BladeSwap {
   txHash: Bytes!
-  user: Bytes!
+  user: EvmAddress!
   timestamp: Int!
   amountInUSD: Float!
   amountInRaw: BigInt!
@@ -346,10 +353,11 @@ enum ChainIdFeature {
   PortfolioChainId
   TokenListChainId
   TrendingTokensChainId
+  TerminalChainId
 }
 
 type ExploreToken {
-  address: Bytes!
+  address: EvmAddress!
   chainId: SushiSwapChainId!
   symbol: String!
   name: String!
@@ -1003,7 +1011,48 @@ input LaunchpadUpdateMetadataInput {
 
 type Mutation {
   launchpad: LaunchpadMutations!
+  mobile: MobileMutations!
   perps: PerpsMutations!
+}
+
+"""The signed-in user's own account."""
+type MobileAccount {
+  """
+  Public and permanent. It identifies the account to other users and grants no
+  access.
+  """
+  id: ID!
+
+  """Code other users enter to name this account as their referrer."""
+  referralCode: String!
+
+  """
+  Whether this account has redeemed a referral code. A referrer is permanent.
+  """
+  hasReferrer: Boolean!
+}
+
+"""
+Every field requires a Privy identity token in the `privy-id-token` header.
+Except for `syncAccount`, it must be issued within the last 10 minutes. An
+older one fails with `IDENTITY_TOKEN_STALE`; refresh it and retry.
+"""
+type MobileMutations {
+  """
+  Returns the account, after creating it if needed and recording the wallets in
+  the token. Call it at each launch and whenever the user's wallets change.
+  Accepts any unexpired token.
+  """
+  syncAccount: MobileAccount!
+
+  """
+  Permanently records the code's owner as the account's referrer. Repeating it
+  with the same code succeeds. Fails with `INVALID_REFERRAL_CODE`,
+  `REFERRAL_ALREADY_LINKED`, `SELF_REFERRAL_NOT_ALLOWED`,
+  `REFERRAL_CYCLE_NOT_ALLOWED` or, after too many attempts,
+  `TOO_MANY_REQUESTS`.
+  """
+  redeemReferralCode(code: String!): MobileAccount!
 }
 
 type PerpsReferralCode {
@@ -1184,7 +1233,12 @@ enum Protocol {
 type Token {
   id: ID!
   chainId: Int!
-  address: String!
+
+  """
+  Native currency is 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, already
+  translated from the zero address V4 uses on chain.
+  """
+  address: EvmAddress!
   name: String!
   symbol: String!
   decimals: Int!
@@ -1194,7 +1248,7 @@ type V2Pool {
   id: ID!
   chainId: SushiSwapV2ChainId!
   name: String!
-  address: Bytes!
+  address: EvmAddress!
   createdAt: String!
   swapFee: Float!
   protocol: Protocol!
@@ -1227,7 +1281,7 @@ type V3Pool {
   id: ID!
   chainId: SushiSwapV3ChainId!
   name: String!
-  address: Bytes!
+  address: EvmAddress!
   createdAt: String!
   swapFee: Float!
   protocol: Protocol!
@@ -1263,7 +1317,7 @@ type V3Pool {
 
 type V3BasePool {
   id: ID!
-  address: Bytes!
+  address: EvmAddress!
   chainId: SushiSwapV3ChainId!
   protocol: Protocol!
   isProtocolFeeEnabled: Boolean!
@@ -1293,9 +1347,9 @@ type Incentive {
   apr: Float!
   rewardToken: Token!
   rewardPerDay: Float!
-  poolAddress: Bytes!
+  poolAddress: EvmAddress!
   pid: Int!
-  rewarderAddress: Bytes!
+  rewarderAddress: EvmAddress!
   rewarderType: String!
 }
 
@@ -1367,8 +1421,8 @@ type Pool {
   swapFee: Float!
   isDynamicFee: Boolean!
   protocol: Protocol!
-  token0Address: String!
-  token1Address: String!
+  token0Address: EvmAddress!
+  token1Address: EvmAddress!
   liquidityUSD: Float!
   liquidityUSDChange1d: Float!
   volumeUSD1d: Float!
@@ -1399,7 +1453,7 @@ type PoolBuckets {
 }
 
 type V2LiquidityPosition {
-  user: Bytes!
+  user: EvmAddress!
   stakedBalance: String!
   unstakedBalance: String!
   pool: V2Pool!
@@ -1577,10 +1631,10 @@ type V4Swap {
   amountUSD: Float
 
   """The transaction's sender, the maker; null where not observed."""
-  origin: Bytes
+  origin: EvmAddress
 
   """The address that called the pool manager."""
-  sender: Bytes!
+  sender: EvmAddress!
   transaction: V4Transaction!
 }
 
@@ -1593,7 +1647,7 @@ type V4LiquidityChange {
   amountUSD: Float
 
   """The transaction's sender, the maker; null where not observed."""
-  origin: Bytes
+  origin: EvmAddress
   transaction: V4Transaction!
 }
 
@@ -1730,12 +1784,135 @@ enum PortfolioWalletStatus {
 }
 
 type PortfolioWallet {
+  """
+  Wallet-token subtotal. Use token chainId and address to reconcile vault receipts.
+  """
   totalUSD: Float!
   amountUSD24Change: Float
   percentageChange24h: Float
   tokens: [PortfolioToken!]!
   status: PortfolioWalletStatus!
   failedChainIds: [PortfolioChainId!]!
+}
+
+input PortfolioWalletsInput {
+  evmAddress: EvmAddress
+  svmAddress: SvmAddress
+  stellarAddress: StellarAccountAddress
+}
+
+enum PortfolioValueHistoryRange {
+  """The previous 24 hours."""
+  DAY
+  WEEK
+  MONTH
+  YEAR
+  ALL
+}
+
+type PortfolioValueHistoryPoint {
+  """Unix seconds."""
+  timestamp: Int!
+  totalUSD: Float!
+  tokensUSD: Float!
+  vaultsUSD: Float!
+}
+
+type PortfolioValueHistory {
+  """
+  Total USD value at the latest available point in the requested range. Null when no points are available.
+  """
+  totalUSD: Float
+
+  """USD change between comparable points in the requested range."""
+  changeUSD: Float
+
+  """
+  changeUSD divided by the starting point's totalUSD, multiplied by 100. Null when changeUSD is unavailable or the starting value is zero.
+  """
+  percentChangeUSD: Float
+
+  """Unix timestamp of the first available point in the requested range."""
+  availableFrom: Int
+
+  """Unix timestamp of the last available point in the requested range."""
+  availableTo: Int
+
+  """Ascending points for the requested range."""
+  points: [PortfolioValueHistoryPoint!]!
+}
+
+enum PortfolioActivityAction {
+  """Swap within one chain."""
+  SWAP
+
+  """Swap across two chains."""
+  XSWAP
+
+  """Conversion of the native asset to its wrapped token."""
+  WRAP
+
+  """Conversion of the wrapped token back to the native asset."""
+  UNWRAP
+  SEND
+  RECEIVE
+  LIQUIDITY_COLLECTION
+  LIQUIDITY_WITHDRAWAL
+  VAULT_DEPOSIT
+  VAULT_WITHDRAWAL
+}
+
+type PortfolioActivityToken {
+  address: ContractAddress!
+  symbol: String
+
+  """Integer amount in base units."""
+  amount: BigInt!
+  decimals: Int!
+}
+
+type PortfolioActivityEvent {
+  id: ID!
+
+  """Origin chain of the activity."""
+  fromChainId: PortfolioChainId!
+
+  """
+  Destination chain of an XSWAP, or the activity chain for other actions.
+  """
+  toChainId: PortfolioChainId!
+
+  """Transaction hash on fromChainId."""
+  fromTxHash: String!
+
+  """Transaction hash on toChainId for an XSWAP."""
+  toTxHash: String
+
+  """Unix seconds."""
+  timestamp: Int!
+  action: PortfolioActivityAction!
+  sends: [PortfolioActivityToken!]!
+  receives: [PortfolioActivityToken!]!
+
+  """
+  Execution-time USD value, when available. Swaps are valued from one side.
+  """
+  valueUSD: Float
+  vaultId: ID
+  pair: String
+}
+
+type PortfolioActivityPageInfo {
+  """
+  Pass this opaque cursor with the same wallet set to continue, including after a short page.
+  """
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+type PortfolioActivity {
+  events: [PortfolioActivityEvent!]!
+  pageInfo: PortfolioActivityPageInfo!
 }
 
 enum TransactionTokenType {
@@ -1779,10 +1956,52 @@ type PortfolioTransaction {
   gasFeeUSD: Float!
 }
 
+enum GlobalSearchType {
+  ALL
+  TOKENS
+  POOLS
+}
+
+type GlobalSearchResult {
+  tokens: [GlobalSearchToken!]!
+  pools: [GlobalSearchPool!]!
+}
+
+type GlobalSearchToken {
+  id: ID!
+  chainId: ChainId!
+  address: ContractAddress!
+  name: String!
+  symbol: String!
+  decimals: Int!
+  approvalStatus: TokenApprovalStatus!
+  logoUrl: String
+}
+
+type GlobalSearchPool {
+  id: ID!
+  chainId: ChainId!
+  identifier: String!
+  name: String!
+  protocol: Protocol!
+  token0: GlobalSearchPoolAsset!
+  token1: GlobalSearchPoolAsset!
+}
+
+type GlobalSearchPoolAsset {
+  chainId: ChainId!
+  address: String!
+  name: String!
+  symbol: String!
+  decimals: Int!
+}
+
 type BasicSmartPool {
   id: ID!
   chainId: Int!
-  address: Bytes!
+  address: EvmAddress!
+
+  """The V3 pool's address, or the V4 pool's ID."""
   poolAddress: Bytes!
   swapFee: Float!
   protocol: String!
@@ -1811,9 +2030,11 @@ type BasicSmartPool {
 
 type Vault {
   id: ID!
-  address: Bytes!
+  address: EvmAddress!
   chainId: Int!
-  poolAddress: String!
+
+  """The V3 pool's address, or the V4 pool's ID."""
+  poolAddress: Bytes!
   feeTier: Float!
   performanceFee: Float!
   token0: Token!
@@ -1885,11 +2106,73 @@ scalar TerminalPoolKey
 
 scalar TerminalPositionId
 
+"""
+A currency a registered pool trades. The fields below `decimals` are read
+only when selected, once per token for a whole page of pools.
+"""
+type TerminalToken {
+  chainId: TerminalChainId!
+  address: EvmAddress!
+  name: String!
+  symbol: String!
+  decimals: Int!
+
+  """
+  The token's supply as its chain's token ledger derives it. Null for the
+  native currency, until the chain's ledger is live, and for a token the
+  ledger cannot derive: an excluded emitter or an untrusted token.
+  """
+  supply: TerminalSupply
+
+  """
+  The token's checks. A token looked up through `token` is checked when read.
+  One embedded in a pool reads what is stored and starts no check: the fields
+  of a token never looked up are null there, and `firstBuyers` always is.
+  """
+  security: TerminalTokenSecurity!
+
+  """
+  The token lists the token is on, such as an issuer's own list of the tokens
+  it issued. Refreshed every ten minutes.
+  """
+  lists: [TerminalTokenList!]!
+
+  """
+  The launchpad that launched the token, from the launchpad factory's own
+  event; null for a token no indexed launchpad launched. A launch too recent
+  to be verified is served as observed.
+  """
+  launchpad: TerminalTokenLaunchpad
+
+  """
+  The token's holders, largest balance first, live as of the chain's token
+  ledger's live block. Null until the chain's token ledger is live, for an
+  address that never emitted a Transfer, and for a token whose balances do
+  not follow its Transfer events. Pages follow current balances, so a holder
+  whose balance changes between pages may be skipped or repeated. Each token
+  selecting them costs a ranked read of its own.
+  """
+  holders(first: Int = 50, after: String): TerminalTokenHolders
+}
+
 type TerminalQueries {
+  """Active pool and stored token definitions, without market valuation."""
+  pool(key: TerminalPoolKey!): TerminalPool!
+
   """
   Active pools. Pool key breaks sort ties; reuse the same ordering on subsequent pages.
   """
   pools(chainId: TerminalChainId!, after: TerminalPoolKey, first: Int = 50, orderBy: TerminalPoolOrderBy = CREATED_BLOCK, orderDirection: TerminalOrderDirection = DESC): TerminalPoolConnection!
+
+  """
+  Active pools that traded in the interval, ranked by their USD volume there,
+  capped at 1000 turns of the pool's current USD-anchor liquidity, optionally
+  filtered by token name, symbol or address. launchPoolsOnly keeps only the
+  original pool recorded by a launchpad for each base token. The
+  first page fixes the ranking for ten minutes; endCursor continues that
+  ranking, while each page's metrics are live.
+  """
+  discoverPools(chainId: TerminalChainId!, search: String, launchPoolsOnly: Boolean = false, interval: TerminalMarketInterval = ONE_DAY, orderDirection: TerminalOrderDirection = DESC, after: String, first: Int = 50): TerminalDiscoveryConnection!
 
   """
   The pool's trades with block timestamps in [from, to), newest first by
@@ -1908,14 +2191,16 @@ type TerminalQueries {
   A pool's TVL and volume over time, newest first: the token amounts of every
   open position at each point, in range or not and excluding fees, valued in
   the denomination at the pool's own last price. Buckets starting in
-  [from, to) each get a point, an empty one carrying the level forward;
-  buckets starting after now, or ending at or before the pool's creation, are
-  omitted, so the oldest holds the creation. Empty buckets count toward
+  [from, to) each get a point, an empty one carrying the level forward; the
+  newest is now's, or the newest stored minute's when later, and buckets
+  ending at or before the pool's creation are omitted, so the oldest holds the
+  creation. Empty buckets count toward
   first. EVENT returns one point per trade or liquidity change in [from, to),
   newest first by (timestamp, block, log). Pages over unverified history may
   shift between requests when repairs remove or insert events. Pages and
-  streamCursor follow TerminalPage; on a live stream a quiet bucket boundary
-  sends nothing, so carry the newest level forward into new buckets.
+  streamCursor follow TerminalPage. A live stream upserts every point from
+  each change on; a quiet bucket boundary sends nothing, so carry the newest
+  level forward into new buckets.
   """
   poolSeries(input: TerminalPoolSeriesInput!): TerminalSeriesConnection!
 
@@ -1950,10 +2235,26 @@ type TerminalQueries {
   by (block, log).
   """
   positionChanges(input: TerminalPositionChangesInput!): TerminalPositionChangeConnection!
+
+  """
+  The tokens a wallet holds on a chain with their live balances, in a stable
+  order. Tokens whose balances do not follow their Transfer events are left
+  out. Null until the chain's token ledger is live.
+  """
+  walletHoldings(input: TerminalWalletHoldingsInput!): TerminalWalletHoldingConnection
   market(pool: TerminalPoolKey!): TerminalMarket!
-  metrics(input: TerminalMetricsInput!): TerminalMetrics!
-  marketStats(input: TerminalMetricsInput!): TerminalMarketStats!
-  supply(chainId: TerminalChainId!, token: EvmAddress!): TerminalSupply
+
+  """
+  A currency by its address, with everything Terminal knows of it; null for
+  an address no registered pool trades.
+  """
+  token(chainId: TerminalChainId!, address: EvmAddress!): TerminalToken
+
+  """
+  Active indexed pools and cached contract details. Contract refresh runs
+  in the background. Null without an active indexed pool.
+  """
+  hook(chainId: TerminalChainId!, address: EvmAddress!): TerminalHook
 
   """Verification scopes ordered by key ascending; after is a scope key."""
   coverage(chainId: TerminalChainId!, after: ID, first: Int = 100): TerminalCoverageConnection!
@@ -1972,13 +2273,13 @@ enum TerminalOrderDirection {
 
 type TerminalPoolConnection {
   nodes: [TerminalPool!]!
-  hasNextPage: Boolean!
+  hasMore: Boolean!
   endCursor: TerminalPoolKey
 }
 
 type TerminalCoverageConnection {
   nodes: [TerminalCoverage!]!
-  hasNextPage: Boolean!
+  hasMore: Boolean!
   endCursor: ID
 }
 
@@ -1987,30 +2288,17 @@ interface TerminalPool {
   chainId: TerminalChainId!
   deployment: String!
   dex: String
-  token0: EvmAddress!
-  token1: EvmAddress!
+  token0: TerminalToken!
+  token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
-  fee: TerminalPoolFee!
+
+  """
+  The pool's own LP fee in millionths. 0 when its hook sets the fee, shown by
+  SET_SWAP_FEE in hook.capabilities; hook.swapFee then has the rate swaps pay.
+  """
+  fee: Int!
   createdBlock: BigInt!
-}
-
-"""A pool's LP fee: a fixed rate, or one a hook sets for each swap."""
-union TerminalPoolFee = TerminalStaticFee | TerminalDynamicFee
-
-type TerminalStaticFee {
-  """Fee in millionths."""
-  rate: Int!
-}
-
-"""The pool's hook sets the LP fee."""
-type TerminalDynamicFee {
-  """
-  Base fee in millionths, as last set by the hook; 0 until set. The hook may
-  override it for individual swaps. Null when the manager does not emit base
-  fee updates, as for Uniswap V4.
-  """
-  baseRate: Int
 }
 
 type TerminalUniswapV3Pool implements TerminalPool {
@@ -2018,11 +2306,13 @@ type TerminalUniswapV3Pool implements TerminalPool {
   chainId: TerminalChainId!
   deployment: String!
   dex: String
-  token0: EvmAddress!
-  token1: EvmAddress!
+  token0: TerminalToken!
+  token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
-  fee: TerminalStaticFee!
+
+  """LP fee in millionths."""
+  fee: Int!
   createdBlock: BigInt!
   address: EvmAddress!
   tickSpacing: Int!
@@ -2033,17 +2323,24 @@ type TerminalPancakeSwapInfinityPool implements TerminalPool {
   chainId: TerminalChainId!
   deployment: String!
   dex: String
-  token0: EvmAddress!
-  token1: EvmAddress!
+  token0: TerminalToken!
+  token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
-  fee: TerminalPoolFee!
+
+  """
+  The pool's own LP fee in millionths. 0 when its hook sets the fee, shown by
+  SET_SWAP_FEE in hook.capabilities; hook.swapFee then has the rate swaps pay.
+  """
+  fee: Int!
   createdBlock: BigInt!
   manager: EvmAddress!
   protocolPoolId: Bytes!
   tickSpacing: Int!
-  hooks: EvmAddress!
   parameters: Bytes!
+
+  """The pool's hook and its effects; null for a pool without a hook."""
+  hook: TerminalPoolHook
 }
 
 type TerminalUniswapV4Pool implements TerminalPool {
@@ -2051,16 +2348,247 @@ type TerminalUniswapV4Pool implements TerminalPool {
   chainId: TerminalChainId!
   deployment: String!
   dex: String
-  token0: EvmAddress!
-  token1: EvmAddress!
+  token0: TerminalToken!
+  token1: TerminalToken!
   quoteToken: EvmAddress!
   usdAnchorToken: EvmAddress
-  fee: TerminalPoolFee!
+
+  """
+  The pool's own LP fee in millionths. 0 when its hook sets the fee, shown by
+  SET_SWAP_FEE in hook.capabilities; hook.swapFee then has the rate swaps pay.
+  """
+  fee: Int!
   createdBlock: BigInt!
   manager: EvmAddress!
   protocolPoolId: Bytes!
   tickSpacing: Int!
-  hooks: EvmAddress!
+
+  """The pool's hook and its effects; null for a pool without a hook."""
+  hook: TerminalPoolHook
+}
+
+type TerminalSwapFee {
+  """Fee paid on the latest swap, in millionths."""
+  lastRate: Int!
+
+  """Estimated fee for the next swap. Null when it cannot be predicted."""
+  nextRate: TerminalNextSwapRate
+}
+
+"""Fee rate in millionths for each swap direction."""
+type TerminalNextSwapRate {
+  """When the swap pays token0."""
+  zeroForOne: [TerminalRateInstruction!]!
+
+  """When the swap pays token1."""
+  oneForZero: [TerminalRateInstruction!]!
+}
+
+"""
+A callback the pool's manager makes into the hook. The RETURNS_DELTA
+permissions let the callback change the amounts the caller settles.
+"""
+enum TerminalHookPermission {
+  BEFORE_INITIALIZE
+  AFTER_INITIALIZE
+  BEFORE_ADD_LIQUIDITY
+  AFTER_ADD_LIQUIDITY
+  BEFORE_REMOVE_LIQUIDITY
+  AFTER_REMOVE_LIQUIDITY
+  BEFORE_SWAP
+  AFTER_SWAP
+  BEFORE_DONATE
+  AFTER_DONATE
+  BEFORE_SWAP_RETURNS_DELTA
+  AFTER_SWAP_RETURNS_DELTA
+  AFTER_ADD_LIQUIDITY_RETURNS_DELTA
+  AFTER_REMOVE_LIQUIDITY_RETURNS_DELTA
+}
+
+"""
+What the hook's permissions allow it to do in this pool, whether or not its
+code does: a callback on an action can revert it.
+"""
+enum TerminalHookCapability {
+  BLOCK_SWAPS
+
+  """Take part of a swap's input or output, or replace the pool's pricing."""
+  CHANGE_SWAP_AMOUNTS
+
+  """Set the pool's LP fee, up to the whole swap amount."""
+  SET_SWAP_FEE
+  BLOCK_LIQUIDITY_ADDS
+  BLOCK_LIQUIDITY_REMOVALS
+
+  """Take part of what an LP deposits or withdraws."""
+  TAKE_FROM_LIQUIDITY
+}
+
+type TerminalPoolHook {
+  address: EvmAddress!
+  permissions: [TerminalHookPermission!]!
+  capabilities: [TerminalHookCapability!]!
+
+  """What the hook does. Null until it has been reviewed."""
+  description: String
+
+  """Dynamic manager fee. Null for static pools or before the first swap."""
+  swapFee: TerminalSwapFee
+
+  """Extra charge the hook takes on swaps. Null when none is known."""
+  charge: TerminalHookCharge
+
+  """Resume /stream/terminal/hooks for the selected swapFee and charge."""
+  streamCursor: String
+}
+
+enum TerminalHookSourceMatch {
+  """Sourcify reports an exact match for this address."""
+  SOURCIFY_EXACT
+
+  """Sourcify reports a match with differences such as compiler metadata."""
+  SOURCIFY_MATCH
+
+  """Etherscan returned source with no similar contract indicated."""
+  ETHERSCAN
+
+  """Etherscan returned another contract's source by similarity."""
+  ETHERSCAN_SIMILAR
+
+  """Sourcify has no source and Etherscan was not configured."""
+  SOURCIFY_MISS
+
+  """Neither registry returned source."""
+  NOT_FOUND
+}
+
+enum TerminalHookOwnerKind {
+  """The zero address or 0x000000000000000000000000000000000000dEaD."""
+  ZERO_OR_BURN
+
+  """An address without code."""
+  ACCOUNT
+
+  """
+  An address with runtime code. Its roles and control structure are unknown.
+  """
+  CONTRACT
+}
+
+type TerminalHookOwner {
+  address: EvmAddress!
+  kind: TerminalHookOwnerKind!
+}
+
+enum TerminalHookFreshness {
+  """No confirmed observation yet."""
+  PENDING
+
+  """
+  Within the reconciliation interval, with no known change since observation.
+  """
+  CURRENT
+
+  """
+  Reconciliation due. Contract fields describe the last confirmed observation.
+  """
+  STALE
+
+  """
+  A later change or gap requires a new observation. Contract details are withheld.
+  """
+  INVALIDATED
+}
+
+type TerminalHook {
+  chainId: TerminalChainId!
+  address: EvmAddress!
+
+  """Number of active indexed pools on this chain using the hook."""
+  poolCount: Int!
+
+  """Creation block of the earliest such pool. The contract may predate it."""
+  firstSeenBlock: BigInt!
+
+  """
+  The last contract observation. Selecting it can start a background refresh
+  when the observation is due.
+  """
+  contract: TerminalHookContract!
+}
+
+type TerminalHookContract {
+  freshness: TerminalHookFreshness!
+
+  """Last confirmed observation block, even if subsequently invalidated."""
+  observedBlock: BigInt
+
+  """Unix seconds of the last confirmed observation."""
+  observedAt: Int
+
+  """
+  keccak256 of the runtime code holding the hook's logic, its implementation's
+  for a recognized single-target proxy. Null without identifiable logic code.
+  """
+  codeHash: Bytes
+
+  """Observed delegation pattern. Upgrade authority is unknown."""
+  proxy: TerminalProxyKind
+
+  """The beacon that supplied the observed implementation, when applicable."""
+  beacon: EvmAddress
+  implementation: EvmAddress
+
+  """
+  Value returned by owner(), when available. Even a zero or burn address
+  leaves other roles and upgrade powers unknown.
+  """
+  owner: TerminalHookOwner
+
+  """Registry evidence for the logic address. Null when unavailable."""
+  sourceMatch: TerminalHookSourceMatch
+
+  """
+  True for a direct match, false for a miss, null for unavailable or similar source.
+  """
+  sourceVerified: Boolean
+}
+
+type TerminalHookCharge {
+  """Currency the charge is taken in."""
+  currency: EvmAddress!
+
+  """Charge rate in millionths."""
+  rate: [TerminalRateInstruction!]!
+}
+
+enum TerminalRateOperator {
+  CONST
+  TIMESTAMP
+  ADD
+  SUB
+  ABS
+  MIN
+  MAX
+  MUL_DIV
+  MUL_DIV_UP
+  LT
+  EQ
+  SELECT
+}
+
+"""
+One step of a rate program. Evaluate the steps in order with the swap's
+timestamp; the last result is the rate.
+"""
+type TerminalRateInstruction {
+  op: TerminalRateOperator!
+
+  """Indices of earlier results used as operands."""
+  args: [Int!]!
+
+  """Value for CONST."""
+  value: BigInt
 }
 
 type TerminalTrade {
@@ -2140,13 +2668,11 @@ type TerminalLiquidityChange {
 
 """
 A newest-first page of a pool's history over the half-open window
-[from, to) of item time, a bucket's being its start. from defaults to 0 and
-to to now, captured at the first page and kept by its cursors; without to,
-trades, candles and EVENT series instead run through the first page's
-snapshot, as their streamCursor does. first
-defaults to 50, at most 2,000. Pass endCursor as after, with the same
-arguments, for strictly older items; a cursor from another query is
-rejected.
+[from, to) of item time, a bucket's being its start. from defaults to 0;
+without to, a page runs through its own snapshot. Every page of a walk
+carries the first page's streamCursor. first defaults to 50, at most 2,000.
+Pass endCursor as after, with the same arguments, for strictly older items;
+a cursor from another query is rejected.
 """
 interface TerminalPage {
   """Resumes after the page's oldest item; null for an empty page."""
@@ -2228,6 +2754,7 @@ type TerminalCandle {
 
   """
   Sum of known USD trade amounts; trades without USD pricing contribute zero.
+  Volumes skip transactions that trade both directions in the pool.
   """
   volumeUsd: Float!
   volumeBase: Float!
@@ -2304,8 +2831,8 @@ type TerminalSeriesPoint {
   """
   Token0's amount in USD at the close: the pool's price at the close and its
   USD anchor's price just before it, as metrics value TVL. Null for EVENT
-  points and stream updates, without a price or USD anchor, or with
-  incomplete history.
+  points, without a price or USD anchor, or with incomplete history. Stream
+  updates omit it, like every USD field: pages own them.
   """
   value0Usd: Float
 
@@ -2315,15 +2842,21 @@ type TerminalSeriesPoint {
   """value0Usd + value1Usd, when both are known."""
   valueUsd: Float
 
-  """Sum of absolute raw token0 trade amounts."""
+  """
+  Sum of absolute raw token0 trade amounts. Buckets skip transactions that
+  trade both directions in the pool; EVENT points carry their trade's own
+  amount.
+  """
   volume0: BigInt!
 
-  """Sum of absolute raw token1 trade amounts."""
+  """Sum of absolute raw token1 trade amounts, counted like volume0."""
   volume1: BigInt!
 
   """
   USD value of the bucket's trades, each at its stored price; trades without
-  one count nothing. Null for EVENT points and stream updates.
+  one count nothing, nor do transactions that trade both directions in the
+  pool.
+  Null for EVENT points; stream updates omit it.
   """
   volumeUsd: Float
 
@@ -2354,11 +2887,46 @@ enum TerminalSeriesEventKind {
 
 type TerminalWindow {
   interval: TerminalMarketInterval!
+
+  """
+  Known USD volume: priced trades only, zero when none are priced, skipping
+  transactions that trade both directions in the pool.
+  """
   volumeUsd: Float!
   feesUsd: Float!
+
+  """Trades in the window, one per pool swap."""
   tradeCount: Int!
   pricedCount: Int!
   unpricedCount: Int!
+
+  """
+  Swaps that took token0 out of the pool: buys of token0, sells of token1.
+  """
+  buyCount0: Int!
+
+  """Known USD volume of the buyCount0 swaps, counted like volumeUsd."""
+  buyVolume0Usd: Float!
+
+  """
+  The pool's prices and values strictly before the window starts, as the
+  pricing engine values it, to compare with the market's current ones. Read
+  only when selected.
+  """
+  baseline: TerminalWindowBaseline
+}
+
+"""
+The pricing engine's values for a pool strictly before a window's start, by the
+same rules as the market's current ones. All are null when the pool was
+created inside the window.
+"""
+type TerminalWindowBaseline {
+  price0Usd: Float
+  price1Usd: Float
+  tvlUsd: Float
+  value0Usd: Float
+  value1Usd: Float
 }
 
 type TerminalMarket {
@@ -2384,35 +2952,460 @@ type TerminalMarket {
   Token1's principal valued in USD; consumers apply their own trust caps.
   """
   value1Usd: Float
+
+  """
+  FDV and market cap value the same supply: an ERC-20 token's burn-adjusted
+  supply on this chain, or the native currency's global circulating supply
+  from CoinGecko. Null without a price or a supply observed within the hour.
+  """
   fdv0Usd: Float
   fdv1Usd: Float
   marketCap0Usd: Float
   marketCap1Usd: Float
-  asOf: Int!
-  isStale: Boolean!
 
   """
-  Whether verification and projection cover the market state block. False can
-  mean the state is newer than chain finality, not that ingestion is behind.
+  The second the windows are anchored to: each starts its length before it and
+  runs through the read's snapshot, as prices and values do, so every trade
+  streamCursor covers is counted.
   """
-  canonicalComplete: Boolean!
+  asOf: Int!
   pricingComplete: Boolean!
   verifiedThrough: BigInt
-  marketRevision: BigInt!
-  streamCursor: BigInt!
+
+  """
+  Resumes /stream/terminal/trades from this read's snapshot: the trade stream
+  delivers exactly the trades committed after it.
+  """
+  streamCursor: String!
+}
+
+type TerminalTokenHolders {
+  """Holders with a positive balance."""
+  holderCount: Int!
+
+  """Mints less burns: the token's Transfers from and to the zero address."""
+  supply: BigInt!
+
+  """The balance of 0x000000000000000000000000000000000000dEaD."""
+  burned: BigInt!
+
+  """
+  The ten largest balances summed, leaving out the burn address and the
+  pooled liquidity Terminal's protocols hold. Divide by supply for the top 10
+  holders' share.
+  """
+  top10Balance: BigInt!
+
+  """
+  The highest block live balances include; a block live capture missed stays
+  missing until verification corrects it.
+  """
+  liveBlock: BigInt!
+
+  """Every block up to this one is applied exactly."""
+  verifiedBlock: BigInt!
+  holders: TerminalTokenHolderConnection!
+
+  """
+  Resumes /stream/terminal/holders from this read's snapshot, bound to the
+  token and first; null on later pages. Each update replaces this first page
+  whole; drop later pages loaded before it, as ranks move across them.
+  """
+  streamCursor: String
+}
+
+type TerminalTokenHolderConnection {
+  nodes: [TerminalTokenHolder!]!
+  endCursor: String
+  hasMore: Boolean!
+}
+
+type TerminalTokenHolder {
+  holder: EvmAddress!
+  balance: BigInt!
+}
+
+input TerminalWalletHoldingsInput {
+  chainId: TerminalChainId!
+  holder: EvmAddress!
+  first: Int = 50
+  after: String
+}
+
+type TerminalWalletHoldingConnection {
+  nodes: [TerminalWalletHolding!]!
+  endCursor: String
+  hasMore: Boolean!
+
+  """The highest block the balances include."""
+  liveBlock: BigInt!
+}
+
+type TerminalWalletHolding {
+  token: EvmAddress!
+  balance: BigInt!
 }
 
 type TerminalSupply {
-  contractTotalSupply: BigInt!
-  adjustedSupply: BigInt!
+  """
+  Mints less burns: the contract's totalSupply() less its zero-address balance.
+  """
+  totalSupply: BigInt!
+
+  """
+  totalSupply less the balance of 0x000000000000000000000000000000000000dEaD.
+  FDV and market cap value this supply.
+  """
+  burnAdjustedSupply: BigInt!
   blockNumber: BigInt!
   observedAt: Int!
   isStale: Boolean!
 }
 
+type TerminalTokenList {
+  """A stable identifier, e.g. `robinhood-stocks`."""
+  id: String!
+
+  """What people call the list, e.g. `Robinhood stock tokens`."""
+  name: String!
+
+  """A link for this token at the list's keeper; null where none is known."""
+  url: String
+}
+
+type TerminalTokenLaunchpad {
+  """A stable identifier shared by its versions and chains, e.g. `sushi`."""
+  id: String!
+
+  """What people call the launchpad, e.g. `Sushi Launchpad`."""
+  name: String!
+
+  """A link for this token at the launchpad; null where none is known."""
+  url: String
+
+  """
+  The launchpad version that launched the token, e.g. `v2.1`; null when the
+  factory ran an implementation Terminal does not know.
+  """
+  version: String
+
+  """Who launched the token, as the launch event names them."""
+  creator: EvmAddress!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+
+  """Unix seconds of the launch block."""
+  timestamp: Int!
+}
+
+type TerminalTokenSecurity {
+  """
+  Whether Sourcify holds the contract's verified source; null until it
+  answers. A contract verified only on a block explorer reads false. Verified
+  stays verified; false is checked again on a read an hour later.
+  """
+  verified: Boolean
+
+  """Unix seconds of the latest check attempt, including one that failed."""
+  checkedAt: Int
+
+  """
+  The token's first buyers, counted from its trades whether or not Sourcify
+  answers; null for the native currency and on a token embedded in a pool.
+  """
+  firstBuyers: TerminalFirstBuyers
+
+  """
+  Whether holders can sell the token, from simulated trades on its deepest
+  pools, real holders' sells and its contract. Checked when selected on a
+  token looked up through `token`: a token never checked is checked before the read returns if that takes under
+  ten seconds, and is null until it is, or while another read checks it; a
+  check due again runs behind the read, which serves the stored one. An
+  answer written by hand is served as written and never checked. Null for an
+  address that is not a registered ERC-20 token.
+  """
+  honeypot: TerminalHoneypot
+}
+
+type TerminalHookSwap {
+  """
+  Whether this simulated swap succeeded. A revert alone does not establish a permanent restriction.
+  """
+  succeeded: Boolean!
+
+  """
+  Fee reported by the pool, including protocol fees, as a fraction of input. 0.003 means 0.3%.
+  """
+  poolFee: Float
+
+  """
+  Additional share lost after the pool fee, from measured wallet balances.
+  0.02 means 2%. Includes hook charges and transfer taxes on either currency.
+  Null if the cost could not be measured.
+  """
+  extraCost: Float
+
+  """Fraction of the requested input that traded. 1 means a full fill."""
+  filled: Float
+
+  """
+  Whether changing the gas limit changed the result. Null when only one gas limit ran.
+  """
+  gasSensitive: Boolean
+}
+
+type TerminalHookTrade {
+  """
+  Pool tested, since the same hook may use different settings in each pool.
+  """
+  pool: TerminalPoolKey!
+  hook: EvmAddress!
+
+  """A simulated buy of the queried token with the pool's other currency."""
+  buy: TerminalHookSwap!
+
+  """
+  A fresh wallet selling its full purchase in the next simulated block. Null when no sell ran.
+  """
+  sell: TerminalHookSwap
+
+  """
+  Whether contracts saw the next simulated block's number advance. Null without both observations.
+  """
+  blockNumberAdvanced: Boolean
+}
+
+type TerminalHoneypot {
+  """
+  Results per hooked pool tested at blockNumber and checkedAt. Empty for
+  checks without an attempted hooked swap, older checks and manual overrides.
+  """
+  hookTrades: [TerminalHookTrade!]!
+  status: TerminalHoneypotStatus!
+
+  """Everything the check found against the token, in name order."""
+  reasons: [TerminalHoneypotReason!]!
+
+  """
+  The highest share of value lost beyond the pool's own fee, hook takes
+  included: on a buy, on a sell (fresh wallets', real holders' and routers'),
+  and on a plain transfer. Null where none was measured.
+  """
+  buyTax: Float
+  sellTax: Float
+  transferTax: Float
+
+  """Real holders whose simulated sells ran, and of them those that failed."""
+  holdersChecked: Int!
+  holdersBlocked: Int!
+
+  """Distinct buyers and sellers among the token's latest 1,000 trades."""
+  buyers: Int!
+  sellers: Int!
+
+  """What the contract's code or verified ABI lets someone change."""
+  powers: [TerminalTokenPower!]!
+
+  """How the token delegates to other code; null for none."""
+  proxy: TerminalProxyKind
+
+  """
+  Who vouches for the token, where its own findings come from their rules,
+  written from a review of the token contract, rather than from inspecting
+  and simulating the token: `reasons` and `powers` then hold what the rules
+  state, and only pools with hooks were simulated. Null for a token checked
+  in full.
+  """
+  rulesSource: TerminalTokenRulesSource
+
+  """
+  The block the check simulated at; null on a row written by hand without one.
+  """
+  blockNumber: BigInt
+
+  """Unix seconds of the check, or as written by hand."""
+  checkedAt: Int!
+
+  """
+  Whether three checks in a row found nothing that can change how the token
+  trades: it is then checked monthly.
+  """
+  settled: Boolean!
+
+  """
+  Why this answer was written by hand, for a token whose check misleads;
+  every field above is then as written, and the token is no longer checked.
+  Null for a checked token.
+  """
+  override: String
+}
+
+enum TerminalTokenRulesSource {
+  """A token list the token is on, which the token's `lists` name."""
+  LIST
+
+  """
+  The launchpad version that launched the token, which the token's `launchpad` names.
+  """
+  LAUNCHPAD
+}
+
+"""
+SAFE: every check ran and passed. CAUTION: sells work today, but something
+can stop or tax them later, or a check did not run. HONEYPOT: holders cannot
+sell, or a buy, sell or transfer loses more than half beyond the pool's fee.
+UNKNOWN: no pool could be checked, or every pool was drained.
+"""
+enum TerminalHoneypotStatus {
+  SAFE
+  CAUTION
+  HONEYPOT
+  UNKNOWN
+}
+
+enum TerminalHoneypotReason {
+  """A fresh wallet's sell failed an hour or more after its buy."""
+  SELL_BLOCKED
+
+  """A wallet that received the token by transfer could not sell it."""
+  RECIPIENT_BLOCKED
+
+  """A router or Permit2 could not move a holder's tokens to the pool."""
+  ROUTER_BLOCKED
+
+  """
+  Three or more, or over a fifth, of the real holders sampled could not sell.
+  """
+  HOLDERS_BLOCKED
+
+  """A buy, sell or transfer lost more than half beyond the pool's fee."""
+  HIGH_TAX
+
+  """
+  Sells failed only right after the buy: a cooldown or anti-bot guard, or on
+  Robinhood, where a simulation cannot move the block number, any failure
+  real holders do not share.
+  """
+  SELL_DELAYED
+
+  """A fresh wallet could not transfer the token."""
+  TRANSFER_BLOCKED
+
+  """One or two of the real holders sampled could not sell."""
+  SOME_HOLDERS_BLOCKED
+
+  """A larger buy, or its sell, failed: a transaction or wallet limit."""
+  SIZE_LIMITED
+
+  """A trade's outcome changed with the gas given to it."""
+  GAS_DEPENDENT
+
+  """A trade used over two million gas."""
+  HIGH_GAS
+
+  """
+  Someone can pause, block wallets, set taxes or limits, or edit balances.
+  """
+  OWNER_POWERS
+
+  """The token's code can be replaced."""
+  UPGRADEABLE
+
+  """The token runs code from addresses outside a known proxy pattern."""
+  DELEGATES
+
+  """A transfer reads stored settings, which someone may change."""
+  TRANSFER_READS_SETTINGS
+
+  """A transfer calls other contracts."""
+  TRANSFER_CALLS_CONTRACTS
+
+  """Many recent buyers and hardly any sellers."""
+  NO_SELLERS
+
+  """The contract could not be inspected."""
+  CONTRACT_UNREAD
+
+  """
+  A check did not run: the market's, a pool's, or a fresh wallet's full sell
+  an hour or more after its buy.
+  """
+  CHECKS_INCOMPLETE
+
+  """No checked pool let a fresh wallet buy."""
+  BUY_BLOCKED
+
+  """
+  Every pool holding the token has almost none of the other currency left:
+  its liquidity was pulled, or moved to a pool not indexed.
+  """
+  NO_LIQUIDITY
+
+  """No pool with liquidity on both sides could be funded."""
+  NO_POOL
+
+  """The simulations failed."""
+  SIMULATION_FAILED
+}
+
+enum TerminalTokenPower {
+  PAUSE
+  BLACKLIST
+  FEES
+  LIMITS
+  BALANCES
+  UPGRADE
+  MINT
+  EXEMPTIONS
+}
+
+enum TerminalProxyKind {
+  EIP1967
+  EIP1822
+  BEACON
+  MINIMAL
+  DELEGATION
+  DIAMOND
+}
+
+type TerminalFirstBuyers {
+  """
+  The token's first buyers, up to 100: the distinct transaction senders of
+  its first buys across its earliest pools, from its very first trade,
+  creator included, counting trades not yet verified.
+  """
+  count: Int!
+
+  """
+  How many of them still hold at least their first buy, as GMGN counts it: a
+  live balance of at least 95% of it, a margin for transfer taxes, so buying
+  more and selling some still holds. Null while the ledger cannot serve the
+  token.
+  """
+  holding: Int
+}
+
 type TerminalCoverage {
   key: ID!
-  family: String!
+
+  """
+  What the scope verifies: `event_history`, a market family's events;
+  `token_ledger`, the chain's token balances; or `launchpad`, one launchpad
+  deployment's logs.
+  """
+  kind: String!
+
+  """
+  The market family whose event history the scope verifies; null for any
+  other kind.
+  """
+  family: String
+
+  """
+  The launchpad deployment the scope verifies; null for
+  any other kind.
+  """
+  launchpad: String
   fromBlock: BigInt!
   verifiedBlock: BigInt
   verifiedHash: Bytes
@@ -2436,127 +3429,6 @@ enum TerminalCandleInterval {
   ONE_HOUR
   FOUR_HOURS
   ONE_DAY
-}
-
-input TerminalMetricsInput {
-  pool: TerminalPoolKey!
-}
-
-type TerminalMetrics {
-  version: BigInt!
-  priceUsd: Float
-  marketCapitalizationUsd: Float
-  fullyDilutedValuationUsd: Float
-  currentTvlUsd: Float
-
-  """
-  Known USD volume of observed trades per window, including unfinalized trades.
-  Zero for no trades; null when trades exist but none are priced. Partial sums
-  remain available; inspect volumeCoverage for missing USD valuations.
-  """
-  volumeUsd: TerminalNullableWindowValues!
-
-  """
-  Pricing counts for the same observed trades as volumeUsd, not verification coverage.
-  """
-  volumeCoverage: TerminalVolumeCoverage!
-  tvlChangePercent: TerminalNullableWindowValues!
-  asOf: String!
-  source: String!
-
-  """
-  Whether the market snapshot is missing or older than two minutes.
-  Independent of finality, verification progress and USD pricing coverage.
-  """
-  isStale: Boolean!
-}
-
-type TerminalVolumeCoverage {
-  h1: TerminalPricingCoverage!
-  h6: TerminalPricingCoverage!
-  h12: TerminalPricingCoverage!
-  h24: TerminalPricingCoverage!
-}
-
-type TerminalPricingCoverage {
-  pricedCount: Int!
-  unpricedCount: Int!
-}
-
-type TerminalNullableWindowValues {
-  h1: Float
-  h6: Float
-  h12: Float
-  h24: Float
-}
-
-type TerminalMarketStats {
-  m5: TerminalMarketStatsWindow!
-  h1: TerminalMarketStatsWindow!
-  h6: TerminalMarketStatsWindow!
-  h24: TerminalMarketStatsWindow!
-
-  """
-  Latest non-null post-swap marginal pool price before `asOf`, used for live
-  replay.
-  """
-  priceUsd: Float
-
-  """
-  The upper bound every window in this response was calculated against. All four
-  come from one database snapshot taken at this instant, so they are always
-  mutually consistent -- a shorter window never reports more volume than a
-  longer one containing it.
-  """
-  asOf: String!
-
-  """
-  Terminal pool cursor captured in the same database snapshot as all windows.
-  """
-  streamCursor: BigInt!
-}
-
-type TerminalMarketStatsWindow {
-  pricedCount: Int!
-  unpricedCount: Int!
-
-  """
-  Upper bound this window was calculated against. Always equal to the response's
-  top-level `asOf`, because every window comes from the same snapshot; read it
-  from either place.
-  """
-  asOf: String!
-
-  """
-  Known USD buy volume, or null when none of the window's trades are priced.
-  """
-  buyVolumeUsd: Float
-
-  """
-  Known USD sell volume, or null when none of the window's trades are priced.
-  """
-  sellVolumeUsd: Float
-
-  """
-  Known USD volume. Compare pricedCount with totalTradeCount to distinguish
-  complete, partial and unavailable coverage.
-  """
-  totalVolumeUsd: Float
-  buyCount: Int!
-  sellCount: Int!
-
-  """
-  Trades in the window, counted per pool swap. One transaction that touches the
-  pool more than once — a split route, or an arbitrage that buys and sells —
-  counts once per swap, so this is always `buyCount` + `sellCount`.
-  """
-  totalTradeCount: Int!
-
-  """Window-start marginal USD price of the managed base token."""
-  priceBaselineUsd: Float
-
-  """USD price change from priceBaselineUsd."""
-  priceChangePercent: Float
 }
 
 input TerminalPositionsInput {
@@ -2710,6 +3582,35 @@ type TerminalPositionChange {
   """Fees collected, where the position manager reports them."""
   fees: TerminalTokenAmounts
   transactionSender: EvmAddress
+}
+
+type TerminalDiscoveryConnection {
+  nodes: [TerminalDiscoveredPool!]!
+  hasMore: Boolean!
+  endCursor: String
+}
+
+"""
+A ranked pool with its live discovery metrics over the requested interval.
+"""
+type TerminalDiscoveredPool {
+  pool: TerminalPool!
+  buys: Int!
+  priceChangePercent: Float
+
+  """
+  The base token's market cap: its burn-adjusted supply on this chain, or the
+  native currency's global circulating supply from CoinGecko, at its USD price.
+  Null without a price or a supply observed within the hour.
+  """
+  marketCapUsd: Float
+  holders: Int
+  sparkline: [Float!]!
+  volumeUsd: Float!
+  tradeCount: Int!
+  price0Usd: Float
+  price1Usd: Float
+  tvlUsd: Float
 }
 
 type StellarTokenMetadata {
@@ -2875,7 +3776,9 @@ scalar ContractAddress
 """A field whose value is a Solana address"""
 scalar SvmAddress
 
-"""A field whose value is an EVM address"""
+"""
+A field whose value is an EVM address. Native currency is 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, already translated from the zero address protocols such as Uniswap V4 use on chain; the zero address never denotes native currency.
+"""
 scalar EvmAddress
 
 """A field whose value is a Stellar account address (G…)"""

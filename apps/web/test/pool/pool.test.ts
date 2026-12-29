@@ -14,6 +14,7 @@ import {
   positionLiquidity,
   seedV2Pool,
   seedV3Position,
+  transferPosition,
 } from './state'
 
 const NATIVE_TOKEN = EvmNative.fromChainId(chainId)
@@ -65,11 +66,25 @@ test.describe('V3', () => {
       amountBelongsToToken0: false,
     })
 
-    expect(
-      await positionLiquidity(fork, mintedPosition(added)),
-    ).toBeGreaterThan(0n)
+    const addedId = mintedPosition(added)
+    expect(await positionLiquidity(fork, addedId)).toBeGreaterThan(0n)
     await poolPage.removeLiquidityV3(FAKE_TOKEN, positionId)
     expect(await positionLiquidity(fork, positionId)).toBe(0n)
+
+    await poolPage.openPositionV3(FAKE_TOKEN, addedId)
+    // The warning depends on the position and its owner, so wait for both.
+    await expect(
+      page.getByText('Your position will not earn fees'),
+    ).toBeVisible()
+    await expect(
+      page.locator('[testdata-id=add-liquidity-token0-input]'),
+    ).toBeVisible()
+    await expect(poolPage.notOwnerWarning).toBeHidden()
+
+    const newOwner = '0x52908400098527886E0F7030069857D2E4169EE7'
+    await transferPosition(fork, addedId, newOwner)
+    await poolPage.openPositionV3(FAKE_TOKEN, addedId)
+    await expect(poolPage.notOwnerWarning).toContainText(newOwner)
   })
 })
 

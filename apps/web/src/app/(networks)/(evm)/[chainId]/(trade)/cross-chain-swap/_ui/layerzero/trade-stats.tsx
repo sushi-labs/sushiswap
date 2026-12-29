@@ -18,6 +18,7 @@ import {
 } from '@sushiswap/ui'
 import { GasIcon } from '@sushiswap/ui/icons/gas-icon'
 import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { formatUSD, getChainById, Price, shortenAddress } from 'sushi'
 import { useDetailsInteractionTracker } from '../../../_ui/details-interaction-tracker-provider'
 import { getLayerZeroTradeAmounts } from './get-trade-amounts'
@@ -199,7 +200,7 @@ export function LayerZeroTradeStats(): ReactNode {
                 rel="noreferrer"
                 className="font-semibold text-sm text-gray-700 dark:text-slate-300"
               >
-                {shortenAddress(recipient)}
+                {shortenAddress(getDisplayAddress(recipient))}
               </a>
             </div>
           ) : null}

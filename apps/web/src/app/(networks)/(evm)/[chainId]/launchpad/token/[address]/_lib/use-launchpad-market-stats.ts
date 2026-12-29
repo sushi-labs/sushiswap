@@ -27,7 +27,7 @@ const MARKET_STATS_POLL_INTERVAL = ms('10s')
 
 export function useLaunchpadMarketStats(
   chainId: LaunchpadV2ChainId,
-  address: EvmAddress,
+  address: EvmAddress<'n'>,
 ) {
   // Normalised so the token page header and the activity card, which read the
   // address from different sources, share one poll instead of two.

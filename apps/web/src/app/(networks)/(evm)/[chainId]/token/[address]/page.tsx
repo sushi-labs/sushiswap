@@ -9,11 +9,11 @@ import {
 import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next/types'
-import { type EvmChainId, EvmToken } from 'sushi/evm'
-import { type Address, isAddress } from 'viem'
+import { type EvmAddress, type EvmChainId, EvmToken } from 'sushi/evm'
+import { isAddress } from 'viem'
 import { TokenPage as _TokenPage } from './_ui/token-page'
 
-async function getTokenData(chainId: SushiSwapChainId, address: Address) {
+async function getTokenData(chainId: SushiSwapChainId, address: EvmAddress) {
   const [tokenInfoResult, tokenListResult] = await Promise.allSettled([
     getTokenInfo({ chainId, address }),
     getTokenList({ chainId, search: address }),

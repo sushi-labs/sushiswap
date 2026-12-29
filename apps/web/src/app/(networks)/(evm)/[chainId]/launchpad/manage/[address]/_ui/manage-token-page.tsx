@@ -110,7 +110,7 @@ export function ManageTokenPage({
   initialToken,
 }: {
   chainId: LaunchpadV2ChainId
-  address: EvmAddress
+  address: EvmAddress<'n'>
   initialToken: LaunchpadToken
 }) {
   const chainKey = getEvmChainById(chainId).key
@@ -283,7 +283,7 @@ export function ManageTokenPage({
 
   async function writeSushiV2Management(
     functionName: 'setFeeDisposition' | 'setFeeReceiver' | 'transferCreator',
-    args: readonly [EvmAddress, number | EvmAddress],
+    args: readonly [EvmAddress<'n'>, number | EvmAddress],
   ): Promise<void> {
     if (!connectedAddress || !publicClient || !token || !isSushiV2) {
       throw new Error('Connect your wallet to manage this launch')

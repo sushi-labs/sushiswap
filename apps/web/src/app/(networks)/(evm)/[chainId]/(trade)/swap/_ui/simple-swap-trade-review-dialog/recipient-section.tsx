@@ -2,6 +2,7 @@
 
 import { Button, classNames, List } from '@sushiswap/ui'
 import type { FC } from 'react'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { type ChainId, getChainById, shortenAddress } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
 import type { SimpleSwapTradeReviewDialogVariant } from '../simple-swap-trade-review-dialog'
@@ -30,7 +31,7 @@ export const RecipientSection: FC<{
               }
               rel="noreferrer"
             >
-              {shortenAddress(recipient)}
+              {shortenAddress(getDisplayAddress(recipient))}
             </a>
           </Button>
         </List.KeyValue>

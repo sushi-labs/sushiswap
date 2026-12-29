@@ -1,8 +1,7 @@
 import type { LowercaseMap } from 'sushi'
-import type { EvmChainId, EvmID } from 'sushi/evm'
+import type { EvmAddress, EvmChainId, EvmID } from 'sushi/evm'
 import type { StellarChainId } from 'sushi/stellar'
 import type { SvmChainId } from 'sushi/svm'
-import type { Address } from 'viem'
 
 export interface Balance {
   amount: bigint
@@ -21,16 +20,16 @@ export interface ProviderChainState {
     timestamp: number
   } | null
 
-  activeTokens: LowercaseMap<Address, ListenerCount>
-  balanceMap: LowercaseMap<Address, Balance>
+  activeTokens: LowercaseMap<EvmAddress, ListenerCount>
+  balanceMap: LowercaseMap<EvmAddress, Balance>
 }
 
 export interface ProviderState {
-  account: Address | undefined
+  account: EvmAddress | undefined
   chains: Map<EvmChainId, ProviderChainState>
 }
 
-export type TokenId = EvmID | { address: Address; chainId: EvmChainId }
+export type TokenId = EvmID | { address: EvmAddress; chainId: EvmChainId }
 
 export interface ProviderMutations {
   incrementToken: (tokenId: TokenId | TokenId[]) => void
@@ -59,7 +58,7 @@ export type ProviderActionDecrementToken = {
 
 export type ProviderActionUpdateAccount = {
   type: 'UPDATE_ACCOUNT'
-  payload: Address | undefined
+  payload: EvmAddress | undefined
 }
 
 export type ProviderActionRefresh = {

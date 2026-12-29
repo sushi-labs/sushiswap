@@ -18,7 +18,7 @@ import { useBladePoolOnchainData } from '../../_ui/blade-pool-onchain-data-provi
 
 type PoolHeader = {
   backUrl: string
-  address: EvmAddress
+  address: EvmAddress<'n'>
   pool: BladePool
 }
 

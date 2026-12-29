@@ -1,9 +1,10 @@
 import { publicClientConfig } from 'src/lib/wagmi/config/viem'
 import {
+  type EvmAddress,
   SUSHISWAP_V3_POSITION_MANAGER,
   type SushiSwapV3ChainId,
 } from 'sushi/evm'
-import { type Address, createClient } from 'viem'
+import { createClient } from 'viem'
 import { simulateContract } from 'viem/actions'
 
 const MAX_UINT128 = 2n ** 128n - 1n
@@ -63,7 +64,7 @@ export const getFees = async ({
   chainId,
 }: {
   tokenId: bigint
-  owner: Address
+  owner: EvmAddress
   chainId: SushiSwapV3ChainId
 }) => {
   const client = createClient(publicClientConfig[chainId])

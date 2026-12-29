@@ -1,5 +1,6 @@
-import type { ResultOf, VariablesOf } from 'gql.tada'
+import type { ResultOf } from 'gql.tada'
 import { type RequestOptions, request } from 'src/lib/request.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import { SUSHI_REQUEST_HEADERS } from '../../request-headers.js'
@@ -79,7 +80,7 @@ export const BladePoolsQuery = graphql(
 
 export const BladePoolQuery = graphql(
   `
-  query BladePool($address: Bytes!, $chainId: BladeChainId!) {
+  query BladePool($address: EvmAddress!, $chainId: BladeChainId!) {
     bladePool(address: $address, chainId: $chainId) {
         ...BladePoolFragment
     }
@@ -90,7 +91,7 @@ export const BladePoolQuery = graphql(
 
 export const BladePoolPairsChartQuery = graphql(
   `
-  query BladePoolPairsChart($address: Bytes!, $chainId: BladeChainId!, $duration: BladePoolPairsChartDuration!) {
+  query BladePoolPairsChart($address: EvmAddress!, $chainId: BladeChainId!, $duration: BladePoolPairsChartDuration!) {
     bladePoolPairsChart(address: $address, chainId: $chainId, duration: $duration) {
       volumeUSD
       txCount
@@ -115,7 +116,7 @@ export const BladePoolPairsChartQuery = graphql(
 
 export const BladePoolTxSourcesChartQuery = graphql(
   `
-  query BladePoolTxSourcesChart($address: Bytes!, $chainId: BladeChainId!, $duration: BladePoolPairsChartDuration!) {
+  query BladePoolTxSourcesChart($address: EvmAddress!, $chainId: BladeChainId!, $duration: BladePoolPairsChartDuration!) {
     bladePoolTxSourcesChart(address: $address, chainId: $chainId, duration: $duration) {
         source
         volumeUSD

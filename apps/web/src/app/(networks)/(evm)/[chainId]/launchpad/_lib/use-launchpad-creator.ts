@@ -35,7 +35,9 @@ export function useLaunchpadCreator(
     staleTime: ms('10s'),
   })
 
-  const fallback: LaunchpadCreator | undefined = address
+  const fallback:
+    | (Omit<LaunchpadCreator, 'address'> & { address: EvmAddress })
+    | undefined = address
     ? {
         chainId,
         address,

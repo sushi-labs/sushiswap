@@ -3,15 +3,15 @@ import type { Row } from '@tanstack/react-table'
 import type { FC } from 'react'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { getEvmChainById } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { ConcentratedLiquidityCollectAllDialog } from '~evm/_ui/concentrated-liquidity-collect-all-dialog'
 import type { ClaimableFees } from './claimable-fees-tab'
 
 export const ClaimableFeesActionCell: FC<Row<ClaimableFees>> = ({
   original,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   return (
     <div className="grid grid-cols-2 gap-3 w-[280px]">

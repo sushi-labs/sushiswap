@@ -1,13 +1,12 @@
-import type { VariablesOf } from 'gql.tada'
-
 import { type RequestOptions, request } from 'src/lib/request.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import { type EvmChainId, isSushiSwapV3ChainId } from 'sushi/evm'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 
 export const V3PoolBucketsQuery = graphql(
   `
-query V3PoolBuckets($address: Bytes!, $chainId: SushiSwapV3ChainId!) {
+query V3PoolBuckets($address: EvmAddress!, $chainId: SushiSwapV3ChainId!) {
   v3PoolBuckets(address: $address, chainId: $chainId) {
     hourBuckets {
       id

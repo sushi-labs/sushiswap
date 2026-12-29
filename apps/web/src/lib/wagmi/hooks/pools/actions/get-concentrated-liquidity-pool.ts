@@ -1,6 +1,7 @@
 import { MulticallReturnType, readContracts } from '@wagmi/core/actions'
 import {
   computeSushiSwapV3PoolAddress,
+  type EvmAddress,
   type EvmCurrency,
   EvmToken,
   SUSHISWAP_V3_FACTORY_ADDRESS,
@@ -10,7 +11,7 @@ import {
   slot0Abi_slot0,
   sushiSwapV3PoolAbi_liquidity,
 } from 'sushi/evm'
-import type { Address, ContractFunctionReturnType } from 'viem'
+import type { ContractFunctionReturnType } from 'viem'
 import type { PublicWagmiConfig } from '../../../config/public'
 
 type Slot0 = ContractFunctionReturnType<typeof slot0Abi_slot0, 'view', 'slot0'>
@@ -33,7 +34,7 @@ export const getConcentratedLiquidityPools = async ({
   config: PublicWagmiConfig
 }): Promise<(SushiSwapV3Pool | null)[]> => {
   const pools = poolKeys.map((pool) => {
-    let address: Address | undefined
+    let address: EvmAddress<'n'> | undefined
 
     const tokenA = pool.token0.wrap()
     const tokenB = pool.token1.wrap()
@@ -53,7 +54,7 @@ export const getConcentratedLiquidityPools = async ({
         tokenA: token0,
         tokenB: token1,
         fee: pool.feeAmount,
-      }) as Address
+      })
 
       return {
         ...pool,
@@ -69,13 +70,13 @@ export const getConcentratedLiquidityPools = async ({
     contracts: pools.flatMap(({ chainId, address }) => [
       {
         chainId,
-        address: address as Address,
+        address: address as EvmAddress,
         abi: slot0Abi_slot0,
         functionName: 'slot0',
       } as const,
       {
         chainId,
-        address: address as Address,
+        address: address as EvmAddress,
         abi: sushiSwapV3PoolAbi_liquidity,
         functionName: 'liquidity',
       } as const,

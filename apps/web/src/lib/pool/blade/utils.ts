@@ -16,7 +16,7 @@ export type BladePoolTokensGrouped = {
 
 export function getPoolTokensGrouped(pool: BladePool): BladePoolTokensGrouped {
   const chainId = pool.chainId as BladeChainId
-  const stablecoinSet = new Set<EvmAddress>(
+  const stablecoinSet = new Set<EvmAddress<'n'>>(
     BLADE_STABLES[chainId]?.map((s) => s.address) || [],
   )
 
@@ -24,20 +24,18 @@ export function getPoolTokensGrouped(pool: BladePool): BladePoolTokensGrouped {
     (acc, tokenData) => {
       if (tokenData.targetWeight === 0) return acc
       const token =
-        tokenData.token.address.toLowerCase() ===
+        tokenData.token.address ===
         EvmNative.fromChainId(chainId).wrap().address
           ? EvmNative.fromChainId(chainId)
           : new EvmToken({
               chainId,
-              address: tokenData.token.address as EvmAddress,
+              address: tokenData.token.address,
               decimals: tokenData.token.decimals,
               symbol: tokenData.token.symbol,
               name: tokenData.token.name,
             })
 
-      if (
-        stablecoinSet.has(tokenData.token.address.toLowerCase() as EvmAddress)
-      ) {
+      if (stablecoinSet.has(tokenData.token.address)) {
         acc.stablecoinUsdTokens.push(token)
       } else {
         acc.tokens.push(token)
@@ -63,7 +61,7 @@ export function getPoolAssets(
 ): BladePoolAsset[] {
   const { showStableTypes = true } = options ?? {}
   const chainId = pool.chainId
-  const stablecoinSet = new Set<EvmAddress>(
+  const stablecoinSet = new Set<EvmAddress<'n'>>(
     BLADE_STABLES[chainId]?.map((s) => s.address) || [],
   )
 
@@ -71,10 +69,7 @@ export function getPoolAssets(
   const stablecoinAssetMap = new Map<'USD', BladePoolStablecoinAsset>()
 
   for (const { token: tokenData, ...rest } of pool.tokens) {
-    if (
-      !showStableTypes &&
-      stablecoinSet.has(tokenData.address.toLowerCase() as EvmAddress)
-    ) {
+    if (!showStableTypes && stablecoinSet.has(tokenData.address)) {
       let stablecoinAsset = stablecoinAssetMap.get('USD')
       if (!stablecoinAsset) {
         stablecoinAsset = {
@@ -92,12 +87,11 @@ export function getPoolAssets(
       stablecoinAssetMap.set('USD', stablecoinAsset)
     } else {
       const token =
-        tokenData.address.toLowerCase() ===
-        EvmNative.fromChainId(chainId).wrap().address
+        tokenData.address === EvmNative.fromChainId(chainId).wrap().address
           ? EvmNative.fromChainId(chainId)
           : new EvmToken({
               chainId,
-              address: tokenData.address as EvmAddress,
+              address: tokenData.address,
               decimals: tokenData.decimals,
               symbol: tokenData.symbol,
               name: tokenData.name,
@@ -156,7 +150,7 @@ export const byte32 = (value: string | bigint): Hex => {
  */
 export const packAddressAndAmount = (
   amount: string,
-  address: EvmAddress,
+  address: EvmAddress<'n'>,
 ): bigint => {
   const addressBn = BigInt(address)
   const amountBn = BigInt(amount)
@@ -206,7 +200,7 @@ export function getOnchainPriceFromPool(
   pool: BladePool,
 ): number | null {
   const tokenData = pool.tokens.find(
-    (t) => t.token.address.toLowerCase() === token.wrap().address.toLowerCase(),
+    (t) => t.token.address === token.wrap().address,
   )
   return tokenData?.priceUSD ?? null
 }

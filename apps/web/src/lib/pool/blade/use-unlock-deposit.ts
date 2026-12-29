@@ -5,12 +5,8 @@ import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useCallback, useMemo, useState } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
-import {
-  useConnection,
-  usePublicClient,
-  useSimulateContract,
-  useWriteContract,
-} from 'wagmi'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
+import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import type { SendTransactionReturnType } from 'wagmi/actions'
 import { bladeCommonExchangeAbi } from './abi/bladeCommonExchange'
 
@@ -25,7 +21,7 @@ export const useUnlockDeposit = ({
   enabled = true,
   onSuccess,
 }: UseUnlockDepositParams) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const [isPending, setPending] = useState(false)
   const client = usePublicClient()
 

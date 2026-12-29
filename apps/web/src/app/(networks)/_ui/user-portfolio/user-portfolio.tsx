@@ -8,6 +8,7 @@ import { useMemo } from 'react'
 import { useSidebar } from 'src/app/(networks)/_ui/sidebar'
 import { ConnectButton } from 'src/lib/wagmi/components/connect-button'
 import { useWalletConnection, type WalletNamespace } from 'src/lib/wallet'
+import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useWallets } from 'src/lib/wallet/hooks/use-wallets'
 import { type ChainId, shortenAddress } from 'sushi'
 import { EvmChainId } from 'sushi/evm'
@@ -82,7 +83,9 @@ export function UserPortfolio({
         ) : (
           <JazzIcon diameter={20} address={address} />
         )}
-        <span className="hidden lg:block">{shortenAddress(address)}</span>
+        <span className="hidden lg:block">
+          {shortenAddress(getDisplayAddress(address))}
+        </span>
         {walletCount > 1 ? (
           <div className="w-4 h-4 rounded-full bg-blue text-white font-medium text-[10px] flex items-center justify-center">
             +{walletCount - 1}

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { sz } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
 import { isSvmAddress, type SvmAddress } from 'sushi/svm'
+import { getAddress } from 'viem'
 import { z } from 'zod'
 import { HYPERUNIT_BASE_URL } from './hyper-unit-base-url'
 
@@ -31,8 +32,10 @@ export const useDepositAddress = ({
   return useQuery({
     queryKey: ['useDepositAddress', address, chainName, token],
     queryFn: async () => {
+      if (!address) throw new Error('Address is required')
+      // Deposit addresses have always been requested with the checksummed address
       const res = await fetch(
-        `${HYPERUNIT_BASE_URL}/gen/${chainName}/hyperliquid/${token}/${address}`,
+        `${HYPERUNIT_BASE_URL}/gen/${chainName}/hyperliquid/${token}/${getAddress(address)}`,
       )
       const data = await res.json()
 

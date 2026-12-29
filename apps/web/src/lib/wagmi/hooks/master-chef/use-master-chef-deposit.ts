@@ -4,6 +4,7 @@ import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useCallback, useMemo } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import {
   ChefType,
@@ -14,7 +15,6 @@ import {
 } from 'sushi/evm'
 import {
   type UseSimulateContractParameters,
-  useConnection,
   usePublicClient,
   useSimulateContract,
   useWriteContract,
@@ -37,7 +37,7 @@ export const useMasterChefDeposit = ({
   pid,
   enabled = true,
 }: UseMasterChefDepositParams) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const client = usePublicClient()
   const contract = useMasterChefContract(chainId, chef)
 

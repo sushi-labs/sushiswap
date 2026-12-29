@@ -1,7 +1,7 @@
-import type { Address } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
 
 export interface BalanceAccountIdentity {
-  account: Address | undefined
+  account: EvmAddress | undefined
   generation: number
 }
 

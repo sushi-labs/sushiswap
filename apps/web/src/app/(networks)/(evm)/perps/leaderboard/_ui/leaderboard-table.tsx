@@ -107,7 +107,7 @@ export const LeaderboardTable = () => {
     if (!address) return false
 
     return leaderboardData.some(
-      (entry) => entry.address.toLowerCase() === address.toLowerCase(),
+      (entry) => entry.address === address.toLowerCase(),
     )
   }, [address, leaderboardData])
 
@@ -115,10 +115,8 @@ export const LeaderboardTable = () => {
     if (!rankedUser || rankedUser.rank <= 3) return null
 
     return (
-      leaderboardData.find(
-        (entry) =>
-          entry.address.toLowerCase() === rankedUser.address.toLowerCase(),
-      ) ?? rankedUser
+      leaderboardData.find((entry) => entry.address === rankedUser.address) ??
+      rankedUser
     )
   }, [rankedUser, leaderboardData])
 
@@ -194,8 +192,7 @@ export const LeaderboardTable = () => {
             </div>
           ) : (
             leaderboardData?.map((entry) => {
-              const isYou =
-                address?.toLowerCase() === entry.address?.toLowerCase()
+              const isYou = address?.toLowerCase() === entry.address
 
               return (
                 <LeaderboardRow

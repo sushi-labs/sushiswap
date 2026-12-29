@@ -1,20 +1,18 @@
-import type { VariablesOf } from 'gql.tada'
-
 import { type RequestOptions, request } from 'src/lib/request.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import {
   type EvmID,
   EvmToken,
   isSushiSwapV3ChainId,
   SushiSwapProtocol,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 import type { V3BasePool } from './pools.js'
 
 export const V3PoolsByTokensQuery = graphql(
   `
-    query V3PoolsByTokens($token0: Bytes!, $token1: Bytes!, $chainId: SushiSwapV3ChainId!) {
+    query V3PoolsByTokens($token0: EvmAddress!, $token1: EvmAddress!, $chainId: SushiSwapV3ChainId!) {
     v3PoolsByTokens(token0: $token0, token1: $token1, chainId: $chainId) {
         id
         address
@@ -93,21 +91,21 @@ export async function getV3BasePoolsByToken(
       (pool) =>
         ({
           id: pool.id as EvmID,
-          address: pool.address as Address,
+          address: pool.address,
           chainId,
           name: pool.name,
           swapFee: pool.swapFee,
           protocol: SushiSwapProtocol.SUSHISWAP_V3,
           isProtocolFeeEnabled: pool.isProtocolFeeEnabled,
           token0: new EvmToken({
-            address: pool.token0.address as Address,
+            address: pool.token0.address,
             chainId,
             decimals: pool.token0.decimals,
             name: pool.token0.name,
             symbol: pool.token0.symbol,
           }),
           token1: new EvmToken({
-            address: pool.token1.address as Address,
+            address: pool.token1.address,
             chainId,
             decimals: pool.token1.decimals,
             name: pool.token1.name,

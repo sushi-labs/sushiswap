@@ -19,7 +19,7 @@ import {
 } from 'sushi/evm'
 
 interface UsePoolGraphDataParams {
-  poolAddress: EvmAddress
+  poolAddress: EvmAddress<'n'>
   chainId: SushiSwapV2ChainId | SushiSwapV3ChainId | BladeChainId
   protocol: SushiSwapProtocol
   enabled?: boolean
@@ -28,7 +28,7 @@ interface UsePoolGraphDataParams {
 const getPoolBuckets = async (
   protocol: SushiSwapProtocol,
   chainId: SushiSwapV2ChainId | SushiSwapV3ChainId | BladeChainId,
-  poolAddress: EvmAddress,
+  poolAddress: EvmAddress<'n'>,
 ) => {
   if (
     protocol === SushiSwapProtocol.SUSHISWAP_V2 &&

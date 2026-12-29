@@ -16,7 +16,7 @@ export function useSushiV2LaunchInfo({
 }: {
   chainId: LaunchpadV2ChainId
   factoryAddress: EvmAddress
-  address: EvmAddress
+  address: EvmAddress<'n'>
   enabled: boolean
 }) {
   return useReadContract({

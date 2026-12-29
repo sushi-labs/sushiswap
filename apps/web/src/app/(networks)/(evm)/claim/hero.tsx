@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, SkeletonText } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import { useClaimableRewards } from 'src/lib/hooks/react-query/rewards/use-claimable-rewards'
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { formatUSD } from 'sushi'
 import { isEvmTestnetChainId, SushiSwapV3ChainIds } from 'sushi/evm'
 import { useConnection } from 'wagmi'
@@ -14,7 +15,8 @@ const CLAIM_SUPPORTED_CHAIN_IDS = SushiSwapV3ChainIds.filter(
 )
 
 export const Hero: FC = () => {
-  const { address, isConnected } = useConnection()
+  const address = useAccount('evm')
+  const { isConnected } = useConnection()
 
   const {
     data: positionsData,

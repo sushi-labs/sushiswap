@@ -170,7 +170,7 @@ export function useLaunchpadLiveTrades(input: LaunchpadTradesInput) {
 
     function isExpected(event: {
       chainId: number
-      tokenAddress: EvmAddress
+      tokenAddress: EvmAddress<'n'>
     }): boolean {
       return isExpectedStream(input.chainId, input.tokenAddress, event)
     }

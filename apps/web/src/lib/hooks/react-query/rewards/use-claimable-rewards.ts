@@ -1,18 +1,18 @@
 import { useQuery } from '@tanstack/react-query'
 import { Amount } from 'sushi'
 import {
+  type EvmAddress,
   type EvmCurrency,
   EvmToken,
   MERKL_SUPPORTED_CHAIN_IDS,
   type MerklChainId,
 } from 'sushi/evm'
 import type { Hex } from 'viem'
-import type { Address } from 'viem/accounts'
 import { merklRewardsValidator } from './validator'
 
 interface UseClaimableRewardsParams {
   chainIds?: MerklChainId[]
-  account: Address | undefined
+  account: EvmAddress | undefined
   enabled?: boolean
 }
 
@@ -21,7 +21,7 @@ export type ClaimableRewards = {
   rewardAmounts: Record<string, Amount<EvmCurrency>>
   rewardAmountsUSD: Record<string, number>
   totalRewardsUSD: number
-  claimArgs: [Address[], Address[], bigint[], Hex[][]]
+  claimArgs: [EvmAddress[], EvmAddress<'n'>[], bigint[], Hex[][]]
 }
 
 type UseClaimableRewardReturn = Record<MerklChainId, ClaimableRewards>
@@ -62,7 +62,7 @@ export const useClaimableRewards = ({
           if (unclaimed === 0n) return accum
 
           const chainId = reward.token.chainId as MerklChainId
-          const tokenAddress = reward.token.address.toLowerCase()
+          const tokenAddress = reward.token.address
           const token = new EvmToken({ ...reward.token, name: '' })
           const unclaimedAmount = new Amount(token, unclaimed)
 
@@ -76,7 +76,7 @@ export const useClaimableRewards = ({
             }
           }
 
-          accum[chainId].claimArgs[0].push(account as Address)
+          accum[chainId].claimArgs[0].push(account)
           accum[chainId].claimArgs[1].push(tokenAddress)
           accum[chainId].claimArgs[2].push(reward.amount)
           accum[chainId].claimArgs[3].push(reward.proofs)

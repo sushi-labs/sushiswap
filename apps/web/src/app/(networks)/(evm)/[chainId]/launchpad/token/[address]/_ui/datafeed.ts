@@ -107,7 +107,7 @@ interface LaunchpadDatafeedOptions {
   getPriceMultiplier: (chartMode: LaunchpadChartMode) => number
   getPricescale: (chartMode: LaunchpadChartMode) => number
   onResetData?: () => void
-  tokenAddress: EvmAddress
+  tokenAddress: EvmAddress<'n'>
   symbol: string
 }
 
@@ -143,7 +143,7 @@ function getResolutionConfig(resolution: ResolutionString) {
 }
 
 export function getLaunchpadChartSymbol(
-  tokenAddress: EvmAddress,
+  tokenAddress: EvmAddress<'n'>,
   symbol: string,
   chartMode: LaunchpadChartMode,
 ): string {

@@ -5,13 +5,13 @@ import { Checker } from 'src/lib/wagmi/systems/checker'
 import type { LaunchpadV2ChainId } from 'sushi/evm'
 import { PerpsCard } from '~evm/perps/_ui/_common/perps-card'
 import { formatRawAmount, shortenAddress } from '../../../_lib/format'
+import type { ManagedLaunchpadToken } from '../../../_providers/provider-types'
 import type { DistributionPreview } from '../../../_providers/sushi-v2/contract'
 import {
   getSushiV2FeeRoutes,
   SUSHI_V2_FEE_DISPOSITION_LABELS,
   type SushiV2FeeDestination,
 } from '../../../_providers/sushi-v2/contract'
-import type { LaunchpadToken } from '../../../types'
 
 const DESTINATION_LABELS = {
   SUSHI: 'Sushi',
@@ -37,7 +37,7 @@ export function FeeDistributionCard({
   error,
   onDistribute,
 }: {
-  token: LaunchpadToken
+  token: ManagedLaunchpadToken
   chainId: LaunchpadV2ChainId
   preview: DistributionPreview | null
   isSimulating: boolean

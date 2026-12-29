@@ -7,7 +7,7 @@ import { parseAbi } from 'viem'
 
 export function getSushiV2LaunchpadAddress(
   chainId: LaunchpadV2ChainId,
-): EvmAddress {
+): EvmAddress<'n'> {
   return LAUNCHPAD_V2_FACTORIES[chainId][0].address
 }
 

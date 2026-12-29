@@ -4,7 +4,7 @@ import {
   LIFI_PERPS_USDC_ADDRESS,
 } from 'src/lib/perps/deposit/lifi-perps-schemas'
 import { getChainById } from 'sushi'
-import { EvmChainId, USDC } from 'sushi/evm'
+import { EvmChainId, normalizeEvmAddress, USDC } from 'sushi/evm'
 import { decodeFunctionData, erc20Abi, numberToHex, parseEther } from 'viem'
 import {
   ANY_TOKEN_ANY_CHAIN_DEPOSIT_CHAIN_IDS,
@@ -127,7 +127,7 @@ for (const sourceChainId of ANY_TOKEN_ANY_CHAIN_DEPOSIT_CHAIN_IDS) {
         status: 'success',
         transaction: {
           chainId: numberToHex(sourceChainId),
-          from: PERPS_TEST_ADDRESS,
+          from: normalizeEvmAddress(PERPS_TEST_ADDRESS),
           to: PERPS_ROUTER_ADDRESS,
           data: '0x12345678',
           value: numberToHex(parseEther('1')),
@@ -142,7 +142,7 @@ for (const sourceChainId of ANY_TOKEN_ANY_CHAIN_DEPOSIT_CHAIN_IDS) {
         fromChainId: sourceChainId,
         toChainId: LIFI_PERPS_CHAIN_ID,
         toTokenAddress: LIFI_PERPS_USDC_ADDRESS,
-        toAddress: PERPS_TEST_ADDRESS,
+        toAddress: normalizeEvmAddress(PERPS_TEST_ADDRESS),
         options: { order: 'FASTEST', allowSwitchChain: false },
       })
       expect(perps.stepRequests.at(-1)?.id).toContain('-fast:0')

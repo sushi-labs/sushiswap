@@ -30,12 +30,8 @@ import {
 } from 'src/lib/transaction-dialog'
 import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
 import { Amount, formatUSD, subtractSlippage } from 'sushi'
-import { getEvmChainById } from 'sushi/evm'
-import {
-  type Address,
-  type SendTransactionReturnType,
-  UserRejectedRequestError,
-} from 'viem'
+import { type EvmAddress, getEvmChainById } from 'sushi/evm'
+import { type SendTransactionReturnType, UserRejectedRequestError } from 'viem'
 import {
   type UseSimulateContractParameters,
   useConnection,
@@ -165,7 +161,7 @@ export const SteerPositionAddReviewModal: FC<
       chainId: vault.chainId,
       functionName: 'deposit',
       args: [
-        vault.address as Address,
+        vault.address,
         parsedAmounts.CURRENCY_A.amount,
         parsedAmounts.CURRENCY_B.amount,
         subtractSlippage(parsedAmounts.CURRENCY_A, slippagePercent.toNumber())

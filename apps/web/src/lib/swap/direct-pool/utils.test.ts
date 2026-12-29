@@ -1,19 +1,14 @@
 import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query'
 import { Amount, Fraction, Percent, Price } from 'sushi'
 import {
+  type EvmAddress,
   EvmChainId,
   type EvmCurrency,
   EvmNative,
   EvmToken,
   USDC,
 } from 'sushi/evm'
-import {
-  type Address,
-  decodeFunctionData,
-  getAddress,
-  type Hex,
-  parseAbi,
-} from 'viem'
+import { decodeFunctionData, getAddress, type Hex, parseAbi } from 'viem'
 import { describe, expect, it } from 'vitest'
 import type { DirectPool } from './types'
 import {
@@ -36,7 +31,7 @@ const weth = EvmNative.fromChainId(EvmChainId.ROBINHOOD).wrap()
 const native = EvmNative.fromChainId(EvmChainId.ROBINHOOD)
 const recipient = '0x56d1670070C8f015c5c5ADF717b8B04012d353C2'
 const directPool: DirectPool = {
-  address: '0x0da374E5fEFb5cCBCaBd2113Bd7700232fC5B84F',
+  address: '0x0da374e5fefb5ccbcabd2113bd7700232fc5b84f',
   quoteTokenAddress: weth.address,
   launchTokenAddress: launchToken.address,
   feeTier: 10_000,
@@ -74,11 +69,11 @@ function makeTrade(
 }
 
 function decodeCommands(data: Hex): {
-  executor: Address
+  executor: EvmAddress
   feeAmount: bigint
   route: Hex
-  tokenIn: Address
-  tokenOut: Address
+  tokenIn: EvmAddress
+  tokenOut: EvmAddress
 } {
   const outer = decodeFunctionData({ abi: redSnwapperAbi, data })
   if (outer.functionName !== 'snwap') throw new Error('Unexpected outer call')

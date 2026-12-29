@@ -30,7 +30,7 @@ async function getCreatorFromParams(params: LaunchpadCreatorPageParams) {
     return null
   }
 
-  return { address: address as EvmAddress, chainId }
+  return { address: address, chainId }
 }
 
 export async function generateMetadata({

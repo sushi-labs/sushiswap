@@ -11,16 +11,17 @@ import {
   useRef,
 } from 'react'
 import { NativeAddress } from 'src/lib/constants'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { LowercaseMap } from 'sushi'
 import {
+  type EvmAddress,
   type EvmChainId,
   erc20Abi_balanceOf,
   getEvmChainById,
   multicall3Abi_getEthBalance,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import { multicall } from 'viem/actions'
-import { useConfig, useConnection } from 'wagmi'
+import { useConfig } from 'wagmi'
 import {
   type BalanceAccountIdentity,
   isBalanceResponseCurrent,
@@ -45,8 +46,8 @@ function getOrCreateChain(state: ProviderState, chainId: EvmChainId) {
       isFetching: false,
       failureCount: 0,
       lastError: null,
-      activeTokens: new LowercaseMap<Address, number>(),
-      balanceMap: new LowercaseMap<Address, Balance>(),
+      activeTokens: new LowercaseMap<EvmAddress, number>(),
+      balanceMap: new LowercaseMap<EvmAddress, Balance>(),
     }
 
     state.chains.set(chainId, newChain)
@@ -135,7 +136,7 @@ interface BalanceProviderContextProps {
 }
 
 export function BalanceProvider({ children }: BalanceProviderContextProps) {
-  const { address: account } = useConnection()
+  const account = useAccount('evm')
   const accountIdentityRef = useRef<BalanceAccountIdentity>({
     account,
     generation: 0,

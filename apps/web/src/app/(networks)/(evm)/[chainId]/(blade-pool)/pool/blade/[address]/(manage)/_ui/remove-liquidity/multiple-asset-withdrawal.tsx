@@ -3,9 +3,9 @@
 import { Button, Dots } from '@sushiswap/ui'
 import { type FC, useCallback } from 'react'
 import type { useBladeWithdrawTransaction } from 'src/lib/pool/blade/use-blade-withdraw'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import type { EvmCurrency } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 
 interface MultipleAssetWithdrawalProps {
   amountToRemove: Amount<EvmCurrency> | undefined
@@ -18,7 +18,7 @@ export const MultipleAssetWithdrawal: FC<MultipleAssetWithdrawalProps> = ({
   onConfirm,
   withdrawTransaction,
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   const handleConfirmTransaction = useCallback(async () => {
     if (!amountToRemove || !address) return

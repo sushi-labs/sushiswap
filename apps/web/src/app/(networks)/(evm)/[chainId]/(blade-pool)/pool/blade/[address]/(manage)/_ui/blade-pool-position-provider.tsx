@@ -12,9 +12,9 @@ import {
   useMemo,
 } from 'react'
 import { useVestingDeposit } from 'src/lib/pool/blade/use-vesting-deposit'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { Amount } from 'sushi'
 import { type EvmCurrency, EvmToken } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 
@@ -37,7 +37,7 @@ export const BladePoolPositionProvider: FC<{
   children: ReactNode
   watch?: boolean
 }> = ({ pool, children }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const liquidityToken = useMemo(() => {
     return new EvmToken({
       chainId: pool.chainId,

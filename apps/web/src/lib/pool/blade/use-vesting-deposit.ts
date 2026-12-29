@@ -2,13 +2,13 @@
 
 import type { BladePool } from '@sushiswap/graph-client/data-api'
 import { useCallback } from 'react'
-import type { Address } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
 import { useReadContract } from 'wagmi'
 import { bladeCommonExchangeAbi } from './abi/bladeCommonExchange'
 
 interface UseVestingDeposit {
   pool: Pick<BladePool, 'address' | 'chainId'>
-  address: Address | undefined
+  address: EvmAddress | undefined
   enabled?: boolean
 }
 

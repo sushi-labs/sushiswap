@@ -1,6 +1,6 @@
-import type { EvmChainId } from 'sushi/evm'
+import type { EvmAddress, EvmChainId } from 'sushi/evm'
 import type { StellarAccountAddress, StellarChainId } from 'sushi/stellar'
-import type { SvmChainId } from 'sushi/svm'
+import type { SvmAddress, SvmChainId } from 'sushi/svm'
 
 export type WalletNamespace = 'evm' | 'svm' | 'stellar'
 
@@ -8,9 +8,11 @@ export type WalletLoginMethod = 'email' | 'twitter'
 
 export type WalletAddressFor<
   TChainId extends EvmChainId | SvmChainId | StellarChainId,
-> = TChainId extends StellarChainId
-  ? StellarAccountAddress
-  : AddressFor<TChainId>
+> = TChainId extends EvmChainId
+  ? EvmAddress<'n'>
+  : TChainId extends StellarChainId
+    ? StellarAccountAddress
+    : SvmAddress
 
 export type WalletNamespaceFor<
   TChainId extends EvmChainId | SvmChainId | StellarChainId,
@@ -65,7 +67,7 @@ export interface WalletConnection<
   id: string
   name: string
   namespace: WalletNamespaceFor<TChainId>
-  account: AddressFor<TChainId>
+  account: WalletAddressFor<TChainId>
   icon?: string
   chainId: TChainId
 }

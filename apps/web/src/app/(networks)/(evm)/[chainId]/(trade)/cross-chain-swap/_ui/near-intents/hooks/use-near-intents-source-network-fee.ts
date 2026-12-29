@@ -2,12 +2,13 @@
 
 import { nativeFromChainId } from 'src/lib/currency-from-chain-id'
 import type { NearIntentsSupportedChainId } from 'src/lib/swap/near-intents/types'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount } from 'sushi'
 import type { EvmAddress } from 'sushi/evm'
 import { isEvmChainId } from 'sushi/evm'
 import { STELLAR_XLM, StellarChainId } from 'sushi/stellar'
 import { encodeFunctionData, erc20Abi } from 'viem'
-import { useConnection, useEstimateGas, useGasPrice } from 'wagmi'
+import { useEstimateGas, useGasPrice } from 'wagmi'
 import { useCurrencyPrice } from '~evm/_common/ui/price-provider/price-provider/use-currency-price'
 
 const NATIVE_TRANSFER_GAS = 21_000n
@@ -28,12 +29,12 @@ export function useNearIntentsSourceNetworkFee({
 }) {
   const isEvmSource = isEvmChainId(chainId)
   const evmChainId = isEvmSource ? chainId : undefined
-  const { address: sourceAccount } = useConnection()
+  const sourceAccount = useAccount('evm')
   const native = evmChainId ? nativeFromChainId(evmChainId) : undefined
   const isNative = Boolean(isEvmSource && token?.type === 'native')
   const tokenAddress =
     isEvmSource && token && token.type !== 'native'
-      ? (token.wrap().address as EvmAddress)
+      ? (token.wrap().address as EvmAddress<'n'>)
       : undefined
 
   const { data: gasPrice, isLoading: isGasPriceLoading } = useGasPrice({

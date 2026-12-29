@@ -11,6 +11,7 @@ import type { ColumnDef, PaginationState } from '@tanstack/react-table'
 import { type FC, useMemo, useState } from 'react'
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount } from 'sushi'
 import {
   type EvmCurrency,
@@ -40,7 +41,8 @@ const COLUMNS = [
 ] satisfies ColumnDef<ClaimableFees, unknown>[]
 
 export const ClaimableFeesTab: FC = () => {
-  const { address, isConnecting } = useConnection()
+  const address = useAccount('evm')
+  const { isConnecting } = useConnection()
   const { data: _data, isInitialLoading: isPositionsLoading } =
     useConcentratedLiquidityPositions({
       account: address,
@@ -121,7 +123,7 @@ export const ClaimableFeesTab: FC = () => {
           (prev, [key, amount]) => {
             const price = prices
               ?.get(chainId)
-              ?.get(amount.currency.wrap().address.toLowerCase())
+              ?.get(amount.currency.wrap().address)
 
             if (!price) {
               return prev

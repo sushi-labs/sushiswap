@@ -50,6 +50,7 @@ import { useConcentratedLiquidityPositionsFromTokenId } from 'src/lib/wagmi/hook
 import { useTokenWithCache } from 'src/lib/wagmi/hooks/tokens/use-token-with-cache'
 import { getDefaultTTL } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { Checker } from 'src/lib/wagmi/systems/checker'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import { Amount, formatPercent, formatUSD } from 'sushi'
 import {
   type EvmAddress,
@@ -59,7 +60,6 @@ import {
   type SushiSwapV3ChainId,
   unwrapEvmToken,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import {
   ConcentratedLiquidityProvider,
   useConcentratedDerivedMintInfo,
@@ -76,7 +76,7 @@ const Component: FC<{
   address: EvmAddress
   position: string
 }> = ({ chainId, address: poolAddress, position: tokenId }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
   const [invert, setInvert] = useState(false)
 
   const { data: positionDetails, isLoading: _isPositionDetailsLoading } =

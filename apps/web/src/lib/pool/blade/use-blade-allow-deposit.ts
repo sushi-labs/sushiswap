@@ -2,8 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { BLADE_API_HOST, BLADE_API_KEY } from 'src/lib/constants'
+import { useAccount } from 'src/lib/wallet/hooks/use-account'
 import type { BladeChainId } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import * as z from 'zod'
 
 const rfqAllowDepositResponseBaseSchema = z.object({
@@ -58,7 +58,7 @@ export const useBladeAllowDeposit = ({
   poolAddress: string
   enabled?: boolean
 }) => {
-  const { address } = useConnection()
+  const address = useAccount('evm')
 
   const queryKey = getAllowDepositQueryKey({ chainId, poolAddress, address })
 

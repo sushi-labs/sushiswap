@@ -35,8 +35,8 @@ export const directPoolQuoteResponseSchema = z.object({
 
 export interface DirectPoolQuoteInput {
   chainId: LaunchpadV2ChainId
-  tokenIn: EvmAddress
-  tokenOut: EvmAddress
+  tokenIn: EvmAddress<'n'>
+  tokenOut: EvmAddress<'n'>
   amount: string
   feeTier: number
 }

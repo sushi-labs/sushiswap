@@ -1,7 +1,9 @@
-import type { Address } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
 
 export declare global {
   interface String {
-    toLowerCase<T extends string>(this: T): T extends Address ? Address : string
+    toLowerCase<T extends string>(
+      this: T,
+    ): T extends EvmAddress ? EvmAddress<'n'> : string
   }
 }

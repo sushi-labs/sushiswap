@@ -1,5 +1,5 @@
-import type { VariablesOf } from 'gql.tada'
 import { type RequestOptions, request } from 'src/lib/request.js'
+import type { VariablesOf } from 'src/lib/types/variables.js'
 import {
   type ChefType,
   type EvmChainId,
@@ -8,13 +8,13 @@ import {
   type RewarderType,
   SushiSwapProtocol,
 } from 'sushi/evm'
-import { type Address, getAddress } from 'viem'
+import { getAddress } from 'viem'
 import { SUSHI_DATA_API_GRAPHQL_URL } from '../../data-api-host.js'
 import { graphql } from '../../graphql.js'
 
 export const V2PositionsQuery = graphql(
   `
-query V2PositionsQuery($user: Bytes!, $chainId: SushiSwapV2ChainId!) {
+query V2PositionsQuery($user: EvmAddress!, $chainId: SushiSwapV2ChainId!) {
   v2LiquidityPositions(user: $user, chainId: $chainId) {
     user
     stakedBalance
@@ -86,7 +86,7 @@ export async function getV2Positions(
   if (!isSushiSwapV2ChainId(chainId)) {
     throw new Error('Invalid chainId')
   }
-  const user = getAddress(variables.user).toLowerCase() as Address
+  const user = getAddress(variables.user).toLowerCase()
 
   const result = await request(
     { url, document: V2PositionsQuery, variables: { chainId, user } },
@@ -103,22 +103,22 @@ export async function getV2Positions(
           apr: incentive.apr,
           rewardToken: {
             id: incentive.rewardToken.id as EvmID,
-            address: incentive.rewardToken.address as Address,
+            address: incentive.rewardToken.address,
             chainId,
             decimals: incentive.rewardToken.decimals,
             name: incentive.rewardToken.name,
             symbol: incentive.rewardToken.symbol,
           },
           rewardPerDay: incentive.rewardPerDay,
-          poolAddress: incentive.poolAddress as Address,
+          poolAddress: incentive.poolAddress,
           pid: incentive.pid,
-          rewarderAddress: incentive.rewarderAddress as Address,
+          rewarderAddress: incentive.rewarderAddress,
           rewarderType: incentive.rewarderType as RewarderType,
         }))
 
       const pool = {
         id: p.pool.id as EvmID,
-        address: p.pool.address as Address,
+        address: p.pool.address,
         chainId,
         name: `${p.pool.token0.symbol}-${p.pool.token1.symbol}`,
         swapFee: p.pool.swapFee,
@@ -128,7 +128,7 @@ export async function getV2Positions(
 
         token0: {
           id: p.pool.token0.id as EvmID,
-          address: p.pool.token0.address as Address,
+          address: p.pool.token0.address,
           chainId,
           decimals: p.pool.token0.decimals,
           name: p.pool.token0.name,
@@ -136,7 +136,7 @@ export async function getV2Positions(
         },
         token1: {
           id: p.pool.token1.id as EvmID,
-          address: p.pool.token1.address as Address,
+          address: p.pool.token1.address,
           chainId,
           decimals: p.pool.token1.decimals,
           name: p.pool.token1.name,

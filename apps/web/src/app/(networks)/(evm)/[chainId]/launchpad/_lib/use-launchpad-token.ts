@@ -36,7 +36,7 @@ function hydrateLaunchpadToken(
 
 export function useLaunchpadToken(
   chainId: LaunchpadV2ChainId,
-  address: EvmAddress,
+  address: EvmAddress<'n'>,
   initialData?: LaunchpadToken,
 ) {
   return useQuery({

@@ -1,11 +1,11 @@
-import type { LaunchpadToken } from '@sushiswap/graph-client/data-api'
 import type { ReactElement } from 'react'
 import type { EvmAddress } from 'sushi/evm'
+import type { ManagedLaunchpadToken } from './provider-types'
 import type { SushiV2FeeDisposition } from './sushi-v2/contract'
 import { SushiV2ManagementActions } from './sushi-v2/management-actions'
 
 interface ProviderManagementActionsProps {
-  token: LaunchpadToken
+  token: ManagedLaunchpadToken
   supportsHolderRewards: boolean
   connectedAddress: EvmAddress | undefined
   isLaunchpadOwner: boolean

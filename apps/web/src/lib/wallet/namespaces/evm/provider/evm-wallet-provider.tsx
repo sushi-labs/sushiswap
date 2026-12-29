@@ -36,7 +36,7 @@ import {
 import { useInitialWalletAutoConnectPending } from 'src/lib/wallet/provider/use-initial-wallet-auto-connect-pending'
 import type { Wallet } from 'src/lib/wallet/types'
 import { PrivyRuntimeGate } from 'src/providers/privy-runtime-gate'
-import { EvmChainId, isEvmChainId } from 'sushi/evm'
+import { EvmChainId, isEvmChainId, normalizeEvmAddress } from 'sushi/evm'
 import {
   useConnection,
   useDisconnect,
@@ -198,7 +198,7 @@ function _EvmWalletProvider({ children }: { children: React.ReactNode }) {
       id: toEvmWalletId(connector.id),
       name: privyWallet?.name ?? connector.name,
       namespace: 'evm',
-      account: address,
+      account: normalizeEvmAddress(address),
       icon: privyWallet?.icon ?? connector.icon,
     })
   }, [

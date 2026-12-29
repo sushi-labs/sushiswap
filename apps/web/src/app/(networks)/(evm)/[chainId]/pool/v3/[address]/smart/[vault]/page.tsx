@@ -16,12 +16,13 @@ import { getTokenRatios } from 'src/lib/steer/utils'
 import { getWagmiConfig } from 'src/lib/wagmi/config'
 import { formatNumber } from 'sushi'
 import {
+  type EvmAddress,
   type EvmChainId,
   EvmToken,
   isSushiSwapV3ChainId,
   tickToPrice,
 } from 'sushi/evm'
-import { type Address, isAddress, type PublicClient } from 'viem'
+import { isAddress, type PublicClient } from 'viem'
 import { getPublicClient } from 'wagmi/actions'
 import { getCachedV3Pool } from '../../_lib/get-cached-v3-pool'
 
@@ -68,7 +69,8 @@ async function getGenerics(vault: VaultV1): Promise<SteerStrategyGeneric> {
       (data) =>
         new Map(
           Object.entries(data).map(
-            ([key, value]) => [key.toLowerCase(), value] as [Address, number],
+            ([key, value]) =>
+              [key.toLowerCase(), value] as [EvmAddress, number],
           ),
         ),
     )
