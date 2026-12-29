@@ -9,6 +9,8 @@ import {
   classNames,
   IconButton,
   Progress,
+  SkeletonBox,
+  SkeletonCircle,
   SkeletonText,
 } from '@sushiswap/ui'
 import { NetworkIcon } from '@sushiswap/ui/icons/network-icon'
@@ -124,6 +126,54 @@ export function CowOrderStatus({
   )
 }
 
+const pairIconsSkeleton = (
+  <div className="flex -space-x-2.5">
+    <SkeletonCircle radius={36} />
+    <SkeletonCircle radius={36} />
+  </div>
+)
+
+const pairAmountsSkeleton = (
+  <>
+    <SkeletonText fontSize="sm" className="max-w-28" />
+    <SkeletonBox className="my-0.5 h-3 w-20" />
+  </>
+)
+
+function OrderPairSkeleton(): React.JSX.Element {
+  return (
+    <div className="flex items-start gap-3 md:min-w-44">
+      {pairIconsSkeleton}
+      <div className="flex flex-1 flex-col gap-1">
+        {pairAmountsSkeleton}
+        <SkeletonBox className="my-0.5 h-3 w-14" />
+      </div>
+    </div>
+  )
+}
+
+function LimitPriceSkeleton(): React.JSX.Element {
+  return (
+    <div className="flex flex-col gap-1 md:min-w-24 md:items-end">
+      <SkeletonBox className="my-0.5 h-4 w-16" />
+      <SkeletonBox className="my-0.5 h-3 w-24" />
+    </div>
+  )
+}
+
+function FillProgressSkeleton(): React.JSX.Element {
+  return (
+    <div className="flex flex-col gap-1 md:min-w-32">
+      <SkeletonBox className="my-0.5 h-3 w-24" />
+      <div className="flex h-5 items-center gap-2">
+        <SkeletonBox className="h-1.5 flex-1" />
+        <SkeletonBox className="h-3 w-8" />
+      </div>
+      <SkeletonBox className="my-0.5 h-3 w-32" />
+    </div>
+  )
+}
+
 function OrderPairCell({ order }: OrderCellProps): React.JSX.Element {
   const { chainId } = order
   const status = getDisplayStatus(order)
@@ -131,7 +181,7 @@ function OrderPairCell({ order }: OrderCellProps): React.JSX.Element {
 
   return (
     <div className="flex items-start gap-3 md:min-w-44">
-      {sell && buy && (
+      {sell && buy ? (
         <Badge
           position="bottom-right"
           className="!-bottom-1 !-right-1 !z-[11] rounded-full border-2 border-background bg-background"
@@ -150,6 +200,8 @@ function OrderPairCell({ order }: OrderCellProps): React.JSX.Element {
             <Currency.Icon currency={buy} disableLink />
           </Currency.IconList>
         </Badge>
+      ) : (
+        pairIconsSkeleton
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-muted-foreground [overflow-wrap:anywhere]">
         {sell && buy ? (
@@ -160,7 +212,7 @@ function OrderPairCell({ order }: OrderCellProps): React.JSX.Element {
             <span>Sell {formatCowTokenAmount(sell, order.sellAmount, 2)}</span>
           </>
         ) : (
-          <SkeletonText fontSize="sm" />
+          pairAmountsSkeleton
         )}
         <span className="flex items-center gap-1.5">
           <span
@@ -184,7 +236,7 @@ function LimitPriceCell({ order }: OrderCellProps): React.JSX.Element {
     order.buyToken,
   )
 
-  if (!sell || !buy) return <SkeletonText fontSize="sm" />
+  if (!sell || !buy) return <LimitPriceSkeleton />
   const price = getOrderPrice(order, sell, buy).toSignificant(6)
 
   return (
@@ -201,7 +253,7 @@ function LimitPriceCell({ order }: OrderCellProps): React.JSX.Element {
 
 function FillProgressCell({ order }: OrderCellProps): React.JSX.Element {
   const { sell } = useCowTokens(order.chainId, order.sellToken, order.buyToken)
-  if (!sell) return <SkeletonText fontSize="sm" />
+  if (!sell) return <FillProgressSkeleton />
 
   const { filled, remaining, percent } = getCowFillProgress(order)
   const percentage = filled > 0n && !percent ? '<1%' : `${percent}%`
@@ -277,7 +329,7 @@ export function getCowLimitColumns({
       size: 218,
       cell: ({ row }) => <OrderPairCell order={row.original} />,
       meta: {
-        body: { className: '!pr-2', skeleton: <SkeletonText fontSize="sm" /> },
+        body: { className: '!pl-0 !pr-2', skeleton: <OrderPairSkeleton /> },
       },
     },
     {
@@ -289,7 +341,7 @@ export function getCowLimitColumns({
         header: { className: 'text-right' },
         body: {
           className: '!pl-0 !align-top',
-          skeleton: <SkeletonText fontSize="sm" />,
+          skeleton: <LimitPriceSkeleton />,
         },
       },
     },
@@ -298,7 +350,7 @@ export function getCowLimitColumns({
       header: 'Fill progress',
       size: 196,
       cell: ({ row }) => <FillProgressCell order={row.original} />,
-      meta: { body: { skeleton: <SkeletonText fontSize="sm" /> } },
+      meta: { body: { skeleton: <FillProgressSkeleton /> } },
     },
     {
       id: 'time',
@@ -316,13 +368,30 @@ export function getCowLimitColumns({
             : formatCowDate(order.creationDate)}
         </span>
       ),
-      meta: { body: { skeleton: <SkeletonText fontSize="sm" /> } },
+      meta: {
+        body: { skeleton: <SkeletonText fontSize="sm" className="max-w-14" /> },
+      },
     },
     {
       id: 'actions',
       header: 'Actions',
       size: showOpen ? 152 : 52,
-      meta: { header: { className: 'sr-only' } },
+      meta: {
+        header: { className: 'sr-only' },
+        body: {
+          className: '!pr-0',
+          skeleton: (
+            <div className="flex items-center justify-end gap-1">
+              {showOpen && (
+                <SkeletonBox className="h-10 !rounded-full max-md:flex-1 md:w-[108px]" />
+              )}
+              <div className="grid size-9 place-items-center">
+                <SkeletonCircle radius={16} />
+              </div>
+            </div>
+          ),
+        },
+      },
       cell: ({ row }) => (
         <OrderActionsCell
           order={row.original}

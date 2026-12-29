@@ -20,7 +20,7 @@ import {
   TabsTrigger,
   useBreakpoint,
 } from '@sushiswap/ui'
-import { flexRender, type Row } from '@tanstack/react-table'
+import { type Cell, type ColumnDef, flexRender } from '@tanstack/react-table'
 import { useMemo, useState } from 'react'
 import { NetworkFilter } from 'src/app/(networks)/_ui/user-portfolio/portfolio-tokens/network-filter'
 import {
@@ -108,6 +108,7 @@ function CowOrdersContent({
     [showOpen, disabled],
   )
   const showTable = loading || visible.length > 0
+  const showEmpty = !showTable && !failedChains.length && !hasNextPage
 
   return (
     <>
@@ -156,7 +157,7 @@ function CowOrdersContent({
               >
                 <TabsTrigger
                   variant="underline"
-                  className="text-sm"
+                  className="min-w-16 text-sm tabular-nums"
                   value="open"
                 >
                   {openCount ? `Active (${openCount})` : 'Active'}
@@ -203,40 +204,59 @@ function CowOrdersContent({
                   </Button>
                 </Message>
               )}
-              {!showTable && !failedChains.length && !hasNextPage && (
-                <OrderListMessage>
-                  {showOpen ? 'No open orders found.' : 'No past orders found.'}
-                </OrderListMessage>
+              {/* Reserve two desktop rows or one mobile card for short lists. */}
+              {(showTable || showEmpty) && (
+                <div
+                  aria-busy={loading}
+                  className="grid min-h-[min(60dvh,19rem)] grid-cols-1 md:min-h-[min(60dvh,13rem)]"
+                >
+                  {showEmpty ? (
+                    <OrderListMessage>
+                      {showOpen
+                        ? 'No open orders found.'
+                        : 'No past orders found.'}
+                    </OrderListMessage>
+                  ) : isMd ? (
+                    <DataTableVirtual
+                      columns={columns}
+                      data={visible}
+                      loading={loading}
+                      state={{
+                        pagination: {
+                          pageIndex: 0,
+                          pageSize: Math.max(visible.length, 1),
+                        },
+                      }}
+                      scrollClassName="-mt-3 max-h-[60dvh] scroll [&_tbody_td]:py-3.5"
+                      thClassName="first:!pl-0 last:!pr-0"
+                      skeletonRowCount={2}
+                      estimateSize={89}
+                    />
+                  ) : (
+                    <MobileTable
+                      columns={columns}
+                      data={visible}
+                      isLoading={loading}
+                      sorting={[]}
+                      isExpandedOverride
+                      hideExpand
+                      rowRenderer={(row) => (
+                        <MobileOrder cells={row.getVisibleCells()} />
+                      )}
+                      skeleton={
+                        <div
+                          className="max-h-[60dvh] overflow-hidden pb-3"
+                          role="status"
+                          aria-label="Loading orders"
+                        >
+                          <MobileOrder cells={columns} />
+                        </div>
+                      }
+                      scrollClassName="max-h-[60dvh] !min-h-0 overflow-y-auto scroll"
+                    />
+                  )}
+                </div>
               )}
-              {showTable &&
-                (isMd ? (
-                  <DataTableVirtual
-                    columns={columns}
-                    data={visible}
-                    loading={loading}
-                    state={{
-                      pagination: {
-                        pageIndex: 0,
-                        pageSize: Math.max(visible.length, 1),
-                      },
-                    }}
-                    scrollClassName="-mt-3 max-h-[60dvh] scroll"
-                    thClassName="first:!pl-0 last:!pr-0"
-                    trClassName="[&>td]:py-3.5 [&>td:first-child]:!pl-0 [&>td:last-child]:!pr-0"
-                    estimateSize={89}
-                  />
-                ) : (
-                  <MobileTable
-                    columns={columns}
-                    data={visible}
-                    isLoading={loading}
-                    sorting={[]}
-                    isExpandedOverride
-                    hideExpand
-                    rowRenderer={renderMobileOrder}
-                    scrollClassName="max-h-[60dvh] !min-h-0 overflow-y-auto scroll"
-                  />
-                ))}
               {hasNextPage && (
                 <Button
                   variant="secondary"
@@ -262,20 +282,25 @@ function ActiveOrderCount({ count }: { count?: number }): React.JSX.Element {
   )
 }
 
-function renderMobileOrder(row: Row<CowOrderRow>): React.JSX.Element {
+function MobileOrder({
+  cells,
+}: {
+  cells: Cell<CowOrderRow, unknown>[] | ColumnDef<CowOrderRow>[]
+}): React.JSX.Element {
   return (
     <List.Control className="grid grid-flow-row-dense grid-cols-2 gap-3 p-4 text-sm font-medium">
-      {row.getVisibleCells().map((cell) => {
-        const { id, columnDef } = cell.column
+      {cells.map((cell) => {
+        const column = 'column' in cell ? cell.column.columnDef : cell
+        const { id, header } = column
         const compact = id === 'price' || id === 'time'
         return (
-          <div key={cell.id} className={compact ? 'min-w-0' : 'col-span-2'}>
-            {compact && typeof columnDef.header === 'string' && (
-              <div className="mb-1 text-xs text-muted-foreground">
-                {columnDef.header}
-              </div>
+          <div key={id} className={compact ? 'min-w-0' : 'col-span-2'}>
+            {compact && typeof header === 'string' && (
+              <div className="mb-1 text-xs text-muted-foreground">{header}</div>
             )}
-            {flexRender(columnDef.cell, cell.getContext())}
+            {'column' in cell
+              ? flexRender(column.cell, cell.getContext())
+              : column.meta?.body?.skeleton}
           </div>
         )
       })}
@@ -289,7 +314,7 @@ function OrderListMessage({
   children: string
 }): React.JSX.Element {
   return (
-    <List.Control className="p-4 text-sm text-muted-foreground">
+    <List.Control className="grid place-items-center p-4 text-sm text-muted-foreground">
       {children}
     </List.Control>
   )
