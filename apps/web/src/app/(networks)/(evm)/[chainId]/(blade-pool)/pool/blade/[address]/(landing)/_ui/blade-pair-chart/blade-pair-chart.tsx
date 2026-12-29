@@ -5,8 +5,7 @@ import { defaultStyles, TooltipWithBounds, useTooltip } from '@visx/tooltip'
 import { useTheme } from 'next-themes'
 import { useMemo, useState } from 'react'
 import { usePoolPairsChartData } from 'src/lib/pool/blade/use-pool-pairs-chart-data'
-import type { BladeChainId } from 'sushi/evm'
-import type { Address } from 'viem'
+import type { BladeChainId, EvmAddress } from 'sushi/evm'
 import {
   PoolChartPeriod,
   PoolChartPeriods,
@@ -40,7 +39,7 @@ export function BladePoolPairsChart({
   poolAddress,
   chainId,
 }: {
-  poolAddress: Address
+  poolAddress: EvmAddress<'n'>
   chainId: BladeChainId
 }) {
   const { theme } = useTheme()

@@ -7,6 +7,7 @@ import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { Amount } from 'sushi'
 import {
   ChefType,
+  type EvmAddress,
   EvmChainId,
   type EvmToken,
   erc20Abi_balanceOf,
@@ -21,7 +22,7 @@ import {
   SUSHI,
   SUSHI_ADDRESS,
 } from 'sushi/evm'
-import { type Address, encodeFunctionData } from 'viem'
+import { encodeFunctionData } from 'viem'
 import {
   useBlockNumber,
   useConnection,
@@ -72,20 +73,20 @@ export const useMasterChef: UseMasterChef = ({
       return [
         {
           chainId: EvmChainId.ETHEREUM as EvmChainId,
-          address: SUSHI_ADDRESS[chainId] as Address,
+          address: SUSHI_ADDRESS[chainId] as EvmAddress,
           abi: erc20Abi_balanceOf,
           functionName: 'balanceOf',
           args: [
             (chef === ChefType.MasterChefV1
               ? MASTERCHEF_ADDRESS[chainId]
-              : MASTERCHEF_V2_ADDRESS[chainId]) as Address,
+              : MASTERCHEF_V2_ADDRESS[chainId]) as EvmAddress,
           ],
         } as const,
         {
           chainId: EvmChainId.ETHEREUM as EvmChainId,
           address: (chef === ChefType.MasterChefV1
             ? MASTERCHEF_ADDRESS[chainId]
-            : MASTERCHEF_V2_ADDRESS[chainId]) as Address,
+            : MASTERCHEF_V2_ADDRESS[chainId]) as EvmAddress,
           abi: [
             chef === ChefType.MasterChefV1
               ? ({
@@ -132,11 +133,11 @@ export const useMasterChef: UseMasterChef = ({
                 } as const),
           ] as const,
           functionName: 'userInfo',
-          args: [pid, address as Address],
+          args: [pid, address],
         } as const,
         {
           chainId: EvmChainId.ETHEREUM as EvmChainId,
-          address: MASTERCHEF_V2_ADDRESS[chainId] as Address,
+          address: MASTERCHEF_V2_ADDRESS[chainId] as EvmAddress,
           abi: [
             {
               inputs: [
@@ -152,7 +153,7 @@ export const useMasterChef: UseMasterChef = ({
             },
           ] as const,
           functionName: 'pendingSushi',
-          args: [pid, address as Address],
+          args: [pid, address],
         } as const,
       ]
     }
@@ -163,20 +164,20 @@ export const useMasterChef: UseMasterChef = ({
           chainId,
           address: SUSHI_ADDRESS[
             chainId as keyof typeof SUSHI_ADDRESS
-          ] as Address,
+          ] as EvmAddress,
           abi: erc20Abi_balanceOf,
           functionName: 'balanceOf',
           args: [
             MINICHEF_ADDRESS[
               chainId as keyof typeof MINICHEF_ADDRESS
-            ] as Address,
+            ] as EvmAddress,
           ],
         } as const,
         {
           chainId,
           address: MINICHEF_ADDRESS[
             chainId as keyof typeof MINICHEF_ADDRESS
-          ] as Address,
+          ] as EvmAddress,
           abi: [
             {
               inputs: [
@@ -193,7 +194,7 @@ export const useMasterChef: UseMasterChef = ({
             } as const,
           ] as const,
           functionName: 'userInfo',
-          args: [pid, address as Address],
+          args: [pid, address],
         } as const,
       ] as const
     }

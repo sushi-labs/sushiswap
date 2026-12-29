@@ -5,6 +5,7 @@ import { useEffect, useMemo } from 'react'
 import { Amount } from 'sushi'
 import {
   computeSushiSwapV2PoolAddress,
+  type EvmAddress,
   type EvmCurrency,
   type EvmToken,
   isSushiSwapV2ChainId,
@@ -13,7 +14,6 @@ import {
   SushiSwapV2Pool,
   sushiSwapV2PairAbi_getReserves,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import {
   type UseReadContractsParameters,
   useBlockNumber,
@@ -63,7 +63,7 @@ function getSushiSwapV2Pools(
         SUSHISWAP_V2_FACTORY_ADDRESS[currencyA.chainId as SushiSwapV2ChainId],
       tokenA: currencyA.wrap(),
       tokenB: currencyB.wrap(),
-    }) as Address,
+    }),
     abi: sushiSwapV2PairAbi_getReserves,
     functionName: 'getReserves' as const,
   }))

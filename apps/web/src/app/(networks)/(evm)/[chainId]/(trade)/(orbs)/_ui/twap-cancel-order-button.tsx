@@ -10,12 +10,8 @@ import { useCallback, useMemo } from 'react'
 
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
-import type { EvmChainId } from 'sushi/evm'
-import {
-  type Address,
-  encodeFunctionData,
-  type SendTransactionReturnType,
-} from 'viem'
+import type { EvmAddress, EvmChainId } from 'sushi/evm'
+import { encodeFunctionData, type SendTransactionReturnType } from 'viem'
 import {
   useConnection,
   useEstimateGas,
@@ -43,7 +39,7 @@ export const TwapCancelOrderButton = ({
       return {
         chainId,
         account: address,
-        to: order.twapAddress as Address,
+        to: order.twapAddress as EvmAddress,
         data: encodeFunctionData({
           abi: TWAP_ABI,
           functionName: 'cancel',

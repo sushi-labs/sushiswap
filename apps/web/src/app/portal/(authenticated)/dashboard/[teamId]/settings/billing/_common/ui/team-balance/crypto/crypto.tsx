@@ -31,8 +31,13 @@ import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { useSwitchChain } from 'src/lib/wallet/namespaces/evm/hooks/use-switch-chain'
 import { WagmiProvider } from 'src/providers/wagmi-provider'
 import { Amount, shortenAddress } from 'sushi'
-import { type EvmChainId, EvmToken, erc20Abi_transfer } from 'sushi/evm'
-import type { Address, Hex } from 'viem'
+import {
+  type EvmAddress,
+  type EvmChainId,
+  EvmToken,
+  erc20Abi_transfer,
+} from 'sushi/evm'
+import type { Hex } from 'viem'
 import { encodePacked } from 'viem/utils'
 import {
   useChainId,
@@ -64,14 +69,14 @@ function useErc20BillingServiceConfig() {
           chainId: chain.chainId as EvmChainId,
           stables: chain.stables.reduce(
             (acc, token) => {
-              acc[token.address.toLowerCase() as Address] = new EvmToken({
+              acc[token.address.toLowerCase()] = new EvmToken({
                 ...token,
                 chainId: chain.chainId as EvmChainId,
               })
 
               return acc
             },
-            {} as Record<Address, EvmToken>,
+            {} as Record<EvmAddress, EvmToken>,
           ),
         })),
       }),
@@ -86,7 +91,7 @@ function Deposit({
   amount,
   onTxConfirmed,
 }: {
-  treasury: Address
+  treasury: EvmAddress
   teamId: string
   amount: Amount<EvmToken>
   onTxConfirmed: (txData: TxData) => void

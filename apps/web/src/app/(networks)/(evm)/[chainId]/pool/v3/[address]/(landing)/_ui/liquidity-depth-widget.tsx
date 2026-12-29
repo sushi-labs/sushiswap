@@ -3,14 +3,13 @@
 import { SkeletonBox } from '@sushiswap/ui'
 import { type FC, useMemo } from 'react'
 import { useConcentratedLiquidityPoolStats } from 'src/lib/hooks/react-query/pools/use-concentrated-liquidity-pool-stats'
-import type { SushiSwapV3ChainId } from 'sushi/evm'
-import type { Address } from 'viem'
+import type { EvmAddress, SushiSwapV3ChainId } from 'sushi/evm'
 import { useConcentratedDerivedMintInfo } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import { useDensityChartData } from '~evm/[chainId]/_ui/liquidity-chart-range-input/hooks'
 import { DepthChart } from './depth-chart'
 
 interface LiquidityDepthWidget {
-  address: Address
+  address: EvmAddress<'n'>
   chainId: SushiSwapV3ChainId
 }
 

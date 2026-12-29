@@ -62,6 +62,7 @@ import {
 } from 'src/lib/wagmi/systems/checker/provider'
 import { Amount, type Fraction, formatUSD, Price, ZERO } from 'sushi'
 import {
+  type EvmAddress,
   getEvmChainById,
   Position,
   priceToClosestTick,
@@ -72,7 +73,6 @@ import {
   TickMath,
   unwrapEvmToken,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import { useConnection, useWaitForTransactionReceipt } from 'wagmi'
 import { useConcentratedDerivedMintInfo } from '~evm/[chainId]/_ui/concentrated-liquidity-provider'
 import { SelectPricesWidget } from '~evm/[chainId]/_ui/select-prices-widget'
@@ -361,7 +361,7 @@ export const MigrateTab: FC<{ pool: RawV2Pool }> = withCheckerRoot(
     } = useV3Migrate({
       account: address,
       args: {
-        pair: pool.address as Address,
+        pair: pool.address,
         liquidityToMigrate: balance,
         percentageToMigrate: 100,
         token0: _token0?.wrap(),

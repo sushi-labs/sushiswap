@@ -2,8 +2,7 @@ import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useCallback } from 'react'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
-import type { EvmChainId } from 'sushi/evm'
-import type { Address } from 'viem'
+import type { EvmAddress, EvmChainId } from 'sushi/evm'
 import {
   type UseSimulateContractParameters,
   useConnection,
@@ -70,7 +69,7 @@ const distributionCreatorAbi_createDistribution = [
 ] as const
 
 interface UseHarvestAngleRewards {
-  account: Address | undefined
+  account: EvmAddress | undefined
   chainId: EvmChainId
   enabled?: boolean
   args:

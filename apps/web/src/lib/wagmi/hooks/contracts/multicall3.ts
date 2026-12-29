@@ -1,6 +1,6 @@
 'use client'
 
-import type { Address } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
 import { publicWagmiConfig } from '../../config/public'
 
 export type Multicall3ChainId =
@@ -11,5 +11,5 @@ export const MULTICALL_3_ADDRESS = publicWagmiConfig.chains.reduce(
     acc[chain.id] = chain.contracts.multicall3.address
     return acc
   },
-  {} as Record<Multicall3ChainId, Address>,
+  {} as Record<Multicall3ChainId, EvmAddress>,
 )

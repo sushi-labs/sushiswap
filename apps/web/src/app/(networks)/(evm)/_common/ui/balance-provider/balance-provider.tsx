@@ -13,12 +13,12 @@ import {
 import { NativeAddress } from 'src/lib/constants'
 import { LowercaseMap } from 'sushi'
 import {
+  type EvmAddress,
   type EvmChainId,
   erc20Abi_balanceOf,
   getEvmChainById,
   multicall3Abi_getEthBalance,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import { multicall } from 'viem/actions'
 import { useConfig, useConnection } from 'wagmi'
 import {
@@ -45,8 +45,8 @@ function getOrCreateChain(state: ProviderState, chainId: EvmChainId) {
       isFetching: false,
       failureCount: 0,
       lastError: null,
-      activeTokens: new LowercaseMap<Address, number>(),
-      balanceMap: new LowercaseMap<Address, Balance>(),
+      activeTokens: new LowercaseMap<EvmAddress, number>(),
+      balanceMap: new LowercaseMap<EvmAddress, Balance>(),
     }
 
     state.chains.set(chainId, newChain)

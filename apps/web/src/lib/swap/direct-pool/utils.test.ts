@@ -1,19 +1,14 @@
 import type { UseEvmTradeReturn } from 'src/lib/hooks/react-query'
 import { Amount, Fraction, Percent, Price } from 'sushi'
 import {
+  type EvmAddress,
   EvmChainId,
   type EvmCurrency,
   EvmNative,
   EvmToken,
   USDC,
 } from 'sushi/evm'
-import {
-  type Address,
-  decodeFunctionData,
-  getAddress,
-  type Hex,
-  parseAbi,
-} from 'viem'
+import { decodeFunctionData, getAddress, type Hex, parseAbi } from 'viem'
 import { describe, expect, it } from 'vitest'
 import type { DirectPool } from './types'
 import {
@@ -74,11 +69,11 @@ function makeTrade(
 }
 
 function decodeCommands(data: Hex): {
-  executor: Address
+  executor: EvmAddress
   feeAmount: bigint
   route: Hex
-  tokenIn: Address
-  tokenOut: Address
+  tokenIn: EvmAddress
+  tokenOut: EvmAddress
 } {
   const outer = decodeFunctionData({ abi: redSnwapperAbi, data })
   if (outer.functionName !== 'snwap') throw new Error('Unexpected outer call')

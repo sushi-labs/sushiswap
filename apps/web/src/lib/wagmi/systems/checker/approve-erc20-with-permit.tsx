@@ -21,9 +21,8 @@ import {
 } from '@sushiswap/ui'
 import { useEffect, useState } from 'react'
 import type { Amount } from 'sushi'
-import type { EvmChainId, EvmCurrency } from 'sushi/evm'
+import type { EvmAddress, EvmChainId, EvmCurrency } from 'sushi/evm'
 import { isSvmChainId, type SvmChainId } from 'sushi/svm'
-import type { Address } from 'viem'
 import { useBytecode, useConnection } from 'wagmi'
 import { getTokenPermitId } from '../../hooks/approvals/hooks/token-permit-id'
 import {

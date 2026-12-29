@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createPrivyRuntimeStore } from './privy-runtime-store'
 import type { PrivyEvmWallet, PrivyRuntimeOperationHandlers } from './types'
 
-const address = '0x0000000000000000000000000000000000000001' as EvmAddress
+const address = '0x0000000000000000000000000000000000000001'
 
 function createOperations(): PrivyRuntimeOperationHandlers {
   return {

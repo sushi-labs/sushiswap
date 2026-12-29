@@ -726,7 +726,7 @@ export function SushiV2CreateLaunchPage({
         )
       }
 
-      const tokenAddress = launchEvent.args.token as EvmAddress
+      const tokenAddress = launchEvent.args.token
       setLaunchedTokenAddress(tokenAddress)
       setIsWaitingForIndexing(true)
 

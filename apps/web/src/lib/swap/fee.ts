@@ -1,11 +1,16 @@
 import { EVM_UI_FEE_DECIMAL } from 'src/config'
 import { type Amount, type Fraction, Percent } from 'sushi'
-import { type EvmCurrency, isLsd, isStable, isWrapOrUnwrap } from 'sushi/evm'
-import type { Address } from 'viem'
+import {
+  type EvmAddress,
+  type EvmCurrency,
+  isLsd,
+  isStable,
+  isWrapOrUnwrap,
+} from 'sushi/evm'
 
 const FEE_WHITELIST = ['0xc6164db338890e7a5e05d8a066c4ad54379c5a33']
 
-export const isAddressFeeWhitelisted = (address: Address) =>
+export const isAddressFeeWhitelisted = (address: EvmAddress) =>
   FEE_WHITELIST.includes(address.toLowerCase())
 
 export function getEvmSwapFee({

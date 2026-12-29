@@ -4,12 +4,12 @@ import { useMemo } from 'react'
 import { useAllPrices } from 'src/lib/hooks/react-query/prices/use-all-prices'
 import { Amount } from 'sushi'
 import {
+  type EvmAddress,
   type EvmToken,
   Position,
   type SushiSwapV3ChainId,
   type SushiSwapV3Pool,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import { useConfig } from 'wagmi'
 import { useMultiChainPrices } from '~evm/_common/ui/price-provider/price-provider/use-multi-chain-prices'
 import { getConcentratedLiquidityPools } from '../../pools/actions/get-concentrated-liquidity-pool'
@@ -33,7 +33,7 @@ interface UseConcentratedLiquidityPositionsData
 }
 
 interface UseConcentratedLiquidityPositionsParams {
-  account: Address | undefined
+  account: EvmAddress | undefined
   chainIds: readonly SushiSwapV3ChainId[]
   enabled?: boolean
 }

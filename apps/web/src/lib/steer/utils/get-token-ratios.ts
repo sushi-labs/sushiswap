@@ -1,12 +1,12 @@
 import type { VaultV1 } from '@sushiswap/graph-client/data-api'
-import type { Address } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
 
 interface GetTokenRatiosProps {
   vault: Pick<
     VaultV1,
     'chainId' | 'token0' | 'token1' | 'reserve0' | 'reserve1'
   >
-  prices: Pick<Map<Address, number>, 'get' | 'has'>
+  prices: Pick<Map<EvmAddress, number>, 'get' | 'has'>
 }
 
 function getTokenRatios({ vault, prices }: GetTokenRatiosProps) {

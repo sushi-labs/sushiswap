@@ -3,15 +3,15 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { Amount } from 'sushi'
-import type { EvmChainId, EvmToken } from 'sushi/evm'
-import { type Address, erc20Abi } from 'viem'
+import type { EvmAddress, EvmChainId, EvmToken } from 'sushi/evm'
+import { erc20Abi } from 'viem'
 import { useBlockNumber, useReadContract } from 'wagmi'
 
 interface UseTokenAllowance {
   token?: EvmToken
   chainId: EvmChainId | undefined
-  owner: Address | undefined
-  spender: Address | undefined
+  owner: EvmAddress | undefined
+  spender: EvmAddress | undefined
   enabled?: boolean
 }
 
@@ -25,10 +25,10 @@ export const useTokenAllowance = ({
   const queryClient = useQueryClient()
   const query = useReadContract({
     chainId,
-    address: token ? (token.address as Address) : undefined,
+    address: token ? token.address : undefined,
     abi: erc20Abi,
     functionName: 'allowance',
-    args: [owner as Address, spender as Address],
+    args: [owner as EvmAddress, spender as EvmAddress],
     query: {
       enabled: Boolean(token && owner && spender && enabled && chainId),
       select: (data) => {

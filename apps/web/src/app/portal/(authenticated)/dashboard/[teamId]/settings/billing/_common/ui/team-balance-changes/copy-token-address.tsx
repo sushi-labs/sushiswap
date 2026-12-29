@@ -2,9 +2,9 @@
 
 import { ClipboardDocumentIcon } from '@heroicons/react/24/solid'
 import { ClipboardController } from '@sushiswap/ui'
-import type { Address } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
 
-export function CopyTokenAddress({ address }: { address: Address }) {
+export function CopyTokenAddress({ address }: { address: EvmAddress }) {
   return (
     <ClipboardController>
       {({ setCopied }) => (

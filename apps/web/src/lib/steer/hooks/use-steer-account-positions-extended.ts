@@ -1,14 +1,13 @@
 import type { SmartPoolChainId } from '@sushiswap/graph-client/data-api'
 import { useMemo } from 'react'
 import { Amount, Fraction } from 'sushi'
-import { EvmToken } from 'sushi/evm'
-import type { Address } from 'viem'
+import { type EvmAddress, EvmToken } from 'sushi/evm'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { useSmartPools } from './use-smart-pools'
 import { useSteerAccountPositions } from './use-steer-account-position'
 
 interface UseSteerAccountPositionsExtended {
-  account: Address | undefined
+  account: EvmAddress | undefined
   enabled?: boolean
   chainId: SmartPoolChainId
 }

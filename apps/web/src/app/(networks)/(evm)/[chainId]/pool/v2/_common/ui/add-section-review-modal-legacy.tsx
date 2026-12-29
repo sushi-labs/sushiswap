@@ -39,6 +39,7 @@ import { useApproved } from 'src/lib/wagmi/systems/checker/provider'
 import { type Amount, subtractSlippage, ZERO } from 'sushi'
 import {
   addGasMargin,
+  type EvmAddress,
   type EvmCurrency,
   getEvmChainById,
   SUSHISWAP_V2_ROUTER_ADDRESS,
@@ -46,7 +47,7 @@ import {
   sushiSwapV2RouterAbi_addLiquidity,
   sushiSwapV2RouterAbi_addLiquidityETH,
 } from 'sushi/evm'
-import type { Address, SendTransactionReturnType } from 'viem'
+import type { SendTransactionReturnType } from 'viem'
 import {
   type UseSimulateContractParameters,
   useConnection,
@@ -64,7 +65,7 @@ interface UseAddSushiSwapV2 {
   chainId: SushiSwapV2ChainId
   input0: Amount<EvmCurrency> | undefined
   input1: Amount<EvmCurrency> | undefined
-  address: Address | undefined
+  address: EvmAddress | undefined
   minAmount0: Amount<EvmCurrency> | undefined
   minAmount1: Amount<EvmCurrency> | undefined
   deadline: bigint | undefined
@@ -280,7 +281,7 @@ function useWriteWithoutNative({
 
 interface AddSectionReviewModalLegacyProps {
   poolState: SushiSwapV2PoolState
-  poolAddress: Address | undefined
+  poolAddress: EvmAddress<'n'> | undefined
   chainId: SushiSwapV2ChainId
   token0: EvmCurrency | undefined
   token1: EvmCurrency | undefined

@@ -2,7 +2,7 @@ import { type EvmAddress, EvmChainId } from 'sushi/evm'
 import { describe, expect, it } from 'vitest'
 import { getTokenPermitId, isTokenPermitChainValid } from './token-permit-id'
 
-const token = '0x0000000000000000000000000000000000000001' as EvmAddress<'n'>
+const token = '0x0000000000000000000000000000000000000001'
 
 describe('getTokenPermitId', () => {
   it('isolates the same token address by chain', () => {

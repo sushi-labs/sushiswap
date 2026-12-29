@@ -57,7 +57,7 @@ import {
   EvmNative,
   shortenHash,
 } from 'sushi/evm'
-import { type Address, type Hex, zeroAddress } from 'viem'
+import { type Hex, zeroAddress } from 'viem'
 import { useConnection } from 'wagmi'
 import { useDerivedStateSimpleSwap } from '../../swap/_ui/derivedstate-simple-swap-provider'
 import { getTwapOrderTitle } from './helper'
@@ -469,7 +469,7 @@ const TwapOrderDialogContent = ({
                       valueClassName="text-muted-foreground"
                     />
                     <TwapOrderDetails.Recipient
-                      recipient={selectedOrder.recipient as Address}
+                      recipient={selectedOrder.recipient as EvmAddress}
                       chainId={chainId}
                       valueClassName="text-muted-foreground hover:underline"
                     />
@@ -616,12 +616,12 @@ const TwapOrderCard = ({
 }) => {
   const { data: token0 } = useTokenWithCache({
     chainId,
-    address: order.srcTokenAddress as Address,
+    address: order.srcTokenAddress as EvmAddress,
   })
 
   const { data: _token1 } = useTokenWithCache({
     chainId,
-    address: order.dstTokenAddress as Address,
+    address: order.dstTokenAddress as EvmAddress,
     enabled: order.dstTokenAddress !== zeroAddress,
   })
 

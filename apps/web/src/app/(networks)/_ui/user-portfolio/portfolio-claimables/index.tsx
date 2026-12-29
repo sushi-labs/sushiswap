@@ -7,13 +7,13 @@ import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
 import { useMemo } from 'react'
 import { formatUSD } from 'sushi'
-import type { Address } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
 import { useConnection } from 'wagmi'
 import { PortfolioFarmClaimables } from './portfolio-farm-claimables'
 import { PortfolioFuroClaimables } from './portfolio-furo-claimables'
 
 function usePortfolioClaimables(
-  address: Address | undefined,
+  address: EvmAddress | undefined,
   refetchInterval = ms('10m'),
 ) {
   return useQuery({

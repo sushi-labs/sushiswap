@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { useConcentratedLiquidityPool } from 'src/lib/wagmi/hooks/pools/hooks/use-concentrated-liquidity-pool'
 import {
   computeSushiSwapV3PoolAddress,
+  type EvmAddress,
   type EvmCurrency,
   nearestUsableTick,
   SUSHISWAP_V3_FACTORY_ADDRESS,
@@ -12,7 +13,6 @@ import {
   type SushiSwapV3FeeAmount,
   TICK_SPACINGS,
 } from 'sushi/evm'
-import type { Address } from 'viem'
 import { useReadContracts } from 'wagmi'
 import type { util } from 'zod'
 
@@ -135,7 +135,7 @@ export function useTicks({
           abi: getPopulatedTicksInWordAbiShard,
           chainId,
           functionName: 'getPopulatedTicksInWord',
-          args: [poolAddress as Address, i],
+          args: [poolAddress, i],
         } as const)
       }
     }

@@ -3,13 +3,13 @@ import { Accordion, SkeletonCircle, SkeletonText } from '@sushiswap/ui'
 import { useQuery } from '@tanstack/react-query'
 import ms from 'ms'
 import { formatUSD } from 'sushi'
-import type { Address } from 'viem'
+import type { EvmAddress } from 'sushi/evm'
 import { useConnection } from 'wagmi'
 import { PortfolioV2Positions } from './portfolio-v2-positions'
 import { PortfolioV3Positions } from './portfolio-v3-positions'
 
 function usePortfolioPositions(
-  address: Address | undefined,
+  address: EvmAddress | undefined,
   refetchInterval = ms('10m'),
 ) {
   return useQuery({
