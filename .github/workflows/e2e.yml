@@ -39,10 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.benchmark && 90 || 35 }}
     env:
-      # Test-only portal/BotId configuration is needed at build and runtime.
-      AUTH_SESSION_SECRET: p1jPq93q2T6Kmxrva3+WR93xSWLLSa584Qen005+4ts=
-      ZITADEL_ISSUER: https://zitadel.styro.sushi.com
-      ZITADEL_SA_TOKEN: ""
+      # Test-only BotId configuration is needed at build and runtime.
       BOTID_JWT_KEY: HLQsCXPJ6gEZaLVGnigDE2yv8hBOih53JWeknsEKG0A
     strategy:
       matrix:
