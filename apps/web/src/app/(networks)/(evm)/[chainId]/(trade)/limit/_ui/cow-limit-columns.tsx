@@ -47,10 +47,13 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
   maximumSignificantDigits: 6,
 })
 
-const STATUS: Record<
-  OrderStatus,
-  { label: string; color: string; badgeBackground: string }
-> = {
+interface OrderStatusDisplay {
+  label: string
+  color: string
+  badgeBackground: string
+}
+
+const STATUS: Record<OrderStatus | 'partiallyFilled', OrderStatusDisplay> = {
   [OrderStatus.PRESIGNATURE_PENDING]: {
     label: 'Awaiting authorization',
     color: 'text-yellow',
@@ -61,6 +64,11 @@ const STATUS: Record<
     color: 'text-blue',
     badgeBackground: 'bg-blue/20',
   },
+  partiallyFilled: {
+    label: 'Partially filled',
+    color: 'text-yellow',
+    badgeBackground: 'bg-yellow/20',
+  },
   [OrderStatus.FULFILLED]: {
     label: 'Filled',
     color: 'text-green',
@@ -68,8 +76,8 @@ const STATUS: Record<
   },
   [OrderStatus.CANCELLED]: {
     label: 'Cancelled',
-    color: 'text-yellow',
-    badgeBackground: 'bg-yellow/20',
+    color: 'text-red',
+    badgeBackground: 'bg-red/20',
   },
   [OrderStatus.EXPIRED]: {
     label: 'Expired',
@@ -78,12 +86,15 @@ const STATUS: Record<
   },
 }
 
-function getStatusLabel(order: CowOrder): string {
-  if (order.status === OrderStatus.OPEN) {
-    const { filled, remaining } = getCowFillProgress(order)
-    if (filled > 0n && remaining > 0n) return 'Partially filled'
-  }
-  return STATUS[order.status].label
+function getDisplayStatus(
+  order: CowOrder,
+): OrderStatusDisplay & { percent: number } {
+  const { filled, remaining, percent } = getCowFillProgress(order)
+  const status =
+    order.status === OrderStatus.OPEN && filled > 0n && remaining > 0n
+      ? 'partiallyFilled'
+      : order.status
+  return { ...STATUS[status], percent }
 }
 
 export function CowOrderStatus({
@@ -91,8 +102,7 @@ export function CowOrderStatus({
 }: {
   order: CowOrder
 }): React.JSX.Element {
-  const status = STATUS[order.status]
-  const { percent } = getCowFillProgress(order)
+  const status = getDisplayStatus(order)
 
   return (
     <div className="flex flex-col items-start gap-1">
@@ -105,8 +115,10 @@ export function CowOrderStatus({
       >
         {status.label}
       </span>
-      {isCowOrderOpen(order) && percent > 0 && (
-        <span className="text-xs text-muted-foreground">{percent}% filled</span>
+      {isCowOrderOpen(order) && status.percent > 0 && (
+        <span className="text-xs text-muted-foreground">
+          {status.percent}% filled
+        </span>
       )}
     </div>
   )
@@ -114,6 +126,7 @@ export function CowOrderStatus({
 
 function OrderPairCell({ order }: OrderCellProps): React.JSX.Element {
   const { chainId } = order
+  const status = getDisplayStatus(order)
   const { sell, buy } = useCowTokens(chainId, order.sellToken, order.buyToken)
 
   return (
@@ -154,10 +167,10 @@ function OrderPairCell({ order }: OrderCellProps): React.JSX.Element {
             aria-hidden="true"
             className={classNames(
               'size-2 shrink-0 rounded-full bg-current',
-              STATUS[order.status].color,
+              status.color,
             )}
           />
-          {getStatusLabel(order)}
+          {status.label}
         </span>
       </div>
     </div>
@@ -241,7 +254,7 @@ function OrderActionsCell({
       )}
       <IconButton
         icon={ChevronRightIcon}
-        name={`View order details${pair} on ${network} (${getStatusLabel(order)})`}
+        name={`View order details${pair} on ${network} (${getDisplayStatus(order).label})`}
         variant="ghost"
         size="sm"
         onClick={() => onSelect({ chainId, uid, action: 'details' })}
