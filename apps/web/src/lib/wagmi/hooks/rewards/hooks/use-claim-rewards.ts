@@ -3,12 +3,8 @@ import { useCallback, useMemo } from 'react'
 import type { ClaimableRewards } from 'src/lib/hooks/react-query'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
-import {
-  useConnection,
-  usePublicClient,
-  useSimulateContract,
-  useWriteContract,
-} from 'wagmi'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
+import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import type { SendTransactionReturnType } from 'wagmi/actions'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 

@@ -12,13 +12,13 @@ import { type FC, useMemo, useState } from 'react'
 import { useConcentratedLiquidityPositions } from 'src/lib/wagmi/hooks/positions/hooks/use-concentrated-liquidity-positions'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount } from 'sushi'
 import {
   type EvmCurrency,
   type SushiSwapV3ChainId,
   SushiSwapV3ChainIds,
 } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { useMultiChainPrices } from '~evm/_common/ui/price-provider/price-provider/use-multi-chain-prices'
 import {
   FEES_ACTION_COLUMN,

@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useMemo, useState } from 'react'
+// biome-ignore lint/style/noRestrictedImports: this provider feeds the wallet state that our useConnection reads
 import { useConnection } from 'wagmi'
 import type { WalletState } from './types'
 

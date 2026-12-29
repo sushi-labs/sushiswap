@@ -28,8 +28,9 @@ import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Guard } from 'src/lib/wagmi/systems/checker/guard'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { useSwitchChain } from 'src/lib/wallet/namespaces/evm/hooks/use-switch-chain'
-import { WagmiProvider } from 'src/providers/wagmi-provider'
+import { WalletProvider } from 'src/providers/wallet-provider'
 import { Amount, shortenAddress } from 'sushi'
 import {
   type EvmAddress,
@@ -41,7 +42,6 @@ import type { Hex } from 'viem'
 import { encodePacked } from 'viem/utils'
 import {
   useChainId,
-  useConnection,
   useDisconnect,
   usePublicClient,
   useSimulateContract,
@@ -294,7 +294,7 @@ function DepositTab({
           guardWhen={!isChainIdSupported || !activeConfig}
         >
           {activeConfig && (
-            <Connect>
+            <Connect namespace="evm">
               <Network chainId={activeConfig?.chainId}>
                 <Amounts chainId={amount?.currency.chainId} amount={amount}>
                   {amount && (
@@ -452,7 +452,7 @@ export function Crypto({ teamId }: { teamId: string }) {
   const [txData, setTxData] = useState<TxData | undefined>()
 
   return (
-    <WagmiProvider>
+    <WalletProvider>
       <Tabs value={tab}>
         <TabsContent value="deposit">
           <BalanceProvider>
@@ -471,6 +471,6 @@ export function Crypto({ teamId }: { teamId: string }) {
           {txData && <WaitTab txData={txData} />}
         </TabsContent>
       </Tabs>
-    </WagmiProvider>
+    </WalletProvider>
   )
 }

@@ -12,6 +12,7 @@ import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
 import { useWallets } from 'src/lib/wallet/hooks/use-wallets'
 import { type ChainId, shortenAddress } from 'sushi'
 import { EvmChainId } from 'sushi/evm'
+// biome-ignore lint/style/noRestrictedImports: the header shows the saved address while the wallet reconnects
 import { useConnection, useEnsAvatar, useEnsName } from 'wagmi'
 import { SidebarTrigger } from '../sidebar/sidebar-trigger'
 import { getUserPortfolioWallet } from './get-user-portfolio-wallet'

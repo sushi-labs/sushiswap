@@ -41,6 +41,7 @@ import {
   useTransactionDeadline,
 } from 'src/lib/wagmi/hooks/utils/hooks/use-transaction-deadline'
 import { Checker } from 'src/lib/wagmi/systems/checker'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, formatPercent, formatUSD } from 'sushi'
 import {
   type EvmChainId,
@@ -56,7 +57,6 @@ import type { Hex, SendTransactionReturnType } from 'viem'
 import {
   type UseCallParameters,
   useCall,
-  useConnection,
   usePublicClient,
   useSendTransaction,
   useWaitForTransactionReceipt,

@@ -40,6 +40,7 @@ import {
   useSignature,
   withCheckerRoot,
 } from 'src/lib/wagmi/systems/checker/provider'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, Percent, subtractSlippage } from 'sushi'
 import {
   addGasMargin,
@@ -51,7 +52,6 @@ import { encodeFunctionData, type SendTransactionReturnType } from 'viem'
 import {
   type UseCallParameters,
   useCall,
-  useConnection,
   usePublicClient,
   useSendTransaction,
 } from 'wagmi'

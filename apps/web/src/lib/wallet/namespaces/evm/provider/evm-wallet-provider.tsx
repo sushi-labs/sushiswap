@@ -28,9 +28,9 @@ import {
 } from 'src/lib/wallet/privy/use-privy-runtime'
 import { getWalletRestorationState } from 'src/lib/wallet/provider/get-wallet-restoration-state'
 import {
-  addWalletConnection,
   clearWalletConnections,
   getConnections as getWalletConnections,
+  setActiveWalletConnection,
   setWalletNamespaceRestoring,
 } from 'src/lib/wallet/provider/store'
 import { useInitialWalletAutoConnectPending } from 'src/lib/wallet/provider/use-initial-wallet-auto-connect-pending'
@@ -38,6 +38,7 @@ import type { Wallet } from 'src/lib/wallet/types'
 import { PrivyRuntimeGate } from 'src/providers/privy-runtime-gate'
 import { EvmChainId, isEvmChainId, normalizeEvmAddress } from 'sushi/evm'
 import {
+  // biome-ignore lint/style/noRestrictedImports: this provider feeds the wallet store that our useConnection reads
   useConnection,
   useDisconnect,
   WagmiContext,
@@ -193,7 +194,7 @@ function _EvmWalletProvider({ children }: { children: React.ReactNode }) {
           )
         : undefined
 
-    addWalletConnection({
+    setActiveWalletConnection({
       chainId: isEvmChainId(chainId) ? chainId : EvmChainId.ETHEREUM,
       id: toEvmWalletId(connector.id),
       name: privyWallet?.name ?? connector.name,

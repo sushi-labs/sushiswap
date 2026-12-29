@@ -69,8 +69,12 @@
                 "message": "Use useSwitchChain from src/lib/wallet instead so Privy embedded wallets stay in sync."
               },
               "wagmi": {
-                "importNames": ["useSwitchChain"],
-                "message": "Use useSwitchChain from src/lib/wallet instead so Privy embedded wallets stay in sync."
+                "importNames": [
+                  "useAccount",
+                  "useConnection",
+                  "useSwitchChain"
+                ],
+                "message": "Use the hook from src/lib/wallet instead: useSwitchChain keeps Privy embedded wallets in sync, and useAccount/useConnection only report live connections with normalized addresses."
               },
               "wagmi/actions": {
                 "importNames": ["switchChain"],

@@ -33,6 +33,7 @@ import {
 } from 'src/lib/transaction-dialog'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import type { ConcentratedLiquidityPositionWithV3Pool } from 'src/lib/wagmi/hooks/positions/types'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, Fraction } from 'sushi'
 import {
   EvmChainId,
@@ -47,7 +48,6 @@ import {
 import type { Hex, SendTransactionReturnType } from 'viem'
 import {
   useCall,
-  useConnection,
   usePublicClient,
   useSendTransaction,
   useWaitForTransactionReceipt,

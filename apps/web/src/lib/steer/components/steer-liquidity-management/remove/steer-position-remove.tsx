@@ -25,12 +25,12 @@ import { useSteerAccountPosition } from 'src/lib/steer/hooks'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
 import { Network } from 'src/lib/wagmi/systems/checker/network'
 import { StockTokenRegion } from 'src/lib/wagmi/systems/checker/stock-token-region'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, Percent, subtractSlippage } from 'sushi'
 import { EvmToken } from 'sushi/evm'
 import { type SendTransactionReturnType, UserRejectedRequestError } from 'viem'
 import {
   type UseSimulateContractParameters,
-  useConnection,
   usePublicClient,
   useSimulateContract,
   useWriteContract,

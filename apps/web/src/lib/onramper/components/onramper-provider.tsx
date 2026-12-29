@@ -5,9 +5,10 @@ import {
   OnramperProvider as OnramperProviderInternal,
 } from '@sushiswap/ui'
 import { type FC, type ReactNode, useCallback } from 'react'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import type { EvmAddress } from 'sushi/evm'
 import type { Hex } from 'viem'
-import { useAccount, useSignMessage } from 'wagmi'
+import { useSignMessage } from 'wagmi'
 import { z } from 'zod'
 
 async function postOnramper(
@@ -28,7 +29,7 @@ async function postOnramper(
 export const OnramperProvider: FC<{
   children: ReactNode
 }> = ({ children }) => {
-  const { address } = useAccount()
+  const { address } = useConnection()
   const { mutateAsync: signMessage } = useSignMessage()
   const createUrl = useCallback(
     async ({ signal }: CreateOnramperUrlInput) => {

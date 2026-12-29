@@ -7,9 +7,9 @@ import {
   useContext,
   useMemo,
 } from 'react'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount } from 'sushi'
 import { EvmChainId, type EvmCurrency, SUSHI, XSUSHI } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { useAmountBalance } from '~evm/_common/ui/balance-provider/use-balance'
 
 interface BarBalanceContext {

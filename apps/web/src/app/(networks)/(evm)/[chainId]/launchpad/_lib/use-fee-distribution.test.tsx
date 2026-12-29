@@ -15,6 +15,9 @@ import { SUSHI_V1_LAUNCHPAD_ABI } from '../_providers/sushi-v1/contract'
 import { SUSHI_V2_LAUNCHPAD_ABI } from '../_providers/sushi-v2/contract'
 import { useFeeDistribution } from './use-fee-distribution'
 
+vi.mock('src/lib/wallet/hooks/use-connection', () => ({
+  useConnection: () => ({ address: undefined, chainId: undefined }),
+}))
 vi.mock('@sushiswap/notifications', () => ({ createToast: vi.fn() }))
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 

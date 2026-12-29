@@ -12,7 +12,7 @@ import { type FC, useMemo, useState } from 'react'
 import type { ClaimableRewards } from 'src/lib/hooks/react-query'
 import { useClaimableRewards } from 'src/lib/hooks/react-query/rewards/use-claimable-rewards'
 import { useAccount } from 'src/lib/wallet/hooks/use-account'
-import { useConnection } from 'wagmi'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import {
   REWARDS_ACTION_COLUMN,
   REWARDS_AMOUNT_COLUMN,

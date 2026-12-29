@@ -2,6 +2,7 @@ import { initiateClaim } from '@sushiswap/graph-client/migration-claim'
 import { createFailedToast, createSuccessToast } from '@sushiswap/notifications'
 import { useMutation } from '@tanstack/react-query'
 import type { EvmAddress, EvmChainId } from 'sushi/evm'
+import { getAddress } from 'viem'
 
 export const useInitiateClaim = () => {
   return useMutation({
@@ -17,7 +18,13 @@ export const useInitiateClaim = () => {
       signature: string
       chainId: number
     }) => {
-      return await initiateClaim({ address, message, signature, chainId })
+      // This API has always received the checksummed address
+      return await initiateClaim({
+        address: getAddress(address),
+        message,
+        signature,
+        chainId,
+      })
     },
     onError: (error, variables, _context) => {
       const errorMessage =

@@ -16,9 +16,9 @@ import {
   warningSeverityClassName,
 } from 'src/lib/swap/warning-severity'
 import { useTotalSupply } from 'src/lib/wagmi/hooks/tokens/use-total-supply'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, formatUSD, Percent, ZERO } from 'sushi'
 import { type EvmChainId, type EvmCurrency, SushiSwapV2Pool } from 'sushi/evm'
-import { useConnection } from 'wagmi'
 import { usePrices } from '~evm/_common/ui/price-provider/price-provider/use-prices'
 import { ZapRouteDialog } from '~evm/[chainId]/pool/_ui/zap-route-dialog'
 

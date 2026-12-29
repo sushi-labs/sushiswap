@@ -17,7 +17,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo, useState } from 'react'
 import { useInitiateClaim, useSnapshotCheck } from 'src/lib/migration-claim'
 import { Connect } from 'src/lib/wagmi/systems/checker/connect'
-import { useConnection, useSignTypedData } from 'wagmi'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
+import { useSignTypedData } from 'wagmi'
 
 export const V2MigrationNotice = ({ className }: { className?: string }) => {
   const { address } = useConnection()

@@ -37,6 +37,7 @@ import {
   withCheckerRoot,
 } from 'src/lib/wagmi/systems/checker/provider'
 import { getDisplayAddress } from 'src/lib/wallet/get-display-address'
+import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { Amount, Percent } from 'sushi'
 import {
   defaultCurrency,
@@ -49,12 +50,7 @@ import {
   TickMath,
 } from 'sushi/evm'
 import type { SendTransactionReturnType } from 'viem'
-import {
-  useConnection,
-  useEstimateGas,
-  usePublicClient,
-  useSendTransaction,
-} from 'wagmi'
+import { useEstimateGas, usePublicClient, useSendTransaction } from 'wagmi'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
 import {
   useConcentratedDerivedMintInfo,
@@ -100,6 +96,7 @@ export const ConcentratedLiquidityWidget: FC<ConcentratedLiquidityWidget> = (
   const { data: owner, isInitialLoading: isOwnerLoading } =
     useConcentratedPositionOwner({ chainId, tokenId })
 
+  const { isConnecting } = useConnection()
   const isOwner = owner === account
 
   const derivedMintInfo = useConcentratedDerivedMintInfo({
@@ -133,7 +130,7 @@ export const ConcentratedLiquidityWidget: FC<ConcentratedLiquidityWidget> = (
 
   const widget = (
     <div className={classNames('flex flex-col gap-4')}>
-      {existingPosition && !isOwner && !isOwnerLoading ? (
+      {existingPosition && !isOwner && !isOwnerLoading && !isConnecting ? (
         <Message size="sm" variant="destructive">
           You are not the owner of this LP position. You will not be able to
           withdraw the liquidity from this position unless you own the following
