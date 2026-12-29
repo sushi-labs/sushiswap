@@ -42,7 +42,7 @@ export function TradeAmounts({
             </div>
           }
           fontWeight="normal"
-          className="!py-2"
+          className="!py-2 !items-start"
           flex
         >
           <TradeAmount
@@ -58,7 +58,7 @@ export function TradeAmounts({
             </div>
           }
           fontWeight="normal"
-          className="!py-2"
+          className="!py-2 !items-start"
           flex
         >
           <TradeAmount
