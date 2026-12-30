@@ -1,8 +1,11 @@
 import {
   ArrowTopRightOnSquareIcon,
   ChevronRightIcon,
-  DocumentDuplicateIcon,
 } from '@heroicons/react/20/solid'
+import {
+  ClipboardCheckIcon,
+  ClipboardCopyIcon,
+} from '@heroicons/react-v1/solid'
 import {
   Button,
   ClipboardController,
@@ -64,7 +67,7 @@ export function TokenHeader({ token }: { token: EvmToken }): ReactElement {
               </span>
             </LinkExternal>
             <ClipboardController hideTooltip>
-              {({ setCopied }) => (
+              {({ isCopied, setCopied }) => (
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -75,13 +78,22 @@ export function TokenHeader({ token }: { token: EvmToken }): ReactElement {
                         aria-label="Copy address"
                         onClick={() => setCopied(token.address)}
                       >
-                        <DocumentDuplicateIcon
-                          aria-hidden="true"
-                          className="size-4"
-                        />
+                        {isCopied ? (
+                          <ClipboardCheckIcon
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        ) : (
+                          <ClipboardCopyIcon
+                            aria-hidden="true"
+                            className="size-4"
+                          />
+                        )}
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent side="bottom">Copy address</TooltipContent>
+                    <TooltipContent side="bottom">
+                      {isCopied ? 'Copied!' : 'Copy address'}
+                    </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
               )}

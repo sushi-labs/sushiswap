@@ -4,6 +4,7 @@ import { createContext, useContext } from 'react'
 import type { UnifiedSwapChainId } from './unified-swap'
 
 export interface UnifiedSwapState {
+  embedded?: boolean
   chainId0: UnifiedSwapChainId
   chainId1: UnifiedSwapChainId
   token0Param: string | undefined

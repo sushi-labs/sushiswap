@@ -149,10 +149,20 @@ function DerivedstateSimpleSwapProvider<
     )
 
     if (!params.has('token0')) {
-      params.set('token0', initialToken0Id ?? getDefaultCurrency(chainId))
+      params.set(
+        'token0',
+        initialToken0Id ??
+          unifiedSwap?.token0Param ??
+          getDefaultCurrency(chainId),
+      )
     }
     if (!params.has('token1')) {
-      params.set('token1', initialToken1Id ?? getQuoteCurrency(chainId))
+      params.set(
+        'token1',
+        initialToken1Id ??
+          unifiedSwap?.token1Param ??
+          getQuoteCurrency(chainId),
+      )
     }
     return params
   }, [
@@ -162,6 +172,8 @@ function DerivedstateSimpleSwapProvider<
     localSearchParams,
     persistToUrl,
     searchParams,
+    unifiedSwap?.token0Param,
+    unifiedSwap?.token1Param,
   ])
 
   // Get a new searchParams string by merging the current

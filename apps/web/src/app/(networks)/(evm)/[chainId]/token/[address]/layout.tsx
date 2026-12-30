@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { isTokenExplorerChainId, TOKEN_EXPLORER_NETWORKS } from 'src/config'
+import { CountProvider } from '../../explore/count-provider'
 import { Header } from '../../header'
-import { Providers } from './providers'
 
 interface TokenLayoutProps {
   children: React.ReactNode
@@ -28,9 +28,9 @@ async function TokenLayoutContent(props: TokenLayoutProps) {
   }
 
   return (
-    <Providers>
+    <CountProvider>
       <Header chainId={chainId} networks={TOKEN_EXPLORER_NETWORKS} />
       <main className="flex flex-col flex-1">{children}</main>
-    </Providers>
+    </CountProvider>
   )
 }

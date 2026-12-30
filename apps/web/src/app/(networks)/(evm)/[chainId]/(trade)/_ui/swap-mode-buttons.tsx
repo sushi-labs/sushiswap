@@ -63,6 +63,7 @@ const SwapModeButton = ({
   children: ReactNode
   menuItem?: boolean
 }) => {
+  const embedded = useUnifiedSwap()?.embedded
   const className = menuItem
     ? classNames(
         'w-full !rounded-2xl border border-transparent',
@@ -71,6 +72,19 @@ const SwapModeButton = ({
           : 'text-muted-foreground hover:bg-muted',
       )
     : modeButtonClassName(active)
+
+  if (embedded && active) {
+    return (
+      <Button
+        variant="blank"
+        className={className}
+        aria-current="page"
+        disabled
+      >
+        {children}
+      </Button>
+    )
+  }
 
   if (isSupported) {
     return (

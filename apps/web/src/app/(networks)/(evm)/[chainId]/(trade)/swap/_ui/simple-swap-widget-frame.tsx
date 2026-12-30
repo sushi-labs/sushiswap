@@ -2,6 +2,7 @@
 
 import { useParams } from 'next/navigation'
 import type { ReactNode } from 'react'
+import { useUnifiedSwap } from 'src/lib/swap/unified-swap-context'
 import { type ChainId, getChainById } from 'sushi'
 import { isEvmChainId } from 'sushi/evm'
 import { SwapModeButtons } from '../../_ui/swap-mode-buttons'
@@ -23,6 +24,7 @@ export function SimpleSwapWidgetFrame({
   mode = 'swap',
 }: SimpleSwapWidgetFrameProps) {
   const { chainId: chainIdParam } = useParams<{ chainId?: string }>()
+  const embedded = useUnifiedSwap()?.embedded
   const chainId = chainIdProp ?? Number(chainIdParam)
   const activePathname = isEvmChainId(chainId)
     ? `/${getChainById(chainId).key}/${mode}`
@@ -37,7 +39,7 @@ export function SimpleSwapWidgetFrame({
         </div>
         {children}
       </SwapWidgetCard>
-      {mode === 'swap' && isEvmChainId(chainId) ? (
+      {!embedded && mode === 'swap' && isEvmChainId(chainId) ? (
         <SimpleSwapBanner chainId={chainId} />
       ) : null}
     </div>

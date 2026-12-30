@@ -1,18 +1,154 @@
 import { NativeAddress } from 'src/lib/constants'
 import { Amount, getChainById } from 'sushi'
-import { EvmChainId, EvmNative, USDC, USDT, WBTC } from 'sushi/evm'
+import { EvmChainId, EvmNative, USDC, USDT, WBTC, WETH9 } from 'sushi/evm'
 import { MvmChainId } from 'sushi/mvm'
 import { STELLAR_EURC, StellarChainId } from 'sushi/stellar'
 import { graphRequest } from '../api-mocks'
-import { chainId, nativeAmount } from '../constants'
+import { chainId, nativeAmount, transactionTimeout } from '../constants'
 import { expect, test } from '../fixtures'
 import { SwapPage } from '../helpers/swap'
+import type { NetworkMocks } from '../intercept-anvil'
 
 const native = EvmNative.fromChainId(chainId)
 const wnative = native.wrap()
 const usdc = USDC[chainId]
 const usdt = USDT[chainId]
 const wbtc = WBTC[chainId]
+
+function mockTokenPage(mocks: NetworkMocks): void {
+  mocks.add(async (request) => {
+    if (new URL(request.url).pathname !== '/api/graphql') return
+    const { operationName } = graphRequest.parse(await request.json())
+    if (operationName === 'TokenInfoQuery')
+      return Response.json({ data: { exploreTokenInfo: null } })
+    if (operationName === 'TokenPriceChartQuery')
+      return Response.json({ data: { exploreTokenChart: [] } })
+    if (operationName === 'Pools')
+      return Response.json({ data: { pools: { count: 0, data: [] } } })
+  })
+}
+
+test('completes a desktop swap on the token page', async ({
+  page,
+  fork,
+  mocks,
+}) => {
+  mockTokenPage(mocks)
+  const swap = new SwapPage(page, chainId, fork, mocks)
+  const path = `/polygon/token/${usdc.address}`
+  await swap.mockSwapApi(`test/swap/mock/${chainId}-native-to-usdc.json`)
+  await swap.goTo(`${path}?source=explore`)
+  const widget = page.locator('.swap-widget')
+  await expect(widget.getByRole('button', { name: 'Advanced' })).toBeVisible()
+  await expect(
+    widget.getByRole('button', { name: 'Swap', exact: true }),
+  ).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('#swap-from')).toContainText(native.symbol)
+  await expect(page.locator('#swap-to')).toContainText(usdc.symbol)
+  await swap.connect()
+  await swap.switchNetwork(chainId)
+  await swap.inputAmount(nativeAmount)
+  await expect(page.locator('[testdata-id=swap-button]')).toBeEnabled({
+    timeout: transactionTimeout,
+  })
+  await expect(page).toHaveURL(
+    (url) =>
+      url.pathname === path && url.searchParams.get('source') === 'explore',
+  )
+  await swap.confirm(native, usdc)
+  await expect(widget.locator('[testdata-id=swap-from-input]')).toHaveValue('')
+  await expect(page).toHaveURL(
+    (url) =>
+      url.pathname === path &&
+      url.searchParams.get('source') === 'explore' &&
+      !url.searchParams.has('swapAmount'),
+  )
+})
+
+test('opens the mobile swap page with the viewed token selected', async ({
+  page,
+  mocks,
+}) => {
+  mockTokenPage(mocks)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(`/polygon/token/${usdc.address}`)
+  const link = page
+    .getByRole('main')
+    .getByRole('link', { name: 'Swap', exact: true })
+  const href = `/polygon/swap?token1=${usdc.address}`
+  await expect(link).toHaveAttribute('href', href)
+  await expect(link).toBeInViewport()
+  await link.click()
+  await expect(page).toHaveURL(href)
+  await expect(page.locator('#swap-to')).toContainText(usdc.symbol)
+})
+
+test('WETH defaults to buying native ETH with an empty input on desktop and mobile', async ({
+  page,
+  mocks,
+}) => {
+  mockTokenPage(mocks)
+  const weth = EvmNative.fromChainId(EvmChainId.BASE).wrap()
+  await page.goto(`/base/token/${weth.address}`)
+  const input = page.locator('#swap-from')
+  const output = page.locator('#swap-to')
+  await expect(input).toHaveText('Select token')
+  await expect(output).toHaveText('ETH')
+  const messages = [
+    ...(await page.pageErrors()).map((error) => error.message),
+    ...(await page.consoleMessages()).map((message) => message.text()),
+  ]
+  expect(
+    messages.filter((message) =>
+      /hydration|Minified React error #418/i.test(message),
+    ),
+  ).toEqual([])
+  await page.getByRole('button', { name: 'Switch tokens' }).click()
+  await expect(input).toHaveText('ETH')
+  await expect(output).toHaveText('Select token')
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page
+    .getByRole('main')
+    .getByRole('link', { name: 'Swap', exact: true })
+    .click()
+  await expect(page).toHaveURL('/base/swap?token0=&token1=NATIVE')
+  await expect(input).toHaveText('Select token')
+  await expect(output).toHaveText('ETH')
+  await input.click()
+  await page
+    .locator(
+      `[testdata-id="token-selector-chip-${USDC[EvmChainId.BASE].address}"] button`,
+    )
+    .click()
+  await expect(input).toHaveText('USDC')
+  await expect(output).toHaveText('ETH')
+})
+
+test('bridged WETH keeps the ETH token on chains with a different native currency', async ({
+  page,
+  mocks,
+}) => {
+  mockTokenPage(mocks)
+  const weth = WETH9[chainId]
+  mocks.add(async (request) => {
+    if (new URL(request.url).pathname !== '/api/graphql') return
+    const { operationName, variables } = graphRequest.parse(
+      await request.json(),
+    )
+    if (operationName === 'TokenList' && variables.search === weth.address)
+      return Response.json({
+        data: {
+          tokenList: [
+            { ...weth.toJSON(), approved: true, approvalStatus: 'APPROVED' },
+          ],
+        },
+      })
+  })
+  await page.goto(`/polygon/token/${weth.address}`)
+  await expect(page.locator('#swap-from')).toHaveText('Select token')
+  await expect(page.locator('#swap-to')).toHaveText('WETH')
+})
 
 test('Get Started carries the landing widget pair and amount to the swap page', async ({
   page,

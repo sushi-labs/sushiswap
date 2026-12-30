@@ -40,6 +40,44 @@ function createParams(overrides: Record<string, string> = {}): URLSearchParams {
 }
 
 describe('unified swap defaults', () => {
+  it('defaults to the page token only on its own network and respects explicit selections', () => {
+    const defaults = { token1: USDC[ethereum].address }
+    expect(getUnifiedSwapParams('', ethereum, defaults).get('token1')).toBe(
+      defaults.token1,
+    )
+    expect(
+      getUnifiedSwapParams('token1=NATIVE', ethereum, defaults).get('token1'),
+    ).toBe('NATIVE')
+    expect(
+      getUnifiedSwapParams(`chainId1=${base}`, ethereum, defaults).get(
+        'token1',
+      ),
+    ).toBe(getQuoteCurrency(base))
+  })
+
+  it('keeps the input blank until a token is selected for native ETH', () => {
+    const defaults = { token0: '', token1: 'NATIVE' } as const
+    const params = getUnifiedSwapParams('', ethereum, defaults)
+    expect(params.get('token0')).toBe('')
+    expect(params.get('token1')).toBe('NATIVE')
+    const selected = selectUnifiedSwapToken(
+      params,
+      'INPUT',
+      ethereum,
+      USDC[ethereum].address,
+    )
+    expect(
+      getUnifiedSwapParams(selected.toString(), ethereum, defaults).get(
+        'token0',
+      ),
+    ).toBe(USDC[ethereum].address)
+    expect(
+      getUnifiedSwapParams(`chainId0=${base}`, ethereum, defaults).get(
+        'token0',
+      ),
+    ).toBe(getDefaultCurrency(base))
+  })
+
   it.each([ethereum, solana])(
     'preserves existing same-chain defaults on chain %s',
     (chainId) => {

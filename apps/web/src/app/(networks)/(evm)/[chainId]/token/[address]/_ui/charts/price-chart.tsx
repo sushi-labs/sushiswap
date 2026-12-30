@@ -1,6 +1,7 @@
 'use client'
 
 import type { SushiSwapChainId } from '@sushiswap/graph-client/data-api'
+import { useIsMounted } from '@sushiswap/hooks'
 import {
   CardContent,
   SkeletonBox,
@@ -63,8 +64,9 @@ export function PriceChart({
   address,
 }: PriceChartProps): ReactElement {
   const { resolvedTheme } = useTheme()
-  const { isLg } = useBreakpoint('lg')
-  const chartHeight = isLg ? 335 : 320
+  const isMounted = useIsMounted()
+  const { isSm } = useBreakpoint('sm')
+  const chartHeight = isMounted && isSm ? 364 : 320
   const [duration, setDuration] = useState<CHART_DURATION>(CHART_DURATION.DAY)
   const priceRef = useRef<HTMLSpanElement>(null)
   const dateRef = useRef<HTMLSpanElement>(null)

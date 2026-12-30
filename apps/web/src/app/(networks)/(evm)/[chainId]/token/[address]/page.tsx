@@ -10,9 +10,36 @@ import { unstable_cache } from 'next/cache'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next/types'
 import { Suspense } from 'react'
-import { type EvmAddress, type EvmChainId, EvmToken } from 'sushi/evm'
+import { isSupportedChainId } from 'src/config'
+import type { UnifiedSwapDefaults } from 'src/lib/swap/unified-swap'
+import {
+  defaultQuoteCurrency,
+  type EvmAddress,
+  type EvmChainId,
+  EvmNative,
+  EvmToken,
+  WETH9_ADDRESS,
+  WNATIVE_ADDRESS,
+} from 'sushi/evm'
 import { isAddress } from 'viem'
+import { getDefaultCurrency } from '~evm/[chainId]/(trade)/_ui/derivedstate-swap-helpers'
+import { UnifiedSwap } from '~evm/[chainId]/(trade)/swap/unified-swap'
 import { TokenPage as _TokenPage } from './_ui/token-page'
+
+const wethAddresses: Partial<Record<EvmChainId, EvmAddress>> = WETH9_ADDRESS
+
+function getSwapDefaults({ chainId, address }: EvmToken): UnifiedSwapDefaults {
+  if (wethAddresses[chainId] === address) {
+    // Bridged WETH on networks like Polygon cannot be unwrapped to native ETH.
+    const wrapsEth =
+      WNATIVE_ADDRESS[chainId] === address &&
+      EvmNative.fromChainId(chainId).symbol === 'ETH'
+    return { token0: '', token1: wrapsEth ? 'NATIVE' : address }
+  }
+  if (isSupportedChainId(chainId) && getDefaultCurrency(chainId) === address)
+    return { token0: defaultQuoteCurrency[chainId].address, token1: address }
+  return { token1: address }
+}
 
 async function getTokenData(chainId: SushiSwapChainId, address: EvmAddress) {
   const [tokenInfoResult, tokenListResult] = await Promise.allSettled([
@@ -94,6 +121,7 @@ async function TokenPageContent(props: TokenPageProps) {
   }
 
   const { token, tokenInfo } = data
+  const defaultTokens = getSwapDefaults(token)
 
   return (
     <_TokenPage
@@ -102,6 +130,16 @@ async function TokenPageContent(props: TokenPageProps) {
         token && typeof token.toJSON === 'function' ? token.toJSON() : token
       }
       tokenInfo={tokenInfo}
+      swapQuery={new URLSearchParams(defaultTokens).toString()}
+      swapWidget={
+        isSupportedChainId(chainId) ? (
+          <UnifiedSwap
+            chainId={chainId}
+            defaultTokens={defaultTokens}
+            embedded
+          />
+        ) : null
+      }
     />
   )
 }

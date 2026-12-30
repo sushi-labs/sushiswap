@@ -19,6 +19,7 @@ import {
   selectUnifiedSwapToken,
   switchUnifiedSwapTokens,
   type UnifiedSwapChainId,
+  type UnifiedSwapDefaults,
 } from 'src/lib/swap/unified-swap'
 import {
   UnifiedSwapContext,
@@ -69,19 +70,27 @@ const CrossChainRuntime = dynamic(() =>
 
 interface UnifiedSwapRuntimeProps {
   defaultChainId: UnifiedSwapChainId
+  defaultTokens?: UnifiedSwapDefaults
+  embedded?: boolean
   swapConfig: SwapEdgeConfig
   crossChainConfig: Promise<SwapEdgeConfig>
 }
 
 export function UnifiedSwapRuntime({
   defaultChainId,
+  defaultTokens,
+  embedded = false,
   swapConfig,
   crossChainConfig,
 }: UnifiedSwapRuntimeProps): ReactElement {
   const searchParams = useSearchParams()
   const pathname = usePathname()
   const form = useMemo<UnifiedSwapState>(() => {
-    const params = getUnifiedSwapParams(searchParams.toString(), defaultChainId)
+    const params = getUnifiedSwapParams(
+      searchParams.toString(),
+      defaultChainId,
+      defaultTokens,
+    )
     const source = Number(params.get('chainId0'))
     const destination = Number(params.get('chainId1'))
     const chainId0 = isUnifiedSwapChainId(source) ? source : defaultChainId
@@ -92,6 +101,7 @@ export function UnifiedSwapRuntime({
     }
 
     return {
+      embedded,
       chainId0,
       chainId1,
       token0Param: params.get('token0') ?? undefined,
@@ -106,7 +116,11 @@ export function UnifiedSwapRuntime({
           window.location.pathname !== pathname ||
           !isCurrentUnifiedSwapInput(
             params,
-            getUnifiedSwapParams(window.location.search, defaultChainId),
+            getUnifiedSwapParams(
+              window.location.search,
+              defaultChainId,
+              defaultTokens,
+            ),
           )
         )
           return
@@ -133,10 +147,11 @@ export function UnifiedSwapRuntime({
         update(switchUnifiedSwapTokens(params))
       },
     }
-  }, [searchParams, defaultChainId, pathname])
+  }, [searchParams, defaultChainId, defaultTokens, pathname, embedded])
 
   useEffect(() => {
     if (
+      form.embedded ||
       pathname === '/' ||
       window.location.pathname !== pathname ||
       new URLSearchParams(window.location.search).toString() !==
@@ -152,7 +167,7 @@ export function UnifiedSwapRuntime({
       '',
       `${sourcePathname}${window.location.search}${window.location.hash}`,
     )
-  }, [form.chainId0, pathname, searchParams])
+  }, [form.chainId0, form.embedded, pathname, searchParams])
 
   return (
     <UnifiedSwapContext.Provider value={form}>

@@ -30,7 +30,7 @@ export function TokenChart({
     useState<ChartType>('Price')
 
   return (
-    <Card variant="outline" className="min-w-0 overflow-hidden">
+    <Card variant="outline" className="min-w-0 overflow-hidden !rounded-3xl">
       <div className="flex items-center px-4 pb-3 pt-4 sm:px-6">
         <h3 className="font-medium text-lg">Price</h3>
         {/* <DropdownMenu>

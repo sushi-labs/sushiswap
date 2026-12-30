@@ -4,7 +4,7 @@ import {
   LIFI_XSWAP_SUPPORTED_CHAIN_IDS,
   SUPPORTED_NETWORKS,
 } from 'src/config'
-import { isEvmChainId } from 'sushi/evm'
+import { type EvmAddress, isEvmChainId } from 'sushi/evm'
 import { STELLAR_USDT0, STELLAR_XLM, StellarChainId } from 'sushi/stellar'
 import {
   getDefaultCurrency,
@@ -18,6 +18,11 @@ export const UNIFIED_SWAP_CHAIN_IDS = getSortedChainIds([
   ...NEAR_INTENTS_SUPPORTED_CHAIN_IDS,
 ])
 export type UnifiedSwapChainId = (typeof UNIFIED_SWAP_CHAIN_IDS)[number]
+
+// An empty value keeps the selector blank. An omitted side uses the chain default.
+export type UnifiedSwapDefaults = Partial<
+  Record<'token0' | 'token1', EvmAddress | 'NATIVE' | ''>
+>
 
 export function isUnifiedSwapChainId(
   chainId: number,
@@ -42,6 +47,7 @@ export function getUnifiedSwapDefaultToken(
 export function getUnifiedSwapParams(
   search: string,
   defaultChainId: UnifiedSwapChainId,
+  defaultTokens?: UnifiedSwapDefaults,
 ): URLSearchParams {
   const params = new URLSearchParams(search)
   const source = Number(params.get('chainId0'))
@@ -54,8 +60,11 @@ export function getUnifiedSwapParams(
     ['INPUT', chainId0, 'token0'],
     ['OUTPUT', chainId1, 'token1'],
   ] as const) {
-    const token = getUnifiedSwapDefaultToken(chainId, side)
-    if (!params.has(key) && token) params.set(key, token)
+    if (params.has(key)) continue
+    const token =
+      (chainId === defaultChainId ? defaultTokens?.[key] : undefined) ??
+      getUnifiedSwapDefaultToken(chainId, side)
+    if (token !== undefined) params.set(key, token)
   }
   return params
 }
