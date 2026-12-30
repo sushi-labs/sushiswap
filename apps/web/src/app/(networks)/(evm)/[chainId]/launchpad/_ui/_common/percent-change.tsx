@@ -33,7 +33,7 @@ export const PercentChange = ({
           <TriangleIcon
             className={`${
               value >= 0 ? '-rotate-90' : 'rotate-90'
-            } animate-pulse !duration-[3000]`}
+            } animate-pulse ![animation-duration:3000ms]`}
             width={8}
             height={8}
           />
