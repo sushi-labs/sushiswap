@@ -64,7 +64,7 @@ export function ActivityList({
   }
 
   return (
-    <p className="py-3 text-sm text-muted-foreground">
+    <p className="py-3 text-sm text-muted-foreground text-center">
       {hasWallet
         ? query.hasNextPage
           ? 'No activity on this page.'
