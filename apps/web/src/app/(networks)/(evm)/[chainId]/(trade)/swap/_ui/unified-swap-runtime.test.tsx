@@ -13,7 +13,7 @@ import {
   type UnifiedSwapState,
   useUnifiedSwap,
 } from 'src/lib/swap/unified-swap-context'
-import { EvmChainId } from 'sushi/evm'
+import { defaultQuoteCurrency, EvmChainId } from 'sushi/evm'
 import { StellarChainId } from 'sushi/stellar'
 import { SvmChainId } from 'sushi/svm'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -45,11 +45,8 @@ vi.mock('next/dynamic', async () => {
       lazy(async () => ({ default: await load() })),
   }
 })
-vi.mock('@sushiswap/ui', () => ({
-  Button: ({ children }: PropsWithChildren) => (
-    <button type="button">{children}</button>
-  ),
-  Message: ({ children }: PropsWithChildren) => <p>{children}</p>,
+vi.mock('./simple-swap-widget-skeleton', () => ({
+  SimpleSwapWidgetSkeleton: () => <div data-swap-loading />,
 }))
 vi.mock('src/lib/wagmi/components/sanctioned-address-dialog', () => ({
   SanctionedAddressDialog: () => null,
@@ -182,14 +179,16 @@ async function renderParams(
 async function renderCurrentUrl(
   defaultChainId: UnifiedSwapChainId = EvmChainId.ETHEREUM,
   crossChainConfigPromise: Promise<SwapEdgeConfig> = readyCrossChainConfig,
+  embedded = false,
 ): Promise<void> {
-  const pathname = window.location.pathname
+  const url = window.location.href
   mocks.searchParams = new URLSearchParams(window.location.search)
   await act(async () =>
     root.render(
       <Suspense fallback={<div data-swap-loading />}>
         <UnifiedSwapRuntime
           defaultChainId={defaultChainId}
+          embedded={embedded}
           swapConfig={swapConfig}
           crossChainConfig={crossChainConfigPromise}
         />
@@ -200,8 +199,8 @@ async function renderCurrentUrl(
     await vi.dynamicImportSettled()
   })
   // Next's native-history integration rerenders after the effect updates the URL.
-  if (window.location.pathname !== pathname) {
-    await renderCurrentUrl(defaultChainId, crossChainConfigPromise)
+  if (window.location.href !== url) {
+    await renderCurrentUrl(defaultChainId, crossChainConfigPromise, embedded)
   }
 }
 
@@ -264,6 +263,44 @@ it('uses the Sushi EVM runtime for a same-chain selection independently of the p
   expect(mocks.edge).toHaveBeenCalledWith(swapConfig)
   expectNoCrossChainProviders()
 })
+
+it.each([
+  ['/filecoin/swap', '/ethereum/swap', false],
+  ['/ethereum/swap', '/ethereum/swap', false],
+  ['/', '/', false],
+  ['/base/token/example', '/base/token/example', true],
+] as const)(
+  'resets an unsupported pair on %s to a fresh Ethereum swap',
+  async (path, expectedPath, embedded) => {
+    const params = pendingSwapParams()
+    params.set('chainId0', String(EvmChainId.FILECOIN))
+    params.set('token0', 'old-token')
+    params.set('referrer', 'keep')
+    window.history.replaceState(null, '', `${path}?${params}#review`)
+    const replace = vi.spyOn(window.history, 'replaceState')
+    const config = Promise.withResolvers<SwapEdgeConfig>()
+
+    await renderCurrentUrl(EvmChainId.FILECOIN, config.promise, embedded)
+
+    expectOnlyRuntime('sushi')
+    expectNoCrossChainProviders()
+    expect(mocks.evm).toHaveBeenCalledWith(EvmChainId.ETHEREUM)
+    expect(mocks.edge).toHaveBeenCalledWith(swapConfig)
+    expect(mocks.executionMounted).toHaveBeenCalledOnce()
+    expect(replace).toHaveBeenCalledOnce()
+    expect(window.location.pathname).toBe(expectedPath)
+    expect(window.location.hash).toBe('#review')
+    expect(
+      Object.fromEntries(new URLSearchParams(window.location.search)),
+    ).toEqual({
+      chainId0: '1',
+      chainId1: '1',
+      token0: 'NATIVE',
+      token1: defaultQuoteCurrency[EvmChainId.ETHEREUM].address,
+      referrer: 'keep',
+    })
+  },
+)
 
 it('uses the Jupiter Solana runtime for a same-chain Solana pair', async () => {
   await renderPair(SvmChainId.SOLANA)

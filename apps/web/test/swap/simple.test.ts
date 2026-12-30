@@ -1,6 +1,15 @@
 import { NativeAddress } from 'src/lib/constants'
 import { Amount, getChainById } from 'sushi'
-import { EvmChainId, EvmNative, USDC, USDT, WBTC, WETH9 } from 'sushi/evm'
+import {
+  defaultQuoteCurrency,
+  EvmChainId,
+  EvmNative,
+  type EvmToken,
+  USDC,
+  USDT,
+  WBTC,
+  WETH9,
+} from 'sushi/evm'
 import { MvmChainId } from 'sushi/mvm'
 import { STELLAR_EURC, StellarChainId } from 'sushi/stellar'
 import { graphRequest } from '../api-mocks'
@@ -14,6 +23,27 @@ const wnative = native.wrap()
 const usdc = USDC[chainId]
 const usdt = USDT[chainId]
 const wbtc = WBTC[chainId]
+
+function mockTokenLookup(mocks: NetworkMocks, token: EvmToken): void {
+  mocks.add(async (request) => {
+    if (new URL(request.url).pathname !== '/api/graphql') return
+    const { operationName, variables } = graphRequest.parse(
+      await request.json(),
+    )
+    if (
+      operationName === 'TokenList' &&
+      Number(variables.chainId) === token.chainId &&
+      variables.search === token.address
+    )
+      return Response.json({
+        data: {
+          tokenList: [
+            { ...token.toJSON(), approved: true, approvalStatus: 'APPROVED' },
+          ],
+        },
+      })
+  })
+}
 
 function mockTokenPage(mocks: NetworkMocks): void {
   mocks.add(async (request) => {
@@ -131,20 +161,7 @@ test('bridged WETH keeps the ETH token on chains with a different native currenc
 }) => {
   mockTokenPage(mocks)
   const weth = WETH9[chainId]
-  mocks.add(async (request) => {
-    if (new URL(request.url).pathname !== '/api/graphql') return
-    const { operationName, variables } = graphRequest.parse(
-      await request.json(),
-    )
-    if (operationName === 'TokenList' && variables.search === weth.address)
-      return Response.json({
-        data: {
-          tokenList: [
-            { ...weth.toJSON(), approved: true, approvalStatus: 'APPROVED' },
-          ],
-        },
-      })
-  })
+  mockTokenLookup(mocks, weth)
   await page.goto(`/polygon/token/${weth.address}`)
   await expect(page.locator('#swap-from')).toHaveText('Select token')
   await expect(page.locator('#swap-to')).toHaveText('WETH')
@@ -325,6 +342,44 @@ for (const side of ['from', 'to'] as const) {
     await expect(opposite).toHaveText(oppositeSymbol)
   })
 }
+
+test('resets an unsupported pair without leaving the token page', async ({
+  page,
+  mocks,
+}) => {
+  const token = EvmNative.fromChainId(EvmChainId.BASE).wrap()
+  const quote = defaultQuoteCurrency[EvmChainId.ETHEREUM]
+  mockTokenPage(mocks)
+  mockTokenLookup(mocks, quote)
+
+  const path = `/base/token/${token.address}`
+  await page.goto(`${path}?chainId1=${EvmChainId.FILECOIN}&token1=NATIVE`)
+  await expect(page.locator('#swap-from')).toContainText('ETH')
+  await expect(page.locator('#swap-to')).toContainText(quote.symbol)
+  await expect(page).toHaveURL((url) => url.pathname === path)
+})
+
+test('opens a fresh Ethereum swap for an unsupported pair', async ({
+  page,
+  mocks,
+}) => {
+  const ethereum = EvmChainId.ETHEREUM
+  const quote = defaultQuoteCurrency[ethereum]
+  mockTokenLookup(mocks, quote)
+
+  await page.goto(
+    `/filecoin/swap?chainId1=${ethereum}&token0=NATIVE&token1=${USDC[ethereum].address}&swapAmount=2.5`,
+  )
+  await expect(page).toHaveURL((url) => url.pathname === '/ethereum/swap')
+  await expect(page.locator('#swap-from')).toContainText('ETH')
+  await expect(page.locator('#swap-to')).toContainText(quote.symbol)
+  const amount = page.locator('[testdata-id=swap-from-input]')
+  await expect(amount).toHaveValue('')
+  await amount.fill('1.25')
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('swapAmount') === '1.25',
+  )
+})
 
 test('selecting a network and token switches swap modes on the same page', async ({
   page,

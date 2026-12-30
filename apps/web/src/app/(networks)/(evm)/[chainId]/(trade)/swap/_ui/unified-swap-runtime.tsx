@@ -1,16 +1,10 @@
 'use client'
 
-import { Button, Message } from '@sushiswap/ui'
 import dynamic from 'next/dynamic'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { type ReactElement, useEffect, useMemo } from 'react'
-import { isLifiXSwapSupportedChainId, isSupportedChainId } from 'src/config'
-import {
-  getNetworkKey,
-  getNetworkName,
-  replaceNetworkSlug,
-} from 'src/lib/network'
-import { isNearIntentsChainId } from 'src/lib/swap/near-intents'
+import { isSupportedChainId, type SupportedChainId } from 'src/config'
+import { getNetworkKey, replaceNetworkSlug } from 'src/lib/network'
 import { SwapTokenSelectorContext } from 'src/lib/swap/swap-token-selector-context'
 import {
   getUnifiedSwapParams,
@@ -24,14 +18,13 @@ import {
 import {
   UnifiedSwapContext,
   type UnifiedSwapState,
-  useUnifiedSwap,
 } from 'src/lib/swap/unified-swap-context'
+import { isValueTransferChainId } from 'src/lib/swap/value-transfer/types'
 import { SanctionedAddressDialog } from 'src/lib/wagmi/components/sanctioned-address-dialog'
 import { CheckerProvider } from 'src/lib/wagmi/systems/checker/provider'
 import { EdgeProvider } from 'src/providers/edge-config-provider'
-import { isEvmChainId } from 'sushi/evm'
+import { EvmChainId, isEvmChainId } from 'sushi/evm'
 import { StellarChainId } from 'sushi/stellar'
-import { isSvmChainId } from 'sushi/svm'
 import { UnifiedSwapExecutionProvider } from '../../cross-chain-swap/_ui/unified-swap-execution-provider'
 import type { SwapEdgeConfig } from '../swap-edge-config'
 import { SimpleSwapWidgetFrame } from './simple-swap-widget-frame'
@@ -149,25 +142,47 @@ export function UnifiedSwapRuntime({
     }
   }, [searchParams, defaultChainId, defaultTokens, pathname, embedded])
 
+  const { chainId0, chainId1 } = form
+  const simpleSwap =
+    chainId0 === chainId1 &&
+    (isSupportedChainId(chainId0) || chainId0 === StellarChainId.STELLAR)
+  const crossChainSwap =
+    chainId0 !== chainId1 &&
+    isValueTransferChainId(chainId0) &&
+    isValueTransferChainId(chainId1)
+  const resetToEthereum = !simpleSwap && !crossChainSwap
+
   useEffect(() => {
     if (
-      form.embedded ||
-      pathname === '/' ||
       window.location.pathname !== pathname ||
       new URLSearchParams(window.location.search).toString() !==
         searchParams.toString()
     )
       return
-    const sourcePathname = replaceNetworkSlug(form.chainId0, pathname)
-    if (sourcePathname === pathname) return
+    const source = resetToEthereum ? EvmChainId.ETHEREUM : chainId0
+    const sourcePathname =
+      embedded || pathname === '/'
+        ? pathname
+        : replaceNetworkSlug(source, pathname)
+    if (sourcePathname === pathname && !resetToEthereum) return
+
+    let search = window.location.search
+    if (resetToEthereum) {
+      // The simple swap reads the URL directly. Reset the pair before mounting it.
+      const next = new URLSearchParams(search)
+      const defaults = getUnifiedSwapParams('', EvmChainId.ETHEREUM)
+      for (const [key, value] of defaults) next.set(key, value)
+      next.delete('swapAmount')
+      search = `?${next}`
+    }
 
     // Keep pending cross-chain tracking mounted when the source network changes.
     history.replaceState(
       null,
       '',
-      `${sourcePathname}${window.location.search}${window.location.hash}`,
+      `${sourcePathname}${search}${window.location.hash}`,
     )
-  }, [form.chainId0, form.embedded, pathname, searchParams])
+  }, [chainId0, embedded, pathname, resetToEthereum, searchParams])
 
   return (
     <UnifiedSwapContext.Provider value={form}>
@@ -175,10 +190,13 @@ export function UnifiedSwapRuntime({
         <CheckerProvider>
           {!isEvmChainId(defaultChainId) ? <SanctionedAddressDialog /> : null}
           <UnifiedSwapExecutionProvider>
-            <ActiveSwapRuntime
-              swapConfig={swapConfig}
-              crossChainConfig={crossChainConfig}
-            />
+            {simpleSwap ? (
+              <SimpleSwapRuntime chainId={chainId0} config={swapConfig} />
+            ) : crossChainSwap ? (
+              <CrossChainRuntime chainId={chainId0} config={crossChainConfig} />
+            ) : (
+              <SimpleSwapWidgetSkeleton chainId={EvmChainId.ETHEREUM} />
+            )}
           </UnifiedSwapExecutionProvider>
         </CheckerProvider>
       </SwapTokenSelectorContext.Provider>
@@ -186,59 +204,25 @@ export function UnifiedSwapRuntime({
   )
 }
 
-function ActiveSwapRuntime({
-  swapConfig,
-  crossChainConfig,
-}: Pick<
-  UnifiedSwapRuntimeProps,
-  'swapConfig' | 'crossChainConfig'
->): ReactElement | null {
-  const form = useUnifiedSwap()
-  if (!form) return null
-  const { chainId0, chainId1 } = form
-  if (chainId0 === chainId1) {
-    if (chainId0 === StellarChainId.STELLAR)
-      return <StellarRuntime config={swapConfig} />
-    if (isSupportedChainId(chainId0)) {
-      return (
-        <EdgeProvider config={swapConfig}>
-          <SimpleSwapWidgetFrame chainId={chainId0}>
-            {isEvmChainId(chainId0) ? (
-              <EvmRuntime key={chainId0} chainId={chainId0} />
-            ) : isSvmChainId(chainId0) ? (
-              <SvmRuntime key={chainId0} chainId={chainId0} />
-            ) : null}
-          </SimpleSwapWidgetFrame>
-        </EdgeProvider>
-      )
-    }
-  } else if (
-    (isLifiXSwapSupportedChainId(chainId0) || isNearIntentsChainId(chainId0)) &&
-    (isLifiXSwapSupportedChainId(chainId1) || isNearIntentsChainId(chainId1))
-  ) {
-    return <CrossChainRuntime chainId={chainId0} config={crossChainConfig} />
-  }
-  return <UnsupportedSwap />
-}
+function SimpleSwapRuntime({
+  chainId,
+  config,
+}: {
+  chainId: SupportedChainId | typeof StellarChainId.STELLAR
+  config: SwapEdgeConfig
+}): ReactElement {
+  if (chainId === StellarChainId.STELLAR)
+    return <StellarRuntime config={config} />
 
-function UnsupportedSwap(): ReactElement | null {
-  const form = useUnifiedSwap()
-  if (!form) return null
   return (
-    <div className="flex flex-col gap-4 p-4 md:px-12 md:py-6 bg-secondary rounded-3xl border-accent border">
-      <h2 className="font-semibold text-2xl">Trade tokens</h2>
-      {(['INPUT', 'OUTPUT'] as const).map((side) => (
-        <UnifiedSwapTokenSelector key={side} side={side}>
-          <Button type="button" variant="ghost" fullWidth>
-            {side === 'INPUT' ? 'Sell' : 'Buy'} on{' '}
-            {getNetworkName(side === 'INPUT' ? form.chainId0 : form.chainId1)}
-          </Button>
-        </UnifiedSwapTokenSelector>
-      ))}
-      <Message size="sm">
-        This swap pair is not currently supported. Choose another network or
-        select both tokens on the same supported network.
-      </Message>
-    </div>
+    <EdgeProvider config={config}>
+      <SimpleSwapWidgetFrame chainId={chainId}>
+        {isEvmChainId(chainId) ? (
+          <EvmRuntime key={chainId} chainId={chainId} />
+        ) : (
+          <SvmRuntime key={chainId} chainId={chainId} />
+        )}
+      </SimpleSwapWidgetFrame>
+    </EdgeProvider>
   )
 }

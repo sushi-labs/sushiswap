@@ -15,7 +15,7 @@ import type { UnifiedSwapDefaults } from 'src/lib/swap/unified-swap'
 import {
   defaultQuoteCurrency,
   type EvmAddress,
-  type EvmChainId,
+  EvmChainId,
   EvmNative,
   EvmToken,
   WETH9_ADDRESS,
@@ -132,13 +132,11 @@ async function TokenPageContent(props: TokenPageProps) {
       tokenInfo={tokenInfo}
       swapQuery={new URLSearchParams(defaultTokens).toString()}
       swapWidget={
-        isSupportedChainId(chainId) ? (
-          <UnifiedSwap
-            chainId={chainId}
-            defaultTokens={defaultTokens}
-            embedded
-          />
-        ) : null
+        <UnifiedSwap
+          chainId={isSupportedChainId(chainId) ? chainId : EvmChainId.ETHEREUM}
+          defaultTokens={defaultTokens}
+          embedded
+        />
       }
     />
   )
