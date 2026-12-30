@@ -24,7 +24,7 @@ catalogs:
     "sushi": 8.0.1
 
   react:
-    "next": 16.4.6
+    "next": 16.5.3
     "react": 19.2.7
     "@types/react": 19.2.17
     "react-dom": 19.2.7
