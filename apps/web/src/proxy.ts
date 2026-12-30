@@ -41,18 +41,6 @@ export const config = {
 async function _proxy(req: NextRequest) {
   const { pathname, searchParams, search } = req.nextUrl
 
-  if (pathname.includes('/portal') || pathname.startsWith('/portal/')) {
-    if (process.env.VERCEL_ENV === 'production') {
-      //@dev VERCEL_ENV can be either production, preview, or development
-      //@dev using VERCEL_ENV so that local development and preview deployments can access portal
-      //@dev currently portal is not ready and we should not be showing it to users on prod
-      return NextResponse.redirect(new URL(`/ethereum/swap`, req.url))
-    }
-    const portalMiddleware = (await import('./app/portal/middleware'))
-      .portalMiddleware
-    return portalMiddleware(req)
-  }
-
   if (
     pathname === '/explore' ||
     pathname === '/pools' ||
