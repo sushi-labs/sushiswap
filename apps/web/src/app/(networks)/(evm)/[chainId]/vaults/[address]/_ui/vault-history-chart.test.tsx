@@ -33,11 +33,23 @@ vi.mock('src/lib/hooks/use-currency-icon-color', () => ({
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
 it.each([
-  { metric: 'apr', name: 'Fee APR', type: 'bar' },
-  { metric: 'tvl', name: 'Vault TVL', type: 'line' },
+  {
+    metric: 'apr',
+    name: 'Fee APR',
+    type: 'bar',
+    title: 'Estimated APR',
+    formattedValue: '10%',
+  },
+  {
+    metric: 'tvl',
+    name: 'Vault TVL',
+    type: 'line',
+    title: 'Total Value Locked',
+    formattedValue: '$3.00K',
+  },
 ] as const)(
   'filters older $metric history and uses token0 color',
-  ({ metric, name, type }) => {
+  ({ metric, name, type, title, formattedValue }) => {
     const latest = Date.UTC(2025, 6, 20)
     const history: VaultHistoryPoint[] = [35, 28, 14, 7, 0].map((days) => [
       latest - days * 86_400_000,
@@ -62,6 +74,7 @@ it.each([
         expect.objectContaining({
           series: [
             expect.objectContaining({
+              name,
               type,
               data,
               itemStyle: expect.objectContaining({ color }),
@@ -90,10 +103,8 @@ it.each([
         expect.objectContaining({ address: token0.address }),
       )
       expect(mocks.useAmountUsd).toHaveBeenCalledWith({ enabled: false })
-      expect(container.textContent).toContain(
-        `${name} history through Jul 20, 2025`,
-      )
-      if (metric === 'tvl') expect(container.textContent).toContain('$3.00K')
+      expect(container.querySelector('h2')?.textContent).toBe(title)
+      expect(container.querySelector('p')?.textContent).toBe(formattedValue)
       expectSeries(history.slice(2))
 
       for (const [label, index] of [
