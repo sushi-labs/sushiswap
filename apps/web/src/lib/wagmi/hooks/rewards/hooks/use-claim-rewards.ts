@@ -1,7 +1,10 @@
 import { createErrorToast, createToast } from '@sushiswap/notifications'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo } from 'react'
-import type { ClaimableRewards } from 'src/lib/hooks/react-query'
+import {
+  type ClaimableRewards,
+  onMerklRewardsClaimed,
+} from 'src/lib/hooks/react-query/rewards/use-claimable-rewards'
 import { logger } from 'src/lib/logger'
 import { isUserRejectedError } from 'src/lib/wagmi/errors'
 import { waitForSuccessfulReceipt } from 'src/lib/wagmi/transactions/wait-for-successful-receipt'
@@ -9,23 +12,7 @@ import { useConnection } from 'src/lib/wallet/hooks/use-connection'
 import { usePublicClient, useSimulateContract, useWriteContract } from 'wagmi'
 import type { SendTransactionReturnType } from 'wagmi/actions'
 import { useRefetchBalances } from '~evm/_common/ui/balance-provider/use-refetch-balances'
-
-const MERKL_DISTRIBUTOR_ADDRESS = '0x3Ef3D8bA38EBe18DB133cEc108f4D14CE00Dd9Ae'
-
-const claimAbi = [
-  {
-    inputs: [
-      { internalType: 'address[]', name: 'users', type: 'address[]' },
-      { internalType: 'address[]', name: 'tokens', type: 'address[]' },
-      { internalType: 'uint256[]', name: 'amounts', type: 'uint256[]' },
-      { internalType: 'bytes32[][]', name: 'proofs', type: 'bytes32[][]' },
-    ],
-    name: 'claim',
-    outputs: [],
-    stateMutability: 'nonpayable',
-    type: 'function',
-  },
-] as const
+import { merklDistributor } from '../abis/merkl-distributor'
 
 interface UseClaimRewardsParams {
   rewards: ClaimableRewards
@@ -47,8 +34,7 @@ export const useClaimRewards = ({
 
   const { data: simulation } = useSimulateContract({
     chainId: rewards.chainId,
-    abi: claimAbi,
-    address: MERKL_DISTRIBUTOR_ADDRESS,
+    ...merklDistributor,
     functionName: 'claim',
     args: rewards.claimArgs,
     query: {
@@ -96,12 +82,7 @@ export const useClaimRewards = ({
         refetchBalances(rewards.chainId)
       }
 
-      void queryClient.invalidateQueries({
-        queryKey: [
-          'claimableMerklRewards',
-          { account: rewards.claimArgs[0][0]?.toLowerCase() },
-        ],
-      })
+      onMerklRewardsClaimed(queryClient, rewards)
       onRewardsClaimed?.()
     },
     [

@@ -1,3 +1,4 @@
+import { merklDistributor } from 'src/lib/wagmi/hooks/rewards/abis/merkl-distributor'
 import {
   EvmChainId,
   EvmNative,
@@ -6,9 +7,11 @@ import {
   isSushiSwapV3ChainId,
   SushiSwapV3FeeAmount,
 } from 'sushi/evm'
+import { toHex, zeroHash } from 'viem'
 import { graphRequest } from '../api-mocks'
 import { chainId, transactionTimeout } from '../constants'
 import { expect, test } from '../fixtures'
+import { account } from '../fork'
 import { PoolPage } from '../helpers/pool'
 import type { NetworkMocks } from '../intercept-anvil'
 import {
@@ -37,6 +40,88 @@ function mockExplorePools(mocks: NetworkMocks): void {
     }
   })
 }
+
+test('refreshes claimed rewards despite a stale Merkl response after reload', async ({
+  page,
+  fork,
+  mocks,
+}) => {
+  const { address } = merklDistributor
+  // A one-token distributor on the isolated fork. The two-address getter
+  // returns (slot 127, 0, 0). A claim stores amounts[0] from calldata there.
+  await fork.client.setCode({
+    address,
+    bytecode: '0x36604414600f5761012435607f55005b607f5460005260606000f3',
+  })
+  await fork.client.setStorageAt({
+    address,
+    index: 127,
+    value: toHex(2, { size: 32 }),
+  })
+  let amount = '10'
+  mockV4Positions(mocks)
+  mocks.add(async (request) => {
+    const url = new URL(request.url)
+    if (url.pathname === '/api/graphql') {
+      const { operationName } = graphRequest.parse(await request.json())
+      if (operationName === 'V2PositionsQuery')
+        return Response.json({ data: { v2LiquidityPositions: [] } })
+    }
+    if (
+      url.hostname !== 'api.merkl.xyz' ||
+      !url.pathname.endsWith('/rewards') ||
+      url.searchParams.get('chainId') !== String(chainId)
+    )
+      return
+    return Response.json([
+      {
+        chain: { id: chainId },
+        rewards: [
+          {
+            root: zeroHash,
+            recipient: account.address,
+            amount,
+            claimed: '0',
+            pending: '0',
+            proofs: [],
+            token: {
+              address: fork.token.address,
+              chainId,
+              symbol: 'FT',
+              decimals: 0,
+              price: 1,
+            },
+          },
+        ],
+      },
+    ])
+  })
+
+  const pool = new PoolPage(page, chainId, fork)
+  await page.goto('/polygon/pool?tab=all')
+  await pool.connect()
+  const summary = page
+    .getByText('Total unclaimed rewards', { exact: true })
+    .locator('../../..')
+  await expect(summary).toContainText('$8.00')
+  await page.getByRole('button', { name: 'Claim Rewards', exact: true }).click()
+  const list = page.getByRole('dialog', { name: /Claimable Rewards/ })
+  await pool.switchNetwork(chainId)
+  await list.getByRole('button', { name: 'Claim Rewards', exact: true }).click()
+  const claim = page.getByRole('button', { name: 'Claim', exact: true })
+  await expect(claim).toBeEnabled()
+  await pool.transact('Claim rewards', () => claim.click())
+  await expect(
+    page.getByText('You successfully claimed your rewards'),
+  ).toBeVisible()
+  await page.locator('[testdata-id=close-claim-rewards-button]').click()
+  await expect(list).toContainText('Claimable Rewards (0)')
+  await expect(summary).toContainText('$0.00')
+  amount = '13'
+  await page.reload()
+  await pool.connect()
+  await expect(summary).toContainText('$3.00')
+})
 
 test('returns to the referring pool page after reloading in a fresh tab', async ({
   page,

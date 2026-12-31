@@ -143,6 +143,7 @@ function ClaimableRewardsDialogContent({
           state={tableState}
           scrollClassName="max-h-[60dvh] scroll border-t-transparent"
           estimateSize={72}
+          trClassName="!h-[72px]"
         />
       ) : (
         <MobileTable
